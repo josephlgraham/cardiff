@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T22:52:10.472Z",
+  "updatedAt": "2026-11-29T00:31:36.837Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -13,7 +13,7 @@
     "first": "2026-08-30",
     "last": "2026-11-27"
   },
-  "summary": "It is dry across the area today, and Five Mile Creek at Republic is holding fairly steady. Lead stage is 1.22 ft with about 21.6 cfs moving through the channel. Month-to-date rain is 5.47 inches.",
+  "summary": "It is dry across the area today, and Five Mile Creek at Republic is holding fairly steady. Lead stage is 1.20 ft with about 20.0 cfs moving through the channel. Month-to-date rain is 5.47 inches.",
   "rainContext": {
     "today": 0,
     "monthToDate": 5.47,
@@ -46,19 +46,15 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 1.22,
-      "discharge_cfs": 21.6,
-      "water_temp_f": 52,
-      "dissolved_oxygen_mgl": 12.2,
-      "specific_conductance_uscm": 455,
+      "stage_ft": 1.2,
+      "discharge_cfs": 20,
+      "water_temp_f": 51.3,
+      "dissolved_oxygen_mgl": 11.2,
+      "specific_conductance_uscm": 459,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-11-28T22:00:00+00:00",
+      "rise_rate_ft_per_hr": -0.007,
+      "updated_at": "2026-11-29T00:00:00+00:00",
       "stage_history": [
-        {
-          "at": "2026-10-29T23:00:00+00:00",
-          "stage_ft": 1.12
-        },
         {
           "at": "2026-10-30T05:00:00+00:00",
           "stage_ft": 1.1
@@ -416,10 +412,6 @@
           "stage_ft": 1.14
         },
         {
-          "at": "2026-11-21T14:45:00+00:00",
-          "stage_ft": 1.13
-        },
-        {
           "at": "2026-11-21T20:45:00+00:00",
           "stage_ft": 1.14
         },
@@ -528,12 +520,12 @@
           "stage_ft": 1.24
         },
         {
-          "at": "2026-11-28T16:00:00+00:00",
-          "stage_ft": 1.23
+          "at": "2026-11-28T18:45:00+00:00",
+          "stage_ft": 1.22
         },
         {
-          "at": "2026-11-28T22:00:00+00:00",
-          "stage_ft": 1.22
+          "at": "2026-11-29T00:00:00+00:00",
+          "stage_ft": 1.2
         }
       ],
       "note": "This reach looks fairly steady right now."
@@ -551,14 +543,14 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 2.76,
-      "discharge_cfs": 166,
+      "stage_ft": 2.78,
+      "discharge_cfs": 172,
       "water_temp_f": null,
       "dissolved_oxygen_mgl": null,
       "specific_conductance_uscm": null,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0.007,
-      "updated_at": "2026-11-28T22:00:00+00:00",
+      "rise_rate_ft_per_hr": 0.013,
+      "updated_at": "2026-11-29T00:00:00+00:00",
       "stage_history": [],
       "note": "This reach looks fairly steady right now."
     }
