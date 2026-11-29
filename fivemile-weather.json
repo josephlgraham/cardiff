@@ -1,69 +1,69 @@
 {
-  "updatedAt": "2026-11-29T16:53:56.088Z",
-  "temp": 58,
+  "updatedAt": "2026-11-29T23:00:22.442Z",
+  "temp": 64,
   "humidity": 99,
-  "windSpeed": 0,
-  "windDir": 325,
-  "windGust": 6,
-  "pressure": 29.53,
+  "windSpeed": 2,
+  "windDir": 212,
+  "windGust": 4,
+  "pressure": 29.379,
   "pressureTrend": "falling",
   "uv": 0,
-  "solarRadiation": 45.53,
-  "dailyRain": 0.23,
-  "hourlyRain": 0.12,
-  "weeklyRain": 5.22,
-  "monthlyRain": 3.2,
-  "yearlyRain": 66.65,
-  "feelsLike": 58,
-  "dewPoint": 57,
-  "lastUpdated": "2026-11-29T16:53:00.000Z",
+  "solarRadiation": 0.01,
+  "dailyRain": 0.72,
+  "hourlyRain": 0.07,
+  "weeklyRain": 5.71,
+  "monthlyRain": 3.69,
+  "yearlyRain": 67.14,
+  "feelsLike": 64,
+  "dewPoint": 63,
+  "lastUpdated": "2026-11-29T22:59:00.000Z",
   "source": "Ambient Weather",
   "current": {
-    "temp": 58,
-    "feelsLike": 58,
-    "feels": 58,
+    "temp": 64,
+    "feelsLike": 64,
+    "feels": 64,
     "humidity": 99,
-    "windSpeed": 0,
-    "windDir": "NW",
-    "windGust": 6,
-    "hourlyRain": 0.12,
-    "precipRate": 0.12,
-    "dailyRain": 0.23,
-    "precipTotal": 0.23,
-    "pressure": 29.53,
-    "pressureIn": 29.53,
+    "windSpeed": 2,
+    "windDir": "SSW",
+    "windGust": 4,
+    "hourlyRain": 0.07,
+    "precipRate": 0.07,
+    "dailyRain": 0.72,
+    "precipTotal": 0.72,
+    "pressure": 29.379,
+    "pressureIn": 29.379,
     "uv": 0,
-    "solarRadiation": 45.53,
-    "dewPoint": 57,
-    "obsTime": "2026-11-29T16:53:00.000Z",
-    "lastUpdated": "2026-11-29T16:53:00.000Z",
+    "solarRadiation": 0.01,
+    "dewPoint": 63,
+    "obsTime": "2026-11-29T22:59:00.000Z",
+    "lastUpdated": "2026-11-29T22:59:00.000Z",
     "condition": "Rain",
     "source": "Ambient Weather",
     "sourceNote": null
   },
   "rain": {
-    "today": 0.23,
-    "monthToDate": 5.7,
+    "today": 0.72,
+    "monthToDate": 6.1899999999999995,
     "monthLabel": "November 2026",
     "monthComplete": true,
     "monthCoverageStart": "2026-11-01",
     "source": "ambient-station",
     "sourceNote": null,
     "morningReport": {
-      "amount": 0.23,
+      "amount": 0.72,
       "lowTemp": 42,
-      "highTemp": 58,
+      "highTemp": 64,
       "windGust": 6,
-      "label": "Since midnight",
-      "isMorning": true,
+      "label": "So far today",
+      "isMorning": false,
       "coverageStart": "2026-11-29"
     }
   },
   "forecast": [
     {
       "number": 1,
-      "name": "Today",
-      "startTime": "2026-11-29T10:00:00-06:00",
+      "name": "This Afternoon",
+      "startTime": "2026-11-29T17:00:00-06:00",
       "endTime": "2026-11-29T18:00:00-06:00",
       "isDaytime": true,
       "temperature": 65,
@@ -73,9 +73,9 @@
         "unitCode": "wmoUnit:percent",
         "value": 99
       },
-      "windSpeed": "15 to 25 mph",
-      "windDirection": "S",
-      "icon": "https://api.weather.gov/icons/land/day/tsra,90/tsra,100?size=medium",
+      "windSpeed": "20 mph",
+      "windDirection": "SW",
+      "icon": "https://api.weather.gov/icons/land/day/tsra,100?size=medium",
       "shortForecast": "Showers And Thunderstorms"
     },
     {
@@ -84,17 +84,17 @@
       "startTime": "2026-11-29T18:00:00-06:00",
       "endTime": "2026-11-30T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 39,
+      "temperature": 41,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 20
+        "value": 8
       },
-      "windSpeed": "10 to 20 mph",
-      "windDirection": "NW",
-      "icon": "https://api.weather.gov/icons/land/night/rain,20/bkn?size=medium",
-      "shortForecast": "Slight Chance Light Rain then Mostly Cloudy"
+      "windSpeed": "10 to 15 mph",
+      "windDirection": "W",
+      "icon": "https://api.weather.gov/icons/land/night/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy"
     },
     {
       "number": 3,
@@ -102,14 +102,14 @@
       "startTime": "2026-11-30T06:00:00-06:00",
       "endTime": "2026-11-30T18:00:00-06:00",
       "isDaytime": true,
-      "temperature": 54,
+      "temperature": 52,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
         "value": 0
       },
-      "windSpeed": "5 mph",
+      "windSpeed": "5 to 10 mph",
       "windDirection": "N",
       "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy"
@@ -138,7 +138,7 @@
       "startTime": "2026-12-01T06:00:00-06:00",
       "endTime": "2026-12-01T18:00:00-06:00",
       "isDaytime": true,
-      "temperature": 61,
+      "temperature": 59,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
@@ -156,7 +156,7 @@
       "startTime": "2026-12-01T18:00:00-06:00",
       "endTime": "2026-12-02T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 38,
+      "temperature": 39,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
@@ -192,7 +192,7 @@
       "startTime": "2026-12-02T18:00:00-06:00",
       "endTime": "2026-12-03T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 44,
+      "temperature": 45,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
@@ -210,7 +210,7 @@
       "startTime": "2026-12-03T06:00:00-06:00",
       "endTime": "2026-12-03T18:00:00-06:00",
       "isDaytime": true,
-      "temperature": 68,
+      "temperature": 67,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
@@ -228,17 +228,17 @@
       "startTime": "2026-12-03T18:00:00-06:00",
       "endTime": "2026-12-04T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 57,
+      "temperature": 58,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 54
+        "value": 55
       },
-      "windSpeed": "10 to 15 mph",
+      "windSpeed": "5 to 15 mph",
       "windDirection": "SE",
-      "icon": "https://api.weather.gov/icons/land/night/rain,30/tsra,50?size=medium",
-      "shortForecast": "Chance Light Rain then Chance Showers And Thunderstorms"
+      "icon": "https://api.weather.gov/icons/land/night/tsra,30/tsra,60?size=medium",
+      "shortForecast": "Showers And Thunderstorms Likely"
     },
     {
       "number": 11,
@@ -251,11 +251,11 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 83
+        "value": 94
       },
       "windSpeed": "10 to 15 mph",
       "windDirection": "S",
-      "icon": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
+      "icon": "https://api.weather.gov/icons/land/day/tsra,90?size=medium",
       "shortForecast": "Showers And Thunderstorms"
     },
     {
@@ -264,17 +264,17 @@
       "startTime": "2026-12-04T18:00:00-06:00",
       "endTime": "2026-12-05T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 54,
+      "temperature": 55,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 41
+        "value": 25
       },
       "windSpeed": "0 to 5 mph",
       "windDirection": "W",
-      "icon": "https://api.weather.gov/icons/land/night/tsra_sct,40/rain,20?size=medium",
-      "shortForecast": "Chance Showers And Thunderstorms then Slight Chance Light Rain"
+      "icon": "https://api.weather.gov/icons/land/night/tsra_sct,30/bkn?size=medium",
+      "shortForecast": "Chance Showers And Thunderstorms then Mostly Cloudy"
     },
     {
       "number": 13,
@@ -287,10 +287,10 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 11
+        "value": 4
       },
-      "windSpeed": "0 to 10 mph",
-      "windDirection": "N",
+      "windSpeed": "0 to 5 mph",
+      "windDirection": "NW",
       "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny"
     },
@@ -300,15 +300,15 @@
       "startTime": "2026-12-05T18:00:00-06:00",
       "endTime": "2026-12-06T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 45,
+      "temperature": 47,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 10
+        "value": 7
       },
-      "windSpeed": "0 to 5 mph",
-      "windDirection": "NE",
+      "windSpeed": "0 mph",
+      "windDirection": "",
       "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
       "shortForecast": "Partly Cloudy"
     }
@@ -317,43 +317,43 @@
     {
       "date": "2026-11-29",
       "hi": 65,
-      "lo": 39,
+      "lo": 41,
       "shortForecast": "Showers And Thunderstorms"
     },
     {
       "date": "2026-11-30",
-      "hi": 54,
+      "hi": 52,
       "lo": 33,
       "shortForecast": "Mostly Cloudy"
     },
     {
       "date": "2026-12-01",
-      "hi": 61,
-      "lo": 38,
+      "hi": 59,
+      "lo": 39,
       "shortForecast": "Sunny"
     },
     {
       "date": "2026-12-02",
       "hi": 64,
-      "lo": 44,
+      "lo": 45,
       "shortForecast": "Mostly Sunny"
     },
     {
       "date": "2026-12-03",
-      "hi": 68,
-      "lo": 57,
+      "hi": 67,
+      "lo": 58,
       "shortForecast": "Partly Sunny then Slight Chance Light Rain"
     },
     {
       "date": "2026-12-04",
       "hi": 71,
-      "lo": 54,
+      "lo": 55,
       "shortForecast": "Showers And Thunderstorms"
     },
     {
       "date": "2026-12-05",
       "hi": 65,
-      "lo": 45,
+      "lo": 47,
       "shortForecast": "Mostly Sunny"
     }
   ],
