@@ -1,38 +1,15 @@
 {
-  "updatedAt": "2026-11-29T23:00:13.091Z",
-  "hasAlerts": true,
-  "alertCount": 2,
+  "updatedAt": "2026-11-30T04:07:40.664Z",
+  "hasAlerts": false,
+  "alertCount": 0,
   "hasSpcRisk": false,
   "hasGaugeAlert": false,
   "hasCalendarReminders": false,
   "calendarReminderCount": 0,
-  "ticker": "⚠️ Special Weather Statement · Through next 15 min    ·    💨 Wind Advisory · Through next 60 min",
+  "ticker": "FIVEMILE · Graysville, Cardiff, Brookside · weather and roads · the creek · schools · public decisions · daily life around western Jefferson County",
   "pinnedMessage": "",
   "pinnedMessageExpires": "",
-  "alerts": [
-    {
-      "event": "Special Weather Statement",
-      "severity": "Moderate",
-      "urgency": "Expected",
-      "emoji": "⚠️",
-      "ends": "2026-11-29T17:15:00-06:00",
-      "endsShort": "next 15 min",
-      "headline": "Special Weather Statement",
-      "description": "At 433 PM CST, Doppler radar was tracking a line of showers extending",
-      "link": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffd3b38b733354197423631542127ed60b857c30.001.1"
-    },
-    {
-      "event": "Wind Advisory",
-      "severity": "Moderate",
-      "urgency": "Expected",
-      "emoji": "💨",
-      "ends": "2026-11-29T18:00:00-06:00",
-      "endsShort": "next 60 min",
-      "headline": "Wind Advisory",
-      "description": "* WHAT...South winds 15 to 25 mph with gusts up to 40 mph expected.",
-      "link": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.17e10cc0f4e85c4cd00848d13542597ecfdca52d.001.1"
-    }
-  ],
+  "alerts": [],
   "spcOutlook": [],
   "gaugeAlerts": [],
   "calendarReminders": []
