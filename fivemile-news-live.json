@@ -1,31 +1,65 @@
 {
-  "updatedAt": "2026-11-29T19:12:18.451Z",
+  "updatedAt": "2026-11-30T04:10:14.960Z",
   "counts": {
-    "nearby": 2,
-    "towns": 1,
-    "county": 2,
-    "obituaries": 1
+    "towns": 2,
+    "nearby": 1,
+    "obituaries": 2
   },
   "sections": {
     "towns": [
+      "news-1-fivemile-november-2026-finished-with-6-32-inches-of-rain",
       "news-3-al-com-archibald-requiem-for-the-brookside-police-department"
     ],
     "nearby": [
-      "news-1-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202",
-      "news-2-al-com-auburn-fans-celebrate-iron-bowl-victory-with-toilet-paper-tr"
+      "news-2-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202"
     ],
     "creek": [],
-    "county": [
-      "news-4-abc-33-40-family-of-seven-still-fighting-to-keep-home-as-aldot-bridge-",
-      "news-5-cbs-42-thanksgiving-travel-underway-at-bhm-and-on-alabama-highways"
-    ],
+    "county": [],
     "obituaries": [
-      "news-6-https-www-wolfefuneralhomes-com-barbara-chunn-jenkins-obituary-nov-23-2026"
+      "news-4-https-www-wolfefuneralhomes-com-kathleen-may-allen-obituary-nov-20-2026",
+      "news-5-https-www-wolfefuneralhomes-com-barbara-chunn-jenkins-obituary-nov-23-2026"
     ]
   },
   "stories": [
     {
-      "id": "news-1-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202",
+      "id": "news-1-fivemile-november-2026-finished-with-6-32-inches-of-rain",
+      "section": "towns",
+      "why": "filed by the desk",
+      "town": "Cardiff",
+      "tags": [
+        "Weather"
+      ],
+      "outlet": "FIVEMILE",
+      "paywall": false,
+      "image": null,
+      "obit": null,
+      "score": 40,
+      "source_type": "media_feed",
+      "source_name": "FIVEMILE",
+      "source": "FIVEMILE",
+      "title": "November 2026 finished with 6.32 inches of rain",
+      "summary": "That is the total the local station measured across November 2026.",
+      "description": "That is the total the local station measured across November 2026.",
+      "url": "fivemile-almanac.html",
+      "link": "fivemile-almanac.html",
+      "published_at": "2026-11-30T04:10:14.958Z",
+      "date": "2026-11-30T04:10:14.958Z",
+      "location_tags": [
+        "cardiff"
+      ],
+      "topic_tags": [
+        "weather"
+      ],
+      "priority_level": 5,
+      "priority": 5,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": ""
+    },
+    {
+      "id": "news-2-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202",
       "section": "nearby",
       "why": "names warrior",
       "town": "Warrior",
@@ -69,44 +103,6 @@
       "image_url": "https://listings.realtysouth.com/pictures/birmingham_listings/2/21/214/21470886_1.jpg?20261124052448"
     },
     {
-      "id": "news-2-al-com-auburn-fans-celebrate-iron-bowl-victory-with-toilet-paper-tr",
-      "section": "nearby",
-      "why": "names corner",
-      "town": "Corner",
-      "tags": [],
-      "outlet": "AL.com",
-      "paywall": true,
-      "image": {
-        "url": "https://www.al.com/resizer/v2/LUQLBOWQJBDHRPVMBNR42Z6CPY.jpg?auth=16f629d6860995ccb018a7dc39343e1ff45c5f73221710f854e6c7d1e1f03f84&smart=true&height=1200",
-        "from": "feed",
-        "width": 4032,
-        "credit": "AL.com"
-      },
-      "obit": null,
-      "score": 31,
-      "source_type": "media_feed",
-      "source_name": "AL.com",
-      "source": "AL.com",
-      "title": "Auburn fans celebrate Iron Bowl victory with toilet paper tradition",
-      "summary": "Auburn fans rolled Toomer's Corner with toilet paper after a 30-23 Iron Bowl win, continuing a tradition dating back to 1972.",
-      "description": "Auburn fans rolled Toomer's Corner with toilet paper after a 30-23 Iron Bowl win, continuing a tradition dating back to 1972.",
-      "url": "https://www.al.com/auburnfootball/2026/11/auburn-fans-celebrate-iron-bowl-victory-with-toilet-paper-tradition.html",
-      "link": "https://www.al.com/auburnfootball/2026/11/auburn-fans-celebrate-iron-bowl-victory-with-toilet-paper-tradition.html",
-      "published_at": "2026-11-29T16:37:09.000Z",
-      "date": "2026-11-29T16:37:09.000Z",
-      "location_tags": [
-        "corner"
-      ],
-      "topic_tags": [],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.al.com/resizer/v2/LUQLBOWQJBDHRPVMBNR42Z6CPY.jpg?auth=16f629d6860995ccb018a7dc39343e1ff45c5f73221710f854e6c7d1e1f03f84&smart=true&height=1200"
-    },
-    {
       "id": "news-3-al-com-archibald-requiem-for-the-brookside-police-department",
       "section": "towns",
       "why": "names brookside",
@@ -118,7 +114,7 @@
       "paywall": false,
       "image": null,
       "obit": null,
-      "score": 28,
+      "score": 27,
       "source_type": "media_feed",
       "source_name": "AL.com",
       "source": "AL.com",
@@ -135,8 +131,8 @@
       "topic_tags": [
         "public-safety"
       ],
-      "priority_level": 4,
-      "priority": 4,
+      "priority_level": 3,
+      "priority": 3,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
@@ -144,91 +140,51 @@
       "image_url": ""
     },
     {
-      "id": "news-4-abc-33-40-family-of-seven-still-fighting-to-keep-home-as-aldot-bridge-",
-      "section": "county",
-      "why": "aldot, roads",
+      "id": "news-4-https-www-wolfefuneralhomes-com-kathleen-may-allen-obituary-nov-20-2026",
+      "section": "obituaries",
+      "why": "obituary wording",
       "town": "Regional",
       "tags": [
-        "Roads"
+        "Obituary"
       ],
-      "outlet": "ABC 33/40",
+      "outlet": "https://www.wolfefuneralhomes.com/",
       "paywall": false,
-      "image": {
-        "url": "https://abc3340.com/resources/media2/16x9/1920/986/0x1/90/e072ab01-f2c8-4078-9a44-fe693ec69060-MCGILLFAMILY.jpg",
-        "from": "feed",
-        "width": null,
-        "credit": "ABC 33/40"
+      "image": null,
+      "obit": {
+        "name": "Kathleen May Allen Obituary Nov 20, 2026",
+        "age": null,
+        "town": "",
+        "home": "https://www.wolfefuneralhomes.com/",
+        "service": "",
+        "serviceLabel": ""
       },
-      "obit": null,
-      "score": 20,
+      "score": 6,
       "source_type": "media_feed",
-      "source_name": "ABC 33/40",
-      "source": "ABC 33/40",
-      "title": "Family of seven still fighting to keep home as ALDOT bridge dispute continues",
-      "summary": "Alabama family of seven fighting ALDOT over losing their river home to an SR-22 bridge replacement faces a new delay. Trial pushed to Fall 2027 as ALDOT seeks limited property entry.",
-      "description": "Alabama family of seven fighting ALDOT over losing their river home to an SR-22 bridge replacement faces a new delay. Trial pushed to Fall 2027 as ALDOT seeks limited property entry.",
-      "url": "https://abc3340.com/news/local/family-of-seven-still-fighting-to-keep-home-as-aldot-bridge-dispute-continues",
-      "link": "https://abc3340.com/news/local/family-of-seven-still-fighting-to-keep-home-as-aldot-bridge-dispute-continues",
-      "published_at": "2026-11-25T23:45:07.000Z",
-      "date": "2026-11-25T23:45:07.000Z",
+      "source_name": "https://www.wolfefuneralhomes.com/",
+      "source": "https://www.wolfefuneralhomes.com/",
+      "title": "Kathleen May Allen Obituary Nov 20, 2026",
+      "summary": "Kathleen May Allen Obituary Nov 20, 2026 https://www.wolfefuneralhomes.com/",
+      "description": "Kathleen May Allen Obituary Nov 20, 2026 https://www.wolfefuneralhomes.com/",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5INmttX1hWYVFhVFIydlJBTDA1aDlfU1llWGJsU2FSS3JwQ3hwUjVFVGZBaE9lLUp3Y3VZc3VEOG9iOVkwODAycWJ2VDlZS0M5M2l3NGFuOGVkam96bWViYlpDSWR1amZ5OTNj?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5INmttX1hWYVFhVFIydlJBTDA1aDlfU1llWGJsU2FSS3JwQ3hwUjVFVGZBaE9lLUp3Y3VZc3VEOG9iOVkwODAycWJ2VDlZS0M5M2l3NGFuOGVkam96bWViYlpDSWR1amZ5OTNj?oc=5",
+      "published_at": "2026-11-27T16:16:04.000Z",
+      "date": "2026-11-27T16:16:04.000Z",
       "location_tags": [
         "regional"
       ],
       "topic_tags": [
-        "roads"
+        "obituary"
       ],
-      "priority_level": 3,
-      "priority": 3,
+      "priority_level": 1,
+      "priority": 1,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://abc3340.com/resources/media2/16x9/1920/986/0x1/90/e072ab01-f2c8-4078-9a44-fe693ec69060-MCGILLFAMILY.jpg"
+      "image_url": ""
     },
     {
-      "id": "news-5-cbs-42-thanksgiving-travel-underway-at-bhm-and-on-alabama-highways",
-      "section": "county",
-      "why": "birmingham, roads",
-      "town": "Birmingham",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "CBS 42",
-      "paywall": false,
-      "image": {
-        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/11/Thanksgiving-travel-underway-at-BHM-and-on-Alabama-Highways.jpg?w=900",
-        "from": "feed",
-        "width": null,
-        "credit": "CBS 42"
-      },
-      "obit": null,
-      "score": 20,
-      "source_type": "media_feed",
-      "source_name": "CBS 42",
-      "source": "CBS 42",
-      "title": "Thanksgiving travel underway at BHM and on Alabama Highways",
-      "summary": "BIRMINGHAM, Ala. (WIAT) — Millions of travelers are making their final push home on the night before Thanksgiving, navigating steady airport crowds, higher airfares, and wet roads across Central Alabama. According to AAA, 81.5 million Americans are expected to travel at least 50 miles from home this Thanksgiving week, ",
-      "description": "BIRMINGHAM, Ala. (WIAT) — Millions of travelers are making their final push home on the night before Thanksgiving, navigating steady airport crowds, higher airfares, and wet roads across Central Alabama. According to AAA, 81.5 million Americans are expected to travel at least 50 miles from home this Thanksgiving week, ",
-      "url": "https://www.alabamas42.com/news/thanksgiving-travel-underway-at-bhm-and-on-alabama-highways/",
-      "link": "https://www.alabamas42.com/news/thanksgiving-travel-underway-at-bhm-and-on-alabama-highways/",
-      "published_at": "2026-11-26T02:23:01.000Z",
-      "date": "2026-11-26T02:23:01.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/11/Thanksgiving-travel-underway-at-BHM-and-on-Alabama-Highways.jpg?w=900"
-    },
-    {
-      "id": "news-6-https-www-wolfefuneralhomes-com-barbara-chunn-jenkins-obituary-nov-23-2026",
+      "id": "news-5-https-www-wolfefuneralhomes-com-barbara-chunn-jenkins-obituary-nov-23-2026",
       "section": "obituaries",
       "why": "obituary wording",
       "town": "Regional",
