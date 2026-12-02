@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026-12-02T02:38:03.918Z",
-  "temp": 37,
-  "humidity": 99,
+  "updatedAt": "2026-12-02T14:29:52.551Z",
+  "temp": 43,
+  "humidity": 92,
   "windSpeed": 0,
-  "windDir": 36,
+  "windDir": 118,
   "windGust": 0,
-  "pressure": 29.867,
-  "pressureTrend": "steady",
-  "uv": 0,
-  "solarRadiation": 0,
+  "pressure": 29.952,
+  "pressureTrend": "rising",
+  "uv": 1,
+  "solarRadiation": 149.38,
   "dailyRain": 0,
   "hourlyRain": 0,
-  "weeklyRain": 5.18,
+  "weeklyRain": 3.06,
   "monthlyRain": 0,
   "yearlyRain": 67.27,
-  "feelsLike": 37,
-  "dewPoint": 37,
-  "lastUpdated": "2026-12-02T02:37:00.000Z",
+  "feelsLike": 43,
+  "dewPoint": 41,
+  "lastUpdated": "2026-12-02T14:29:00.000Z",
   "source": "Ambient Weather",
   "current": {
-    "temp": 37,
-    "feelsLike": 37,
-    "feels": 37,
-    "humidity": 99,
+    "temp": 43,
+    "feelsLike": 43,
+    "feels": 43,
+    "humidity": 92,
     "windSpeed": 0,
-    "windDir": "NE",
+    "windDir": "ESE",
     "windGust": 0,
     "hourlyRain": 0,
     "precipRate": 0,
     "dailyRain": 0,
     "precipTotal": 0,
-    "pressure": 29.867,
-    "pressureIn": 29.867,
-    "uv": 0,
-    "solarRadiation": 0,
-    "dewPoint": 37,
-    "obsTime": "2026-12-02T02:37:00.000Z",
-    "lastUpdated": "2026-12-02T02:37:00.000Z",
-    "condition": "Clear",
+    "pressure": 29.952,
+    "pressureIn": 29.952,
+    "uv": 1,
+    "solarRadiation": 149.38,
+    "dewPoint": 41,
+    "obsTime": "2026-12-02T14:29:00.000Z",
+    "lastUpdated": "2026-12-02T14:29:00.000Z",
+    "condition": "Mostly cloudy",
     "source": "Ambient Weather",
     "sourceNote": null
   },
@@ -51,40 +51,22 @@
     "sourceNote": null,
     "morningReport": {
       "amount": 0,
-      "lowTemp": 32,
-      "highTemp": 37,
+      "lowTemp": 43,
+      "highTemp": 43,
       "windGust": 0,
-      "label": "So far today",
-      "isMorning": false,
-      "coverageStart": "2026-12-01"
+      "label": "Since midnight",
+      "isMorning": true,
+      "coverageStart": "2026-12-02"
     }
   },
   "forecast": [
     {
       "number": 1,
-      "name": "Tonight",
-      "startTime": "2026-12-01T20:00:00-06:00",
-      "endTime": "2026-12-02T06:00:00-06:00",
-      "isDaytime": false,
-      "temperature": 36,
-      "temperatureUnit": "F",
-      "temperatureTrend": null,
-      "probabilityOfPrecipitation": {
-        "unitCode": "wmoUnit:percent",
-        "value": 0
-      },
-      "windSpeed": "0 mph",
-      "windDirection": "",
-      "icon": "https://api.weather.gov/icons/land/night/few/fog?size=medium",
-      "shortForecast": "Mostly Clear then Areas Of Fog"
-    },
-    {
-      "number": 2,
-      "name": "Wednesday",
-      "startTime": "2026-12-02T06:00:00-06:00",
+      "name": "Today",
+      "startTime": "2026-12-02T08:00:00-06:00",
       "endTime": "2026-12-02T18:00:00-06:00",
       "isDaytime": true,
-      "temperature": 66,
+      "temperature": 64,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
@@ -93,16 +75,16 @@
       },
       "windSpeed": "0 to 5 mph",
       "windDirection": "SE",
-      "icon": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Areas Of Fog then Partly Sunny"
+      "icon": "https://api.weather.gov/icons/land/day/fog/sct?size=medium",
+      "shortForecast": "Patchy Fog then Mostly Sunny"
     },
     {
-      "number": 3,
-      "name": "Wednesday Night",
+      "number": 2,
+      "name": "Tonight",
       "startTime": "2026-12-02T18:00:00-06:00",
       "endTime": "2026-12-03T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 44,
+      "temperature": 42,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
@@ -115,7 +97,7 @@
       "shortForecast": "Mostly Cloudy"
     },
     {
-      "number": 4,
+      "number": 3,
       "name": "Thursday",
       "startTime": "2026-12-03T06:00:00-06:00",
       "endTime": "2026-12-03T18:00:00-06:00",
@@ -130,10 +112,10 @@
       "windSpeed": "5 to 10 mph",
       "windDirection": "SE",
       "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny"
+      "shortForecast": "Mostly Cloudy"
     },
     {
-      "number": 5,
+      "number": 4,
       "name": "Thursday Night",
       "startTime": "2026-12-03T18:00:00-06:00",
       "endTime": "2026-12-04T06:00:00-06:00",
@@ -143,15 +125,15 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 83
+        "value": 77
       },
       "windSpeed": "5 to 15 mph",
       "windDirection": "SE",
-      "icon": "https://api.weather.gov/icons/land/night/rain,40/tsra,80?size=medium",
-      "shortForecast": "Chance Light Rain then Showers And Thunderstorms"
+      "icon": "https://api.weather.gov/icons/land/night/rain,20/tsra,80?size=medium",
+      "shortForecast": "Slight Chance Light Rain then Showers And Thunderstorms"
     },
     {
-      "number": 6,
+      "number": 5,
       "name": "Friday",
       "startTime": "2026-12-04T06:00:00-06:00",
       "endTime": "2026-12-04T18:00:00-06:00",
@@ -161,7 +143,7 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 97
+        "value": 98
       },
       "windSpeed": "5 to 15 mph",
       "windDirection": "S",
@@ -169,35 +151,35 @@
       "shortForecast": "Showers And Thunderstorms"
     },
     {
-      "number": 7,
+      "number": 6,
       "name": "Friday Night",
       "startTime": "2026-12-04T18:00:00-06:00",
       "endTime": "2026-12-05T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 59,
+      "temperature": 60,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 42
+        "value": 58
       },
       "windSpeed": "0 to 5 mph",
       "windDirection": "SW",
-      "icon": "https://api.weather.gov/icons/land/night/tsra_sct,40/bkn?size=medium",
-      "shortForecast": "Chance Showers And Thunderstorms then Mostly Cloudy"
+      "icon": "https://api.weather.gov/icons/land/night/tsra,60/rain,20?size=medium",
+      "shortForecast": "Showers And Thunderstorms Likely then Slight Chance Light Rain"
     },
     {
-      "number": 8,
+      "number": 7,
       "name": "Saturday",
       "startTime": "2026-12-05T06:00:00-06:00",
       "endTime": "2026-12-05T18:00:00-06:00",
       "isDaytime": true,
-      "temperature": 73,
+      "temperature": 74,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 0
+        "value": 1
       },
       "windSpeed": "0 mph",
       "windDirection": "",
@@ -205,97 +187,97 @@
       "shortForecast": "Partly Sunny"
     },
     {
-      "number": 9,
+      "number": 8,
       "name": "Saturday Night",
       "startTime": "2026-12-05T18:00:00-06:00",
       "endTime": "2026-12-06T06:00:00-06:00",
+      "isDaytime": false,
+      "temperature": 57,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 18
+      },
+      "windSpeed": "0 to 10 mph",
+      "windDirection": "E",
+      "icon": "https://api.weather.gov/icons/land/night/bkn/rain,20?size=medium",
+      "shortForecast": "Mostly Cloudy then Slight Chance Light Rain"
+    },
+    {
+      "number": 9,
+      "name": "Sunday",
+      "startTime": "2026-12-06T06:00:00-06:00",
+      "endTime": "2026-12-06T18:00:00-06:00",
+      "isDaytime": true,
+      "temperature": 74,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 96
+      },
+      "windSpeed": "10 to 20 mph",
+      "windDirection": "S",
+      "icon": "https://api.weather.gov/icons/land/day/tsra,60/tsra,100?size=medium",
+      "shortForecast": "Showers And Thunderstorms"
+    },
+    {
+      "number": 10,
+      "name": "Sunday Night",
+      "startTime": "2026-12-06T18:00:00-06:00",
+      "endTime": "2026-12-07T06:00:00-06:00",
       "isDaytime": false,
       "temperature": 56,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 11
-      },
-      "windSpeed": "0 to 5 mph",
-      "windDirection": "E",
-      "icon": "https://api.weather.gov/icons/land/night/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy"
-    },
-    {
-      "number": 10,
-      "name": "Sunday",
-      "startTime": "2026-12-06T06:00:00-06:00",
-      "endTime": "2026-12-06T18:00:00-06:00",
-      "isDaytime": true,
-      "temperature": 72,
-      "temperatureUnit": "F",
-      "temperatureTrend": null,
-      "probabilityOfPrecipitation": {
-        "unitCode": "wmoUnit:percent",
-        "value": 83
-      },
-      "windSpeed": "5 to 20 mph",
-      "windDirection": "S",
-      "icon": "https://api.weather.gov/icons/land/day/rain,50/tsra,80?size=medium",
-      "shortForecast": "Chance Light Rain then Showers And Thunderstorms"
-    },
-    {
-      "number": 11,
-      "name": "Sunday Night",
-      "startTime": "2026-12-06T18:00:00-06:00",
-      "endTime": "2026-12-07T06:00:00-06:00",
-      "isDaytime": false,
-      "temperature": 58,
-      "temperatureUnit": "F",
-      "temperatureTrend": null,
-      "probabilityOfPrecipitation": {
-        "unitCode": "wmoUnit:percent",
-        "value": 90
+        "value": 76
       },
       "windSpeed": "10 to 15 mph",
       "windDirection": "SW",
-      "icon": "https://api.weather.gov/icons/land/night/tsra,90/rain,60?size=medium",
-      "shortForecast": "Showers And Thunderstorms then Light Rain Likely"
+      "icon": "https://api.weather.gov/icons/land/night/tsra,80/tsra,50?size=medium",
+      "shortForecast": "Showers And Thunderstorms"
     },
     {
-      "number": 12,
+      "number": 11,
       "name": "Monday",
       "startTime": "2026-12-07T06:00:00-06:00",
       "endTime": "2026-12-07T18:00:00-06:00",
       "isDaytime": true,
-      "temperature": 65,
+      "temperature": 63,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 14
+        "value": 6
       },
-      "windSpeed": "10 to 15 mph",
-      "windDirection": "W",
+      "windSpeed": "10 mph",
+      "windDirection": "NW",
       "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny"
     },
     {
-      "number": 13,
+      "number": 12,
       "name": "Monday Night",
       "startTime": "2026-12-07T18:00:00-06:00",
       "endTime": "2026-12-08T06:00:00-06:00",
       "isDaytime": false,
-      "temperature": 43,
+      "temperature": 41,
       "temperatureUnit": "F",
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 7
+        "value": 0
       },
-      "windSpeed": "5 to 10 mph",
+      "windSpeed": "0 to 5 mph",
       "windDirection": "NW",
       "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
       "shortForecast": "Partly Cloudy"
     },
     {
-      "number": 14,
+      "number": 13,
       "name": "Tuesday",
       "startTime": "2026-12-08T06:00:00-06:00",
       "endTime": "2026-12-08T18:00:00-06:00",
@@ -305,57 +287,82 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
+        "value": 2
+      },
+      "windSpeed": "0 to 5 mph",
+      "windDirection": "N",
+      "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny"
+    },
+    {
+      "number": 14,
+      "name": "Tuesday Night",
+      "startTime": "2026-12-08T18:00:00-06:00",
+      "endTime": "2026-12-09T06:00:00-06:00",
+      "isDaytime": false,
+      "temperature": 39,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
         "value": 15
       },
-      "windSpeed": "5 mph",
-      "windDirection": "N",
-      "icon": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
-      "shortForecast": "Slight Chance Light Rain"
+      "windSpeed": "0 mph",
+      "windDirection": "",
+      "icon": "https://api.weather.gov/icons/land/night/bkn/rain,20?size=medium",
+      "shortForecast": "Mostly Cloudy then Slight Chance Light Rain"
     }
   ],
   "weekly": [
     {
-      "date": "2026-12-01",
-      "hi": null,
-      "lo": 36,
-      "shortForecast": "Mostly Clear then Areas Of Fog"
-    },
-    {
       "date": "2026-12-02",
-      "hi": 66,
-      "lo": 44,
-      "shortForecast": "Areas Of Fog then Partly Sunny"
+      "hi": 64,
+      "lo": 42,
+      "shortForecast": "Patchy Fog then Mostly Sunny"
     },
     {
       "date": "2026-12-03",
       "hi": 68,
       "lo": 57,
-      "shortForecast": "Partly Sunny"
+      "shortForecast": "Mostly Cloudy"
     },
     {
       "date": "2026-12-04",
       "hi": 74,
-      "lo": 59,
+      "lo": 60,
       "shortForecast": "Showers And Thunderstorms"
     },
     {
       "date": "2026-12-05",
-      "hi": 73,
-      "lo": 56,
+      "hi": 74,
+      "lo": 57,
       "shortForecast": "Partly Sunny"
     },
     {
       "date": "2026-12-06",
-      "hi": 72,
-      "lo": 58,
-      "shortForecast": "Chance Light Rain then Showers And Thunderstorms"
+      "hi": 74,
+      "lo": 56,
+      "shortForecast": "Showers And Thunderstorms"
     },
     {
       "date": "2026-12-07",
-      "hi": 65,
-      "lo": 43,
+      "hi": 63,
+      "lo": 41,
+      "shortForecast": "Mostly Sunny"
+    },
+    {
+      "date": "2026-12-08",
+      "hi": 57,
+      "lo": 39,
       "shortForecast": "Mostly Sunny"
     }
   ],
-  "dailySummary": null
+  "dailySummary": {
+    "yesterdayHigh": 62,
+    "yesterdayLow": 30,
+    "yesterdayRain": 0,
+    "todayHigh": null,
+    "todayLow": null,
+    "todayRain": null
+  }
 }

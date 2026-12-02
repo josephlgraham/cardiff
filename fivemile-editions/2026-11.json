@@ -1,0 +1,224 @@
+{
+  "month": "2026-11",
+  "title": "The November 2026 Edition",
+  "built": "2026-12-02",
+  "backfilled": false,
+  "lede": "Five Mile Creek never reached the high water line in November.",
+  "was": {
+    "station": null,
+    "ranks": {},
+    "creek": {
+      "days": 30,
+      "peak": {
+        "value": 3.01,
+        "date": "2026-11-29"
+      },
+      "low": {
+        "value": 1.07,
+        "date": "2026-11-01"
+      },
+      "daysHigh": 0,
+      "rises": 0,
+      "typicalPeak": 4.22,
+      "typicalYears": 17,
+      "line": 3.5
+    },
+    "stories": {
+      "count": 134,
+      "towns": [
+        {
+          "town": "Graysville",
+          "n": 0
+        },
+        {
+          "town": "Cardiff",
+          "n": 1
+        },
+        {
+          "town": "Brookside",
+          "n": 5
+        }
+      ],
+      "startsLate": null
+    },
+    "sightings": {
+      "count": 2,
+      "names": [
+        "Barred Owl",
+        "Bobcat"
+      ]
+    }
+  },
+  "calls": {
+    "outcome": {
+      "temp": "normal",
+      "rain": "normal"
+    },
+    "noaa": {
+      "issued": "2026-10-31",
+      "temp": {
+        "cat": "above",
+        "prob": 33
+      },
+      "rain": {
+        "cat": "above",
+        "prob": 40
+      },
+      "tempVerdict": "wrong",
+      "rainVerdict": "wrong"
+    },
+    "fivemile": {
+      "cat": "none",
+      "prevThird": "above",
+      "hits": 13,
+      "n": 32,
+      "counts": {
+        "above": 10,
+        "normal": 13,
+        "below": 9
+      },
+      "verdict": "none"
+    },
+    "noaaTally": {
+      "temp": {
+        "right": 65,
+        "wrong": 34,
+        "none": 47
+      },
+      "rain": {
+        "right": 39,
+        "wrong": 44,
+        "none": 63
+      },
+      "since": "2014-08"
+    },
+    "fivemileTally": {
+      "right": 4,
+      "wrong": 0,
+      "none": 7
+    },
+    "sayings": []
+  },
+  "ahead": {
+    "month": "2026-12",
+    "noaa": {
+      "issued": "2026-11-30",
+      "temp": {
+        "cat": "above",
+        "prob": 33
+      },
+      "rain": {
+        "cat": "above",
+        "prob": 50
+      }
+    },
+    "fivemile": {
+      "cat": "none",
+      "prevThird": "normal",
+      "hits": 19,
+      "n": 46,
+      "counts": {
+        "above": 11,
+        "normal": 16,
+        "below": 19
+      }
+    },
+    "normals": {
+      "highFrom": 60,
+      "highTo": 54,
+      "lowFrom": 40,
+      "lowTo": 36,
+      "rain": 4.87,
+      "recordHigh": {
+        "value": 80,
+        "date": "1951-12-07"
+      },
+      "recordLow": {
+        "value": 1,
+        "date": "1962-12-13"
+      },
+      "frost": null
+    },
+    "sky": {
+      "first": 605,
+      "last": 598,
+      "turning": {
+        "name": "winter-solstice",
+        "date": "2026-12-21"
+      }
+    },
+    "saying": null,
+    "dates": [
+      {
+        "date": "2026-12-02",
+        "word": null,
+        "title": "Jefferson County tornado siren test",
+        "blurb": "Jefferson County tests its outdoor warning sirens on the first Wednesday of each month at 10:00 AM. No action needed, it is a scheduled test.",
+        "url": "",
+        "subject": "civic",
+        "town": "",
+        "shiftNote": ""
+      },
+      {
+        "date": "2026-12-03",
+        "word": null,
+        "title": "Graysville City Council meeting",
+        "blurb": "Graysville's council meets twice a month, on the first and third Thursday, at 6:00 PM at Graysville City Hall.",
+        "url": "",
+        "subject": "civic",
+        "town": "Graysville",
+        "shiftNote": ""
+      },
+      {
+        "date": "2026-12-07",
+        "word": null,
+        "title": "Brookside Town Council meeting",
+        "blurb": "Brookside's council meets on the first Monday of the month at 6:00 PM at Brookside Town Hall. When that Monday falls on a holiday the meeting moves to the second Monday.",
+        "url": "",
+        "subject": "civic",
+        "town": "Brookside",
+        "shiftNote": ""
+      },
+      {
+        "date": "2026-12-07",
+        "word": null,
+        "title": "Earliest sunsets of the year",
+        "blurb": "The sun sets earliest a week before the solstice itself.",
+        "url": "",
+        "subject": "sky",
+        "town": "",
+        "shiftNote": ""
+      },
+      {
+        "date": "2026-12-08",
+        "word": null,
+        "title": "Cardiff City Council meeting",
+        "blurb": "Cardiff City Council meets on the second Tuesday of each month at 6:00 PM.",
+        "url": "",
+        "subject": "civic",
+        "town": "Cardiff",
+        "shiftNote": ""
+      },
+      {
+        "date": "2026-12-17",
+        "word": null,
+        "title": "Graysville City Council meeting",
+        "blurb": "Graysville's council meets twice a month, on the first and third Thursday, at 6:00 PM at Graysville City Hall.",
+        "url": "",
+        "subject": "civic",
+        "town": "Graysville",
+        "shiftNote": ""
+      },
+      {
+        "date": "2026-12-21",
+        "word": null,
+        "title": "Winter Solstice / Yule",
+        "blurb": "The longest night of the year and the start of Yuletide.",
+        "url": "https://en.wikipedia.org/wiki/Yule",
+        "subject": "sky",
+        "town": "",
+        "shiftNote": ""
+      }
+    ]
+  }
+}
