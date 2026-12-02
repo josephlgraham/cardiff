@@ -1,31 +1,69 @@
 {
-  "updatedAt": "2026-12-01T00:01:57.259Z",
+  "updatedAt": "2026-12-02T08:55:26.648Z",
   "counts": {
-    "nearby": 1,
-    "county": 1,
-    "obituaries": 6
+    "nearby": 2,
+    "county": 3,
+    "obituaries": 3
   },
   "sections": {
     "towns": [],
     "nearby": [
-      "news-1-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202"
+      "news-1-wbrc-jefferson-county-approves-millions-for-new-storm-shelters",
+      "news-2-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202"
     ],
     "creek": [],
     "county": [
-      "news-2-abc-33-40-it-s-pitiful-trains-still-block-access-to-harris-homes-as-cr"
+      "news-3-wbrc-3rd-ambulance-crash-in-less-than-3-weeks-reported-in-birming",
+      "news-4-abc-33-40-one-person-taken-to-hospital-after-wreck-involving-oxford-am",
+      "news-5-abc-33-40-it-s-pitiful-trains-still-block-access-to-harris-homes-as-cr"
     ],
     "obituaries": [
-      "news-3-trussville-tribune-shari-rena-smith-april-19-1970-november-21-2026",
-      "news-4-trussville-tribune-william-michael-mcgill-july-16-1946-november-26-2026",
-      "news-5-trussville-tribune-sandra-ellen-barker-mckeever-november-7-1946-november-22-202",
-      "news-6-trussville-tribune-dennis-paul-shuey-december-20-1956-november-22-2026",
-      "news-7-trussville-tribune-william-albert-bowers-jr-october-18-1947-november-22-2026",
-      "news-8-https-www-wolfefuneralhomes-com-kathleen-may-allen-obituary-nov-20-2026"
+      "news-6-trussville-tribune-edward-eugene-massey-may-25-1943-november-29-2026",
+      "news-7-trussville-tribune-carol-ann-mathews-april-23-1947-november-27-2026",
+      "news-8-trussville-tribune-leonard-wallace-self-october-3-1937-november-26-2026"
     ]
   },
   "stories": [
     {
-      "id": "news-1-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202",
+      "id": "news-1-wbrc-jefferson-county-approves-millions-for-new-storm-shelters",
+      "section": "nearby",
+      "why": "names trafford",
+      "town": "Trafford",
+      "tags": [],
+      "outlet": "WBRC",
+      "paywall": false,
+      "image": {
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//4634XHMHQFFINBX3NPF264BP24.jpg?auth=13dbe195553ca1b6d7d7c51f38c954fffffea648111d0af38c1f62404a498158&smart=false",
+        "from": "feed",
+        "width": null,
+        "credit": "WBRC"
+      },
+      "obit": null,
+      "score": 34,
+      "source_type": "media_feed",
+      "source_name": "WBRC",
+      "source": "WBRC",
+      "title": "Jefferson County approves millions for new storm shelters",
+      "summary": "Fairfield and Trafford will be among the first communities to get new facilities.",
+      "description": "Fairfield and Trafford will be among the first communities to get new facilities.",
+      "url": "https://www.wbrc.com/2026/12/02/jefferson-county-approves-millions-new-storm-shelters/",
+      "link": "https://www.wbrc.com/2026/12/02/jefferson-county-approves-millions-new-storm-shelters/",
+      "published_at": "2026-12-02T01:54:19.000Z",
+      "date": "2026-12-02T01:54:19.000Z",
+      "location_tags": [
+        "trafford"
+      ],
+      "topic_tags": [],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//4634XHMHQFFINBX3NPF264BP24.jpg?auth=13dbe195553ca1b6d7d7c51f38c954fffffea648111d0af38c1f62404a498158&smart=false"
+    },
+    {
+      "id": "news-2-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202",
       "section": "nearby",
       "why": "names warrior",
       "town": "Warrior",
@@ -42,7 +80,7 @@
         "credit": "Bham Now"
       },
       "obit": null,
-      "score": 34,
+      "score": 32,
       "source_type": "media_feed",
       "source_name": "Bham Now",
       "source": "Bham Now",
@@ -69,7 +107,93 @@
       "image_url": "https://listings.realtysouth.com/pictures/birmingham_listings/2/21/214/21470886_1.jpg?20261124052448"
     },
     {
-      "id": "news-2-abc-33-40-it-s-pitiful-trains-still-block-access-to-harris-homes-as-cr",
+      "id": "news-3-wbrc-3rd-ambulance-crash-in-less-than-3-weeks-reported-in-birming",
+      "section": "county",
+      "why": "birmingham, roads",
+      "town": "Birmingham",
+      "tags": [
+        "Roads",
+        "Public safety"
+      ],
+      "outlet": "WBRC",
+      "paywall": false,
+      "image": {
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//BUOGQHUQXNFXHHAUJDRN2U2E24.jpg?auth=6743be371daace698816461958111fa5830bd9132a1428c02dbedbf2d09978af&smart=false",
+        "from": "feed",
+        "width": null,
+        "credit": "WBRC"
+      },
+      "obit": null,
+      "score": 31,
+      "source_type": "media_feed",
+      "source_name": "WBRC",
+      "source": "WBRC",
+      "title": "3rd ambulance crash in less than 3 weeks reported in Birmingham",
+      "summary": "An Oxford ambulance was involved in a crash early Tuesday in Birmingham, and one person was taken away in an ambulance, Birmingham Fire and Rescue said. It is the third ambulance crash in Birmingham in less than three weeks.",
+      "description": "An Oxford ambulance was involved in a crash early Tuesday in Birmingham, and one person was taken away in an ambulance, Birmingham Fire and Rescue said. It is the third ambulance crash in Birmingham in less than three weeks.",
+      "url": "https://www.wbrc.com/2026/12/02/3rd-ambulance-crash-less-than-3-weeks-reported-birmingham/",
+      "link": "https://www.wbrc.com/2026/12/02/3rd-ambulance-crash-less-than-3-weeks-reported-birmingham/",
+      "published_at": "2026-12-02T05:50:25.000Z",
+      "date": "2026-12-02T05:50:25.000Z",
+      "location_tags": [
+        "birmingham"
+      ],
+      "topic_tags": [
+        "roads",
+        "public-safety"
+      ],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//BUOGQHUQXNFXHHAUJDRN2U2E24.jpg?auth=6743be371daace698816461958111fa5830bd9132a1428c02dbedbf2d09978af&smart=false"
+    },
+    {
+      "id": "news-4-abc-33-40-one-person-taken-to-hospital-after-wreck-involving-oxford-am",
+      "section": "county",
+      "why": "birmingham, roads",
+      "town": "Birmingham",
+      "tags": [
+        "Roads"
+      ],
+      "outlet": "ABC 33/40",
+      "paywall": false,
+      "image": {
+        "url": "https://abc3340.com/resources/media2/16x9/929/986/24x0/90/1ef902ba-5693-47f5-a4ca-c3816c6d0453-OxfordAmbulanceCrash1.png",
+        "from": "feed",
+        "width": null,
+        "credit": "ABC 33/40"
+      },
+      "obit": null,
+      "score": 25,
+      "source_type": "media_feed",
+      "source_name": "ABC 33/40",
+      "source": "ABC 33/40",
+      "title": "One person taken to hospital after wreck involving Oxford ambulance in Birmingham",
+      "summary": "",
+      "description": "",
+      "url": "https://abc3340.com/news/local/ambulance-involved-in-birmingham-crash-one-person-hospitalized",
+      "link": "https://abc3340.com/news/local/ambulance-involved-in-birmingham-crash-one-person-hospitalized",
+      "published_at": "2026-12-01T14:16:22.000Z",
+      "date": "2026-12-01T14:16:22.000Z",
+      "location_tags": [
+        "birmingham"
+      ],
+      "topic_tags": [
+        "roads"
+      ],
+      "priority_level": 3,
+      "priority": 3,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://abc3340.com/resources/media2/16x9/929/986/24x0/90/1ef902ba-5693-47f5-a4ca-c3816c6d0453-OxfordAmbulanceCrash1.png"
+    },
+    {
+      "id": "news-5-abc-33-40-it-s-pitiful-trains-still-block-access-to-harris-homes-as-cr",
       "section": "county",
       "why": "birmingham, trains",
       "town": "Birmingham",
@@ -85,7 +209,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 26,
+      "score": 24,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -111,7 +235,51 @@
       "image_url": "https://abc3340.com/resources/media2/16x9/906/986/0x4/90/da8ea3e8-d99f-4da4-8b9e-8786bd658847-abc3340.com.png"
     },
     {
-      "id": "news-3-trussville-tribune-shari-rena-smith-april-19-1970-november-21-2026",
+      "id": "news-6-trussville-tribune-edward-eugene-massey-may-25-1943-november-29-2026",
+      "section": "obituaries",
+      "why": "obituary wording",
+      "town": "Minor",
+      "tags": [
+        "Obituary"
+      ],
+      "outlet": "Trussville Tribune",
+      "paywall": false,
+      "image": null,
+      "obit": {
+        "name": "Edward Eugene Massey (May 25, 1943 — November 29, 2026)",
+        "age": null,
+        "town": "",
+        "home": "Trussville Tribune",
+        "service": "",
+        "serviceLabel": ""
+      },
+      "score": 24,
+      "source_type": "media_feed",
+      "source_name": "Trussville Tribune",
+      "source": "Trussville Tribune",
+      "title": "Edward Eugene Massey (May 25, 1943 — November 29, 2026)",
+      "summary": "Edwin Eugene Massey, age 83 of Cullman, AL passed away on Nov. 29, 2026. He was born in Cullman, AL. He graduated from Minor High School and joined the Army Reserve in 1965. He married Martha in March of 1968. He was preceded in death by his wife, Marha Orr Massey; father, Bernie Alan Massey; […] The post Edward Eugene",
+      "description": "Edwin Eugene Massey, age 83 of Cullman, AL passed away on Nov. 29, 2026. He was born in Cullman, AL. He graduated from Minor High School and joined the Army Reserve in 1965. He married Martha in March of 1968. He was preceded in death by his wife, Marha Orr Massey; father, Bernie Alan Massey; […] The post Edward Eugene",
+      "url": "https://www.trussvilletribune.com/2026/12/01/edward-eugene-massey-may-25-1943-november-29-2026/",
+      "link": "https://www.trussvilletribune.com/2026/12/01/edward-eugene-massey-may-25-1943-november-29-2026/",
+      "published_at": "2026-12-01T20:27:38.000Z",
+      "date": "2026-12-01T20:27:38.000Z",
+      "location_tags": [
+        "minor"
+      ],
+      "topic_tags": [
+        "obituary"
+      ],
+      "priority_level": 3,
+      "priority": 3,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": ""
+    },
+    {
+      "id": "news-7-trussville-tribune-carol-ann-mathews-april-23-1947-november-27-2026",
       "section": "obituaries",
       "why": "obituary wording",
       "town": "Regional",
@@ -122,24 +290,24 @@
       "paywall": false,
       "image": null,
       "obit": {
-        "name": "Shari Rena Smith (April 19, 1970 — November 21, 2026)",
+        "name": "Carol Ann Mathews (April 23, 1947 — November 27, 2026)",
         "age": null,
         "town": "",
         "home": "Trussville Tribune",
         "service": "",
         "serviceLabel": ""
       },
-      "score": 18,
+      "score": 13,
       "source_type": "media_feed",
       "source_name": "Trussville Tribune",
       "source": "Trussville Tribune",
-      "title": "Shari Rena Smith (April 19, 1970 — November 21, 2026)",
-      "summary": "Shari Rena Smith, 56, of Trussville, AL, passed away on November 21, 2026, of natural causes. Shari was a kind, loving, and peaceful lady who enjoyed a quiet life with those she loved and trusted most. She enjoyed going to the movies and restaurants and enjoyed her time with her caretakers and her family – […] The post",
-      "description": "Shari Rena Smith, 56, of Trussville, AL, passed away on November 21, 2026, of natural causes. Shari was a kind, loving, and peaceful lady who enjoyed a quiet life with those she loved and trusted most. She enjoyed going to the movies and restaurants and enjoyed her time with her caretakers and her family – […] The post",
-      "url": "https://www.trussvilletribune.com/2026/11/30/shari-rena-smith-april-19-1970-november-21-2026/",
-      "link": "https://www.trussvilletribune.com/2026/11/30/shari-rena-smith-april-19-1970-november-21-2026/",
-      "published_at": "2026-11-30T19:06:29.000Z",
-      "date": "2026-11-30T19:06:29.000Z",
+      "title": "Carol Ann Mathews (April 23, 1947 — November 27, 2026)",
+      "summary": "Carol Ann Matthews, 79, passed away on November 27, 2026. She was born in Clifton Springs, New York, on April 23, 1947. Growing up with her parents, James and Lucille Forster, Carol spent her childhood on the move as an Air Force family. Those travels eventually brought her to Anchorage, Alaska, where she met her […] T",
+      "description": "Carol Ann Matthews, 79, passed away on November 27, 2026. She was born in Clifton Springs, New York, on April 23, 1947. Growing up with her parents, James and Lucille Forster, Carol spent her childhood on the move as an Air Force family. Those travels eventually brought her to Anchorage, Alaska, where she met her […] T",
+      "url": "https://www.trussvilletribune.com/2026/12/01/carol-ann-mathews-april-23-1947-november-27-2026/",
+      "link": "https://www.trussvilletribune.com/2026/12/01/carol-ann-mathews-april-23-1947-november-27-2026/",
+      "published_at": "2026-12-01T20:41:09.000Z",
+      "date": "2026-12-01T20:41:09.000Z",
       "location_tags": [
         "regional"
       ],
@@ -155,95 +323,7 @@
       "image_url": ""
     },
     {
-      "id": "news-4-trussville-tribune-william-michael-mcgill-july-16-1946-november-26-2026",
-      "section": "obituaries",
-      "why": "obituary wording",
-      "town": "Birmingham",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "William Michael McGill (July 16, 1946 — November 26, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 17,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "William Michael McGill (July 16, 1946 — November 26, 2026)",
-      "summary": "William Michael McGill, 80, of Birmingham, passed away on November 26, 2026. A funeral service will be held on December 5 at 2:00 p.m. at Deerfoot Church of Christ, with Richard Harp officiating. Family and friends are welcome to gather an hour prior to the service. Born and raised in the Central Park community of […] ",
-      "description": "William Michael McGill, 80, of Birmingham, passed away on November 26, 2026. A funeral service will be held on December 5 at 2:00 p.m. at Deerfoot Church of Christ, with Richard Harp officiating. Family and friends are welcome to gather an hour prior to the service. Born and raised in the Central Park community of […] ",
-      "url": "https://www.trussvilletribune.com/2026/11/30/william-michael-mcgill-july-16-1946-november-26-2026/",
-      "link": "https://www.trussvilletribune.com/2026/11/30/william-michael-mcgill-july-16-1946-november-26-2026/",
-      "published_at": "2026-11-30T19:01:33.000Z",
-      "date": "2026-11-30T19:01:33.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": ""
-    },
-    {
-      "id": "news-5-trussville-tribune-sandra-ellen-barker-mckeever-november-7-1946-november-22-202",
-      "section": "obituaries",
-      "why": "obituary wording",
-      "town": "Birmingham",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Sandra Ellen Barker McKeever (November 7, 1946 — November 22, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 17,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Sandra Ellen Barker McKeever (November 7, 1946 — November 22, 2026)",
-      "summary": "Sandra Ellen Barker-McKeever, age 80, of Birmingham, AL, passed away peacefully at her daughter’s home November 22, 2026, after a courageous journey with dementia. Sandra was born on November 7, 1946, in Birmingham, AL, to Calvin and Betty Barker. She was the eldest of three siblings that included her brother, Steven, ",
-      "description": "Sandra Ellen Barker-McKeever, age 80, of Birmingham, AL, passed away peacefully at her daughter’s home November 22, 2026, after a courageous journey with dementia. Sandra was born on November 7, 1946, in Birmingham, AL, to Calvin and Betty Barker. She was the eldest of three siblings that included her brother, Steven, ",
-      "url": "https://www.trussvilletribune.com/2026/11/30/sandra-ellen-barker-mckeever-november-7-1946-november-22-2026/",
-      "link": "https://www.trussvilletribune.com/2026/11/30/sandra-ellen-barker-mckeever-november-7-1946-november-22-2026/",
-      "published_at": "2026-11-30T18:49:34.000Z",
-      "date": "2026-11-30T18:49:34.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": ""
-    },
-    {
-      "id": "news-6-trussville-tribune-dennis-paul-shuey-december-20-1956-november-22-2026",
+      "id": "news-8-trussville-tribune-leonard-wallace-self-october-3-1937-november-26-2026",
       "section": "obituaries",
       "why": "obituary wording",
       "town": "Regional",
@@ -254,24 +334,24 @@
       "paywall": false,
       "image": null,
       "obit": {
-        "name": "Dennis Paul Shuey (December 20, 1956 — November 22, 2026)",
+        "name": "Leonard Wallace Self (October 3, 1937 — November 26, 2026)",
         "age": null,
         "town": "",
         "home": "Trussville Tribune",
         "service": "",
         "serviceLabel": ""
       },
-      "score": 14,
+      "score": 13,
       "source_type": "media_feed",
       "source_name": "Trussville Tribune",
       "source": "Trussville Tribune",
-      "title": "Dennis Paul Shuey (December 20, 1956 — November 22, 2026)",
-      "summary": "Dennis Paul Shuey, of Hoover, Alabama, passed away unexpectedly on Sunday, November 22, 2026. He was 69 years old. Born in Augusta, Georgia, on December 20, 1956, Dennis was one of four children born to Charles (Chuck) Shuey and Ruth (Bell) Shuey. We always knew that Dennis was special in more ways than one. He […] The",
-      "description": "Dennis Paul Shuey, of Hoover, Alabama, passed away unexpectedly on Sunday, November 22, 2026. He was 69 years old. Born in Augusta, Georgia, on December 20, 1956, Dennis was one of four children born to Charles (Chuck) Shuey and Ruth (Bell) Shuey. We always knew that Dennis was special in more ways than one. He […] The",
-      "url": "https://www.trussvilletribune.com/2026/11/30/dennis-paul-shuey-december-20-1956-november-22-2026/",
-      "link": "https://www.trussvilletribune.com/2026/11/30/dennis-paul-shuey-december-20-1956-november-22-2026/",
-      "published_at": "2026-11-30T18:57:44.000Z",
-      "date": "2026-11-30T18:57:44.000Z",
+      "title": "Leonard Wallace Self (October 3, 1937 — November 26, 2026)",
+      "summary": "Leonard Wallace Self was born October 3, 1937, and passed away November 26, 2026. Leonard was a member of First Baptist Church of Roebuck Plaza. He loved Alabama Football and enjoyed Fly Fishing and Bowling. Leonard was a machine parts, Heat Treat and Aircraft Inspector at Pemco Aeroplex formally Hayes Aircraft for 35 ",
+      "description": "Leonard Wallace Self was born October 3, 1937, and passed away November 26, 2026. Leonard was a member of First Baptist Church of Roebuck Plaza. He loved Alabama Football and enjoyed Fly Fishing and Bowling. Leonard was a machine parts, Heat Treat and Aircraft Inspector at Pemco Aeroplex formally Hayes Aircraft for 35 ",
+      "url": "https://www.trussvilletribune.com/2026/12/01/leonard-wallace-self-october-3-1937-november-26-2026/",
+      "link": "https://www.trussvilletribune.com/2026/12/01/leonard-wallace-self-october-3-1937-november-26-2026/",
+      "published_at": "2026-12-01T20:32:17.000Z",
+      "date": "2026-12-01T20:32:17.000Z",
       "location_tags": [
         "regional"
       ],
@@ -280,94 +360,6 @@
       ],
       "priority_level": 2,
       "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": ""
-    },
-    {
-      "id": "news-7-trussville-tribune-william-albert-bowers-jr-october-18-1947-november-22-2026",
-      "section": "obituaries",
-      "why": "obituary wording",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "William Albert Bowers, Jr. (October 18, 1947 — November 22, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 14,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "William Albert Bowers, Jr. (October 18, 1947 — November 22, 2026)",
-      "summary": "William A. Bowers Jr. passed away peacefully, surrounded by family, on Sunday November 22nd. Bill is now embraced in Heaven by his loving wife Gloria, his daughter Kristy, and his brothers Stan and Keith. He is survived by his son Buddy, His Brother Doug, his daughter in law Erena, and Grandsons Billy and Brock with […",
-      "description": "William A. Bowers Jr. passed away peacefully, surrounded by family, on Sunday November 22nd. Bill is now embraced in Heaven by his loving wife Gloria, his daughter Kristy, and his brothers Stan and Keith. He is survived by his son Buddy, His Brother Doug, his daughter in law Erena, and Grandsons Billy and Brock with […",
-      "url": "https://www.trussvilletribune.com/2026/11/30/william-albert-bowers-jr-october-18-1947-november-22-2026/",
-      "link": "https://www.trussvilletribune.com/2026/11/30/william-albert-bowers-jr-october-18-1947-november-22-2026/",
-      "published_at": "2026-11-30T18:53:36.000Z",
-      "date": "2026-11-30T18:53:36.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": ""
-    },
-    {
-      "id": "news-8-https-www-wolfefuneralhomes-com-kathleen-may-allen-obituary-nov-20-2026",
-      "section": "obituaries",
-      "why": "obituary wording",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "https://www.wolfefuneralhomes.com/",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Kathleen May Allen Obituary Nov 20, 2026",
-        "age": null,
-        "town": "",
-        "home": "https://www.wolfefuneralhomes.com/",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 5,
-      "source_type": "media_feed",
-      "source_name": "https://www.wolfefuneralhomes.com/",
-      "source": "https://www.wolfefuneralhomes.com/",
-      "title": "Kathleen May Allen Obituary Nov 20, 2026",
-      "summary": "Kathleen May Allen Obituary Nov 20, 2026 https://www.wolfefuneralhomes.com/",
-      "description": "Kathleen May Allen Obituary Nov 20, 2026 https://www.wolfefuneralhomes.com/",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5INmttX1hWYVFhVFIydlJBTDA1aDlfU1llWGJsU2FSS3JwQ3hwUjVFVGZBaE9lLUp3Y3VZc3VEOG9iOVkwODAycWJ2VDlZS0M5M2l3NGFuOGVkam96bWViYlpDSWR1amZ5OTNj?oc=5",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5INmttX1hWYVFhVFIydlJBTDA1aDlfU1llWGJsU2FSS3JwQ3hwUjVFVGZBaE9lLUp3Y3VZc3VEOG9iOVkwODAycWJ2VDlZS0M5M2l3NGFuOGVkam96bWViYlpDSWR1amZ5OTNj?oc=5",
-      "published_at": "2026-11-27T16:16:04.000Z",
-      "date": "2026-11-27T16:16:04.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 1,
-      "priority": 1,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
