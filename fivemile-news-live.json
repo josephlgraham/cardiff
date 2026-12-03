@@ -1,39 +1,84 @@
 {
-  "updatedAt": "2026-12-02T08:55:26.648Z",
+  "updatedAt": "2026-12-03T13:18:22.283Z",
   "counts": {
-    "nearby": 2,
-    "county": 3,
-    "obituaries": 3
+    "nearby": 3,
+    "county": 2,
+    "obituaries": 4
   },
   "sections": {
     "towns": [],
     "nearby": [
-      "news-1-wbrc-jefferson-county-approves-millions-for-new-storm-shelters",
-      "news-2-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202"
+      "news-1-bham-now-the-ornament-trail-is-back-in-downtown-bham-which-one-is-you",
+      "news-2-wbrc-pleasant-grove-business-selling-illegal-products-closed-empl",
+      "news-3-al-com-canale-s-sideline-catch-keys-briarwood-s-game-winning-drive"
     ],
     "creek": [],
     "county": [
-      "news-3-wbrc-3rd-ambulance-crash-in-less-than-3-weeks-reported-in-birming",
       "news-4-abc-33-40-one-person-taken-to-hospital-after-wreck-involving-oxford-am",
       "news-5-abc-33-40-it-s-pitiful-trains-still-block-access-to-harris-homes-as-cr"
     ],
     "obituaries": [
-      "news-6-trussville-tribune-edward-eugene-massey-may-25-1943-november-29-2026",
-      "news-7-trussville-tribune-carol-ann-mathews-april-23-1947-november-27-2026",
-      "news-8-trussville-tribune-leonard-wallace-self-october-3-1937-november-26-2026"
+      "news-6-trussville-tribune-evelyn-williams-watts-obit-may-8-1936-november-27-2026",
+      "news-7-https-www-wolfefuneralhomes-com-kathleen-may-allen-obituary-nov-20-2026",
+      "news-8-dignity-memorial-catherine-ryan-obituary-homewood-al",
+      "news-9-https-www-wolfefuneralhomes-com-jerry-russell-stratton-obituary-nov-28-2026"
     ]
   },
   "stories": [
     {
-      "id": "news-1-wbrc-jefferson-county-approves-millions-for-new-storm-shelters",
+      "id": "news-1-bham-now-the-ornament-trail-is-back-in-downtown-bham-which-one-is-you",
       "section": "nearby",
-      "why": "names trafford",
-      "town": "Trafford",
-      "tags": [],
+      "why": "names morris",
+      "town": "Morris",
+      "tags": [
+        "The creek"
+      ],
+      "outlet": "Bham Now",
+      "paywall": false,
+      "image": {
+        "url": "https://bhamnow.com/wp-content/uploads/2026/11/bhamnowshipt-13-1200x800.jpg",
+        "from": "feed",
+        "width": null,
+        "credit": "Bham Now"
+      },
+      "obit": null,
+      "score": 35,
+      "source_type": "media_feed",
+      "source_name": "Bham Now",
+      "source": "Bham Now",
+      "title": "The ornament trail is back in downtown Bham—which one is your favorite?",
+      "summary": "🎄 GIANT ORNAMENTS HAVE LANDED DOWNTOWN: 14 four-foot ornaments painted by local artists now line 20th Street from Morris Avenue to Lynn Park, and they're just the start of a magical night out in Birmingham. 👇 NowPartner",
+      "description": "🎄 GIANT ORNAMENTS HAVE LANDED DOWNTOWN: 14 four-foot ornaments painted by local artists now line 20th Street from Morris Avenue to Lynn Park, and they're just the start of a magical night out in Birmingham. 👇 NowPartner",
+      "url": "https://bhamnow.com/2026/12/02/the-ornament-trail-is-back-in-downtown-bham/#utm_source=rss&utm_medium=rss&utm_campaign=the-ornament-trail-is-back-in-downtown-bham",
+      "link": "https://bhamnow.com/2026/12/02/the-ornament-trail-is-back-in-downtown-bham/#utm_source=rss&utm_medium=rss&utm_campaign=the-ornament-trail-is-back-in-downtown-bham",
+      "published_at": "2026-12-02T21:14:45.000Z",
+      "date": "2026-12-02T21:14:45.000Z",
+      "location_tags": [
+        "morris"
+      ],
+      "topic_tags": [
+        "the-creek"
+      ],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://bhamnow.com/wp-content/uploads/2026/11/bhamnowshipt-13-1200x800.jpg"
+    },
+    {
+      "id": "news-2-wbrc-pleasant-grove-business-selling-illegal-products-closed-empl",
+      "section": "nearby",
+      "why": "names pleasant grove",
+      "town": "Pleasant Grove",
+      "tags": [
+        "Public safety"
+      ],
       "outlet": "WBRC",
       "paywall": false,
       "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//4634XHMHQFFINBX3NPF264BP24.jpg?auth=13dbe195553ca1b6d7d7c51f38c954fffffea648111d0af38c1f62404a498158&smart=false",
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//AT4S4HULBJFTZEXSESLOIOG2FA.png?auth=715ab69e2302f55ba6a37f162c99dbcd1932b949e5ee5e528690477f08ef94c5&smart=false",
         "from": "feed",
         "width": null,
         "credit": "WBRC"
@@ -43,103 +88,17 @@
       "source_type": "media_feed",
       "source_name": "WBRC",
       "source": "WBRC",
-      "title": "Jefferson County approves millions for new storm shelters",
-      "summary": "Fairfield and Trafford will be among the first communities to get new facilities.",
-      "description": "Fairfield and Trafford will be among the first communities to get new facilities.",
-      "url": "https://www.wbrc.com/2026/12/02/jefferson-county-approves-millions-new-storm-shelters/",
-      "link": "https://www.wbrc.com/2026/12/02/jefferson-county-approves-millions-new-storm-shelters/",
-      "published_at": "2026-12-02T01:54:19.000Z",
-      "date": "2026-12-02T01:54:19.000Z",
+      "title": "Pleasant Grove business selling illegal products closed, employee arrested",
+      "summary": "Police said the employee on duty was arrested when they executed a search warrant at the business.",
+      "description": "Police said the employee on duty was arrested when they executed a search warrant at the business.",
+      "url": "https://www.wbrc.com/2026/12/02/pleasant-grove-business-selling-illegal-products-closed-employee-arrested/",
+      "link": "https://www.wbrc.com/2026/12/02/pleasant-grove-business-selling-illegal-products-closed-employee-arrested/",
+      "published_at": "2026-12-02T21:40:31.000Z",
+      "date": "2026-12-02T21:40:31.000Z",
       "location_tags": [
-        "trafford"
-      ],
-      "topic_tags": [],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//4634XHMHQFFINBX3NPF264BP24.jpg?auth=13dbe195553ca1b6d7d7c51f38c954fffffea648111d0af38c1f62404a498158&smart=false"
-    },
-    {
-      "id": "news-2-bham-now-7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-202",
-      "section": "nearby",
-      "why": "names warrior",
-      "town": "Warrior",
-      "tags": [
-        "Land",
-        "Government"
-      ],
-      "outlet": "Bham Now",
-      "paywall": false,
-      "image": {
-        "url": "https://listings.realtysouth.com/pictures/birmingham_listings/2/21/214/21470886_1.jpg?20261124052448",
-        "from": "feed",
-        "width": null,
-        "credit": "Bham Now"
-      },
-      "obit": null,
-      "score": 32,
-      "source_type": "media_feed",
-      "source_name": "Bham Now",
-      "source": "Bham Now",
-      "title": "7 New Birmingham-Area Homes for Sale This Weekend: Nov. 27, 2026",
-      "summary": "🔑 7 NEW HOMES, $148K TO $540K: From a Center Point starter to a 5-bedroom in Warrior and 26 acres in Lineville, there's a little something for every budget this week available from @RealtySouth. 👇 NowPartner",
-      "description": "🔑 7 NEW HOMES, $148K TO $540K: From a Center Point starter to a 5-bedroom in Warrior and 26 acres in Lineville, there's a little something for every budget this week available from @RealtySouth. 👇 NowPartner",
-      "url": "https://bhamnow.com/2026/11/27/7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-2026/#utm_source=rss&utm_medium=rss&utm_campaign=7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-2026",
-      "link": "https://bhamnow.com/2026/11/27/7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-2026/#utm_source=rss&utm_medium=rss&utm_campaign=7-new-birmingham-area-homes-for-sale-this-weekend-nov-27-2026",
-      "published_at": "2026-11-27T13:10:32.000Z",
-      "date": "2026-11-27T13:10:32.000Z",
-      "location_tags": [
-        "warrior"
+        "pleasant-grove"
       ],
       "topic_tags": [
-        "land",
-        "government"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://listings.realtysouth.com/pictures/birmingham_listings/2/21/214/21470886_1.jpg?20261124052448"
-    },
-    {
-      "id": "news-3-wbrc-3rd-ambulance-crash-in-less-than-3-weeks-reported-in-birming",
-      "section": "county",
-      "why": "birmingham, roads",
-      "town": "Birmingham",
-      "tags": [
-        "Roads",
-        "Public safety"
-      ],
-      "outlet": "WBRC",
-      "paywall": false,
-      "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//BUOGQHUQXNFXHHAUJDRN2U2E24.jpg?auth=6743be371daace698816461958111fa5830bd9132a1428c02dbedbf2d09978af&smart=false",
-        "from": "feed",
-        "width": null,
-        "credit": "WBRC"
-      },
-      "obit": null,
-      "score": 31,
-      "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "3rd ambulance crash in less than 3 weeks reported in Birmingham",
-      "summary": "An Oxford ambulance was involved in a crash early Tuesday in Birmingham, and one person was taken away in an ambulance, Birmingham Fire and Rescue said. It is the third ambulance crash in Birmingham in less than three weeks.",
-      "description": "An Oxford ambulance was involved in a crash early Tuesday in Birmingham, and one person was taken away in an ambulance, Birmingham Fire and Rescue said. It is the third ambulance crash in Birmingham in less than three weeks.",
-      "url": "https://www.wbrc.com/2026/12/02/3rd-ambulance-crash-less-than-3-weeks-reported-birmingham/",
-      "link": "https://www.wbrc.com/2026/12/02/3rd-ambulance-crash-less-than-3-weeks-reported-birmingham/",
-      "published_at": "2026-12-02T05:50:25.000Z",
-      "date": "2026-12-02T05:50:25.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "roads",
         "public-safety"
       ],
       "priority_level": 4,
@@ -148,7 +107,45 @@
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//BUOGQHUQXNFXHHAUJDRN2U2E24.jpg?auth=6743be371daace698816461958111fa5830bd9132a1428c02dbedbf2d09978af&smart=false"
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//AT4S4HULBJFTZEXSESLOIOG2FA.png?auth=715ab69e2302f55ba6a37f162c99dbcd1932b949e5ee5e528690477f08ef94c5&smart=false"
+    },
+    {
+      "id": "news-3-al-com-canale-s-sideline-catch-keys-briarwood-s-game-winning-drive",
+      "section": "nearby",
+      "why": "names warrior",
+      "town": "Warrior",
+      "tags": [],
+      "outlet": "AL.com",
+      "paywall": true,
+      "image": {
+        "url": "https://www.al.com/resizer/v2/ZKJFA6AURRETNJLUNEWO4QG734.jpg?auth=50d0a5ee57ab7db1cde46d56be511601f50f7be59afa337b62eb62bb96b17a65&smart=true&height=1200",
+        "from": "feed",
+        "width": 2400,
+        "credit": "AL.com"
+      },
+      "obit": null,
+      "score": 30,
+      "source_type": "media_feed",
+      "source_name": "AL.com",
+      "source": "AL.com",
+      "title": "Canale’s sideline catch keys Briarwood's game-winning drive",
+      "summary": "Warriors beat Bulldogs 35-31 for AA state title",
+      "description": "Warriors beat Bulldogs 35-31 for AA state title",
+      "url": "https://www.al.com/highschoolsports/2026/12/canales-sideline-catch-keys-briarwood-christians-game-winning-drive-vs-ums-wright.html",
+      "link": "https://www.al.com/highschoolsports/2026/12/canales-sideline-catch-keys-briarwood-christians-game-winning-drive-vs-ums-wright.html",
+      "published_at": "2026-12-03T05:42:44.000Z",
+      "date": "2026-12-03T05:42:44.000Z",
+      "location_tags": [
+        "warrior"
+      ],
+      "topic_tags": [],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://www.al.com/resizer/v2/ZKJFA6AURRETNJLUNEWO4QG734.jpg?auth=50d0a5ee57ab7db1cde46d56be511601f50f7be59afa337b62eb62bb96b17a65&smart=true&height=1200"
     },
     {
       "id": "news-4-abc-33-40-one-person-taken-to-hospital-after-wreck-involving-oxford-am",
@@ -167,7 +164,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 25,
+      "score": 23,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -209,7 +206,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 24,
+      "score": 22,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -235,10 +232,10 @@
       "image_url": "https://abc3340.com/resources/media2/16x9/906/986/0x4/90/da8ea3e8-d99f-4da4-8b9e-8786bd658847-abc3340.com.png"
     },
     {
-      "id": "news-6-trussville-tribune-edward-eugene-massey-may-25-1943-november-29-2026",
+      "id": "news-6-trussville-tribune-evelyn-williams-watts-obit-may-8-1936-november-27-2026",
       "section": "obituaries",
       "why": "obituary wording",
-      "town": "Minor",
+      "town": "Birmingham",
       "tags": [
         "Obituary"
       ],
@@ -246,70 +243,26 @@
       "paywall": false,
       "image": null,
       "obit": {
-        "name": "Edward Eugene Massey (May 25, 1943 — November 29, 2026)",
+        "name": "Evelyn Williams Watts Obit (May 8, 1936 — November 27, 2026)",
         "age": null,
         "town": "",
         "home": "Trussville Tribune",
         "service": "",
         "serviceLabel": ""
       },
-      "score": 24,
+      "score": 16,
       "source_type": "media_feed",
       "source_name": "Trussville Tribune",
       "source": "Trussville Tribune",
-      "title": "Edward Eugene Massey (May 25, 1943 — November 29, 2026)",
-      "summary": "Edwin Eugene Massey, age 83 of Cullman, AL passed away on Nov. 29, 2026. He was born in Cullman, AL. He graduated from Minor High School and joined the Army Reserve in 1965. He married Martha in March of 1968. He was preceded in death by his wife, Marha Orr Massey; father, Bernie Alan Massey; […] The post Edward Eugene",
-      "description": "Edwin Eugene Massey, age 83 of Cullman, AL passed away on Nov. 29, 2026. He was born in Cullman, AL. He graduated from Minor High School and joined the Army Reserve in 1965. He married Martha in March of 1968. He was preceded in death by his wife, Marha Orr Massey; father, Bernie Alan Massey; […] The post Edward Eugene",
-      "url": "https://www.trussvilletribune.com/2026/12/01/edward-eugene-massey-may-25-1943-november-29-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/01/edward-eugene-massey-may-25-1943-november-29-2026/",
-      "published_at": "2026-12-01T20:27:38.000Z",
-      "date": "2026-12-01T20:27:38.000Z",
+      "title": "Evelyn Williams Watts Obit (May 8, 1936 — November 27, 2026)",
+      "summary": "Evelyn Williams Watts. Age 90 of Birmingham, AL, Knoxville, TN, passed away on Friday November 27, 2026 Evelyn was born and lived most of her life in Alabama. She lived a short time in Knoxville in the 70’s and then lived the last 20 years of her life in Knoxville to be close to family. […] The post Evelyn Williams Wat",
+      "description": "Evelyn Williams Watts. Age 90 of Birmingham, AL, Knoxville, TN, passed away on Friday November 27, 2026 Evelyn was born and lived most of her life in Alabama. She lived a short time in Knoxville in the 70’s and then lived the last 20 years of her life in Knoxville to be close to family. […] The post Evelyn Williams Wat",
+      "url": "https://www.trussvilletribune.com/2026/12/02/evelyn-williams-watts-obit-may-8-1936-november-27-2026/",
+      "link": "https://www.trussvilletribune.com/2026/12/02/evelyn-williams-watts-obit-may-8-1936-november-27-2026/",
+      "published_at": "2026-12-02T18:38:28.000Z",
+      "date": "2026-12-02T18:38:28.000Z",
       "location_tags": [
-        "minor"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": ""
-    },
-    {
-      "id": "news-7-trussville-tribune-carol-ann-mathews-april-23-1947-november-27-2026",
-      "section": "obituaries",
-      "why": "obituary wording",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Carol Ann Mathews (April 23, 1947 — November 27, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 13,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Carol Ann Mathews (April 23, 1947 — November 27, 2026)",
-      "summary": "Carol Ann Matthews, 79, passed away on November 27, 2026. She was born in Clifton Springs, New York, on April 23, 1947. Growing up with her parents, James and Lucille Forster, Carol spent her childhood on the move as an Air Force family. Those travels eventually brought her to Anchorage, Alaska, where she met her […] T",
-      "description": "Carol Ann Matthews, 79, passed away on November 27, 2026. She was born in Clifton Springs, New York, on April 23, 1947. Growing up with her parents, James and Lucille Forster, Carol spent her childhood on the move as an Air Force family. Those travels eventually brought her to Anchorage, Alaska, where she met her […] T",
-      "url": "https://www.trussvilletribune.com/2026/12/01/carol-ann-mathews-april-23-1947-november-27-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/01/carol-ann-mathews-april-23-1947-november-27-2026/",
-      "published_at": "2026-12-01T20:41:09.000Z",
-      "date": "2026-12-01T20:41:09.000Z",
-      "location_tags": [
-        "regional"
+        "birmingham"
       ],
       "topic_tags": [
         "obituary"
@@ -323,43 +276,131 @@
       "image_url": ""
     },
     {
-      "id": "news-8-trussville-tribune-leonard-wallace-self-october-3-1937-november-26-2026",
+      "id": "news-7-https-www-wolfefuneralhomes-com-kathleen-may-allen-obituary-nov-20-2026",
       "section": "obituaries",
       "why": "obituary wording",
       "town": "Regional",
       "tags": [
         "Obituary"
       ],
-      "outlet": "Trussville Tribune",
+      "outlet": "https://www.wolfefuneralhomes.com/",
       "paywall": false,
       "image": null,
       "obit": {
-        "name": "Leonard Wallace Self (October 3, 1937 — November 26, 2026)",
+        "name": "Kathleen May Allen Obituary Nov 20, 2026",
         "age": null,
         "town": "",
-        "home": "Trussville Tribune",
+        "home": "https://www.wolfefuneralhomes.com/",
         "service": "",
         "serviceLabel": ""
       },
-      "score": 13,
+      "score": 8,
       "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Leonard Wallace Self (October 3, 1937 — November 26, 2026)",
-      "summary": "Leonard Wallace Self was born October 3, 1937, and passed away November 26, 2026. Leonard was a member of First Baptist Church of Roebuck Plaza. He loved Alabama Football and enjoyed Fly Fishing and Bowling. Leonard was a machine parts, Heat Treat and Aircraft Inspector at Pemco Aeroplex formally Hayes Aircraft for 35 ",
-      "description": "Leonard Wallace Self was born October 3, 1937, and passed away November 26, 2026. Leonard was a member of First Baptist Church of Roebuck Plaza. He loved Alabama Football and enjoyed Fly Fishing and Bowling. Leonard was a machine parts, Heat Treat and Aircraft Inspector at Pemco Aeroplex formally Hayes Aircraft for 35 ",
-      "url": "https://www.trussvilletribune.com/2026/12/01/leonard-wallace-self-october-3-1937-november-26-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/01/leonard-wallace-self-october-3-1937-november-26-2026/",
-      "published_at": "2026-12-01T20:32:17.000Z",
-      "date": "2026-12-01T20:32:17.000Z",
+      "source_name": "https://www.wolfefuneralhomes.com/",
+      "source": "https://www.wolfefuneralhomes.com/",
+      "title": "Kathleen May Allen Obituary Nov 20, 2026",
+      "summary": "Kathleen May Allen Obituary Nov 20, 2026 https://www.wolfefuneralhomes.com/",
+      "description": "Kathleen May Allen Obituary Nov 20, 2026 https://www.wolfefuneralhomes.com/",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5INmttX1hWYVFhVFIydlJBTDA1aDlfU1llWGJsU2FSS3JwQ3hwUjVFVGZBaE9lLUp3Y3VZc3VEOG9iOVkwODAycWJ2VDlZS0M5M2l3NGFuOGVkam96bWViYlpDSWR1amZ5OTNj?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5INmttX1hWYVFhVFIydlJBTDA1aDlfU1llWGJsU2FSS3JwQ3hwUjVFVGZBaE9lLUp3Y3VZc3VEOG9iOVkwODAycWJ2VDlZS0M5M2l3NGFuOGVkam96bWViYlpDSWR1amZ5OTNj?oc=5",
+      "published_at": "2026-12-02T00:11:34.000Z",
+      "date": "2026-12-02T00:11:34.000Z",
       "location_tags": [
         "regional"
       ],
       "topic_tags": [
         "obituary"
       ],
-      "priority_level": 2,
-      "priority": 2,
+      "priority_level": 1,
+      "priority": 1,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": ""
+    },
+    {
+      "id": "news-8-dignity-memorial-catherine-ryan-obituary-homewood-al",
+      "section": "obituaries",
+      "why": "obituary wording",
+      "town": "Regional",
+      "tags": [
+        "Obituary"
+      ],
+      "outlet": "Dignity Memorial",
+      "paywall": false,
+      "image": null,
+      "obit": {
+        "name": "Catherine Ryan Obituary - Homewood, AL",
+        "age": null,
+        "town": "",
+        "home": "Dignity Memorial",
+        "service": "",
+        "serviceLabel": ""
+      },
+      "score": 5,
+      "source_type": "media_feed",
+      "source_name": "Dignity Memorial",
+      "source": "Dignity Memorial",
+      "title": "Catherine Ryan Obituary - Homewood, AL",
+      "summary": "Catherine Ryan Obituary - Homewood, AL Dignity Memorial",
+      "description": "Catherine Ryan Obituary - Homewood, AL Dignity Memorial",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQN0YxeDVBSEVGZ2NHU3ZRaHpZTG0wR1RDWHZLUzFBa3JVUlJnSGxTWFd3VlNvdklIS3VOY3hlN1NPaEtBcG55TUVUenFFU2w5NV91WHBMU3pxbk5sa2oyRXVwN1loaHlPWkVmNDhVaVc3UGVMZXRFLWp1dXlMd2NzaVh6dkU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQN0YxeDVBSEVGZ2NHU3ZRaHpZTG0wR1RDWHZLUzFBa3JVUlJnSGxTWFd3VlNvdklIS3VOY3hlN1NPaEtBcG55TUVUenFFU2w5NV91WHBMU3pxbk5sa2oyRXVwN1loaHlPWkVmNDhVaVc3UGVMZXRFLWp1dXlMd2NzaVh6dkU?oc=5",
+      "published_at": "2026-11-30T08:00:00.000Z",
+      "date": "2026-11-30T08:00:00.000Z",
+      "location_tags": [
+        "regional"
+      ],
+      "topic_tags": [
+        "obituary"
+      ],
+      "priority_level": 1,
+      "priority": 1,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": ""
+    },
+    {
+      "id": "news-9-https-www-wolfefuneralhomes-com-jerry-russell-stratton-obituary-nov-28-2026",
+      "section": "obituaries",
+      "why": "obituary wording",
+      "town": "Regional",
+      "tags": [
+        "Obituary"
+      ],
+      "outlet": "https://www.wolfefuneralhomes.com/",
+      "paywall": false,
+      "image": null,
+      "obit": {
+        "name": "Jerry Russell Stratton Obituary Nov 28, 2026",
+        "age": null,
+        "town": "",
+        "home": "https://www.wolfefuneralhomes.com/",
+        "service": "",
+        "serviceLabel": ""
+      },
+      "score": 2,
+      "source_type": "media_feed",
+      "source_name": "https://www.wolfefuneralhomes.com/",
+      "source": "https://www.wolfefuneralhomes.com/",
+      "title": "Jerry Russell Stratton Obituary Nov 28, 2026",
+      "summary": "Jerry Russell Stratton Obituary Nov 28, 2026 https://www.wolfefuneralhomes.com/",
+      "description": "Jerry Russell Stratton Obituary Nov 28, 2026 https://www.wolfefuneralhomes.com/",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE41SWk3VFZsUTg4bVlJOXA0dlZQUGtpU1BhYzFaWHdLWVg4Vk9XUGIxYmhwbC1zVExoUFlScEdqYkRZTURhTFZlb2lEUFlORW5MNDdPN2k3UW1Td2hzejM1QjExc2ZrYmcyMzFB?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE41SWk3VFZsUTg4bVlJOXA0dlZQUGtpU1BhYzFaWHdLWVg4Vk9XUGIxYmhwbC1zVExoUFlScEdqYkRZTURhTFZlb2lEUFlORW5MNDdPN2k3UW1Td2hzejM1QjExc2ZrYmcyMzFB?oc=5",
+      "published_at": "2026-11-28T08:00:00.000Z",
+      "date": "2026-11-28T08:00:00.000Z",
+      "location_tags": [
+        "regional"
+      ],
+      "topic_tags": [
+        "obituary"
+      ],
+      "priority_level": 0,
+      "priority": 0,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
