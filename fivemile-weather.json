@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026-12-04T21:41:01.893Z",
-  "temp": 72,
-  "humidity": 97,
+  "updatedAt": "2026-12-04T23:58:37.032Z",
+  "temp": 67,
+  "humidity": 99,
   "windSpeed": 0,
-  "windDir": 184,
+  "windDir": 25,
   "windGust": 1,
-  "pressure": 29.731,
-  "pressureTrend": "falling",
+  "pressure": 29.746,
+  "pressureTrend": "steady",
   "uv": 0,
-  "solarRadiation": 36.06,
+  "solarRadiation": 0,
   "dailyRain": 0.13,
   "hourlyRain": 0,
   "weeklyRain": 0.98,
   "monthlyRain": 0.13,
   "yearlyRain": 67.4,
-  "feelsLike": 74,
-  "dewPoint": 71,
-  "lastUpdated": "2026-12-04T21:40:00.000Z",
+  "feelsLike": 67,
+  "dewPoint": 66,
+  "lastUpdated": "2026-12-04T23:58:00.000Z",
   "source": "Ambient Weather",
   "current": {
-    "temp": 72,
-    "feelsLike": 74,
-    "feels": 74,
-    "humidity": 97,
+    "temp": 67,
+    "feelsLike": 67,
+    "feels": 67,
+    "humidity": 99,
     "windSpeed": 0,
-    "windDir": "S",
+    "windDir": "NNE",
     "windGust": 1,
     "hourlyRain": 0,
     "precipRate": 0,
     "dailyRain": 0.13,
     "precipTotal": 0.13,
-    "pressure": 29.731,
-    "pressureIn": 29.731,
+    "pressure": 29.746,
+    "pressureIn": 29.746,
     "uv": 0,
-    "solarRadiation": 36.06,
-    "dewPoint": 71,
-    "obsTime": "2026-12-04T21:40:00.000Z",
-    "lastUpdated": "2026-12-04T21:40:00.000Z",
-    "condition": "Mostly cloudy",
+    "solarRadiation": 0,
+    "dewPoint": 66,
+    "obsTime": "2026-12-04T23:58:00.000Z",
+    "lastUpdated": "2026-12-04T23:58:00.000Z",
+    "condition": "Clear",
     "source": "Ambient Weather",
     "sourceNote": null
   },
@@ -63,7 +63,7 @@
     {
       "number": 1,
       "name": "This Afternoon",
-      "startTime": "2026-12-04T15:00:00-06:00",
+      "startTime": "2026-12-04T17:00:00-06:00",
       "endTime": "2026-12-04T18:00:00-06:00",
       "isDaytime": true,
       "temperature": 74,
@@ -89,12 +89,12 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 71
+        "value": 45
       },
       "windSpeed": "0 to 5 mph",
-      "windDirection": "SW",
-      "icon": "https://api.weather.gov/icons/land/night/tsra_sct,70?size=medium",
-      "shortForecast": "Showers And Thunderstorms Likely"
+      "windDirection": "S",
+      "icon": "https://api.weather.gov/icons/land/night/tsra,50/rain,40?size=medium",
+      "shortForecast": "Chance Showers And Thunderstorms then Chance Light Rain"
     },
     {
       "number": 3,
@@ -107,12 +107,12 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 3
+        "value": 15
       },
       "windSpeed": "0 mph",
       "windDirection": "",
-      "icon": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Areas Of Fog then Partly Sunny"
+      "icon": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
+      "shortForecast": "Patchy Fog"
     },
     {
       "number": 4,
@@ -125,12 +125,12 @@
       "temperatureTrend": null,
       "probabilityOfPrecipitation": {
         "unitCode": "wmoUnit:percent",
-        "value": 18
+        "value": 52
       },
       "windSpeed": "0 to 10 mph",
       "windDirection": "SE",
-      "icon": "https://api.weather.gov/icons/land/night/bkn/rain,20?size=medium",
-      "shortForecast": "Mostly Cloudy then Slight Chance Light Rain"
+      "icon": "https://api.weather.gov/icons/land/night/fog/tsra_sct,50?size=medium",
+      "shortForecast": "Patchy Fog"
     },
     {
       "number": 5,
@@ -148,7 +148,7 @@
       "windSpeed": "15 to 20 mph",
       "windDirection": "S",
       "icon": "https://api.weather.gov/icons/land/day/tsra,70/tsra,100?size=medium",
-      "shortForecast": "Showers And Thunderstorms"
+      "shortForecast": "Patchy Fog"
     },
     {
       "number": 6,
@@ -324,13 +324,13 @@
       "date": "2026-12-05",
       "hi": 75,
       "lo": 63,
-      "shortForecast": "Areas Of Fog then Partly Sunny"
+      "shortForecast": "Patchy Fog"
     },
     {
       "date": "2026-12-06",
       "hi": 74,
       "lo": 52,
-      "shortForecast": "Showers And Thunderstorms"
+      "shortForecast": "Patchy Fog"
     },
     {
       "date": "2026-12-07",
