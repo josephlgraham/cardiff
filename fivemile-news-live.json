@@ -1,29 +1,154 @@
 {
-  "updatedAt": "2026-12-08T00:29:17.804Z",
+  "updatedAt": "2026-12-08T22:20:37.462Z",
   "counts": {
-    "nearby": 2,
-    "county": 3,
-    "obituaries": 1
+    "towns": 2,
+    "nearby": 4,
+    "county": 3
   },
   "sections": {
-    "towns": [],
+    "towns": [
+      "news-1-wbrc-brookside-city-leaders-vote-to-dissolve-police-department",
+      "news-6-alabama-s-42-tyson-fury-masks-up-in-cardiff-fearing-flu-ahead-of-anthony-"
+    ],
     "nearby": [
-      "news-1-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
-      "news-2-abc-33-40-one-dead-after-gardendale-house-fire"
+      "news-2-wbrc-tragic-incident-1-dead-after-house-fire-in-gardendale",
+      "news-3-al-com-hole-in-the-wall-mediterranean-grill-closing-outside-birming",
+      "news-4-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
+      "news-5-cbs-42-woman-killed-in-gardendale-mobile-home-fire"
     ],
     "creek": [],
     "county": [
-      "news-3-wbrc-who-does-central-alabama-water-serve-birmingham-mayor-s-figu",
-      "news-4-abc-33-40-i-ve-got-to-put-a-roof-over-their-heads-family-fights-to-sav",
-      "news-5-abc-33-40-long-security-lines-at-birmingham-airport-after-tornado-warn"
+      "news-7-jefferson-county-2026-contract-resurfacing-projects",
+      "news-8-abc-33-40-i-ve-got-to-put-a-roof-over-their-heads-family-fights-to-sav",
+      "news-9-abc-33-40-long-security-lines-at-birmingham-airport-after-tornado-warn"
     ],
-    "obituaries": [
-      "news-6-trussville-tribune-roy-coker-april-14-1930-december-2-2026"
-    ]
+    "obituaries": []
   },
   "stories": [
     {
-      "id": "news-1-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
+      "id": "news-1-wbrc-brookside-city-leaders-vote-to-dissolve-police-department",
+      "section": "towns",
+      "why": "names brookside",
+      "town": "Brookside",
+      "tags": [
+        "Public safety"
+      ],
+      "outlet": "WBRC",
+      "paywall": false,
+      "image": {
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//HZO6JBK4S5EOVMIXFF5NX7QO2E.png?auth=b60f41999ab1fbe73f8403b5b2a2b6840b061257e57a662e8bda5ef7221dd52d&smart=false",
+        "from": "feed",
+        "width": null,
+        "credit": "WBRC"
+      },
+      "obit": null,
+      "score": 48,
+      "source_type": "media_feed",
+      "source_name": "WBRC",
+      "source": "WBRC",
+      "title": "Brookside city leaders vote to dissolve police department",
+      "summary": "The Jefferson County Sheriff’s Office will take over law enforcement services for the town.",
+      "description": "The Jefferson County Sheriff’s Office will take over law enforcement services for the town.",
+      "url": "https://www.wbrc.com/2026/12/08/brookside-city-leaders-vote-dissolve-police-department/",
+      "link": "https://www.wbrc.com/2026/12/08/brookside-city-leaders-vote-dissolve-police-department/",
+      "published_at": "2026-12-08T05:30:24.000Z",
+      "date": "2026-12-08T05:30:24.000Z",
+      "location_tags": [
+        "brookside"
+      ],
+      "topic_tags": [
+        "public-safety"
+      ],
+      "priority_level": 6,
+      "priority": 6,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//HZO6JBK4S5EOVMIXFF5NX7QO2E.png?auth=b60f41999ab1fbe73f8403b5b2a2b6840b061257e57a662e8bda5ef7221dd52d&smart=false"
+    },
+    {
+      "id": "news-2-wbrc-tragic-incident-1-dead-after-house-fire-in-gardendale",
+      "section": "nearby",
+      "why": "names gardendale",
+      "town": "Gardendale",
+      "tags": [
+        "Public safety"
+      ],
+      "outlet": "WBRC",
+      "paywall": false,
+      "image": {
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//H23QJIZ6WZE4BICM5NENSH4JFU.jpg?auth=33d4a0600ae71c17c48c256f55366c494f4d143050d2d6ddb49513d76944573f&smart=false",
+        "from": "feed",
+        "width": null,
+        "credit": "WBRC"
+      },
+      "obit": null,
+      "score": 34,
+      "source_type": "media_feed",
+      "source_name": "WBRC",
+      "source": "WBRC",
+      "title": "‘Tragic incident’: 1 dead after house fire in Gardendale",
+      "summary": "One person is dead following an afternoon house fire in Gardendale, police confirmed Monday.",
+      "description": "One person is dead following an afternoon house fire in Gardendale, police confirmed Monday.",
+      "url": "https://www.wbrc.com/2026/12/08/tragic-incident-1-dead-after-house-fire-gardendale/",
+      "link": "https://www.wbrc.com/2026/12/08/tragic-incident-1-dead-after-house-fire-gardendale/",
+      "published_at": "2026-12-08T13:43:04.000Z",
+      "date": "2026-12-08T13:43:04.000Z",
+      "location_tags": [
+        "gardendale"
+      ],
+      "topic_tags": [
+        "public-safety"
+      ],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//H23QJIZ6WZE4BICM5NENSH4JFU.jpg?auth=33d4a0600ae71c17c48c256f55366c494f4d143050d2d6ddb49513d76944573f&smart=false"
+    },
+    {
+      "id": "news-3-al-com-hole-in-the-wall-mediterranean-grill-closing-outside-birming",
+      "section": "nearby",
+      "why": "names pleasant grove",
+      "town": "Pleasant Grove",
+      "tags": [],
+      "outlet": "AL.com",
+      "paywall": true,
+      "image": {
+        "url": "https://www.al.com/resizer/v2/3FP6DMIZQJEZDO2DHHW22FPVLA.jpeg?auth=221175a6f4b8959d377723e6f16e8009625505091de9932d4fae5fc28051f38d&smart=true&height=1200",
+        "from": "feed",
+        "width": 5567,
+        "credit": "AL.com"
+      },
+      "obit": null,
+      "score": 34,
+      "source_type": "media_feed",
+      "source_name": "AL.com",
+      "source": "AL.com",
+      "title": "Hole-in-the-wall Mediterranean grill closing outside Birmingham",
+      "summary": "For nearly a decade, Olipita Mediterranean & American Grill has been the spot to get quality halal food in Pleasant Grove.",
+      "description": "For nearly a decade, Olipita Mediterranean & American Grill has been the spot to get quality halal food in Pleasant Grove.",
+      "url": "https://www.al.com/life/2026/12/hole-in-the-wall-mediterranean-grill-closing-after-nearly-a-decade-in-central-alabama.html",
+      "link": "https://www.al.com/life/2026/12/hole-in-the-wall-mediterranean-grill-closing-after-nearly-a-decade-in-central-alabama.html",
+      "published_at": "2026-12-08T21:38:22.000Z",
+      "date": "2026-12-08T21:38:22.000Z",
+      "location_tags": [
+        "pleasant-grove"
+      ],
+      "topic_tags": [],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://www.al.com/resizer/v2/3FP6DMIZQJEZDO2DHHW22FPVLA.jpeg?auth=221175a6f4b8959d377723e6f16e8009625505091de9932d4fae5fc28051f38d&smart=true&height=1200"
+    },
+    {
+      "id": "news-4-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
       "section": "nearby",
       "why": "names pleasant grove",
       "town": "Pleasant Grove",
@@ -39,7 +164,7 @@
         "credit": "Bham Now"
       },
       "obit": null,
-      "score": 35,
+      "score": 34,
       "source_type": "media_feed",
       "source_name": "Bham Now",
       "source": "Bham Now",
@@ -65,31 +190,31 @@
       "image_url": "https://bhamnow.com/wp-content/uploads/2026/12/Steamed-Seafood-Platter-2-1-scaled-1-1200x800.jpg"
     },
     {
-      "id": "news-2-abc-33-40-one-dead-after-gardendale-house-fire",
+      "id": "news-5-cbs-42-woman-killed-in-gardendale-mobile-home-fire",
       "section": "nearby",
       "why": "names gardendale",
       "town": "Gardendale",
       "tags": [],
-      "outlet": "ABC 33/40",
+      "outlet": "CBS 42",
       "paywall": false,
       "image": {
-        "url": "https://abc3340.com/resources/media2/16x9/1920/986/center/90/c909c62b-d99e-453c-bfa3-d7aa0f972e7d-Fire.png",
+        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/GettyImages-905031714-1.jpg?w=900",
         "from": "feed",
         "width": null,
-        "credit": "ABC 33/40"
+        "credit": "CBS 42"
       },
       "obit": null,
-      "score": 30,
+      "score": 32,
       "source_type": "media_feed",
-      "source_name": "ABC 33/40",
-      "source": "ABC 33/40",
-      "title": "One dead after Gardendale house fire",
-      "summary": "",
-      "description": "",
-      "url": "https://abc3340.com/news/local/one-dead-after-gardendale-house-fire",
-      "link": "https://abc3340.com/news/local/one-dead-after-gardendale-house-fire",
-      "published_at": "2026-12-07T22:06:05.000Z",
-      "date": "2026-12-07T22:06:05.000Z",
+      "source_name": "CBS 42",
+      "source": "CBS 42",
+      "title": "Woman killed in Gardendale mobile home fire",
+      "summary": "A woman was killed in a mobile home fire Monday, according to the Jefferson County Coroner's Office.",
+      "description": "A woman was killed in a mobile home fire Monday, according to the Jefferson County Coroner's Office.",
+      "url": "https://www.alabamas42.com/news/local/woman-killed-in-gardendale-mobile-home-fire/",
+      "link": "https://www.alabamas42.com/news/local/woman-killed-in-gardendale-mobile-home-fire/",
+      "published_at": "2026-12-08T14:09:42.000Z",
+      "date": "2026-12-08T14:09:42.000Z",
       "location_tags": [
         "gardendale"
       ],
@@ -100,41 +225,69 @@
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://abc3340.com/resources/media2/16x9/1920/986/center/90/c909c62b-d99e-453c-bfa3-d7aa0f972e7d-Fire.png"
+      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/GettyImages-905031714-1.jpg?w=900"
     },
     {
-      "id": "news-3-wbrc-who-does-central-alabama-water-serve-birmingham-mayor-s-figu",
+      "id": "news-6-alabama-s-42-tyson-fury-masks-up-in-cardiff-fearing-flu-ahead-of-anthony-",
+      "section": "towns",
+      "why": "names cardiff",
+      "town": "Cardiff",
+      "tags": [],
+      "outlet": "Alabama's 42",
+      "paywall": false,
+      "image": null,
+      "obit": null,
+      "score": 31,
+      "source_type": "media_feed",
+      "source_name": "Alabama's 42",
+      "source": "Alabama's 42",
+      "title": "Tyson Fury masks up in Cardiff, fearing flu ahead of Anthony Joshua fight",
+      "summary": "",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNTJwRGNzYUNwS0J1ZHE4S1NLcFYzR242bnI5aWxUeERLV1ZyVVFsN1d1YXo0TG1Obzk4ODFCaW1KZk04dkFnZjdlRmpkdFRiamZrbXItQkpMdjdvNHplemdGaWxlVkt6eXVWc0pkS2ZZRlQ0R2tmMm9YNGtDX0RHa1JObk1kd0VYRGtPU1RtU1NYTnVWOW5SZV9uQzFzRF9XT29JWTMybjl1bXBDbFUzNFdUcWnSAbQBQVVfeXFMTTUycERjc2FDcEtCdWRxOEtTS3BWM0duNm5yOWlsVHhES1dWclVRbDdXdWF6NExtTm85ODgxQmltSmZNOHZBZ2Y3ZUZqZHRUYmpma21yLUJKTHY3bzR6ZXpnRmlsZVZLenl1VnNKZEtmWUZUNEdrZjJvWDRrQ19ER2tSTm5NZHdFWERrT1NUbVNTWE51VjluUmVfbkMxc0RfV09vSVkzMm45dW1wQ2xVMzRXVHFp?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNTJwRGNzYUNwS0J1ZHE4S1NLcFYzR242bnI5aWxUeERLV1ZyVVFsN1d1YXo0TG1Obzk4ODFCaW1KZk04dkFnZjdlRmpkdFRiamZrbXItQkpMdjdvNHplemdGaWxlVkt6eXVWc0pkS2ZZRlQ0R2tmMm9YNGtDX0RHa1JObk1kd0VYRGtPU1RtU1NYTnVWOW5SZV9uQzFzRF9XT29JWTMybjl1bXBDbFUzNFdUcWnSAbQBQVVfeXFMTTUycERjc2FDcEtCdWRxOEtTS3BWM0duNm5yOWlsVHhES1dWclVRbDdXdWF6NExtTm85ODgxQmltSmZNOHZBZ2Y3ZUZqZHRUYmpma21yLUJKTHY3bzR6ZXpnRmlsZVZLenl1VnNKZEtmWUZUNEdrZjJvWDRrQ19ER2tSTm5NZHdFWERrT1NUbVNTWE51VjluUmVfbkMxc0RfV09vSVkzMm45dW1wQ2xVMzRXVHFp?oc=5",
+      "published_at": "2026-12-08T01:49:55.000Z",
+      "date": "2026-12-08T01:49:55.000Z",
+      "location_tags": [
+        "cardiff"
+      ],
+      "topic_tags": [],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": ""
+    },
+    {
+      "id": "news-7-jefferson-county-2026-contract-resurfacing-projects",
       "section": "county",
-      "why": "jefferson county, government",
+      "why": "jefferson county, roads",
       "town": "Jefferson County",
       "tags": [
-        "Government"
+        "Roads"
       ],
-      "outlet": "WBRC",
+      "outlet": "Jefferson County",
       "paywall": false,
-      "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//ZQ2DMNE2DVBZPOFBC3JXBWXJSU.jpeg?auth=364a0dbd778355bccda9b31e1137d20e3b7b41fd2e76634dda3d378ed816327e&smart=false",
-        "from": "feed",
-        "width": null,
-        "credit": "WBRC"
-      },
+      "image": null,
       "obit": null,
       "score": 27,
       "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "Who does Central Alabama Water serve? Birmingham mayor’s figures raise questions over board representation",
-      "summary": "Birmingham Mayor Randall Woodfin says the vast majority of Central Alabama Water’s customers are in Jefferson County. The utility’s own population estimates show a smaller share — but the figures measure different things.",
-      "description": "Birmingham Mayor Randall Woodfin says the vast majority of Central Alabama Water’s customers are in Jefferson County. The utility’s own population estimates show a smaller share — but the figures measure different things.",
-      "url": "https://www.wbrc.com/2026/12/07/who-does-central-alabama-water-serve-birmingham-mayors-figures-raise-questions-over-board-representation/",
-      "link": "https://www.wbrc.com/2026/12/07/who-does-central-alabama-water-serve-birmingham-mayors-figures-raise-questions-over-board-representation/",
-      "published_at": "2026-12-07T18:52:05.000Z",
-      "date": "2026-12-07T18:52:05.000Z",
+      "source_name": "Jefferson County",
+      "source": "Jefferson County",
+      "title": "2026 Contract Resurfacing Projects",
+      "summary": "As part of its 2026 Contract Resurfacing, Jefferson County is preparing several roadways for paving. Citizens should be prepared for intermittent lane closures, traffic delays, and changes in traffic patterns in these areas.",
+      "description": "As part of its 2026 Contract Resurfacing, Jefferson County is preparing several roadways for paving. Citizens should be prepared for intermittent lane closures, traffic delays, and changes in traffic patterns in these areas.",
+      "url": "https://www.jccal.org/CivicAlerts.aspx?aid=148",
+      "link": "https://www.jccal.org/CivicAlerts.aspx?aid=148",
+      "published_at": "2026-12-08T20:54:00.000Z",
+      "date": "2026-12-08T20:54:00.000Z",
       "location_tags": [
         "jefferson-county"
       ],
       "topic_tags": [
-        "government"
+        "roads"
       ],
       "priority_level": 3,
       "priority": 3,
@@ -142,10 +295,10 @@
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//ZQ2DMNE2DVBZPOFBC3JXBWXJSU.jpeg?auth=364a0dbd778355bccda9b31e1137d20e3b7b41fd2e76634dda3d378ed816327e&smart=false"
+      "image_url": ""
     },
     {
-      "id": "news-4-abc-33-40-i-ve-got-to-put-a-roof-over-their-heads-family-fights-to-sav",
+      "id": "news-8-abc-33-40-i-ve-got-to-put-a-roof-over-their-heads-family-fights-to-sav",
       "section": "county",
       "why": "aldot, roads",
       "town": "Regional",
@@ -161,7 +314,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 26,
+      "score": 24,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -187,7 +340,7 @@
       "image_url": "https://abc3340.com/resources/media2/16x9/1170/986/0x447/90/8a41b1aa-e9bc-4d85-beb1-4a8d403ec972-c2bb2c9a3c674faeb029fbc31c1bfaa8.jpg"
     },
     {
-      "id": "news-5-abc-33-40-long-security-lines-at-birmingham-airport-after-tornado-warn",
+      "id": "news-9-abc-33-40-long-security-lines-at-birmingham-airport-after-tornado-warn",
       "section": "county",
       "why": "birmingham, weather",
       "town": "Birmingham",
@@ -203,7 +356,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 24,
+      "score": 23,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -227,50 +380,6 @@
       "is_alert": true,
       "is_featured": false,
       "image_url": "https://abc3340.com/resources/media2/16x9/725/986/8x0/90/cc2f1c90-2a9f-4e05-987a-c8b6c88d7f80-Screenshot20261206165940.png"
-    },
-    {
-      "id": "news-6-trussville-tribune-roy-coker-april-14-1930-december-2-2026",
-      "section": "obituaries",
-      "why": "obituary wording",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Roy Coker (April 14, 1930 — December 2, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 14,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Roy Coker (April 14, 1930 — December 2, 2026)",
-      "summary": "Funeral Services for Mr. Roy Coker, age 96 of Chelsea, will be held on Wednesday, December 9, 2026 at 12:00 p.m. at Jefferson Memorial Funeral Home with Josh Coker officiating. Burial will follow in the adjoining gardens. Roy Coker passed away on December 2, 2026. He was a loving husband, father, grandfather, and great",
-      "description": "Funeral Services for Mr. Roy Coker, age 96 of Chelsea, will be held on Wednesday, December 9, 2026 at 12:00 p.m. at Jefferson Memorial Funeral Home with Josh Coker officiating. Burial will follow in the adjoining gardens. Roy Coker passed away on December 2, 2026. He was a loving husband, father, grandfather, and great",
-      "url": "https://www.trussvilletribune.com/2026/12/07/roy-coker-april-14-1930-december-2-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/07/roy-coker-april-14-1930-december-2-2026/",
-      "published_at": "2026-12-07T18:42:41.000Z",
-      "date": "2026-12-07T18:42:41.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": ""
     }
   ]
 }
