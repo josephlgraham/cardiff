@@ -1,86 +1,40 @@
 {
-  "updatedAt": "2026-12-10T01:27:31.487Z",
+  "updatedAt": "2026-12-11T04:21:25.381Z",
   "counts": {
+    "nearby": 5,
+    "county": 3,
     "towns": 1,
-    "nearby": 9,
-    "county": 5,
-    "creek": 1,
-    "obituaries": 1
+    "creek": 2,
+    "obituaries": 2
   },
   "sections": {
     "towns": [
-      "news-1-cbs-42-brookside-police-department-officially-dissolved"
+      "news-3-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote"
     ],
     "nearby": [
-      "news-2-abc-33-40-no-injuries-reported-after-fultondale-school-bus-crash",
-      "news-3-wvtm-13-school-bus-carrying-students-involved-in-alabama-crash",
-      "news-5-wbrc-police-man-turned-himself-in-after-shooting-into-empty-vehic",
-      "news-6-wbrc-warrior-police-investigating-anonymous-threats-made-against-",
-      "news-7-wbrc-tragic-incident-woman-killed-in-gardendale-fire-identified",
-      "news-9-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
-      "news-10-abc-33-40-woman-found-dead-after-gardendale-mobile-home-fire-identifie",
-      "news-11-al-com-fultondale-man-faces-felony-charge-after-shots-fired-at-gard",
-      "news-16-forth-news-tornado-warning-in-alabama-confirmed-tornado-near-sylvan-spr"
+      "news-1-abc-33-40-no-injuries-reported-after-fultondale-school-bus-crash",
+      "news-6-cbs-42-woman-killed-in-gardendale-fire-identified",
+      "news-7-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
+      "news-8-bham-now-mulga-breaks-ground-on-new-town-hall",
+      "news-11-forth-news-tornado-warning-in-alabama-confirmed-tornado-near-sylvan-spr"
     ],
     "creek": [
-      "news-8-abc-33-40-birmingham-to-host-national-trail-summit-in-2028"
+      "news-4-abc-33-40-birmingham-to-host-national-trail-summit-in-2028",
+      "news-5-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive"
     ],
     "county": [
-      "news-4-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
-      "news-12-wbrc-birmingham-darter-may-receive-endangered-species-act-protect",
-      "news-13-cbs-42-december-6-central-alabama-tornado-outbreak-summary",
-      "news-14-jefferson-county-2026-contract-resurfacing-projects",
-      "news-15-abc-33-40-i-ve-got-to-put-a-roof-over-their-heads-family-fights-to-sav"
+      "news-2-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
+      "news-9-cbs-42-december-6-central-alabama-tornado-outbreak-summary",
+      "news-10-jefferson-county-2026-contract-resurfacing-projects"
     ],
     "obituaries": [
-      "news-17-trussville-tribune-julius-randy-mathis-august-6-1942-december-6-2026"
+      "news-12-trussville-tribune-connie-turner-january-6-1941-december-4-2026",
+      "news-13-trussville-tribune-joanne-morton-june-15-1938-december-7-2026"
     ]
   },
   "stories": [
     {
-      "id": "news-1-cbs-42-brookside-police-department-officially-dissolved",
-      "section": "towns",
-      "why": "names brookside",
-      "town": "Brookside",
-      "tags": [
-        "Public safety"
-      ],
-      "outlet": "CBS 42",
-      "paywall": false,
-      "image": {
-        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/4EFC74D46216C30703192266E69F888B.jpg?w=800",
-        "from": "feed",
-        "width": null,
-        "credit": "CBS 42"
-      },
-      "obit": null,
-      "score": 43,
-      "source_type": "media_feed",
-      "source_name": "CBS 42",
-      "source": "CBS 42",
-      "title": "Brookside Police Department officially dissolved",
-      "summary": "The Brookside Police Department has officially been dissolved.",
-      "description": "The Brookside Police Department has officially been dissolved.",
-      "url": "https://www.alabamas42.com/news/local/brookside-police-department-officially-dissolved/",
-      "link": "https://www.alabamas42.com/news/local/brookside-police-department-officially-dissolved/",
-      "published_at": "2026-12-08T18:09:06.000Z",
-      "date": "2026-12-08T18:09:06.000Z",
-      "location_tags": [
-        "brookside"
-      ],
-      "topic_tags": [
-        "public-safety"
-      ],
-      "priority_level": 5,
-      "priority": 5,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/4EFC74D46216C30703192266E69F888B.jpg?w=800"
-    },
-    {
-      "id": "news-2-abc-33-40-no-injuries-reported-after-fultondale-school-bus-crash",
+      "id": "news-1-abc-33-40-no-injuries-reported-after-fultondale-school-bus-crash",
       "section": "nearby",
       "why": "names fultondale",
       "town": "Fultondale",
@@ -97,7 +51,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 41,
+      "score": 39,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -124,51 +78,7 @@
       "image_url": "https://abc3340.com/resources/media2/16x9/622/986/34x0/90/42079b9c-c4e5-4f20-8eaa-7d4cd409cefd-Screenshot20261209160026.png"
     },
     {
-      "id": "news-3-wvtm-13-school-bus-carrying-students-involved-in-alabama-crash",
-      "section": "nearby",
-      "why": "names fultondale",
-      "town": "Fultondale",
-      "tags": [
-        "Roads",
-        "Schools"
-      ],
-      "outlet": "WVTM 13",
-      "paywall": false,
-      "image": {
-        "url": "https://kubrick.htvapps.com/htv-prod/images/4ae8dd17-497d-408e-b928-2c1319164b80.jpg",
-        "from": "feed",
-        "width": null,
-        "credit": "WVTM 13"
-      },
-      "obit": null,
-      "score": 38,
-      "source_type": "media_feed",
-      "source_name": "WVTM 13",
-      "source": "WVTM 13",
-      "title": "School bus carrying students involved in Alabama crash",
-      "summary": "A school bus carrying four students collided with a vehicle in Fultondale, closing lanes on U.S. 31.",
-      "description": "A school bus carrying four students collided with a vehicle in Fultondale, closing lanes on U.S. 31.",
-      "url": "https://www.wvtm13.com/article/fultondale-school-bus-crash/74656449",
-      "link": "https://www.wvtm13.com/article/fultondale-school-bus-crash/74656449",
-      "published_at": "2026-12-09T23:33:00.000Z",
-      "date": "2026-12-09T23:33:00.000Z",
-      "location_tags": [
-        "fultondale"
-      ],
-      "topic_tags": [
-        "roads",
-        "schools"
-      ],
-      "priority_level": 5,
-      "priority": 5,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://kubrick.htvapps.com/htv-prod/images/4ae8dd17-497d-408e-b928-2c1319164b80.jpg"
-    },
-    {
-      "id": "news-4-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
+      "id": "news-2-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
       "section": "county",
       "why": "birmingham, the creek",
       "town": "Birmingham",
@@ -184,7 +94,7 @@
         "credit": "BirminghamWatch"
       },
       "obit": null,
-      "score": 37,
+      "score": 35,
       "source_type": "media_feed",
       "source_name": "BirminghamWatch",
       "source": "BirminghamWatch",
@@ -201,8 +111,8 @@
       "topic_tags": [
         "the-creek"
       ],
-      "priority_level": 5,
-      "priority": 5,
+      "priority_level": 4,
+      "priority": 4,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
@@ -210,37 +120,34 @@
       "image_url": "https://birminghamwatch.org/wp-content/uploads/2026/12/Bike-riders-on-5-mile-greenway.jpeg"
     },
     {
-      "id": "news-5-wbrc-police-man-turned-himself-in-after-shooting-into-empty-vehic",
-      "section": "nearby",
-      "why": "names gardendale",
-      "town": "Gardendale",
+      "id": "news-3-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote",
+      "section": "towns",
+      "why": "names brookside",
+      "town": "Brookside",
       "tags": [
+        "Government",
         "Public safety"
       ],
-      "outlet": "WBRC",
+      "outlet": "WVTM Channel 13",
       "paywall": false,
-      "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//LGLQWT2VVFFUVPOPULWH74UEUQ.png?auth=85c76a5837d6afb06110c7491f705e88addadcf307f9dd41e2c2a58bf158ce00&smart=false",
-        "from": "feed",
-        "width": null,
-        "credit": "WBRC"
-      },
+      "image": null,
       "obit": null,
       "score": 35,
       "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "Police: Man turned himself in after shooting into empty vehicle at Gardendale Walmart",
-      "summary": "Gardendale Police said a man turned himself in after shooting into an empty vehicle at the Walmart on Sunday.",
-      "description": "Gardendale Police said a man turned himself in after shooting into an empty vehicle at the Walmart on Sunday.",
-      "url": "https://www.wbrc.com/2026/12/09/police-man-turned-himself-after-shooting-into-empty-vehicle-gardendale-walmart/",
-      "link": "https://www.wbrc.com/2026/12/09/police-man-turned-himself-after-shooting-into-empty-vehicle-gardendale-walmart/",
-      "published_at": "2026-12-09T23:55:19.000Z",
-      "date": "2026-12-09T23:55:19.000Z",
+      "source_name": "WVTM Channel 13",
+      "source": "WVTM Channel 13",
+      "title": "Brookside police department to close after town council vote",
+      "summary": "",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQzJfeEZ3Y09TMDNrRkt3V1JDX0xsUTVTMG5yWmNOU1F5R0RHalpwSHZ6Q2FFREhENUIzaEFPd0tZV2hzRnN6TFRCbFJyVGM4ZnZNU2RtcjNRLTFjbDFjYnB4VVRNZzloc2NaSnNBMnEwWFRPendXUFRvT24xRHRJN0R2bVZ3UUs2cG9RVnpnNW93WUtKTFd4aThadUo3TUNod3c?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQzJfeEZ3Y09TMDNrRkt3V1JDX0xsUTVTMG5yWmNOU1F5R0RHalpwSHZ6Q2FFREhENUIzaEFPd0tZV2hzRnN6TFRCbFJyVGM4ZnZNU2RtcjNRLTFjbDFjYnB4VVRNZzloc2NaSnNBMnEwWFRPendXUFRvT24xRHRJN0R2bVZ3UUs2cG9RVnpnNW93WUtKTFd4aThadUo3TUNod3c?oc=5",
+      "published_at": "2026-12-08T04:25:00.000Z",
+      "date": "2026-12-08T04:25:00.000Z",
       "location_tags": [
-        "gardendale"
+        "brookside"
       ],
       "topic_tags": [
+        "government",
         "public-safety"
       ],
       "priority_level": 4,
@@ -249,94 +156,10 @@
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//LGLQWT2VVFFUVPOPULWH74UEUQ.png?auth=85c76a5837d6afb06110c7491f705e88addadcf307f9dd41e2c2a58bf158ce00&smart=false"
+      "image_url": ""
     },
     {
-      "id": "news-6-wbrc-warrior-police-investigating-anonymous-threats-made-against-",
-      "section": "nearby",
-      "why": "names warrior",
-      "town": "Warrior",
-      "tags": [
-        "Public safety"
-      ],
-      "outlet": "WBRC",
-      "paywall": false,
-      "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//SHN4WTYI65BIHDLZF4GPFVO2EA.png?auth=bc368dc56dd3cb02dce78d6164db5cef18935f32991210d482acbf724e0935f9&smart=false",
-        "from": "feed",
-        "width": null,
-        "credit": "WBRC"
-      },
-      "obit": null,
-      "score": 35,
-      "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "Warrior Police investigating anonymous threats made against Church International before city Christmas parade",
-      "summary": "Warrior Police are investigating anonymous threats made towards members of Church International, which prompted church leaders to withdraw their floats from the city’s Christmas parade Monday night, Police Chief Scott Praytor said in a statement.",
-      "description": "Warrior Police are investigating anonymous threats made towards members of Church International, which prompted church leaders to withdraw their floats from the city’s Christmas parade Monday night, Police Chief Scott Praytor said in a statement.",
-      "url": "https://www.wbrc.com/2026/12/09/warrior-police-investigating-anonymous-threats-made-against-church-international-before-city-christmas-parade/",
-      "link": "https://www.wbrc.com/2026/12/09/warrior-police-investigating-anonymous-threats-made-against-church-international-before-city-christmas-parade/",
-      "published_at": "2026-12-09T23:33:23.000Z",
-      "date": "2026-12-09T23:33:23.000Z",
-      "location_tags": [
-        "warrior"
-      ],
-      "topic_tags": [
-        "public-safety"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//SHN4WTYI65BIHDLZF4GPFVO2EA.png?auth=bc368dc56dd3cb02dce78d6164db5cef18935f32991210d482acbf724e0935f9&smart=false"
-    },
-    {
-      "id": "news-7-wbrc-tragic-incident-woman-killed-in-gardendale-fire-identified",
-      "section": "nearby",
-      "why": "names gardendale",
-      "town": "Gardendale",
-      "tags": [
-        "Public safety"
-      ],
-      "outlet": "WBRC",
-      "paywall": false,
-      "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//F2MLYDQEXJCOROCVDIREEVJRKA.jpg?auth=429be44ac6e7e300f2a69719cc8710828e70c8f19eba8967dd4c190944b0c072&smart=false",
-        "from": "feed",
-        "width": null,
-        "credit": "WBRC"
-      },
-      "obit": null,
-      "score": 34,
-      "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "‘Tragic incident’: Woman killed in Gardendale fire identified",
-      "summary": "One person is dead following an afternoon house fire in Gardendale, police confirmed Monday.",
-      "description": "One person is dead following an afternoon house fire in Gardendale, police confirmed Monday.",
-      "url": "https://www.wbrc.com/2026/12/09/tragic-incident-woman-killed-gardendale-fire-identified/",
-      "link": "https://www.wbrc.com/2026/12/09/tragic-incident-woman-killed-gardendale-fire-identified/",
-      "published_at": "2026-12-09T14:48:42.000Z",
-      "date": "2026-12-09T14:48:42.000Z",
-      "location_tags": [
-        "gardendale"
-      ],
-      "topic_tags": [
-        "public-safety"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//F2MLYDQEXJCOROCVDIREEVJRKA.jpg?auth=429be44ac6e7e300f2a69719cc8710828e70c8f19eba8967dd4c190944b0c072&smart=false"
-    },
-    {
-      "id": "news-8-abc-33-40-birmingham-to-host-national-trail-summit-in-2028",
+      "id": "news-4-abc-33-40-birmingham-to-host-national-trail-summit-in-2028",
       "section": "creek",
       "why": "red rock trail, in the county",
       "town": "Jefferson County",
@@ -352,7 +175,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 33,
+      "score": 32,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -378,7 +201,83 @@
       "image_url": "https://abc3340.com/resources/media2/16x9/1683/986/73x0/90/7cf08139-8efe-4a82-9bb7-323ee8fe06f8-Screenshot20261209101109.png"
     },
     {
-      "id": "news-9-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
+      "id": "news-5-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive",
+      "section": "creek",
+      "why": "black warrior, in the county",
+      "town": "Jefferson County",
+      "tags": [],
+      "outlet": "CBS 42",
+      "paywall": false,
+      "image": {
+        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Environmentalists-push-for-Birmingham-Darter-fish-to-receive-federal-protection.jpg?w=800",
+        "from": "feed",
+        "width": null,
+        "credit": "CBS 42"
+      },
+      "obit": null,
+      "score": 30,
+      "source_type": "media_feed",
+      "source_name": "CBS 42",
+      "source": "CBS 42",
+      "title": "Environmentalists push for Birmingham Darter fish to receive federal protection",
+      "summary": "JEFFERSON COUNTY, Ala. (WIAT) — A fish that environmentalists say is native to Jefferson County could receive federal protection following concerns recently presented. The Black Warrior River Keeper, along with the Center for Biological Diversity and Alabama Rivers Alliance, created a petition with the intention to sue",
+      "description": "JEFFERSON COUNTY, Ala. (WIAT) — A fish that environmentalists say is native to Jefferson County could receive federal protection following concerns recently presented. The Black Warrior River Keeper, along with the Center for Biological Diversity and Alabama Rivers Alliance, created a petition with the intention to sue",
+      "url": "https://www.alabamas42.com/news/environmentalists-push-for-birmingham-darter-fish-to-receive-federal-protection/",
+      "link": "https://www.alabamas42.com/news/environmentalists-push-for-birmingham-darter-fish-to-receive-federal-protection/",
+      "published_at": "2026-12-11T03:50:44.000Z",
+      "date": "2026-12-11T03:50:44.000Z",
+      "location_tags": [
+        "jefferson-county"
+      ],
+      "topic_tags": [],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Environmentalists-push-for-Birmingham-Darter-fish-to-receive-federal-protection.jpg?w=800"
+    },
+    {
+      "id": "news-6-cbs-42-woman-killed-in-gardendale-fire-identified",
+      "section": "nearby",
+      "why": "names gardendale",
+      "town": "Gardendale",
+      "tags": [],
+      "outlet": "CBS 42",
+      "paywall": false,
+      "image": {
+        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/GettyImages-905031714-1.jpg?w=900",
+        "from": "feed",
+        "width": null,
+        "credit": "CBS 42"
+      },
+      "obit": null,
+      "score": 30,
+      "source_type": "media_feed",
+      "source_name": "CBS 42",
+      "source": "CBS 42",
+      "title": "Woman killed in Gardendale fire identified",
+      "summary": "A woman was killed in a mobile home fire Monday, according to the Jefferson County Coroner’s Office.",
+      "description": "A woman was killed in a mobile home fire Monday, according to the Jefferson County Coroner’s Office.",
+      "url": "https://www.alabamas42.com/news/local/woman-killed-in-gardendale-fire-identified/",
+      "link": "https://www.alabamas42.com/news/local/woman-killed-in-gardendale-fire-identified/",
+      "published_at": "2026-12-09T13:59:52.000Z",
+      "date": "2026-12-09T13:59:52.000Z",
+      "location_tags": [
+        "gardendale"
+      ],
+      "topic_tags": [],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/GettyImages-905031714-1.jpg?w=900"
+    },
+    {
+      "id": "news-7-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
       "section": "nearby",
       "why": "names pleasant grove",
       "town": "Pleasant Grove",
@@ -394,7 +293,7 @@
         "credit": "Bham Now"
       },
       "obit": null,
-      "score": 32,
+      "score": 30,
       "source_type": "media_feed",
       "source_name": "Bham Now",
       "source": "Bham Now",
@@ -420,75 +319,33 @@
       "image_url": "https://bhamnow.com/wp-content/uploads/2026/12/Steamed-Seafood-Platter-2-1-scaled-1-1200x800.jpg"
     },
     {
-      "id": "news-10-abc-33-40-woman-found-dead-after-gardendale-mobile-home-fire-identifie",
+      "id": "news-8-bham-now-mulga-breaks-ground-on-new-town-hall",
       "section": "nearby",
-      "why": "names gardendale",
-      "town": "Gardendale",
-      "tags": [
-        "Public safety"
-      ],
-      "outlet": "ABC 33/40",
+      "why": "names mulga",
+      "town": "Mulga",
+      "tags": [],
+      "outlet": "Bham Now",
       "paywall": false,
       "image": {
-        "url": "https://abc3340.com/resources/media2/16x9/1920/986/center/90/c909c62b-d99e-453c-bfa3-d7aa0f972e7d-Fire.png",
+        "url": "https://bhamnow.com/wp-content/uploads/2026/12/935146466_1162302883394355_2005662278066454453_n.jpg",
         "from": "feed",
         "width": null,
-        "credit": "ABC 33/40"
+        "credit": "Bham Now"
       },
       "obit": null,
-      "score": 31,
+      "score": 28,
       "source_type": "media_feed",
-      "source_name": "ABC 33/40",
-      "source": "ABC 33/40",
-      "title": "Woman found dead after Gardendale mobile home fire identified",
-      "summary": "Pamela Ann Glaze Carpenter, 56, of Gardendale, was found dead inside a mobile home after a fire Monday. The fire marshal and Gardendale police are investigating.",
-      "description": "Pamela Ann Glaze Carpenter, 56, of Gardendale, was found dead inside a mobile home after a fire Monday. The fire marshal and Gardendale police are investigating.",
-      "url": "https://abc3340.com/news/local/one-dead-after-gardendale-house-fire",
-      "link": "https://abc3340.com/news/local/one-dead-after-gardendale-house-fire",
-      "published_at": "2026-12-07T22:06:05.000Z",
-      "date": "2026-12-07T22:06:05.000Z",
+      "source_name": "Bham Now",
+      "source": "Bham Now",
+      "title": "Mulga breaks ground on new Town Hall",
+      "summary": "🏛️ MULGA OUTGREW ITS TOWN HALL: Councilor Gage Kelley says the town outgrew its 1947 building decades ago. Now crews have broken ground on a new one with a library and a drive-through for paying water and gas bills.",
+      "description": "🏛️ MULGA OUTGREW ITS TOWN HALL: Councilor Gage Kelley says the town outgrew its 1947 building decades ago. Now crews have broken ground on a new one with a library and a drive-through for paying water and gas bills.",
+      "url": "https://bhamnow.com/2026/12/10/mulga-breaks-ground-on-new-town-hall/#utm_source=rss&utm_medium=rss&utm_campaign=mulga-breaks-ground-on-new-town-hall",
+      "link": "https://bhamnow.com/2026/12/10/mulga-breaks-ground-on-new-town-hall/#utm_source=rss&utm_medium=rss&utm_campaign=mulga-breaks-ground-on-new-town-hall",
+      "published_at": "2026-12-10T17:38:49.000Z",
+      "date": "2026-12-10T17:38:49.000Z",
       "location_tags": [
-        "gardendale"
-      ],
-      "topic_tags": [
-        "public-safety"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://abc3340.com/resources/media2/16x9/1920/986/center/90/c909c62b-d99e-453c-bfa3-d7aa0f972e7d-Fire.png"
-    },
-    {
-      "id": "news-11-al-com-fultondale-man-faces-felony-charge-after-shots-fired-at-gard",
-      "section": "nearby",
-      "why": "names fultondale",
-      "town": "Fultondale",
-      "tags": [],
-      "outlet": "AL.com",
-      "paywall": true,
-      "image": {
-        "url": "https://www.al.com/resizer/v2/U5A3WTGWZJFXHL5R6GFUTBS4W4.png?auth=9b881e4d6ecf0c9ceb7620f1b977eca10d4620d9ab798e2ae40a15a3d0b7f30b&smart=true&height=1200",
-        "from": "feed",
-        "width": 1300,
-        "credit": "AL.com"
-      },
-      "obit": null,
-      "score": 31,
-      "source_type": "media_feed",
-      "source_name": "AL.com",
-      "source": "AL.com",
-      "title": "Fultondale man faces felony charge after shots fired at Gardendale Walmart",
-      "summary": "A Fultondale man was charged with a felony after firing a gun in a Gardendale Walmart parking lot during a domestic dispute, damaging a vehicle but injuring no one.",
-      "description": "A Fultondale man was charged with a felony after firing a gun in a Gardendale Walmart parking lot during a domestic dispute, damaging a vehicle but injuring no one.",
-      "url": "https://www.al.com/news/2026/12/fultondale-man-faces-felony-charge-after-shots-fired-at-gardendale-walmart.html",
-      "link": "https://www.al.com/news/2026/12/fultondale-man-faces-felony-charge-after-shots-fired-at-gardendale-walmart.html",
-      "published_at": "2026-12-09T23:00:14.000Z",
-      "date": "2026-12-09T23:00:14.000Z",
-      "location_tags": [
-        "fultondale"
+        "mulga"
       ],
       "topic_tags": [],
       "priority_level": 4,
@@ -497,52 +354,10 @@
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://www.al.com/resizer/v2/U5A3WTGWZJFXHL5R6GFUTBS4W4.png?auth=9b881e4d6ecf0c9ceb7620f1b977eca10d4620d9ab798e2ae40a15a3d0b7f30b&smart=true&height=1200"
+      "image_url": "https://bhamnow.com/wp-content/uploads/2026/12/935146466_1162302883394355_2005662278066454453_n.jpg"
     },
     {
-      "id": "news-12-wbrc-birmingham-darter-may-receive-endangered-species-act-protect",
-      "section": "county",
-      "why": "birmingham, land",
-      "town": "Birmingham",
-      "tags": [
-        "Land"
-      ],
-      "outlet": "WBRC",
-      "paywall": false,
-      "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//BRPKIRQU3RBMZGMZRVJALIQDL4.png?auth=a2d7066fa388ff46b5663ad5723ed5911ecd205f28d8ccdf24c6708be2526184&smart=false",
-        "from": "feed",
-        "width": null,
-        "credit": "WBRC"
-      },
-      "obit": null,
-      "score": 27,
-      "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "Birmingham darter may receive Endangered Species Act protections",
-      "summary": "A small freshwater fish found in only one county in Alabama may receive protections under the Endangered Species Act, according to conservation groups.",
-      "description": "A small freshwater fish found in only one county in Alabama may receive protections under the Endangered Species Act, according to conservation groups.",
-      "url": "https://www.wbrc.com/2026/12/09/birmingham-darter-may-receive-endangered-species-act-protections/",
-      "link": "https://www.wbrc.com/2026/12/09/birmingham-darter-may-receive-endangered-species-act-protections/",
-      "published_at": "2026-12-09T23:38:32.000Z",
-      "date": "2026-12-09T23:38:32.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "land"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//BRPKIRQU3RBMZGMZRVJALIQDL4.png?auth=a2d7066fa388ff46b5663ad5723ed5911ecd205f28d8ccdf24c6708be2526184&smart=false"
-    },
-    {
-      "id": "news-13-cbs-42-december-6-central-alabama-tornado-outbreak-summary",
+      "id": "news-9-cbs-42-december-6-central-alabama-tornado-outbreak-summary",
       "section": "county",
       "why": "birmingham, weather",
       "town": "Birmingham",
@@ -558,7 +373,7 @@
         "credit": "CBS 42"
       },
       "obit": null,
-      "score": 26,
+      "score": 24,
       "source_type": "media_feed",
       "source_name": "CBS 42",
       "source": "CBS 42",
@@ -584,7 +399,7 @@
       "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Screenshot-2026-12-09-115302.png?w=900"
     },
     {
-      "id": "news-14-jefferson-county-2026-contract-resurfacing-projects",
+      "id": "news-10-jefferson-county-2026-contract-resurfacing-projects",
       "section": "county",
       "why": "jefferson county, roads",
       "town": "Jefferson County",
@@ -595,7 +410,7 @@
       "paywall": false,
       "image": null,
       "obit": null,
-      "score": 25,
+      "score": 23,
       "source_type": "media_feed",
       "source_name": "Jefferson County",
       "source": "Jefferson County",
@@ -621,49 +436,7 @@
       "image_url": ""
     },
     {
-      "id": "news-15-abc-33-40-i-ve-got-to-put-a-roof-over-their-heads-family-fights-to-sav",
-      "section": "county",
-      "why": "aldot, roads",
-      "town": "Regional",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "ABC 33/40",
-      "paywall": false,
-      "image": {
-        "url": "https://abc3340.com/resources/media2/16x9/1170/986/0x447/90/8a41b1aa-e9bc-4d85-beb1-4a8d403ec972-c2bb2c9a3c674faeb029fbc31c1bfaa8.jpg",
-        "from": "feed",
-        "width": null,
-        "credit": "ABC 33/40"
-      },
-      "obit": null,
-      "score": 22,
-      "source_type": "media_feed",
-      "source_name": "ABC 33/40",
-      "source": "ABC 33/40",
-      "title": "'I've got to put a roof over their heads:' Family fights to save home from ALDOT project",
-      "summary": "A Randolph County family of seven is still fighting to keep the home they’ve lived in for more than two decades as the Alabama Department of Transportation moves forward with plans to replace the Highway 22 bridge over",
-      "description": "A Randolph County family of seven is still fighting to keep the home they’ve lived in for more than two decades as the Alabama Department of Transportation moves forward with plans to replace the Highway 22 bridge over",
-      "url": "https://abc3340.com/news/local/ive-got-to-put-a-roof-over-their-heads-family-fights-to-save-home-from-aldot-project",
-      "link": "https://abc3340.com/news/local/ive-got-to-put-a-roof-over-their-heads-family-fights-to-save-home-from-aldot-project",
-      "published_at": "2026-12-07T20:00:00.000Z",
-      "date": "2026-12-07T20:00:00.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://abc3340.com/resources/media2/16x9/1170/986/0x447/90/8a41b1aa-e9bc-4d85-beb1-4a8d403ec972-c2bb2c9a3c674faeb029fbc31c1bfaa8.jpg"
-    },
-    {
-      "id": "news-16-forth-news-tornado-warning-in-alabama-confirmed-tornado-near-sylvan-spr",
+      "id": "news-11-forth-news-tornado-warning-in-alabama-confirmed-tornado-near-sylvan-spr",
       "section": "nearby",
       "why": "names sylvan springs",
       "town": "Sylvan Springs",
@@ -674,7 +447,7 @@
       "paywall": false,
       "image": null,
       "obit": null,
-      "score": 21,
+      "score": 19,
       "source_type": "media_feed",
       "source_name": "Forth.News",
       "source": "Forth.News",
@@ -691,8 +464,8 @@
       "topic_tags": [
         "weather"
       ],
-      "priority_level": 3,
-      "priority": 3,
+      "priority_level": 2,
+      "priority": 2,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": true,
@@ -700,7 +473,51 @@
       "image_url": ""
     },
     {
-      "id": "news-17-trussville-tribune-julius-randy-mathis-august-6-1942-december-6-2026",
+      "id": "news-12-trussville-tribune-connie-turner-january-6-1941-december-4-2026",
+      "section": "obituaries",
+      "why": "obituary wording",
+      "town": "Birmingham",
+      "tags": [
+        "Obituary"
+      ],
+      "outlet": "Trussville Tribune",
+      "paywall": false,
+      "image": null,
+      "obit": {
+        "name": "Connie Turner (January 6, 1941 — December 4, 2026)",
+        "age": null,
+        "town": "",
+        "home": "Trussville Tribune",
+        "service": "",
+        "serviceLabel": ""
+      },
+      "score": 16,
+      "source_type": "media_feed",
+      "source_name": "Trussville Tribune",
+      "source": "Trussville Tribune",
+      "title": "Connie Turner (January 6, 1941 — December 4, 2026)",
+      "summary": "Conrad “Connie” Josephine Graham Turner, age 85, of Madison, Alabama, passed away peacefully on 4 December 2026. Born in Irondale Alabama she graduated from Woodlawn High School and attended Auburn University where she became a lifetime fan. For most of her life she lived in Birmingham. She worked as an Office Manager ",
+      "description": "Conrad “Connie” Josephine Graham Turner, age 85, of Madison, Alabama, passed away peacefully on 4 December 2026. Born in Irondale Alabama she graduated from Woodlawn High School and attended Auburn University where she became a lifetime fan. For most of her life she lived in Birmingham. She worked as an Office Manager ",
+      "url": "https://www.trussvilletribune.com/2026/12/10/connie-turner-january-6-1941-december-4-2026/",
+      "link": "https://www.trussvilletribune.com/2026/12/10/connie-turner-january-6-1941-december-4-2026/",
+      "published_at": "2026-12-10T16:05:22.000Z",
+      "date": "2026-12-10T16:05:22.000Z",
+      "location_tags": [
+        "birmingham"
+      ],
+      "topic_tags": [
+        "obituary"
+      ],
+      "priority_level": 2,
+      "priority": 2,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": ""
+    },
+    {
+      "id": "news-13-trussville-tribune-joanne-morton-june-15-1938-december-7-2026",
       "section": "obituaries",
       "why": "obituary wording",
       "town": "Regional",
@@ -711,24 +528,24 @@
       "paywall": false,
       "image": null,
       "obit": {
-        "name": "Julius “Randy” Mathis ( August 6, 1942 — December 6, 2026)",
+        "name": "JoAnne Morton (June 15, 1938 — December 7, 2026)",
         "age": null,
         "town": "",
         "home": "Trussville Tribune",
         "service": "",
-        "serviceLabel": ""
+        "serviceLabel": "Monday, December 14"
       },
       "score": 13,
       "source_type": "media_feed",
       "source_name": "Trussville Tribune",
       "source": "Trussville Tribune",
-      "title": "Julius “Randy” Mathis ( August 6, 1942 — December 6, 2026)",
-      "summary": "Julius “Randy” Mathis, age 84, of Trussville, Alabama, passed away on December 6, 2026, leaving behind a legacy of love, loyalty, integrity, and unwavering devotion to his family. Born on August 6, 1942, in Georgia to James R. Mathis and Dorothy Kirk Mathis, Randy spent his early years in Georgia before living in Kentu",
-      "description": "Julius “Randy” Mathis, age 84, of Trussville, Alabama, passed away on December 6, 2026, leaving behind a legacy of love, loyalty, integrity, and unwavering devotion to his family. Born on August 6, 1942, in Georgia to James R. Mathis and Dorothy Kirk Mathis, Randy spent his early years in Georgia before living in Kentu",
-      "url": "https://www.trussvilletribune.com/2026/12/09/julius-randy-mathis-august-6-1942-december-6-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/09/julius-randy-mathis-august-6-1942-december-6-2026/",
-      "published_at": "2026-12-09T16:55:42.000Z",
-      "date": "2026-12-09T16:55:42.000Z",
+      "title": "JoAnne Morton (June 15, 1938 — December 7, 2026)",
+      "summary": "Funeral Services for Mrs. JoAnne Morton, age 88 of Hoover, will be held on Monday, December 14, 2026 at 1:00 p.m. at Jefferson Memorial Funeral Home with Pastor Charles Lilly officiating. Burial will follow in the adjoining gardens. Visitation will be held on Monday, December 14, 2026, from 12:00 p.m. until service tim",
+      "description": "Funeral Services for Mrs. JoAnne Morton, age 88 of Hoover, will be held on Monday, December 14, 2026 at 1:00 p.m. at Jefferson Memorial Funeral Home with Pastor Charles Lilly officiating. Burial will follow in the adjoining gardens. Visitation will be held on Monday, December 14, 2026, from 12:00 p.m. until service tim",
+      "url": "https://www.trussvilletribune.com/2026/12/10/joanne-morton-june-15-1938-december-7-2026/",
+      "link": "https://www.trussvilletribune.com/2026/12/10/joanne-morton-june-15-1938-december-7-2026/",
+      "published_at": "2026-12-10T15:17:05.000Z",
+      "date": "2026-12-10T15:17:05.000Z",
       "location_tags": [
         "regional"
       ],
