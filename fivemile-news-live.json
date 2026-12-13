@@ -1,31 +1,26 @@
 {
-  "updatedAt": "2026-12-12T04:08:31.465Z",
+  "updatedAt": "2026-12-13T02:48:43.584Z",
   "counts": {
-    "nearby": 6,
+    "nearby": 3,
+    "county": 2,
     "towns": 1,
-    "county": 3,
-    "creek": 2
+    "creek": 1
   },
   "sections": {
     "towns": [
-      "news-2-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote"
+      "news-3-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote"
     ],
     "nearby": [
       "news-1-abc-33-40-no-injuries-reported-after-fultondale-school-bus-crash",
-      "news-5-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
-      "news-6-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
-      "news-8-abc-33-40-woman-found-dead-after-gardendale-mobile-home-fire-identifie",
-      "news-9-bham-now-mulga-breaks-ground-on-new-town-hall",
-      "news-12-forth-news-tornado-warning-in-alabama-confirmed-tornado-near-sylvan-spr"
+      "news-4-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
+      "news-7-bham-now-mulga-breaks-ground-on-new-town-hall"
     ],
     "creek": [
-      "news-4-abc-33-40-birmingham-to-host-national-trail-summit-in-2028",
-      "news-7-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive"
+      "news-5-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive"
     ],
     "county": [
-      "news-3-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
-      "news-10-cbs-42-december-6-central-alabama-tornado-outbreak-summary",
-      "news-11-jefferson-county-2026-contract-resurfacing-projects"
+      "news-2-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
+      "news-6-bham-now-birmingham-to-host-trailnation-national-summit-in-2028"
     ],
     "obituaries": []
   },
@@ -48,7 +43,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 37,
+      "score": 36,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -75,7 +70,49 @@
       "image_url": "https://abc3340.com/resources/media2/16x9/622/986/34x0/90/42079b9c-c4e5-4f20-8eaa-7d4cd409cefd-Screenshot20261209160026.png"
     },
     {
-      "id": "news-2-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote",
+      "id": "news-2-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
+      "section": "county",
+      "why": "birmingham, the creek",
+      "town": "Birmingham",
+      "tags": [
+        "The creek"
+      ],
+      "outlet": "BirminghamWatch",
+      "paywall": false,
+      "image": {
+        "url": "https://birminghamwatch.org/wp-content/uploads/2026/12/Bike-riders-on-5-mile-greenway.jpeg",
+        "from": "feed",
+        "width": 1024,
+        "credit": "BirminghamWatch"
+      },
+      "obit": null,
+      "score": 32,
+      "source_type": "media_feed",
+      "source_name": "BirminghamWatch",
+      "source": "BirminghamWatch",
+      "title": "Rails to Trails summit coming to Birmingham in 2028",
+      "summary": "The conference will put Birmingham’s rapidly expanding trail system on national display. The post Rails to Trails summit coming to Birmingham in 2028 appeared first on BirminghamWatch .",
+      "description": "The conference will put Birmingham’s rapidly expanding trail system on national display. The post Rails to Trails summit coming to Birmingham in 2028 appeared first on BirminghamWatch .",
+      "url": "https://birminghamwatch.org/2026/12/09/rails-to-trails-summit-coming-to-birmingham-in-2028/",
+      "link": "https://birminghamwatch.org/2026/12/09/rails-to-trails-summit-coming-to-birmingham-in-2028/",
+      "published_at": "2026-12-09T18:47:28.000Z",
+      "date": "2026-12-09T18:47:28.000Z",
+      "location_tags": [
+        "birmingham"
+      ],
+      "topic_tags": [
+        "the-creek"
+      ],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://birminghamwatch.org/wp-content/uploads/2026/12/Bike-riders-on-5-mile-greenway.jpeg"
+    },
+    {
+      "id": "news-3-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote",
       "section": "towns",
       "why": "names brookside",
       "town": "Brookside",
@@ -87,7 +124,7 @@
       "paywall": false,
       "image": null,
       "obit": null,
-      "score": 34,
+      "score": 32,
       "source_type": "media_feed",
       "source_name": "WVTM Channel 13",
       "source": "WVTM Channel 13",
@@ -114,91 +151,7 @@
       "image_url": ""
     },
     {
-      "id": "news-3-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
-      "section": "county",
-      "why": "birmingham, the creek",
-      "town": "Birmingham",
-      "tags": [
-        "The creek"
-      ],
-      "outlet": "BirminghamWatch",
-      "paywall": false,
-      "image": {
-        "url": "https://birminghamwatch.org/wp-content/uploads/2026/12/Bike-riders-on-5-mile-greenway.jpeg",
-        "from": "feed",
-        "width": 1024,
-        "credit": "BirminghamWatch"
-      },
-      "obit": null,
-      "score": 33,
-      "source_type": "media_feed",
-      "source_name": "BirminghamWatch",
-      "source": "BirminghamWatch",
-      "title": "Rails to Trails summit coming to Birmingham in 2028",
-      "summary": "The conference will put Birmingham’s rapidly expanding trail system on national display. The post Rails to Trails summit coming to Birmingham in 2028 appeared first on BirminghamWatch .",
-      "description": "The conference will put Birmingham’s rapidly expanding trail system on national display. The post Rails to Trails summit coming to Birmingham in 2028 appeared first on BirminghamWatch .",
-      "url": "https://birminghamwatch.org/2026/12/09/rails-to-trails-summit-coming-to-birmingham-in-2028/",
-      "link": "https://birminghamwatch.org/2026/12/09/rails-to-trails-summit-coming-to-birmingham-in-2028/",
-      "published_at": "2026-12-09T18:47:28.000Z",
-      "date": "2026-12-09T18:47:28.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "the-creek"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://birminghamwatch.org/wp-content/uploads/2026/12/Bike-riders-on-5-mile-greenway.jpeg"
-    },
-    {
-      "id": "news-4-abc-33-40-birmingham-to-host-national-trail-summit-in-2028",
-      "section": "creek",
-      "why": "red rock trail, in the county",
-      "town": "Jefferson County",
-      "tags": [
-        "The creek"
-      ],
-      "outlet": "ABC 33/40",
-      "paywall": false,
-      "image": {
-        "url": "https://abc3340.com/resources/media2/16x9/1683/986/73x0/90/7cf08139-8efe-4a82-9bb7-323ee8fe06f8-Screenshot20261209101109.png",
-        "from": "feed",
-        "width": null,
-        "credit": "ABC 33/40"
-      },
-      "obit": null,
-      "score": 30,
-      "source_type": "media_feed",
-      "source_name": "ABC 33/40",
-      "source": "ABC 33/40",
-      "title": "Birmingham to host national trail summit in 2028",
-      "summary": "Birmingham will host the TrailNation Summit May 9-11, 2028, bringing trail advocates from across the country to see Jefferson County’s 175-mile Red Rock Trail System.",
-      "description": "Birmingham will host the TrailNation Summit May 9-11, 2028, bringing trail advocates from across the country to see Jefferson County’s 175-mile Red Rock Trail System.",
-      "url": "https://abc3340.com/news/local/birmingham-to-host-national-trail-summit-in-2028",
-      "link": "https://abc3340.com/news/local/birmingham-to-host-national-trail-summit-in-2028",
-      "published_at": "2026-12-09T16:13:04.000Z",
-      "date": "2026-12-09T16:13:04.000Z",
-      "location_tags": [
-        "jefferson-county"
-      ],
-      "topic_tags": [
-        "the-creek"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://abc3340.com/resources/media2/16x9/1683/986/73x0/90/7cf08139-8efe-4a82-9bb7-323ee8fe06f8-Screenshot20261209101109.png"
-    },
-    {
-      "id": "news-5-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
+      "id": "news-4-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
       "section": "nearby",
       "why": "names gardendale",
       "town": "Gardendale",
@@ -212,7 +165,7 @@
         "credit": "CBS 42"
       },
       "obit": null,
-      "score": 30,
+      "score": 28,
       "source_type": "media_feed",
       "source_name": "CBS 42",
       "source": "CBS 42",
@@ -236,49 +189,7 @@
       "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/New-federal-hemp-restrictions-take-effect-changing-what-products-can-be-sold.jpg?w=800"
     },
     {
-      "id": "news-6-bham-now-2-birmingham-area-restaurants-announce-closures-including-ca",
-      "section": "nearby",
-      "why": "names pleasant grove",
-      "town": "Pleasant Grove",
-      "tags": [
-        "Business"
-      ],
-      "outlet": "Bham Now",
-      "paywall": false,
-      "image": {
-        "url": "https://bhamnow.com/wp-content/uploads/2026/12/Steamed-Seafood-Platter-2-1-scaled-1-1200x800.jpg",
-        "from": "feed",
-        "width": null,
-        "credit": "Bham Now"
-      },
-      "obit": null,
-      "score": 29,
-      "source_type": "media_feed",
-      "source_name": "Bham Now",
-      "source": "Bham Now",
-      "title": "2 Birmingham-area restaurants announce closures, including Cajun Steamer in Hoover",
-      "summary": "🍽️ 2 LOCAL FAVORITES SAY GOODBYE: Cajun Steamer just closed its Hoover spot, and Pleasant Grove's Olipita serves its last meal on Christmas Eve after nine years.",
-      "description": "🍽️ 2 LOCAL FAVORITES SAY GOODBYE: Cajun Steamer just closed its Hoover spot, and Pleasant Grove's Olipita serves its last meal on Christmas Eve after nine years.",
-      "url": "https://bhamnow.com/2026/12/07/2-birmingham-area-restaurants-announce-closures-including-cajun-steamer-in-hoover/#utm_source=rss&utm_medium=rss&utm_campaign=2-birmingham-area-restaurants-announce-closures-including-cajun-steamer-in-hoover",
-      "link": "https://bhamnow.com/2026/12/07/2-birmingham-area-restaurants-announce-closures-including-cajun-steamer-in-hoover/#utm_source=rss&utm_medium=rss&utm_campaign=2-birmingham-area-restaurants-announce-closures-including-cajun-steamer-in-hoover",
-      "published_at": "2026-12-07T16:46:28.000Z",
-      "date": "2026-12-07T16:46:28.000Z",
-      "location_tags": [
-        "pleasant-grove"
-      ],
-      "topic_tags": [
-        "business"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": true,
-      "is_featured": false,
-      "image_url": "https://bhamnow.com/wp-content/uploads/2026/12/Steamed-Seafood-Platter-2-1-scaled-1-1200x800.jpg"
-    },
-    {
-      "id": "news-7-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive",
+      "id": "news-5-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive",
       "section": "creek",
       "why": "black warrior, in the county",
       "town": "Jefferson County",
@@ -292,7 +203,7 @@
         "credit": "CBS 42"
       },
       "obit": null,
-      "score": 28,
+      "score": 27,
       "source_type": "media_feed",
       "source_name": "CBS 42",
       "source": "CBS 42",
@@ -307,8 +218,8 @@
         "jefferson-county"
       ],
       "topic_tags": [],
-      "priority_level": 4,
-      "priority": 4,
+      "priority_level": 3,
+      "priority": 3,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
@@ -316,38 +227,38 @@
       "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Environmentalists-push-for-Birmingham-Darter-fish-to-receive-federal-protection.jpg?w=800"
     },
     {
-      "id": "news-8-abc-33-40-woman-found-dead-after-gardendale-mobile-home-fire-identifie",
-      "section": "nearby",
-      "why": "names gardendale",
-      "town": "Gardendale",
+      "id": "news-6-bham-now-birmingham-to-host-trailnation-national-summit-in-2028",
+      "section": "county",
+      "why": "birmingham, the creek",
+      "town": "Birmingham",
       "tags": [
-        "Public safety"
+        "The creek"
       ],
-      "outlet": "ABC 33/40",
+      "outlet": "Bham Now",
       "paywall": false,
       "image": {
-        "url": "https://abc3340.com/resources/media2/16x9/1920/986/center/90/c909c62b-d99e-453c-bfa3-d7aa0f972e7d-Fire.png",
+        "url": "https://bhamnow.com/wp-content/uploads/2023/03/327329502_1115213192488841_2655697453720086732_n.jpg",
         "from": "feed",
         "width": null,
-        "credit": "ABC 33/40"
+        "credit": "Bham Now"
       },
       "obit": null,
       "score": 27,
       "source_type": "media_feed",
-      "source_name": "ABC 33/40",
-      "source": "ABC 33/40",
-      "title": "Woman found dead after Gardendale mobile home fire identified",
-      "summary": "Pamela Ann Glaze Carpenter, 56, of Gardendale, was found dead inside a mobile home after a fire Monday. The fire marshal and Gardendale police are investigating.",
-      "description": "Pamela Ann Glaze Carpenter, 56, of Gardendale, was found dead inside a mobile home after a fire Monday. The fire marshal and Gardendale police are investigating.",
-      "url": "https://abc3340.com/news/local/one-dead-after-gardendale-house-fire",
-      "link": "https://abc3340.com/news/local/one-dead-after-gardendale-house-fire",
-      "published_at": "2026-12-07T22:06:05.000Z",
-      "date": "2026-12-07T22:06:05.000Z",
+      "source_name": "Bham Now",
+      "source": "Bham Now",
+      "title": "Birmingham to host TrailNation™ National Summit in 2028",
+      "summary": "🚲 THE NATION'S TRAIL LEADERS ARE COMING: In 16 years, our Red Rock Trail System grew to 175 walkable, bikeable miles, and in May 2028 hundreds of folks from across the country are heading to Birmingham to see how we did it.",
+      "description": "🚲 THE NATION'S TRAIL LEADERS ARE COMING: In 16 years, our Red Rock Trail System grew to 175 walkable, bikeable miles, and in May 2028 hundreds of folks from across the country are heading to Birmingham to see how we did it.",
+      "url": "https://bhamnow.com/2026/12/09/birmingham-to-host-trailnation-national-summit-in-2028/#utm_source=rss&utm_medium=rss&utm_campaign=birmingham-to-host-trailnation-national-summit-in-2028",
+      "link": "https://bhamnow.com/2026/12/09/birmingham-to-host-trailnation-national-summit-in-2028/#utm_source=rss&utm_medium=rss&utm_campaign=birmingham-to-host-trailnation-national-summit-in-2028",
+      "published_at": "2026-12-09T16:04:15.000Z",
+      "date": "2026-12-09T16:04:15.000Z",
       "location_tags": [
-        "gardendale"
+        "birmingham"
       ],
       "topic_tags": [
-        "public-safety"
+        "the-creek"
       ],
       "priority_level": 3,
       "priority": 3,
@@ -355,10 +266,10 @@
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://abc3340.com/resources/media2/16x9/1920/986/center/90/c909c62b-d99e-453c-bfa3-d7aa0f972e7d-Fire.png"
+      "image_url": "https://bhamnow.com/wp-content/uploads/2023/03/327329502_1115213192488841_2655697453720086732_n.jpg"
     },
     {
-      "id": "news-9-bham-now-mulga-breaks-ground-on-new-town-hall",
+      "id": "news-7-bham-now-mulga-breaks-ground-on-new-town-hall",
       "section": "nearby",
       "why": "names mulga",
       "town": "Mulga",
@@ -372,7 +283,7 @@
         "credit": "Bham Now"
       },
       "obit": null,
-      "score": 27,
+      "score": 25,
       "source_type": "media_feed",
       "source_name": "Bham Now",
       "source": "Bham Now",
@@ -394,122 +305,6 @@
       "is_alert": false,
       "is_featured": false,
       "image_url": "https://bhamnow.com/wp-content/uploads/2026/12/935146466_1162302883394355_2005662278066454453_n.jpg"
-    },
-    {
-      "id": "news-10-cbs-42-december-6-central-alabama-tornado-outbreak-summary",
-      "section": "county",
-      "why": "birmingham, weather",
-      "town": "Birmingham",
-      "tags": [
-        "Weather"
-      ],
-      "outlet": "CBS 42",
-      "paywall": false,
-      "image": {
-        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Screenshot-2026-12-09-115302.png?w=900",
-        "from": "feed",
-        "width": null,
-        "credit": "CBS 42"
-      },
-      "obit": null,
-      "score": 22,
-      "source_type": "media_feed",
-      "source_name": "CBS 42",
-      "source": "CBS 42",
-      "title": "December 6 central Alabama tornado outbreak summary",
-      "summary": "Fourteen tornadoes touched down in central Alabama on Sunday, including ten in our viewing area. The National Weather Service in Birmingham issued 47 tornado warnings.",
-      "description": "Fourteen tornadoes touched down in central Alabama on Sunday, including ten in our viewing area. The National Weather Service in Birmingham issued 47 tornado warnings.",
-      "url": "https://www.alabamas42.com/news/local/december-6-central-alabama-tornado-outbreak-summary/",
-      "link": "https://www.alabamas42.com/news/local/december-6-central-alabama-tornado-outbreak-summary/",
-      "published_at": "2026-12-09T21:03:27.000Z",
-      "date": "2026-12-09T21:03:27.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "weather"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Screenshot-2026-12-09-115302.png?w=900"
-    },
-    {
-      "id": "news-11-jefferson-county-2026-contract-resurfacing-projects",
-      "section": "county",
-      "why": "jefferson county, roads",
-      "town": "Jefferson County",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "Jefferson County",
-      "paywall": false,
-      "image": null,
-      "obit": null,
-      "score": 22,
-      "source_type": "media_feed",
-      "source_name": "Jefferson County",
-      "source": "Jefferson County",
-      "title": "2026 Contract Resurfacing Projects",
-      "summary": "As part of its 2026 Contract Resurfacing, Jefferson County is preparing several roadways for paving. Citizens should be prepared for intermittent lane closures, traffic delays, and changes in traffic patterns in these areas.",
-      "description": "As part of its 2026 Contract Resurfacing, Jefferson County is preparing several roadways for paving. Citizens should be prepared for intermittent lane closures, traffic delays, and changes in traffic patterns in these areas.",
-      "url": "https://www.jccal.org/CivicAlerts.aspx?aid=148",
-      "link": "https://www.jccal.org/CivicAlerts.aspx?aid=148",
-      "published_at": "2026-12-08T20:54:00.000Z",
-      "date": "2026-12-08T20:54:00.000Z",
-      "location_tags": [
-        "jefferson-county"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": ""
-    },
-    {
-      "id": "news-12-forth-news-tornado-warning-in-alabama-confirmed-tornado-near-sylvan-spr",
-      "section": "nearby",
-      "why": "names sylvan springs",
-      "town": "Sylvan Springs",
-      "tags": [
-        "Weather"
-      ],
-      "outlet": "Forth.News",
-      "paywall": false,
-      "image": null,
-      "obit": null,
-      "score": 17,
-      "source_type": "media_feed",
-      "source_name": "Forth.News",
-      "source": "Forth.News",
-      "title": "Tornado Warning in Alabama: Confirmed Tornado Near Sylvan Springs, Residents Urged to Take Cover",
-      "summary": "",
-      "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBvLWFiSGw0dURldzVSQzhpamJBYkVSa0x6RTBLRDVLX3RmeTFjbENMbFliMGh5Nmp0T2czbDJuNnNjTWZVbm5YUVVzdWwzalNNLWpiT0tlV3lnMEliWjFXYzJB?oc=5",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBvLWFiSGw0dURldzVSQzhpamJBYkVSa0x6RTBLRDVLX3RmeTFjbENMbFliMGh5Nmp0T2czbDJuNnNjTWZVbm5YUVVzdWwzalNNLWpiT0tlV3lnMEliWjFXYzJB?oc=5",
-      "published_at": "2026-12-07T09:21:20.000Z",
-      "date": "2026-12-07T09:21:20.000Z",
-      "location_tags": [
-        "sylvan-springs"
-      ],
-      "topic_tags": [
-        "weather"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": true,
-      "is_featured": false,
-      "image_url": ""
     }
   ]
 }
