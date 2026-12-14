@@ -1,26 +1,25 @@
 {
-  "updatedAt": "2026-12-13T02:48:43.584Z",
+  "updatedAt": "2026-12-14T02:26:59.554Z",
   "counts": {
     "nearby": 3,
-    "county": 2,
     "towns": 1,
-    "creek": 1
+    "creek": 1,
+    "county": 1
   },
   "sections": {
     "towns": [
-      "news-3-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote"
+      "news-2-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote"
     ],
     "nearby": [
       "news-1-abc-33-40-no-injuries-reported-after-fultondale-school-bus-crash",
-      "news-4-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
-      "news-7-bham-now-mulga-breaks-ground-on-new-town-hall"
+      "news-3-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
+      "news-5-bham-now-mulga-breaks-ground-on-new-town-hall"
     ],
     "creek": [
-      "news-5-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive"
+      "news-4-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive"
     ],
     "county": [
-      "news-2-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
-      "news-6-bham-now-birmingham-to-host-trailnation-national-summit-in-2028"
+      "news-6-birmingham-times-birmingham-to-host-rails-to-trails-conservancy-s-trailnation"
     ],
     "obituaries": []
   },
@@ -43,7 +42,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 36,
+      "score": 34,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -61,8 +60,8 @@
         "roads",
         "schools"
       ],
-      "priority_level": 5,
-      "priority": 5,
+      "priority_level": 4,
+      "priority": 4,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
@@ -70,49 +69,7 @@
       "image_url": "https://abc3340.com/resources/media2/16x9/622/986/34x0/90/42079b9c-c4e5-4f20-8eaa-7d4cd409cefd-Screenshot20261209160026.png"
     },
     {
-      "id": "news-2-birminghamwatch-rails-to-trails-summit-coming-to-birmingham-in-2028",
-      "section": "county",
-      "why": "birmingham, the creek",
-      "town": "Birmingham",
-      "tags": [
-        "The creek"
-      ],
-      "outlet": "BirminghamWatch",
-      "paywall": false,
-      "image": {
-        "url": "https://birminghamwatch.org/wp-content/uploads/2026/12/Bike-riders-on-5-mile-greenway.jpeg",
-        "from": "feed",
-        "width": 1024,
-        "credit": "BirminghamWatch"
-      },
-      "obit": null,
-      "score": 32,
-      "source_type": "media_feed",
-      "source_name": "BirminghamWatch",
-      "source": "BirminghamWatch",
-      "title": "Rails to Trails summit coming to Birmingham in 2028",
-      "summary": "The conference will put Birmingham’s rapidly expanding trail system on national display. The post Rails to Trails summit coming to Birmingham in 2028 appeared first on BirminghamWatch .",
-      "description": "The conference will put Birmingham’s rapidly expanding trail system on national display. The post Rails to Trails summit coming to Birmingham in 2028 appeared first on BirminghamWatch .",
-      "url": "https://birminghamwatch.org/2026/12/09/rails-to-trails-summit-coming-to-birmingham-in-2028/",
-      "link": "https://birminghamwatch.org/2026/12/09/rails-to-trails-summit-coming-to-birmingham-in-2028/",
-      "published_at": "2026-12-09T18:47:28.000Z",
-      "date": "2026-12-09T18:47:28.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "the-creek"
-      ],
-      "priority_level": 4,
-      "priority": 4,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://birminghamwatch.org/wp-content/uploads/2026/12/Bike-riders-on-5-mile-greenway.jpeg"
-    },
-    {
-      "id": "news-3-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote",
+      "id": "news-2-wvtm-channel-13-brookside-police-department-to-close-after-town-council-vote",
       "section": "towns",
       "why": "names brookside",
       "town": "Brookside",
@@ -124,7 +81,7 @@
       "paywall": false,
       "image": null,
       "obit": null,
-      "score": 32,
+      "score": 31,
       "source_type": "media_feed",
       "source_name": "WVTM Channel 13",
       "source": "WVTM Channel 13",
@@ -151,7 +108,7 @@
       "image_url": ""
     },
     {
-      "id": "news-4-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
+      "id": "news-3-cbs-42-new-federal-hemp-restrictions-take-effect-changing-what-prod",
       "section": "nearby",
       "why": "names gardendale",
       "town": "Gardendale",
@@ -165,7 +122,7 @@
         "credit": "CBS 42"
       },
       "obit": null,
-      "score": 28,
+      "score": 27,
       "source_type": "media_feed",
       "source_name": "CBS 42",
       "source": "CBS 42",
@@ -180,8 +137,8 @@
         "gardendale"
       ],
       "topic_tags": [],
-      "priority_level": 4,
-      "priority": 4,
+      "priority_level": 3,
+      "priority": 3,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
@@ -189,7 +146,7 @@
       "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/New-federal-hemp-restrictions-take-effect-changing-what-products-can-be-sold.jpg?w=800"
     },
     {
-      "id": "news-5-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive",
+      "id": "news-4-cbs-42-environmentalists-push-for-birmingham-darter-fish-to-receive",
       "section": "creek",
       "why": "black warrior, in the county",
       "town": "Jefferson County",
@@ -203,7 +160,7 @@
         "credit": "CBS 42"
       },
       "obit": null,
-      "score": 27,
+      "score": 25,
       "source_type": "media_feed",
       "source_name": "CBS 42",
       "source": "CBS 42",
@@ -227,49 +184,7 @@
       "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Environmentalists-push-for-Birmingham-Darter-fish-to-receive-federal-protection.jpg?w=800"
     },
     {
-      "id": "news-6-bham-now-birmingham-to-host-trailnation-national-summit-in-2028",
-      "section": "county",
-      "why": "birmingham, the creek",
-      "town": "Birmingham",
-      "tags": [
-        "The creek"
-      ],
-      "outlet": "Bham Now",
-      "paywall": false,
-      "image": {
-        "url": "https://bhamnow.com/wp-content/uploads/2023/03/327329502_1115213192488841_2655697453720086732_n.jpg",
-        "from": "feed",
-        "width": null,
-        "credit": "Bham Now"
-      },
-      "obit": null,
-      "score": 27,
-      "source_type": "media_feed",
-      "source_name": "Bham Now",
-      "source": "Bham Now",
-      "title": "Birmingham to host TrailNation™ National Summit in 2028",
-      "summary": "🚲 THE NATION'S TRAIL LEADERS ARE COMING: In 16 years, our Red Rock Trail System grew to 175 walkable, bikeable miles, and in May 2028 hundreds of folks from across the country are heading to Birmingham to see how we did it.",
-      "description": "🚲 THE NATION'S TRAIL LEADERS ARE COMING: In 16 years, our Red Rock Trail System grew to 175 walkable, bikeable miles, and in May 2028 hundreds of folks from across the country are heading to Birmingham to see how we did it.",
-      "url": "https://bhamnow.com/2026/12/09/birmingham-to-host-trailnation-national-summit-in-2028/#utm_source=rss&utm_medium=rss&utm_campaign=birmingham-to-host-trailnation-national-summit-in-2028",
-      "link": "https://bhamnow.com/2026/12/09/birmingham-to-host-trailnation-national-summit-in-2028/#utm_source=rss&utm_medium=rss&utm_campaign=birmingham-to-host-trailnation-national-summit-in-2028",
-      "published_at": "2026-12-09T16:04:15.000Z",
-      "date": "2026-12-09T16:04:15.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "the-creek"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://bhamnow.com/wp-content/uploads/2023/03/327329502_1115213192488841_2655697453720086732_n.jpg"
-    },
-    {
-      "id": "news-7-bham-now-mulga-breaks-ground-on-new-town-hall",
+      "id": "news-5-bham-now-mulga-breaks-ground-on-new-town-hall",
       "section": "nearby",
       "why": "names mulga",
       "town": "Mulga",
@@ -283,7 +198,7 @@
         "credit": "Bham Now"
       },
       "obit": null,
-      "score": 25,
+      "score": 24,
       "source_type": "media_feed",
       "source_name": "Bham Now",
       "source": "Bham Now",
@@ -305,6 +220,48 @@
       "is_alert": false,
       "is_featured": false,
       "image_url": "https://bhamnow.com/wp-content/uploads/2026/12/935146466_1162302883394355_2005662278066454453_n.jpg"
+    },
+    {
+      "id": "news-6-birmingham-times-birmingham-to-host-rails-to-trails-conservancy-s-trailnation",
+      "section": "county",
+      "why": "jefferson county, the creek",
+      "town": "Jefferson County",
+      "tags": [
+        "The creek"
+      ],
+      "outlet": "Birmingham Times",
+      "paywall": false,
+      "image": {
+        "url": "https://www.birminghamtimes.com/wp-content/uploads/2026/12/1209-trail-B_11-150x150.jpg",
+        "from": "feed",
+        "width": null,
+        "credit": "Birmingham Times"
+      },
+      "obit": null,
+      "score": 19,
+      "source_type": "media_feed",
+      "source_name": "Birmingham Times",
+      "source": "Birmingham Times",
+      "title": "Birmingham to Host Rails to Trails Conservancy’s TrailNation Summit in 2028",
+      "summary": "Rails to Trails Conservancy (RTC) announced Wednesday that its next TrailNation™ Summit will take place May 9–11, 2028, in Birmingham and Jefferson County. (Marika N. Johnson, City of Birmingham) \" data-large-file=\"https://www.birminghamtimes.com/wp-content/uploads/2026/12/1209-trail-B_11-1024x683.jpg\" />By Sym Posey |",
+      "description": "Rails to Trails Conservancy (RTC) announced Wednesday that its next TrailNation™ Summit will take place May 9–11, 2028, in Birmingham and Jefferson County. (Marika N. Johnson, City of Birmingham) \" data-large-file=\"https://www.birminghamtimes.com/wp-content/uploads/2026/12/1209-trail-B_11-1024x683.jpg\" />By Sym Posey |",
+      "url": "https://www.birminghamtimes.com/2026/12/birmingham-to-host-rails-to-trails-conservancys-trailnation-summit-in-2028/",
+      "link": "https://www.birminghamtimes.com/2026/12/birmingham-to-host-rails-to-trails-conservancys-trailnation-summit-in-2028/",
+      "published_at": "2026-12-10T05:10:41.000Z",
+      "date": "2026-12-10T05:10:41.000Z",
+      "location_tags": [
+        "jefferson-county"
+      ],
+      "topic_tags": [
+        "the-creek"
+      ],
+      "priority_level": 2,
+      "priority": 2,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://www.birminghamtimes.com/wp-content/uploads/2026/12/1209-trail-B_11-150x150.jpg"
     }
   ]
 }
