@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:22:55.197Z",
+  "updatedAt": "2026-12-17T22:32:25.500Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -48,17 +48,13 @@
       "source_type": "watershed_gauge",
       "stage_ft": 1.21,
       "discharge_cfs": 20.8,
-      "water_temp_f": 51.3,
-      "dissolved_oxygen_mgl": 14.8,
+      "water_temp_f": 51.4,
+      "dissolved_oxygen_mgl": 14.4,
       "specific_conductance_uscm": 510,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-17T21:00:00+00:00",
+      "rise_rate_ft_per_hr": 0.007,
+      "updated_at": "2026-12-17T22:00:00+00:00",
       "stage_history": [
-        {
-          "at": "2026-11-17T21:30:00+00:00",
-          "stage_ft": 1.11
-        },
         {
           "at": "2026-11-18T03:30:00+00:00",
           "stage_ft": 1.1
@@ -528,11 +524,11 @@
           "stage_ft": 1.24
         },
         {
-          "at": "2026-12-17T15:00:00+00:00",
-          "stage_ft": 1.21
+          "at": "2026-12-17T16:45:00+00:00",
+          "stage_ft": 1.22
         },
         {
-          "at": "2026-12-17T21:00:00+00:00",
+          "at": "2026-12-17T22:00:00+00:00",
           "stage_ft": 1.21
         }
       ],
@@ -551,14 +547,14 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 3.09,
-      "discharge_cfs": 254,
+      "stage_ft": 3.08,
+      "discharge_cfs": 250,
       "water_temp_f": null,
       "dissolved_oxygen_mgl": null,
       "specific_conductance_uscm": null,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0.007,
-      "updated_at": "2026-12-17T21:00:00+00:00",
+      "rise_rate_ft_per_hr": 0,
+      "updated_at": "2026-12-17T22:00:00+00:00",
       "stage_history": [],
       "note": "This reach looks fairly steady right now."
     }
