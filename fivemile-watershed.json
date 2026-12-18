@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T21:14:28.053Z",
+  "updatedAt": "2026-12-18T22:42:11.206Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -48,17 +48,13 @@
       "source_type": "watershed_gauge",
       "stage_ft": 1.2,
       "discharge_cfs": 20,
-      "water_temp_f": 49.6,
-      "dissolved_oxygen_mgl": 15.3,
-      "specific_conductance_uscm": 516,
+      "water_temp_f": 50,
+      "dissolved_oxygen_mgl": 14.5,
+      "specific_conductance_uscm": 518,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-18T20:00:00+00:00",
+      "rise_rate_ft_per_hr": -0.007,
+      "updated_at": "2026-12-18T22:00:00+00:00",
       "stage_history": [
-        {
-          "at": "2026-11-18T21:15:00+00:00",
-          "stage_ft": 1.1
-        },
         {
           "at": "2026-11-19T03:15:00+00:00",
           "stage_ft": 1.07
@@ -528,11 +524,11 @@
           "stage_ft": 1.21
         },
         {
-          "at": "2026-12-18T14:00:00+00:00",
+          "at": "2026-12-18T16:45:00+00:00",
           "stage_ft": 1.21
         },
         {
-          "at": "2026-12-18T20:00:00+00:00",
+          "at": "2026-12-18T22:00:00+00:00",
           "stage_ft": 1.2
         }
       ],
@@ -558,7 +554,7 @@
       "specific_conductance_uscm": null,
       "trend": "steady",
       "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-18T20:00:00+00:00",
+      "updated_at": "2026-12-18T22:00:00+00:00",
       "stage_history": [],
       "note": "This reach looks fairly steady right now."
     }
