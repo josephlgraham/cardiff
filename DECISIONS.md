@@ -6193,3 +6193,34 @@ mark: "Highest creek" wrapped and stepped the row of figures, so the tile says
 **Revisit if:** a record is broken, which the fetcher handles on its own, or a
 fifth record is wanted. Swapping one means editing the four tiles in
 `fivemile-archive.html` and the records block in the fetcher, and nothing else.
+
+## 89. The opening prose moves to the foot on the home page and the news page
+**Decided:** December 2026. Amends decisions 54, 59 and 62 for these two pages.
+
+Joe read the site after a few months away and said the static text at the top
+was overkill. On the home page it was five paragraphs between the four readings
+and the daily read. On the news page it was two paragraphs and the share row
+between the heading and the lead. On a phone that is most of a screen of
+description before the thing a returning reader came for, which is the same
+argument decision 59 made for the desks, carried one step further.
+
+Both blocks now sit at the foot of the page, each in its own section with a
+heading: About FIVEMILE above the send box on the home page, About the news
+above Where these come from on the news page. The words did not change and are
+still hard coded, so a crawler reads exactly what it read before. Position on
+the page does not change what a search engine gets, as decision 59 already
+noted.
+
+**The share row went with the prose.** It is injected into `data-share-in`,
+which is still the panel, so it now ends the page instead of the opening. That
+breaks the one-place rule decision 62 settled on for these two pages. It was
+weighed and kept this way, because the row belongs to the block that describes
+the page, and a share row stranded under a bare heading would be worse.
+
+**The other pages were not touched.** The calendar, the almanac, the desks, the
+Archive rooms, and the editions still open on prose. Whether they follow is
+Joe's call, page by page.
+
+**Revisit if:** the home page or the news page reads as starting cold to a
+first-time visitor. The fix then is one plain sentence under the heading, not
+moving the panel back.
