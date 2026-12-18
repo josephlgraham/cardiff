@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T14:12:22.945Z",
+  "updatedAt": "2026-12-18T18:59:50.473Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -25,10 +25,10 @@
     "morningReport": {
       "amount": 0,
       "lowTemp": 28,
-      "highTemp": 34,
-      "windGust": 0,
-      "label": "Since midnight",
-      "isMorning": true,
+      "highTemp": 54,
+      "windGust": 4,
+      "label": "So far today",
+      "isMorning": false,
       "coverageStart": "2026-12-18"
     }
   },
@@ -48,17 +48,13 @@
       "source_type": "watershed_gauge",
       "stage_ft": 1.21,
       "discharge_cfs": 20.8,
-      "water_temp_f": 45.5,
-      "dissolved_oxygen_mgl": 10.4,
-      "specific_conductance_uscm": 513,
+      "water_temp_f": 46.8,
+      "dissolved_oxygen_mgl": 14,
+      "specific_conductance_uscm": 515,
       "trend": "steady",
       "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-18T13:00:00+00:00",
+      "updated_at": "2026-12-18T18:00:00+00:00",
       "stage_history": [
-        {
-          "at": "2026-11-18T17:30:00+00:00",
-          "stage_ft": 1.12
-        },
         {
           "at": "2026-11-18T23:30:00+00:00",
           "stage_ft": 1.08
@@ -530,6 +526,10 @@
         {
           "at": "2026-12-18T13:00:00+00:00",
           "stage_ft": 1.21
+        },
+        {
+          "at": "2026-12-18T18:00:00+00:00",
+          "stage_ft": 1.21
         }
       ],
       "note": "This reach looks fairly steady right now."
@@ -547,14 +547,14 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 3.06,
-      "discharge_cfs": 242,
+      "stage_ft": 3.05,
+      "discharge_cfs": 238,
       "water_temp_f": null,
       "dissolved_oxygen_mgl": null,
       "specific_conductance_uscm": null,
       "trend": "steady",
       "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-18T13:00:00+00:00",
+      "updated_at": "2026-12-18T18:00:00+00:00",
       "stage_history": [],
       "note": "This reach looks fairly steady right now."
     }
