@@ -1,0 +1,74 @@
+/* ===========================================================================
+   fivemile-onefivemile.css
+   One Five Mile, the position page. Louder than the rest of the site on
+   purpose: a masthead brown hero in heavy sans, a live sum of the three towns,
+   the 1998 clipping set as paper, a timeline that ends in the present, and a
+   call to sign on. Same tokens as everywhere else. See DECISIONS.md 92.
+   =========================================================================== */
+.ofm-hero{background:#3D2810;color:#F2E8D5;border-radius:14px;padding:34px 22px 26px;margin:18px 0 8px;position:relative;overflow:hidden}
+.ofm-kicker{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:#F2E8D5;opacity:.75;margin:0 0 14px}
+.ofm-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2.6rem,11vw,4.6rem);line-height:0.98;letter-spacing:-0.03em;margin:0 0 18px;color:#FAF6EE}
+.ofm-title span{display:block}
+.ofm-title span + span{color:#ff5a6e}
+.ofm-sub{font-size:17.5px;line-height:1.5;color:#F2E8D5;max-width:34rem;margin:0}
+.ofm-road{position:relative;height:30px;margin-top:26px}
+.ofm-road-line{position:absolute;left:0;right:0;top:13px;height:4px;background:repeating-linear-gradient(90deg,#F2E8D5 0 18px,transparent 18px 30px);opacity:.55;animation:ofm-road 2.4s linear infinite}
+.ofm-road-label{position:absolute;right:0;top:-6px;font-family:var(--mono);font-size:0.66rem;letter-spacing:.12em;text-transform:uppercase;color:#F2E8D5;opacity:.7}
+@keyframes ofm-road{from{background-position:0 0}to{background-position:-30px 0}}
+
+.ofm-chips,.ofm-stand{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ofm-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #3D2810;background:#FAF6EE;color:#3D2810;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ofm-chip b{font-family:var(--mono);font-weight:500;font-size:13px;opacity:.8}
+.ofm-chip.on,.ofm-chip[aria-pressed="true"]{background:#3D2810;color:#FAF6EE}
+.ofm-total{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ofm-num{font-weight:800;font-size:clamp(3rem,14vw,4.5rem);line-height:1;color:#C8102E;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.ofm-unit{font-family:var(--mono);font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:#4a3418}
+.ofm-bar{height:12px;background:#EADFC9;border-radius:999px;margin:14px 0 12px;overflow:hidden}
+.ofm-bar span{display:block;height:100%;background:#C8102E;border-radius:999px;transition:width .5s cubic-bezier(.15,.85,.25,1)}
+.ofm-said{font-weight:700;color:#1C1208;font-size:17px;margin:0 0 14px}
+
+.ofm-clip{display:grid;gap:18px}
+@media (min-width:760px){.ofm-clip{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.ofm-paper{background:#fbfaf6;border:1px solid #DDCFB8;border-radius:14px;padding:14px 14px 12px;transform:rotate(-1.2deg);box-shadow:0 1px 0 #DDCFB8}
+.ofm-paper-mast{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#4a3418;border-bottom:2px solid #1C1208;padding-bottom:7px;margin-bottom:10px}
+.ofm-pages{position:relative}
+.ofm-page{margin:0;display:none}
+.ofm-page.is-on{display:block}
+.ofm-page img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.ofm-pager{display:flex;gap:8px;margin-top:12px}
+.ofm-step{flex:1;min-height:44px;border-radius:10px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer}
+.ofm-step.is-on{background:#C8102E;border-color:#C8102E;color:#fff}
+.ofm-clip-bd p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
+.ofm-quote{font-weight:800;font-size:1.6rem!important;line-height:1.15!important;color:#1C1208!important;letter-spacing:-0.02em;margin:0 0 12px}
+
+.ofm-time{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid #DDCFB8}
+.ofm-time li{position:relative;padding:0 0 22px 14px}
+.ofm-time li::before{content:"";position:absolute;left:-31px;top:4px;width:15px;height:15px;border-radius:50%;background:#FAF6EE;border:3px solid #3D2810}
+.ofm-time li.is-now::before{background:#C8102E;border-color:#C8102E;box-shadow:0 0 0 0 rgba(200,16,46,.5);animation:ofm-pulse 1.8s infinite}
+.ofm-time li.is-goal::before{background:#3D2810}
+@keyframes ofm-pulse{70%{box-shadow:0 0 0 12px rgba(200,16,46,0)}100%{box-shadow:0 0 0 0 rgba(200,16,46,0)}}
+.ofm-yr{font-weight:800;font-size:1.35rem;color:#1C1208;letter-spacing:-0.01em}
+.ofm-time li.is-goal .ofm-yr{color:#C8102E}
+.ofm-time p{font-size:16.5px;color:#4a3418;margin:4px 0 0;line-height:1.5}
+.ofm-time.is-armed li{opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .5s}
+.ofm-time.is-armed li.is-seen{opacity:1;transform:none}
+
+.ofm-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:640px){.ofm-steps{grid-template-columns:1fr 1fr}}
+.ofm-steps li{counter-increment:s;background:#FAF6EE;border:1px solid #DDCFB8;border-radius:14px;padding:16px 16px 16px 62px;position:relative}
+.ofm-steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#C8102E;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ofm-steps b{display:block;font-size:17px;color:#1C1208;margin-bottom:3px}
+.ofm-steps span{font-size:16px;color:#4a3418;line-height:1.45}
+.ofm-src{margin-top:10px}
+
+.ofm-call{background:#C8102E;color:#fff;border-radius:14px;padding:26px 20px}
+.ofm-call h2{font-weight:800;font-size:2rem;letter-spacing:-0.02em;margin:0 0 10px;color:#fff}
+.ofm-call p{font-size:16.5px;line-height:1.5;color:#fff}
+.ofm-call a{color:#fff;text-decoration:underline}
+.ofm-call .ofm-chip{border-color:#fff;background:transparent;color:#fff}
+.ofm-call .ofm-chip[aria-pressed="true"]{background:#fff;color:#C8102E}
+.ofm-call input,.ofm-call select,.ofm-call textarea{background:#fff;color:#1C1208}
+.ofm-call .btn.primary,.ofm-call #ofmSend{background:#3D2810!important;color:#fff!important;border-color:#3D2810!important}
+.ofm-call .submit-status{color:#fff}
+.ofm-share{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.ofm-road-line,.ofm-time li.is-now::before{animation:none}.ofm-time.is-armed li{opacity:1;transform:none}}

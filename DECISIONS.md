@@ -6281,3 +6281,13 @@ still no party politics and no candidates.
 not in the nav, not in `sitemap.xml`, so not in the search. Listing it means
 removing the robots meta, adding it to the sitemap, and deciding where a door
 to it goes.
+
+**Amended the same day.** Joe said the position is the whole point of the
+site and the first version was boring. The page now has a masthead brown hero,
+a live sum of the three towns' 2020 census counts, the 1998 Birmingham News
+column by Paul Foreman that first put the idea in print, a timeline that ends
+in the present, the consolidation steps, and a sign on form that opens a mail
+to the site inbox. The column is shown as two recropped excerpts with the
+archive viewer's highlighting removed, plus a summary, not the whole column,
+because the words are the paper's. The originals stay in `_src`, which is not
+committed. Styles and script are `fivemile-onefivemile.css` and `.js`.

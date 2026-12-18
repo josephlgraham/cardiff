@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="fivemile-cards.css">
 <link rel="stylesheet" href="fivemile-shell.css">
 <link rel="stylesheet" href="fivemile-heritage.css">
+<link rel="stylesheet" href="fivemile-onefivemile.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -75,89 +76,142 @@
 <script src="fivemile-intro.js"></script>
 
 
-<main id="main" tabindex="-1" class="wrap">
+<main id="main" tabindex="-1" class="wrap ofm">
 
-  <section class="top">
-    <div class="hd"><h1>One Five Mile</h1><span class="hd-note">FIVEMILE's position</span></div>
-    <div class="panel intro">
-      <p class="lede">One creek. One community. Graysville, Cardiff, and Brookside, and the places along
-        Five Mile Creek that never took a charter, should come together as one town, so that the hills and
-        hollers between them get decided here and not somewhere else.</p>
-      <p>The road is already coming. The Northern Beltline opened its first stretch in September 2026, and
-        the plans carry it west toward this creek. When it gets here, the land around every interchange will
-        be worth something to somebody, and the question of what happens to it will be settled by whoever
-        is best organized to settle it. Three small towns, one of them fifty two people, and a dozen places
-        with no town government at all are not that.</p>
+  <!-- HERO --------------------------------------------------------------------
+       The page says what it wants before anything else. FIVEMILE's position,
+       on its face. See DECISIONS.md 92.
+       ---------------------------------------------------------------------- -->
+  <section class="ofm-hero">
+    <p class="ofm-kicker">FIVEMILE's position</p>
+    <h1 class="ofm-title"><span>One creek.</span> <span>One community.</span></h1>
+    <p class="ofm-sub">Graysville, Cardiff, and Brookside, and the hollers along Five Mile Creek that never
+      took a charter, should become one town, so the hills between them are decided here and not
+      somewhere else.</p>
+    <div class="ofm-road" aria-hidden="true"><span class="ofm-road-line"></span><span class="ofm-road-label">Northern Beltline</span></div>
+  </section>
+
+  <!-- THE MATH ---------------------------------------------------------------- -->
+  <section class="blk" id="together">
+    <div class="hd"><h2>Put them together</h2><span class="hd-note">2020 census</span></div>
+    <div class="panel ofm-sum">
+      <div class="ofm-chips" role="group" aria-label="Towns">
+        <button type="button" class="ofm-chip on" data-pop="1950" aria-pressed="true">Graysville<b>1,950</b></button>
+        <button type="button" class="ofm-chip on" data-pop="52" aria-pressed="true">Cardiff<b>52</b></button>
+        <button type="button" class="ofm-chip on" data-pop="1253" aria-pressed="true">Brookside<b>1,253</b></button>
+      </div>
+      <div class="ofm-total"><span class="ofm-num" id="ofmTotal">3,255</span><span class="ofm-unit">people, one council</span></div>
+      <div class="ofm-bar" aria-hidden="true"><span id="ofmBar"></span></div>
+      <p class="ofm-said" id="ofmSaid">Three towns, one voice in front of the county, the state and the highway department.</p>
+      <p>Cardiff on its own is fifty two people. Nobody drawing an interchange has to ask fifty two people
+        anything. Put it with its neighbors and every one of those fifty two is part of a town of more than
+        three thousand, with its own zoning, its own planning commission and its own say over which
+        hillside stays standing.</p>
+      <div class="hz-src"><a href="fivemile-heritage.html#the-towns">2020 census figures, on the Heritage page</a></div>
     </div>
   </section>
 
+  <!-- THE CLIPPING ------------------------------------------------------------
+       The column that put the idea in print, recropped from the newspaper page
+       with the archive viewer's highlighting taken out. Two excerpts and a
+       summary, not the whole column: the words are the paper's. The originals
+       are kept outside the repo.
+       ---------------------------------------------------------------------- -->
+  <section class="blk" id="not-new">
+    <div class="hd"><h2>This idea is not new</h2><span class="hd-note">9 December 1998</span></div>
+    <div class="ofm-clip">
+      <div class="ofm-paper">
+        <div class="ofm-paper-mast">The Birmingham News &middot; Wednesday, December 9, 1998 &middot; Page 1</div>
+        <div class="ofm-pages">
+          <figure class="ofm-page is-on" data-page="0">
+            <img src="fivemile_photos/civic/foreman-1998-headline.webp" width="624" height="1068" alt="A newspaper column with a head and shoulders photograph of a man in a collared shirt and tie, captioned Paul Foreman, under which the headline reads Cities must unite in order to be a force. The text begins: Forest Hills, Ala., population 60,000, give or take a few hundred; the second largest city in the state's most-populous county." loading="lazy" decoding="async">
+          </figure>
+          <figure class="ofm-page" data-page="1">
+            <img src="fivemile_photos/civic/foreman-1998-what-if.webp" width="568" height="788" alt="A passage of newspaper column text. It asks what if Graysville and Brookside were to disincorporate and Adamsville were to annex those towns, plus Forestdale, Minor and other unincorporated areas, to create the City of Forest Hills, and admits it would be tough to get such a movement past the Legislature." loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="ofm-pager">
+          <button type="button" class="ofm-step is-on" data-go="0">The headline</button>
+          <button type="button" class="ofm-step" data-go="1">The what if</button>
+        </div>
+      </div>
+      <div class="ofm-clip-bd">
+        <p class="ofm-quote">&ldquo;Cities must unite in order to be a force.&rdquo;</p>
+        <p>Twenty eight years ago Paul Foreman, editor of the West and Bessemer Cutoff News, put it on the
+          front page. Forestdale, Adamsville, Graysville, Brookside, Minor and the unincorporated places
+          around them, he wrote, would only get what they deserved by acting as one political body. He
+          tied it to the same road: US 78 should have been fixed a generation before, and the Northern
+          Beltline was supposed to make up for it.</p>
+        <p>His version had Adamsville annex everybody into a city he called Forest Hills, big enough to
+          demand the Beltline instead of begging for it. If people did not like the name, he wrote, they could
+          pick another. Ours keeps the towns' own names and starts with the three on the creek.
+          The argument is the same one. It just never got anybody loud enough behind it.</p>
+        <div class="hz-src"><span>Paul Foreman, Cities must unite in order to be a force, Birmingham News, 9 December 1998, p. 1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE TIMELINE ------------------------------------------------------------ -->
   <section class="blk" id="the-road">
-    <div class="hd"><h2>The road</h2><span class="hd-note">Northern Beltline</span></div>
-    <div class="panel">
-      <p>The Birmingham Northern Beltline is a planned 52 mile highway around the north side of the county,
-        from I-459 at Bessemer to I-59 in the northeast. The first 1.88 miles, between Highway 79 and
-        Highway 75, opened in September 2026. The state's next step is eight more miles west to US 31 at
-        Gardendale, with contracts expected in 2027. The whole road is not projected to be finished until the
-        2040s.</p>
-      <p>Highway planning maps have shown interchanges at Graysville, on US 78, and a connector to I-22 near
-        Brookside. No construction date for that stretch has been announced. That is the point: the time to
-        get organized is before the dates are set, not after.</p>
-      <div class="hz-src"><a href="https://www.alreporter.com/2026/09/30/birmingham-northern-beltline-opens-first-segment-after-delays/" target="_blank" rel="noopener">Alabama Political Reporter</a>, <a href="https://governor.alabama.gov/newsroom/2026/09/governor-ivey-announces-first-phase-of-birmingham-northern-beltline-now-open-to-traffic/" target="_blank" rel="noopener">Office of the Governor</a>, <a href="https://wiki.aaroads.com/wiki/Birmingham_Northern_Beltline" target="_blank" rel="noopener">AARoads</a></div>
-    </div>
+    <div class="hd"><h2>The road is coming</h2><span class="hd-note">Northern Beltline</span></div>
+    <ol class="ofm-time">
+      <li><span class="ofm-yr">1965</span><p>Brookside's new water line is laid out to serve Watson and Cardiff too, and Republic, Daisy City and Pinckney City with them. One system for all of them made more sense than none.</p><div class="hz-src"><span>Birmingham Post-Herald, 8 October 1965, p. 4</span></div></li>
+      <li><span class="ofm-yr">1998</span><p>A front page column says the towns out here must unite to be a force, and names the Northern Beltline as the thing to demand.</p></li>
+      <li class="is-now"><span class="ofm-yr">2026</span><p>The first 1.88 miles of the Beltline open in September, between Highway 79 and Highway 75. Planning maps have shown interchanges at Graysville, on US 78, and a connector to I-22 near Brookside.</p><div class="hz-src"><a href="https://www.alreporter.com/2026/09/30/birmingham-northern-beltline-opens-first-segment-after-delays/" target="_blank" rel="noopener">Alabama Political Reporter</a>, <a href="https://governor.alabama.gov/newsroom/2026/09/governor-ivey-announces-first-phase-of-birmingham-northern-beltline-now-open-to-traffic/" target="_blank" rel="noopener">Office of the Governor</a>, <a href="https://wiki.aaroads.com/wiki/Birmingham_Northern_Beltline" target="_blank" rel="noopener">AARoads</a></div></li>
+      <li><span class="ofm-yr">2027</span><p>The state expects to let contracts for the next eight miles, west to US 31 at Gardendale.</p></li>
+      <li class="is-goal"><span class="ofm-yr">Before it gets here</span><p>One town, with its zoning settled and its voice organized, before the dates for this stretch are set. After is too late.</p></li>
+    </ol>
   </section>
 
-  <section class="blk" id="why-one-town">
-    <div class="hd"><h2>Why one town</h2></div>
-    <div class="panel">
-      <p>A town decides its own zoning. A town can say where a truck stop goes and where it does not, which
-        hillside is left standing, and what a developer has to do before the first tree comes down. An
-        unincorporated holler has none of that. It has the county, and the county is answering to everybody.</p>
-      <p>A bigger town is harder to pick apart. In the 2020 census Graysville counted 1,950 people, Brookside
-        1,253 and Cardiff 52. Together that is more than 3,200 people with one council, one planning
-        commission and one voice in front of the state, the county and the highway department, instead of
-        three small ones that can each be talked to separately.</p>
-      <p>It has been done here before, in pieces. In 1965 Brookside's new water line was laid out to serve Watson
-        and Cardiff too, and Republic, Daisy City and Pinckney City along with them, because one system for
-        all of them made more sense than none. The creek has never cared where the town lines are.</p>
-      <div class="hz-src"><a href="fivemile-heritage.html#the-towns">2020 census, on the Heritage page</a>, <span>Birmingham Post-Herald, 8 October 1965, p. 4</span></div>
-    </div>
-  </section>
-
+  <!-- HOW --------------------------------------------------------------------- -->
   <section class="blk" id="what-it-takes">
-    <div class="hd"><h2>What it would take</h2></div>
-    <div class="panel">
-      <p>Alabama law already has a way. Towns whose limits touch can consolidate: each town council passes an
-        ordinance saying it wants to, and then the voters in each town decide at the same election. A town
-        that does not touch the others can join too, if its limits come within a mile of theirs. The places
-        along the creek that were never chartered would come in afterward, by asking to be annexed.</p>
-      <p>Nothing about this happens without a vote of the people who live here. That is the right way for it
-        to happen, and it is why the first step is people knowing it is possible.</p>
-      <div class="hz-src"><a href="https://law.justia.com/codes/alabama/2006/8577/11-42-101.html" target="_blank" rel="noopener">Code of Alabama 11-42-101</a>, <a href="https://law.justia.com/codes/alabama/2013/title-11/title-2/section-11-42-150/" target="_blank" rel="noopener">Code of Alabama 11-42-150</a></div>
+    <div class="hd"><h2>How it would happen</h2><span class="hd-note">Alabama law</span></div>
+    <ol class="ofm-steps">
+      <li><b>Each council says yes.</b><span>Each town council passes an ordinance saying it wants to consolidate.</span></li>
+      <li><b>The voters decide.</b><span>People in each town vote at the same election. Nothing happens without that vote.</span></li>
+      <li><b>Neighbors can join.</b><span>A town that does not touch the others can come in too, if its limits are within a mile.</span></li>
+      <li><b>The hollers come in.</b><span>Places that were never chartered can ask to be annexed into the new town.</span></li>
+    </ol>
+    <div class="hz-src ofm-src"><a href="https://law.justia.com/codes/alabama/2006/8577/11-42-101.html" target="_blank" rel="noopener">Code of Alabama 11-42-101</a>, <a href="https://law.justia.com/codes/alabama/2013/title-11/title-2/section-11-42-150/" target="_blank" rel="noopener">Code of Alabama 11-42-150</a></div>
+  </section>
+
+  <!-- COUNT ME IN ------------------------------------------------------------- -->
+  <section class="blk" id="count-me-in">
+    <div class="ofm-call">
+      <h2>Count me in</h2>
+      <p>Go to your council meeting and ask out loud what this town's plan is for when the Beltline gets here.
+        The dates for all three councils are on the <a href="fivemile-civic.html">Civic page</a>. Then tell us
+        where you stand. If you think this is wrong, say that too.</p>
+      <div class="submit-form" id="ofmForm">
+        <div class="submit-row">
+          <input type="text" id="ofmName" placeholder="Your name" autocomplete="name">
+          <select id="ofmPlace" aria-label="Where you live">
+            <option value="">Where you live</option>
+            <option>Graysville</option>
+            <option>Cardiff</option>
+            <option>Brookside</option>
+            <option>Somewhere else along the creek</option>
+          </select>
+        </div>
+        <div class="ofm-stand" role="group" aria-label="Where you stand">
+          <button type="button" class="ofm-chip" data-stand="Count me in" aria-pressed="false">Count me in</button>
+          <button type="button" class="ofm-chip" data-stand="I have questions" aria-pressed="false">I have questions</button>
+          <button type="button" class="ofm-chip" data-stand="I am against it" aria-pressed="false">I am against it</button>
+        </div>
+        <textarea id="ofmNote" placeholder="Anything you want said"></textarea>
+        <button class="btn primary" id="ofmSend" type="button">Send it</button>
+        <div class="submit-status" id="ofmStatus" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
-  <section class="blk" id="what-to-do">
-    <div class="hd"><h2>What to do now</h2></div>
-    <div class="panel">
-      <p>Go to your council meeting and ask the question out loud: what is this town's plan for when the
-        Beltline gets here? The dates and places for all three councils are on the <a href="fivemile-civic.html">Civic page &rarr;</a>.</p>
-      <p>Talk to your neighbors in the next town over. The people in Graysville, Cardiff, and Brookside have
-        more in common with each other than with anybody drawing lines on a highway map.</p>
-      <p>And write in. If you want to be counted in on this, or you think it is wrong and want to say why,
-        send it. Both are worth hearing.</p>
-    </div>
-  </section>
-
-  <div class="send">
-    <h2>Count me in</h2>
-    <p>Your name, your town or holler, and anything you want said. It goes to the site inbox.</p>
-    <a class="btn" href="mailto:fivemilec@gmail.com?subject=One%20Five%20Mile">fivemilec@gmail.com</a>
-  </div>
+  <div class="panel ofm-share" data-share-in><p>Send this page to somebody in the next town over.</p></div>
 
 </main>
 </div>
 
 <script defer src="fivemile-common.js"></script>
+<script defer src="fivemile-onefivemile.js"></script>
 <script defer src="/fivemile-pwa.js"></script>
 </body>
 </html>
