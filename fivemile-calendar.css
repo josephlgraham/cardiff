@@ -84,7 +84,7 @@
 
 .mo-now{display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:0 8px}
-.mo-now h2{margin:0;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.mo-now h1,.mo-now h2{margin:0;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
 .mo-count{margin-top:3px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
   text-transform:uppercase;color:var(--fm-muted)}
 
@@ -123,8 +123,8 @@
    the month, still one tap, and nothing is 11px. */
 @media(max-width:600px){
   .mo-nav{grid-template-columns:1fr 1fr;grid-template-areas:"now now" "prev next"}
-  .mo-now{grid-area:now;align-items:flex-start;text-align:left;padding:0}
-  .mo-now h2{font-size:23px}
+  .mo-now{grid-area:now;align-items:center;text-align:center;padding:0}
+  .mo-now h1,.mo-now h2{font-size:23px}
   /* Half and half here, so the two of them fill the line rather than sitting
      in the middle of it with air on both sides. */
   .mo-step.prev{grid-area:prev;justify-self:stretch}
@@ -162,3 +162,26 @@
 @media(max-width:640px){
   .submit-row{grid-template-columns:1fr}
 }
+
+/* DAYS ------------------------------------------------------------------------
+   Each day opens on the almanac's dateline: the day written out, then the sun
+   and the moon in mono. Past days in the month you are in fold into one row.
+   See DECISIONS.md 93. */
+.cal-day{margin:26px 0 0}
+.cal-day .dateline{margin:0 0 12px}
+.cal-day .dl-date{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.cal-day .dl-sky{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:13px;line-height:1.5;color:#6B6156}
+.cal-day .dl-sky li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cal-day .dl-mark{font-family:var(--emoji);font-style:normal;font-size:15px;line-height:1}
+.cal-day.is-today .dl-date{color:var(--red,#C8102E)}
+.cal-whole .dl-date{font-size:20px}
+.cal-past{margin:22px 0 0;border:1px solid #DDCFB8;border-radius:14px;background:#FAF6EE;padding:0 16px}
+.cal-past > summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4a3418;list-style:none}
+.cal-past > summary::-webkit-details-marker{display:none}
+.cal-past > summary::after{content:"+";margin-left:auto;font-size:18px}
+.cal-past[open] > summary::after{content:"\2212"}
+.cal-past[open]{padding-bottom:16px}
+.cal-past .cal-day{opacity:.75}
+.cal-item + .cal-item{margin-top:10px}
+.cal-add{min-height:44px;margin:6px 0 0;padding:0 14px;border:1px solid #DDCFB8;border-radius:10px;background:#FAF6EE;color:#3D2810;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.cal-add:hover{border-color:#3D2810}

@@ -164,9 +164,10 @@
 <main tabindex="-1" class="wrap" id="main">
 
   <!-- HEAD ---------------------------------------------------------------- -->
-  <section class="top reveal">
-    <div class="hd"><h1>News</h1><time id="newsStamp">&mdash;</time></div>
-  </section>
+  <!-- The News heading stood alone over The lead once the opening prose moved
+       to the foot, so it came off the screen in December 2026. It stays for a
+       screen reader and a search engine. See DECISIONS.md 93. -->
+  <h1 class="visually-hidden">News</h1>
 
   <!-- THE LEAD --------------------------------------------------------------
        First block under the opening. The biggest thing to have happened along
@@ -1171,6 +1172,7 @@ function paintNews(live, desk){
 
   var stamp = live ? parseDate(live.updatedAt) : null;
   var el = document.getElementById('newsStamp');
+  if(!el) return;
   el.textContent = stamp ? editionStamp(stamp, new Date()) : '—';
   if(stamp) el.setAttribute('datetime', stamp.toISOString());
 }

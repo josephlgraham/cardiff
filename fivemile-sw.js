@@ -214,7 +214,13 @@
 // fivemile-intro.js, every page's masthead, fivemile-heritage.html, its css,
 // fivemile-heritage-core.js and the new fivemile-heritage-days.js all changed.
 // See DECISIONS.md 89, 90 and 91.
-const CACHE_NAME = 'fivemile-v101';
+// v102 draws the calendar a day at a time with the almanac's dateline, folds
+// the days already gone, adds a calendar file per date, links the almanac's
+// date to the calendar, moves the dated heritage items to the archive hub,
+// takes The three towns off heritage and the home page, and takes the News
+// heading off the news page. Calendar, almanac, archive, heritage, home and
+// news pages, scripts and styles all changed. See DECISIONS.md 93.
+const CACHE_NAME = 'fivemile-v102';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

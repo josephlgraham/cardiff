@@ -6292,3 +6292,31 @@ collect names yet. The column is shown as two recropped excerpts with the
 archive viewer's highlighting removed, plus a summary, not the whole column,
 because the words are the paper's. The originals stay in `_src`, which is not
 committed. Styles and script are `fivemile-onefivemile.css` and `.js`.
+
+## 93. Calendar by the day, fewer headings, one fact on the front page
+**Decided:** December 2026, at Joe's word. Amends 50, 89 and 91.
+
+- **Calendar.** The Calendar heading and its date stamp are gone; the month
+  is the page's h1, centered between its steps on every width. The count of
+  dates is off the month, the steps and the picker. Rows are grouped by day,
+  and each day opens on the almanac's dateline: the day written out, sunrise,
+  sunset, hours of daylight and the moon, worked out by
+  `fivemile-almanac-core.js`, which the calendar now loads. In the month you
+  are in, today always gets its dateline, and days already gone fold into one
+  closed Earlier in row. A month stepped back to is shown whole.
+- **Add to my calendar.** Each dated row has a button that builds an all day
+  .ics file in the browser. Nothing is sent anywhere, so it fits the static
+  rule. Whole month rows do not get one.
+- **The almanac's date** is a link to the calendar.
+- **News.** The News heading stood alone over The lead once the prose moved
+  to the foot. It is visually hidden now, kept for screen readers.
+- **Heritage.** The three towns cards are off the hub, and the hub opens
+  straight on the chapters under the Heritage heading. The dated items around
+  today moved to the Archive hub, above Where this comes from.
+- **Front page.** The three towns became From the record: an On this day item
+  when today's date has one, and otherwise one fact flagged home, at random.
+  About FIVEMILE was rewritten for one creek, one community; Joe has not yet
+  signed off the wording.
+
+Joe also floated using flood dates and other big dates as pop ups in the
+almanac. Not built yet.

@@ -80,7 +80,9 @@
     if (!target) return '<span class="mo-step off ' + dir + '" aria-hidden="true"></span>';
     var name = C.MONTH_FULL[target.month - 1];
     var label = (dir === "prev" ? "Back to " : "On to ") + name + " " + target.year;
-    var body = '<span class="mo-step-bd"><b>' + name + '</b><small>' + dateCount(count) + '</small></span>';
+    /* The count of dates came off in December 2026: Joe found it more than a
+       reader needed. See DECISIONS.md 93. */
+    var body = '<span class="mo-step-bd"><b>' + name + '</b></span>';
     var arrow = '<span class="mo-arrow" aria-hidden="true">' + (dir === "prev" ? "&lsaquo;" : "&rsaquo;") + "</span>";
     return '<a class="mo-step ' + dir + '" href="#' + C.monthId(target.year, target.month) + '"' +
              ' rel="' + dir + '" aria-label="' + C.esc(label) + '">' +
@@ -97,8 +99,7 @@
     return '<div class="mo-nav">' +
              stepHtml(prev, countFor(counts, prev), "prev") +
              '<div class="mo-now">' +
-               '<h2 id="the-month">' + C.MONTH_FULL[m.month - 1] + " " + m.year + "</h2>" +
-               '<span class="mo-count">' + dateCount(countFor(counts, m)) + "</span>" +
+               '<h1 id="the-month">' + C.MONTH_FULL[m.month - 1] + " " + m.year + "</h1>" +
              "</div>" +
              stepHtml(next, countFor(counts, next), "next") +
            "</div>" +
@@ -134,7 +135,7 @@
         var id = C.monthId(year, month);
         var on = year === m.year && month === m.month;
         out += '<option value="' + id + '"' + (on ? " selected" : "") + ">" +
-                 C.MONTH_FULL[month - 1] + " " + year + " · " + dateCount(counts.by[id] || 0) +
+                 C.MONTH_FULL[month - 1] + " " + year +
                "</option>";
       }
       out += "</optgroup>";
@@ -164,6 +165,130 @@
   }
 
   /* ------------------------------------------------------------------------
+     DAYS
+
+     The month is drawn a day at a time, and each day opens on the same
+     dateline the almanac opens on: the day written out, then sunrise, sunset,
+     the length of the day and the moon. In the month you are in, the days
+     already gone fold into one closed row at the top, so the page opens on
+     today. A month stepped back to is shown whole, because somebody went there
+     on purpose. See DECISIONS.md 93.
+     ------------------------------------------------------------------------ */
+  var DAYS_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var shown = [];
+
+  function skyHtml(date) {
+    var A = window.FivemileAlmanac;
+    if (!A || !A.getSunTimes) return "";
+    var sun = A.getSunTimes(date);
+    var moon = A.getMoonPhase(date);
+    var hours = Math.round(A.dayLengthHours(sun) * 10) / 10;
+    return '<ul class="dl-sky">' +
+             "<li>Sunrise " + A.formatClock(sun.rise) + "</li>" +
+             "<li>Sunset " + A.formatClock(sun.set) + "</li>" +
+             "<li>" + hours + " hours of daylight</li>" +
+             '<li><i class="dl-mark" role="img" aria-label="' + C.esc(moon.name) + '">' + moon.icon + "</i>" +
+               C.esc(moon.name.charAt(0) + moon.name.slice(1).toLowerCase()) + ", " + C.esc(A.moonAgePhrase(date)) + "</li>" +
+           "</ul>";
+  }
+
+  function stubWithAdd(item) {
+    var i = shown.indexOf(item);
+    var add = item.word ? "" :
+      '<button type="button" class="cal-add" data-add="' + i + '">Add to my calendar</button>';
+    return '<div class="cal-item">' + C.stubHtml(item) + add + "</div>";
+  }
+
+  function dayHtml(date, list, today) {
+    var isToday = date.getTime() === today.getTime();
+    return '<section class="cal-day' + (isToday ? " is-today" : "") + '">' +
+             '<div class="dateline">' +
+               '<h2 class="dl-date">' + DAYS_LONG[date.getDay()] + ", " +
+                 C.MONTH_FULL[date.getMonth()] + " " + date.getDate() + "</h2>" +
+               skyHtml(date) +
+             "</div>" +
+             (list.length ? '<div class="rows">' + list.map(stubWithAdd).join("") + "</div>" : "") +
+           "</section>";
+  }
+
+  function monthHtml(items, m, today) {
+    var whole = items.filter(function (it) { return it.word; });
+    var days = [];
+    var byKey = {};
+    items.forEach(function (it) {
+      if (it.word) return;
+      var key = it.date.getTime();
+      if (!byKey[key]) { byKey[key] = []; days.push(it.date); }
+      byKey[key].push(it);
+    });
+    var thisMonth0 = m.year === today.getFullYear() && m.month === today.getMonth() + 1;
+    /* Today always gets its dateline in the month you are in, with or
+       without a date on it, the way the almanac always opens on today. */
+    if (thisMonth0 && !byKey[today.getTime()]) { byKey[today.getTime()] = []; days.push(today); }
+    days.sort(function (a, b) { return a - b; });
+
+    var thisMonth = m.year === today.getFullYear() && m.month === today.getMonth() + 1;
+    var past = thisMonth ? days.filter(function (d) { return d < today; }) : [];
+    var ahead = thisMonth ? days.filter(function (d) { return d >= today; }) : days;
+
+    var out = "";
+    if (whole.length) {
+      out += '<section class="cal-day cal-whole"><div class="dateline"><h2 class="dl-date">All month</h2></div>' +
+             '<div class="rows">' + whole.map(stubWithAdd).join("") + "</div></section>";
+    }
+    if (past.length) {
+      out += '<details class="cal-past"><summary>Earlier in ' + C.MONTH_FULL[m.month - 1] + "</summary>" +
+             past.map(function (d) { return dayHtml(d, byKey[d.getTime()], today); }).join("") +
+             "</details>";
+    }
+    out += ahead.map(function (d) { return dayHtml(d, byKey[d.getTime()], today); }).join("");
+    return out || '<div class="empty">&mdash;</div>';
+  }
+
+  /* ------------------------------------------------------------------------
+     ADD TO MY CALENDAR
+
+     A file the reader's own calendar opens: one all day event, built in the
+     browser from the row on screen. Nothing is sent anywhere. Phones and
+     desktop calendars all read .ics. See DECISIONS.md 93.
+     ------------------------------------------------------------------------ */
+  function icsDate(d) {
+    return d.getFullYear() + C.pad2(d.getMonth() + 1) + C.pad2(d.getDate());
+  }
+  function icsText(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+  function addToCalendar(item) {
+    var next = C.addDays(item.date, 1);
+    var desc = item.blurb + (item.url ? "\n" + item.url : "") + "\nfivemile.now/fivemile-calendar.html";
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FIVEMILE//Calendar//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:" + icsDate(item.date) + "-" + item.title.replace(/[^A-Za-z0-9]+/g, "-").toLowerCase() + "@fivemile.now",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""),
+      "DTSTART;VALUE=DATE:" + icsDate(item.date),
+      "DTEND;VALUE=DATE:" + icsDate(next),
+      "SUMMARY:" + icsText(item.title),
+      "DESCRIPTION:" + icsText(desc),
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = item.title.replace(/[^A-Za-z0-9 ]+/g, "").trim().replace(/ +/g, "-").toLowerCase() + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".cal-add");
+    if (!b) return;
+    var item = shown[Number(b.getAttribute("data-add"))];
+    if (item) addToCalendar(item);
+  });
+
+  /* ------------------------------------------------------------------------
      DRAWING
      ------------------------------------------------------------------------ */
   function render(turnings, counts, today, opts) {
@@ -185,9 +310,8 @@
 
     var rows = document.getElementById("calMonth");
     if (rows) {
-      rows.innerHTML = items.length
-        ? '<div class="rows">' + items.map(function (item) { return C.stubHtml(item); }).join("") + "</div>"
-        : '<div class="empty">&mdash;</div>';
+      shown = items;
+      rows.innerHTML = items.length ? monthHtml(items, m, today) : '<div class="empty">&mdash;</div>';
     }
 
     document.title = C.MONTH_FULL[m.month - 1] + " " + m.year + " · Calendar · FIVEMILE";

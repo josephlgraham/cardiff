@@ -286,29 +286,21 @@
     </div>
   </section>
 
-  <!-- THE THREE TOWNS ------------------------------------------------------ -->
+  <!-- FROM THE RECORD ------------------------------------------------------
+       This was The three towns, one fact apiece. Joe swapped it in December
+       2026 for one thing about the area: an On this day item when the date has
+       one, from fivemile-heritage-days.json, and otherwise a fact drawn at
+       random from fivemile-heritage.json. The card in the markup is a real
+       fact from that file, so a fetch that does not land still shows something
+       true. See DECISIONS.md 93.
+       ---------------------------------------------------------------------- -->
   <section class="blk reveal">
-    <div class="hd"><h2>The three towns</h2><a href="fivemile-heritage.html">Heritage &rarr;</a></div>
-    <!-- One fact per town, drawn at random on every load from
-         fivemile-heritage.json. The three sitting here in the markup come out
-         of that same file, so a reader whose fetch does not land gets a true
-         card with a source behind it rather than an em dash. Keep them in
-         step with the file if you edit them. -->
-    <div class="towns" id="homeTowns">
-      <div class="card-tab brief">
-        <span class="t-tab">Graysville</span>
-        <h3 class="t-title">It was Gin Town before it was Graysville</h3>
-        <p class="t-note">There was one cotton gin for miles and it was here, so Gin Town is what people called it. Who the Grays were, and when the name changed, nobody seems to have written down.</p>
-      </div>
+    <div class="hd"><h2 id="homeFactHead">From the record</h2><a href="fivemile-heritage.html">Heritage &rarr;</a></div>
+    <div id="homeFact">
       <div class="card-tab brief">
         <span class="t-tab">Cardiff</span>
         <h3 class="t-title">Named for a town in Wales</h3>
         <p class="t-note">Price named the mine for Cardiff in Wales, and the town took the mine's name. It is one of four places in Jefferson County named for somewhere in Britain.</p>
-      </div>
-      <div class="card-tab brief">
-        <span class="t-tab">Brookside</span>
-        <h3 class="t-title">Sloss went to Europe for miners</h3>
-        <p class="t-note">Sloss could not find enough skilled miners here, so its recruiters went to the Austro Hungarian Empire. Slovak and Carpatho Rusyn families arrived through the 1890s.</p>
       </div>
     </div>
   </section>
@@ -325,30 +317,21 @@
   <section class="blk reveal">
     <div class="hd"><h2>About FIVEMILE</h2><a href="fivemile-about.html">More &rarr;</a></div>
     <div class="panel" data-share-in>
-      <p class="lede"><b class="fm-name">FIVEMILE</b> is a community publication for Graysville, Cardiff, and
-        Brookside, the three towns at the lower end of Five Mile Creek in Jefferson County,
-        Alabama.</p>
-      <p class="lede">It carries the weather and the creek, the dates the councils meet, the gardening
-        and the fishing, the photographs people send in, and the coal camp history that explains how
-        three towns ended up in a row along one creek. All of it is kept rather than posted, so what
-        you read here in March is still here in November.</p>
-      <p class="lede">Three small towns can go years without hearing much from each other, and a good deal
-        gets decided in that quiet. This is one place to keep up with all three: what the creek is doing,
-        when the councils meet, <a href="fivemile-discharges.html">what is permitted into the water</a>, and
-        what the ground looked like before any of it. The more people who read it and send things in, the
-        more of it there is to keep.</p>
-      <!-- The other thirteen are named here and they are towns, the same as the three. What differs is
-           that three of them filed incorporation paperwork. Still no town badge, no nav item, no extra
-           panel in The three towns below, and the tagline stays three, because the tagline says who this
-           publication is for. See DECISIONS.md 70. The About page carries the longer version of this. -->
-      <p class="lede">Sixteen places sit along this creek between Coalburg and the Graysville end, and three of
-        them filed incorporation paperwork. Coalburg was a mining camp Sloss worked with prisoners leased from
-        the county, Blossburg had more coke ovens than Coalburg or Brookside, and Republic is the bend where the
-        creek is measured, so every water reading on this site comes from there. All sixteen are in
-        <a href="fivemile-heritage.html#along-the-creek">Heritage</a>.</p>
-      <p class="lede">They are alike for the same two reasons. Coal put most of them on the map, Graysville
-        being the farm town that kept its own shape, and the same water runs past every one of them in turn.
-        The mines are gone. The creek is not.</p>
+      <p class="lede"><b class="fm-name">FIVEMILE</b> is a community publication for the towns and hollers
+        along Five Mile Creek in Jefferson County, Alabama: Graysville, Cardiff, and Brookside, and the
+        places around them that never filed papers but are every bit as much a part of it. One creek, one
+        community.</p>
+      <p class="lede">It carries the weather and the creek, the dates the councils meet,
+        <a href="fivemile-discharges.html">what is permitted into the water</a>, the gardening and the
+        fishing, the photographs people send in, and the coal camp history that explains how all of these
+        places ended up along the same water. Nothing is taken down once it runs, so what you read here in
+        March is still in the <a href="fivemile-archive.html">archive</a> in November.</p>
+      <!-- Sixteen places are named on the Heritage page. The tagline says one
+           community, not three towns, since decision 90. See DECISIONS.md 70. -->
+      <p class="lede">Sixteen places sit along this creek between Coalburg and the Graysville end, and a lot
+        of the people from them are still here or coming back. A good deal gets decided about this ground
+        by people who do not live on it. This is one place to keep up with all of it, and the more people
+        who read it and send things in, the more of it there is to keep.</p>
     </div>
   </section>
 
@@ -378,7 +361,8 @@ var DATA = {
   newsDesk:  'fivemile-news-feed.json',
   newsLive:  'fivemile-news-live.json',
   anchor:    'fivemile-home-anchor.json',
-  heritage:  'fivemile-heritage.json'
+  heritage:  'fivemile-heritage.json',
+  days:      'fivemile-heritage-days.json'
 };
 
 var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1084,37 +1068,43 @@ function paintUpcoming(){
   }).join('');
 }
 
-/* --- the three towns ----------------------------------------------------- */
-/* One fact apiece, picked at random on every load out of the same file the
-   heritage page reads. Only facts flagged home are in the running: the file
-   holds the whole timeline, and a good deal of it is a line about a coal
-   washer or a gas board that earns its place in a chronology and does not
-   earn a panel on the front page.
-   TOWNS is the site's west to east order and the map over it is what puts
-   these three in it, rather than whatever order the file happens to be in.
-   See DECISIONS.md 1 and 29. */
-function paintTowns(heritage){
-  var target = document.getElementById('homeTowns');
-  if(!target || !heritage || !Array.isArray(heritage.facts)) return;
+/* --- from the record ---------------------------------------------------- */
+/* One thing about the area. If today's date has a dated item in the On this
+   day file, that is the card, headed On this day. Otherwise it is one fact
+   flagged home in the heritage file, drawn at random on every load, with the
+   year it is from. See DECISIONS.md 93. */
+function paintFact(heritage, days){
+  var target = document.getElementById('homeFact');
+  if(!target) return;
+  var now = new Date();
+  var md = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  var today = days && Array.isArray(days.days)
+    ? days.days.filter(function(d){ return d.md === md; }) : [];
 
-  var picked = TOWNS.map(function(town){
-    var pool = heritage.facts.filter(function(fact){
-      return fact.home && fact.town === town && fact.title && fact.note;
-    });
-    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-  });
-
-  /* All three or none. Two live cards and one left over from the markup would
-     read as a rendering fault rather than a set. */
-  if(picked.indexOf(null) > -1) return;
-
-  target.innerHTML = picked.map(function(fact){
-    return '<div class="card-tab brief">' +
-      '<span class="t-tab">' + esc(fact.town) + '</span>' +
-      '<h3 class="t-title">' + esc(fact.title) + '</h3>' +
-      '<p class="t-note">' + esc(fact.note) + '</p>' +
+  if(today.length){
+    var d = today[Math.floor(Math.random() * today.length)];
+    var head = document.getElementById('homeFactHead');
+    if(head) head.textContent = 'On this day';
+    target.innerHTML = '<div class="card-tab brief">' +
+      '<span class="t-tab">' + esc(d.place) + ', ' + esc(d.year) + '</span>' +
+      '<p class="t-note">' + esc(d.line) + '</p>' +
+      '<p class="t-src">' + esc(d.cite) + '</p>' +
     '</div>';
-  }).join('');
+    return;
+  }
+
+  if(!heritage || !Array.isArray(heritage.facts)) return;
+  var pool = heritage.facts.filter(function(f){ return f.home && f.title && f.note; });
+  if(!pool.length) return;
+  var f = pool[Math.floor(Math.random() * pool.length)];
+  var src = (f.source || []).map(function(k){ return heritage.sources && heritage.sources[k]; })
+    .filter(Boolean).map(function(r){ return r.name; });
+  target.innerHTML = '<div class="card-tab brief">' +
+    '<span class="t-tab">' + esc(f.town) + (f.when ? ', ' + esc(f.when) : '') + '</span>' +
+    '<h3 class="t-title">' + esc(f.title) + '</h3>' +
+    '<p class="t-note">' + esc(f.note) + '</p>' +
+    (src.length ? '<p class="t-src">' + esc(src.join(', ')) + '</p>' : '') +
+  '</div>';
 }
 
 /* --- gauge tick marks ---------------------------------------------------- */
@@ -1144,7 +1134,8 @@ settle([
   loadJson(DATA.alerts),
   loadJson(DATA.newsDesk),
   loadJson(DATA.newsLive),
-  loadJson(DATA.heritage)
+  loadJson(DATA.heritage),
+  loadJson(DATA.days)
 ]).then(function(results){
   var weather = results[0], watershed = results[1], air = results[2], alerts = results[3];
   paintCreek(watershed);
@@ -1155,7 +1146,7 @@ settle([
   paintYesterday(weather, watershed);
   paintStamp(weather, watershed);
   paintNews(results[4], results[5]);
-  paintTowns(results[6]);
+  paintFact(results[6], results[7]);
   drawTicks();
 });
 

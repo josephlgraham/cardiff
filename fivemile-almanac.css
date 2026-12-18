@@ -583,3 +583,6 @@ section.top{padding:24px 0 0}
      itself at this width. See chartBox in fivemile-almanac.js. */
   .watershed-axis{font-size:11px}
 }
+
+.dl-link{color:inherit;text-decoration:none}
+.dl-link:hover,.dl-link:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--red,#C8102E)}
