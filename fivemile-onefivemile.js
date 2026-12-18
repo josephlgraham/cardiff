@@ -1,8 +1,7 @@
 /* ===========================================================================
    fivemile-onefivemile.js
    The moving parts of One Five Mile: the town sum, the clipping pager, the
-   timeline as it scrolls in, and the sign on form, which opens a mail to the
-   site inbox like every other form here. See DECISIONS.md 92.
+   timeline as it scrolls in. See DECISIONS.md 92.
    =========================================================================== */
 (function () {
   'use strict';
@@ -73,26 +72,4 @@
     time.querySelectorAll('li').forEach(function (li) { io.observe(li); });
   }
 
-  /* --- count me in -------------------------------------------------------- */
-  var stand = '';
-  document.querySelectorAll('.ofm-stand .ofm-chip').forEach(function (c, i, all) {
-    c.addEventListener('click', function () {
-      stand = c.getAttribute('data-stand');
-      all.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
-    });
-  });
-  var send = $('ofmSend');
-  if (send) send.addEventListener('click', function () {
-    var name = $('ofmName').value.trim();
-    var place = $('ofmPlace').value;
-    var note = $('ofmNote').value.trim();
-    if (!stand) {
-      $('ofmStatus').textContent = 'Pick where you stand first.';
-      return;
-    }
-    var subject = encodeURIComponent('One Five Mile: ' + stand + (place ? ' \u00b7 ' + place : ''));
-    var body = encodeURIComponent('Name: ' + name + '\nWhere: ' + place + '\nWhere I stand: ' + stand + '\n\n' + note);
-    window.location.href = 'mailto:' + 'fivemilec@gmail.com' + '?subject=' + subject + '&body=' + body;
-    $('ofmForm').innerHTML = '<div class="submit-done">Your mail app should be opening now.</div>';
-  });
 })();
