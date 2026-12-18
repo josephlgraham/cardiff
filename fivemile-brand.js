@@ -39,10 +39,13 @@ window.BRAND = {
   ]
 };
 
-/* Derived, so the tagline can never drift out of the locked order. */
-window.BRAND.tagline = window.BRAND.towns.map(function (t) {
-  return t.name;
-}).join(" · ");
+/* The line under the wordmark. It listed the three towns until December
+   2026, when Joe changed it to a motto: there are a dozen small places along
+   this creek and no list of three could stand for them. Two parts, because
+   the intro brings them in one after the other. See DECISIONS.md 90. The
+   towns array above still drives every town list on the site. */
+window.BRAND.motto = ["One creek.", "One community."];
+window.BRAND.tagline = window.BRAND.motto.join(" ");
 
 /* Spoken form, for the masthead link's accessible name. The wordmark is
    split into per-letter spans for the intro, which a screen reader would

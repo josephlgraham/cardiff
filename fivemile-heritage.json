@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-18",
+  "updated": "2026-12-18",
   "published": "2026-08-22",
   "about": "Every fact in here names the source it came from. Nothing is written from memory and nothing is here without a place to go check it. Add a fact by adding a row to facts, and if it needs one, a row to sources. The published dates are the day each page first went up, taken from the repo history, and they are what the structured data says. Do not move one to make a page look newer.",
   "sources": {
@@ -92,6 +92,46 @@
       "name": "Bhamwiki",
       "title": "Cane Creek Branch",
       "url": "https://www.bhamwiki.com/w/Cane_Creek_Branch"
+    },
+    "bn-1890-07-15": {
+      "name": "Birmingham News",
+      "title": "New Coal Mines",
+      "cite": "15 July 1890, p. 5"
+    },
+    "bn-1890-06-17": {
+      "name": "Birmingham News",
+      "title": "Cardiff, a new mining town",
+      "cite": "17 June 1890, p. 1"
+    },
+    "ma-1899-02-24": {
+      "name": "Montgomery Advertiser",
+      "title": "Graysville incorporation bill passes",
+      "cite": "24 February 1899, p. 3"
+    },
+    "bn-1945-11-12": {
+      "name": "Birmingham News",
+      "title": "Graysville votes to incorporate",
+      "cite": "12 November 1945"
+    },
+    "bn-1900-12-22": {
+      "name": "Birmingham News",
+      "title": "Town of Cardiff to Move Up",
+      "cite": "22 December 1900, p. 8"
+    },
+    "bp-1924-11-26": {
+      "name": "Birmingham Post",
+      "title": "Movie Stars Here Friday To Film Bethea Story",
+      "cite": "26 November 1924, p. 1"
+    },
+    "bp-1924-12-10": {
+      "name": "Birmingham Post",
+      "title": "All Brookside Quits Work To Watch Movie Stars Enact Their Roles",
+      "cite": "10 December 1924, p. 9"
+    },
+    "bn-1936-07-10": {
+      "name": "Birmingham News",
+      "title": "Tugwell To See Projects Here",
+      "cite": "10 July 1936, p. 1"
     }
   },
   "towns": [
@@ -102,7 +142,7 @@
       "rows": [
         [
           "Incorporated",
-          "1897; 1945*"
+          "1899; 1945*"
         ],
         [
           "Mine opened",
@@ -347,6 +387,20 @@
       ]
     },
     {
+      "id": "cardiff-opens-1890",
+      "town": "Cardiff",
+      "topic": "coal",
+      "year": 1890,
+      "when": "1890",
+      "title": "A new mining town at Fishtrap tunnel",
+      "note": "Whatever the land changed hands for in 1880, the papers of 1890 describe Cardiff as brand new: Sloss opening mines near Fishtrap tunnel, and a town being laid out around them. The post office opened the same year.",
+      "home": false,
+      "source": [
+        "bn-1890-06-17",
+        "bn-1890-07-15"
+      ]
+    },
+    {
       "id": "brookside-recruiting",
       "town": "Brookside",
       "topic": "people",
@@ -417,12 +471,13 @@
       "id": "graysville-incorporated",
       "town": "Graysville",
       "topic": "government",
-      "year": 1897,
-      "when": "1897",
+      "year": 1899,
+      "when": "February 1899",
       "title": "Graysville takes its charter",
-      "note": "Graysville incorporated in 1897, the first of the three to do it.",
+      "note": "The legislature passed the bill to incorporate Graysville on February 23, 1899, the last day of the session. Some histories give 1897; the bill itself is from 1899.",
       "home": true,
       "source": [
+        "ma-1899-02-24",
         "eoa-graysville"
       ]
     },
@@ -500,10 +555,11 @@
       "year": 1900,
       "when": "January 1900",
       "title": "Cardiff takes its charter",
-      "note": "Cardiff incorporated in January 1900 with more than 560 people, several stores, two blacksmith shops, and a saloon.",
+      "note": "Cardiff incorporated through the probate judge in January 1900 with more than 560 people, several stores, two blacksmith shops, and a saloon. That fall the legislature chartered it again by a special act, and the paper's headline was Town of Cardiff to Move Up.",
       "home": true,
       "source": [
-        "eoa-cardiff"
+        "eoa-cardiff",
+        "bn-1900-12-22"
       ]
     },
     {
@@ -723,11 +779,13 @@
       "town": "Brookside",
       "topic": "townlife",
       "year": 1924,
-      "when": "1924",
+      "when": "December 9, 1924",
       "title": "Hollywood comes to the mine",
-      "note": "Famous Players-Lasky shot part of Coming Through at Brookside in 1924, a picture made from Jack Bethea’s mining novel Bed Rock. Thomas Meighan, Lila Lee and Wallace Beery stayed with families in the town while they worked.",
+      "note": "Famous Players-Lasky shot part of Coming Through at Brookside, a picture made from Jack Bethea's mining novel Bed Rock. On December 9, 1924, the whole town quit work to watch Thomas Meighan, Lila Lee and Wallace Beery. School let out, Lila Lee gave twenty five dollars toward a community Christmas tree, and Beery played marbles with the boys.",
       "home": true,
       "source": [
+        "bp-1924-12-10",
+        "bp-1924-11-26",
         "bhamwiki-brookside"
       ]
     },
@@ -736,13 +794,14 @@
       "town": "Graysville",
       "topic": "government",
       "year": 1927,
-      "when": "1927",
+      "when": "1926 or 1927",
       "title": "The state pulls the charter",
-      "note": "Alabama revoked Graysville's charter in 1927 on the grounds of inactivity. For the next eighteen years there was no town government here.",
+      "note": "Alabama revoked Graysville's charter for inactivity. Most histories say 1927; a 1945 newspaper account says 1926, and the act itself has not turned up yet. Either way, for close to twenty years there was no town government here.",
       "home": true,
       "source": [
         "eoa-graysville",
-        "wp-graysville"
+        "wp-graysville",
+        "bn-1945-11-12"
       ]
     },
     {
@@ -773,15 +832,29 @@
       ]
     },
     {
+      "id": "mount-olive-homesteads",
+      "town": "Mount Olive",
+      "topic": "settlement",
+      "year": 1936,
+      "when": "July 1936",
+      "title": "Houses built of packed earth",
+      "note": "Up the creek at Mount Olive, the New Deal's Gardendale Homesteads put families on small farms, and seven of the houses had walls of rammed earth. They were enough of an experiment that Rexford Tugwell, who ran the Resettlement Administration, came from Washington to see them.",
+      "home": false,
+      "source": [
+        "bn-1936-07-10"
+      ]
+    },
+    {
       "id": "graysville-reincorporated",
       "town": "Graysville",
       "topic": "government",
       "year": 1945,
-      "when": "November 17, 1945",
+      "when": "November 10, 1945",
       "title": "Back on the map, for the water",
-      "note": "Graysville reincorporated on November 17, 1945, mainly so it could build and run its own water system.",
+      "note": "Graysville and Fieldstown voted 46 to 16 on Saturday, November 10, 1945, to incorporate, mainly so the town could get Birmingham water. November 17, the date some histories give, may be when the result was made official.",
       "home": true,
       "source": [
+        "bn-1945-11-12",
         "eoa-graysville",
         "wp-graysville"
       ]
@@ -1251,7 +1324,7 @@
         "line": "Brookside founded St. Nicholas in 1894 and SS. Cyril and Methodius in 1895, in a town not yet ten years old."
       },
       "blurb": "This is the decade the camps became towns. All three took a charter inside ten years, and the families filling Brookside's houses had come from the far side of the Austro Hungarian Empire to do it.",
-      "summary": "This is the decade the camps turned into towns, and it happened on two fronts at once. Sloss could not find enough skilled miners in Alabama, so its recruiters went to the Austro Hungarian Empire, and Slovak and Carpatho Rusyn families arrived in Brookside through the 1890s. At Cardiff the names had come from further west: the Stewarts from Scotland, the Woodfords from Wales, the Negrons from France, and the Tombrellos from Sicily, all of them listed by name on the marker that stands in town today. Those families built what they had come from. St. Nicholas was founded in 1894, one of the first Russian Orthodox congregations south of the Mason and Dixon line, and SS. Cyril and Methodius followed in 1895, which is two churches inside two years in a town that was not yet ten years old. The paperwork caught up at the same time. Graysville incorporated in 1897 and was the first of the three to do it, Brookside followed in 1898 twelve years after its mine opened, and the Robinson Ramsey coal washer that went in at Brookside in 1897 put the mine ahead of most of what was operating around it.",
+      "summary": "This is the decade the camps turned into towns, and it happened on two fronts at once. Sloss could not find enough skilled miners in Alabama, so its recruiters went to the Austro Hungarian Empire, and Slovak and Carpatho Rusyn families arrived in Brookside through the 1890s. At Cardiff the names had come from further west: the Stewarts from Scotland, the Woodfords from Wales, the Negrons from France, and the Tombrellos from Sicily, all of them listed by name on the marker that stands in town today. Those families built what they had come from. St. Nicholas was founded in 1894, one of the first Russian Orthodox congregations south of the Mason and Dixon line, and SS. Cyril and Methodius followed in 1895, which is two churches inside two years in a town that was not yet ten years old. The paperwork caught up at the same time. Brookside incorporated in 1898, twelve years after its mine opened, Graysville followed in 1899, and the Robinson Ramsey coal washer that went in at Brookside in 1897 put the mine ahead of most of what was operating around it.",
       "note": "Inside ten years all three take a charter, Brookside builds two churches, and Cardiff wins a state cup. This is the decade the camps turn into towns.",
       "images": [
         "cardiff-marker",
@@ -1290,8 +1363,8 @@
         "figure": "1920",
         "line": "A strike and a worldwide collapse in the coal price shut the Brookside mine, and it never went back to work."
       },
-      "blurb": "It ended inside a year. The mine that built Brookside closed in 1920 and never reopened, the ovens came down, and seven years later the state took Graysville's charter away.",
-      "summary": "Thirty four years of work stopped inside a single year. A United Mine Workers strike and a worldwide collapse in coal prices shut the Brookside mine in 1920, and although the strike was settled in 1921 the mine never went back to work. Sloss had already moved on. It opened a by-product coke plant in North Birmingham that same year and took the Brookside ovens apart, and the photographic record the Library of Congress holds of what was left is most of what there is to look at now. Graysville lost something different, and lost it for a different reason. Alabama revoked its charter in 1927 on the grounds of inactivity, and for the next eighteen years there was no town government there at all. The one thing that arrived rather than left in this decade arrived late. Alabama Power brought electricity to Brookside in 1927, seven years after the mine that built the town had already closed.",
+      "blurb": "It ended inside a year. The mine that built Brookside closed in 1920 and never reopened, the ovens came down, and within seven years the state took Graysville's charter away.",
+      "summary": "Thirty four years of work stopped inside a single year. A United Mine Workers strike and a worldwide collapse in coal prices shut the Brookside mine in 1920, and although the strike was settled in 1921 the mine never went back to work. Sloss had already moved on. It opened a by-product coke plant in North Birmingham that same year and took the Brookside ovens apart, and the photographic record the Library of Congress holds of what was left is most of what there is to look at now. Graysville lost something different, and lost it for a different reason. Alabama revoked its charter in 1926 or 1927 on the grounds of inactivity, and for close to twenty years there was no town government there at all. The one thing that arrived rather than left in this decade arrived late. Alabama Power brought electricity to Brookside in 1927, seven years after the mine that built the town had already closed.",
       "note": "A strike and a collapse in the coal price end it inside a year. Brookside loses the mine and gets electricity seven years later. Graysville loses its charter outright.",
       "images": [
         "ovens-working"

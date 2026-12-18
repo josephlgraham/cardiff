@@ -208,7 +208,13 @@
 // v100 puts step arrows at each end of every reel in the archive family, for
 // a mouse, which cannot push a reel sideways. fivemile-archive.css and
 // fivemile-archive.js both changed, and the stylesheet is served cache-first.
-const CACHE_NAME = 'fivemile-v100';
+// v101 changes the masthead line to One creek. One community., moves the
+// calendar's opening prose to the foot, and opens the heritage hub on dated
+// items around today instead of a description of the page. fivemile-brand.js,
+// fivemile-intro.js, every page's masthead, fivemile-heritage.html, its css,
+// fivemile-heritage-core.js and the new fivemile-heritage-days.js all changed.
+// See DECISIONS.md 89, 90 and 91.
+const CACHE_NAME = 'fivemile-v101';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -299,6 +305,7 @@ const PRECACHE_URLS = [
   '/fivemile-sky.js',
   '/fivemile-skynow.js',
   '/fivemile-heritage.js',
+  '/fivemile-heritage-days.js',
   '/fivemile-brand.js',
   '/fivemile-intro.js',
   '/manifest.json',

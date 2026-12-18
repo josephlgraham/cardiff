@@ -60,10 +60,14 @@
      bare, so this returns null and the caller skips the entry. */
   function sourceLine(ids, sources) {
     var rows = (ids || []).map(function (id) { return sources[id]; })
-                          .filter(function (row) { return row && row.url && row.name; });
+                          .filter(function (row) { return row && row.name && (row.url || row.cite); });
     if (!rows.length) return null;
 
+    /* A newspaper page that is not free to read online has no link to give,
+       so it prints as a citation a reader can take to a library: paper, date,
+       page. See DECISIONS.md 91. */
     return '<div class="hz-src">' + rows.map(function (row) {
+      if (!row.url) return '<span>' + esc(row.name) + ', ' + esc(row.cite) + '</span>';
       return '<a href="' + esc(row.url) + '" target="_blank" rel="noopener" title="' +
              esc(row.title || row.name) + '">' + esc(row.name) + '</a>';
     }).join(', ') + '</div>';

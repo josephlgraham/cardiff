@@ -84,7 +84,7 @@
 <header class="cardiff-masthead">
   <div class="mh-identity">
     <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
-    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. Graysville, Cardiff, Brookside. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">Graysville &middot; Cardiff &middot; Brookside</span></a></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
     <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
     <div class="mh-mobile-pills">
       <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
@@ -112,25 +112,6 @@
   <!-- HEAD ------------------------------------------------------------------ -->
   <section class="top reveal">
     <div class="hd"><h1>Calendar</h1><time id="calStamp">&mdash;</time></div>
-    <!-- The page opened on a bare heading and said nothing anywhere about what
-         kind of dates go on it, which is a poor showing for the page somebody
-         lands on after searching for when a council meets. Card stock and a
-         paragraph, the same opening every other page has. See DECISIONS.md 54.
-
-         The share row goes inside this panel, the way it does on the other
-         sixteen. It was tried under the month first, to match the news page
-         putting it under the lead, and a month is two thousand pixels of grid
-         on a phone, so it landed somewhere nobody scrolls. A lead is one card
-         with an end to reach. See DECISIONS.md 62. -->
-    <div class="panel intro" data-share-in>
-      <p class="lede">Every date worth knowing about in Graysville, Cardiff, and Brookside: the
-        council meetings and what is on the agenda, the workdays and the church suppers, the garden
-        dates, and the old feast days people here still keep. If it has a date on it and it happens
-        along Five Mile Creek, it belongs here.</p>
-      <p>Most of what changes a town gets decided in a room on a weeknight, with a handful of people in the
-        chairs. The council meetings for all three towns are here, so you can know when that room is open
-        and be in it. If a date is missing, send it in below.</p>
-    </div>
   </section>
 
   <!-- THE MONTH --------------------------------------------------------------
@@ -175,6 +156,25 @@
        calendar. Candlemas and Lammas and Michaelmas are still on it as the
        days they are, each explaining itself on its own row.
        See DECISIONS.md 41. -->
+
+  <!-- ABOUT THE CALENDAR -----------------------------------------------------
+       This opened the page, under the heading, per decisions 54 and 62. It
+       moved to the foot in December 2026 for the same reason the home and news
+       openings did: the month is what a reader came for. Still hard coded, and
+       the share row still ends it. See DECISIONS.md 89.
+       ---------------------------------------------------------------------- -->
+  <section class="blk reveal">
+    <div class="hd"><h2 id="about-the-calendar">About the calendar</h2></div>
+    <div class="panel intro" data-share-in>
+      <p class="lede">Every date worth knowing about in Graysville, Cardiff, and Brookside: the
+        council meetings and what is on the agenda, the workdays and the church suppers, the garden
+        dates, and the old feast days people here still keep. If it has a date on it and it happens
+        along Five Mile Creek, it belongs here.</p>
+      <p>Most of what changes a town gets decided in a room on a weeknight, with a handful of people in the
+        chairs. The council meetings for all three towns are here, so you can know when that room is open
+        and be in it. If a date is missing, send it in below.</p>
+    </div>
+  </section>
 
   <!-- SEND ------------------------------------------------------------------- -->
   <div class="send reveal" id="send-date">

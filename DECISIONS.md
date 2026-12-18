@@ -6224,3 +6224,60 @@ Joe's call, page by page.
 **Revisit if:** the home page or the news page reads as starting cold to a
 first-time visitor. The fix then is one plain sentence under the heading, not
 moving the panel back.
+
+## 90. The line under the wordmark is a motto, not the three towns
+**Decided:** December 2026. Amends decision 1 for the masthead line only.
+
+The line under FIVEMILE read Graysville · Cardiff · Brookside. Joe asked for
+something new, because there are a dozen small places along this creek and no
+list of three can stand for them, and a list of all of them cannot fit. He
+chose One creek. One community. It lives in `BRAND.motto` in
+`fivemile-brand.js`, and `fivemile-intro.js` brings the two halves in the way
+it used to bring in the towns, so the intro's timing did not change. The static
+text and the masthead link's accessible name were changed on every page.
+
+The town order rule is untouched. `BRAND.towns` still drives every town list,
+and titles and descriptions still name the three towns west to east.
+
+## 91. The heritage hub opens on the history, not a description of it
+**Decided:** December 2026. Extends decision 89 to the heritage hub.
+
+Joe did not want a reader greeted by a tutorial, and wanted the page to feel
+like an almanac that is alive. The three opening paragraphs, the four point
+list about the page, and the three paragraphs under The chapters moved to an
+About this history section at the foot, with the share row. The list was
+dropped, because it described the page. The top is now three dated items
+around today from `fivemile-heritage-days.json`: the nearest on or before
+today and the next two, with On this day in red when a date matches.
+
+Those items, and several corrections in `fivemile-heritage.json`, come from
+newspaper clippings in Joe's research files (handoff of 18 December 2026).
+Most of those papers are not free to read online, so a source may now carry a
+`cite` (date and page) instead of a `url`, and prints unlinked.
+`fivemile-heritage-core.js` accepts either. Corrections made from them:
+Graysville's first charter is 1899 (bill passed 23 Feb 1899), not 1897; its
+charter was revoked in 1926 or 1927; it voted to come back on 10 Nov 1945,
+46 to 16; Cardiff was also chartered by special act in late 1900; Cardiff's
+mine and town are described as new in 1890; Pinkney City is spelled
+Pinckney City; the 1924 film day at Brookside is 9 December 1924; and Mount
+Olive's rammed earth homesteads (1936) are in After the coal.
+
+Held for Joe: the prisoner labor paragraph, the Mount Olive and small camp
+entries for Along the creek, and any of the clipping images, which need
+recropping before they go up. Originals stay on Joe's machine; only images
+the site uses go in the repo, resized and saved as WebP.
+
+## 92. One Five Mile, an unlisted position page
+**Decided:** December 2026. A deliberate exception to decision 35 for one page.
+
+Joe wants FIVEMILE to argue, loudly, for the towns and hollers along the creek
+to come together as one town before the Northern Beltline arrives.
+Decision 35 says the site posts facts and does not tell readers what to think.
+This page does, and so it says on its face that it is FIVEMILE's position,
+keeps every fact sourced, and asks for disagreement as well as support. It is
+still no party politics and no candidates.
+
+`fivemile-onefivemile.html` is unlisted until Joe says otherwise: noindex,
+not in the nav, not in `sitemap.xml`, so not in the search. Listing it means
+removing the robots meta, adding it to the sitemap, and deciding where a door
+to it goes.

@@ -99,6 +99,18 @@ window.FIVEMILE = window.FIVEMILE || {};
     node.innerHTML = html;
   }
 
+  /* The motto comes in the same way the towns used to, one part at a time,
+     so the intro's timing did not have to change. See DECISIONS.md 90. */
+  function splitMotto(node, parts) {
+    var html = "";
+    var i;
+    for (i = 0; i < parts.length; i++) {
+      if (i > 0) html += '<span class="fm-sep" style="--i:' + i + '">&nbsp;</span>';
+      html += '<span class="fm-town" style="--i:' + i + '">' + parts[i] + "</span>";
+    }
+    node.innerHTML = html;
+  }
+
   /* Town names come from BRAND so the order is enforced in one place. */
   function splitTowns(node, towns) {
     var html = "";
@@ -129,7 +141,9 @@ window.FIVEMILE = window.FIVEMILE || {};
        real name in its aria-label instead. */
     wordmark.setAttribute("aria-hidden", "true");
 
-    if (tagline && brand.towns && brand.towns.length) {
+    if (tagline && brand.motto && brand.motto.length) {
+      splitMotto(tagline, brand.motto);
+    } else if (tagline && brand.towns && brand.towns.length) {
       splitTowns(tagline, brand.towns);
     }
     return true;

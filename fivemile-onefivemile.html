@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRM4E0C4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WVRM4E0C4X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Five Mile · FIVEMILE</title>
+<!-- Unlisted until Joe says otherwise: not in the nav, the sitemap, or the
+     search, and asks search engines to stay out. See DECISIONS.md 92. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="One creek. One community. Why the towns and hollers along Five Mile Creek should come together as one town before the Northern Beltline arrives.">
+<link rel="canonical" href="https://fivemile.now/fivemile-onefivemile.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIVEMILE">
+<meta property="og:title" content="One Five Mile · FIVEMILE">
+<meta property="og:description" content="One creek. One community. Why the towns and hollers along Five Mile Creek should come together as one town.">
+<meta property="og:url" content="https://fivemile.now/fivemile-onefivemile.html">
+<meta property="og:image" content="https://fivemile.now/fivemile-share.jpg">
+<meta name="theme-color" content="#3d2810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair is the wordmark face and nothing else. Every page loads it,
+     because without it the nameplate falls back to Georgia and the arc in
+     fivemile-common.css is measured against cap heights Georgia does not have.
+     See DECISIONS.md 14. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="fivemile-brand.js"></script>
+<!-- Masthead intro gate. Runs before the first paint. Same as every page.
+     The stored value is a date, so the intro plays once a day. See index.html
+     for the full note and DECISIONS.md 16 for why. -->
+<script>(function(){var d=document.documentElement;try{var t=new Date();var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();var seen=localStorage.getItem('fivemile-intro-seen')===k;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'pending');}catch(e){d.setAttribute('data-intro','done');}setTimeout(function(){if(d.getAttribute('data-intro')==='pending'){d.setAttribute('data-intro','done');}},2600);})();</script>
+<!-- No inline style block on this page any more. The shell, the cards, and the
+     page's own furniture are four stylesheets in the load order every rebuilt
+     page uses: common, cards, shell, then the page. See DECISIONS.md 40 and 41. -->
+<link rel="stylesheet" href="fivemile-common.css">
+<link rel="stylesheet" href="fivemile-cards.css">
+<link rel="stylesheet" href="fivemile-shell.css">
+<link rel="stylesheet" href="fivemile-heritage.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="topo-canvas"></canvas>
+<div class="page">
+<header class="cardiff-masthead">
+  <div class="mh-identity">
+    <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
+    <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
+    <div class="mh-mobile-pills">
+      <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
+    </div>
+  </div>
+  <nav class="mh-tabs">
+    <a href="index.html" id="tab-home">Home</a>
+    <a href="fivemile-news.html" id="tab-news">News</a>
+    <a href="fivemile-calendar.html" id="tab-calendar">Calendar</a>
+    <a href="fivemile-almanac.html" id="tab-almanac">Almanac</a>
+    <a href="fivemile-guide.html" id="tab-guide">Field Guide</a>
+    <a href="fivemile-heritage.html" id="tab-heritage">Heritage</a>
+    <a href="fivemile-archive.html" id="tab-archive">Archive</a>
+  </nav>
+  <div class="announce-strip">
+    <div class="announce-strip-scroll"><span class="announce-strip-text"></span></div>
+  </div>
+</header>
+<!-- Loaded here, synchronously, so the wordmark is split before the first
+     paint. Do not move this to the end of the body and do not add defer. -->
+<script src="fivemile-intro.js"></script>
+
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <section class="top">
+    <div class="hd"><h1>One Five Mile</h1><span class="hd-note">FIVEMILE's position</span></div>
+    <div class="panel intro">
+      <p class="lede">One creek. One community. Graysville, Cardiff, and Brookside, and the places along
+        Five Mile Creek that never took a charter, should come together as one town, so that the hills and
+        hollers between them get decided here and not somewhere else.</p>
+      <p>The road is already coming. The Northern Beltline opened its first stretch in September 2026, and
+        the plans carry it west toward this creek. When it gets here, the land around every interchange will
+        be worth something to somebody, and the question of what happens to it will be settled by whoever
+        is best organized to settle it. Three small towns, one of them fifty two people, and a dozen places
+        with no town government at all are not that.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="the-road">
+    <div class="hd"><h2>The road</h2><span class="hd-note">Northern Beltline</span></div>
+    <div class="panel">
+      <p>The Birmingham Northern Beltline is a planned 52 mile highway around the north side of the county,
+        from I-459 at Bessemer to I-59 in the northeast. The first 1.88 miles, between Highway 79 and
+        Highway 75, opened in September 2026. The state's next step is eight more miles west to US 31 at
+        Gardendale, with contracts expected in 2027. The whole road is not projected to be finished until the
+        2040s.</p>
+      <p>Highway planning maps have shown interchanges at Graysville, on US 78, and a connector to I-22 near
+        Brookside. No construction date for that stretch has been announced. That is the point: the time to
+        get organized is before the dates are set, not after.</p>
+      <div class="hz-src"><a href="https://www.alreporter.com/2026/09/30/birmingham-northern-beltline-opens-first-segment-after-delays/" target="_blank" rel="noopener">Alabama Political Reporter</a>, <a href="https://governor.alabama.gov/newsroom/2026/09/governor-ivey-announces-first-phase-of-birmingham-northern-beltline-now-open-to-traffic/" target="_blank" rel="noopener">Office of the Governor</a>, <a href="https://wiki.aaroads.com/wiki/Birmingham_Northern_Beltline" target="_blank" rel="noopener">AARoads</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="why-one-town">
+    <div class="hd"><h2>Why one town</h2></div>
+    <div class="panel">
+      <p>A town decides its own zoning. A town can say where a truck stop goes and where it does not, which
+        hillside is left standing, and what a developer has to do before the first tree comes down. An
+        unincorporated holler has none of that. It has the county, and the county is answering to everybody.</p>
+      <p>A bigger town is harder to pick apart. In the 2020 census Graysville counted 1,950 people, Brookside
+        1,253 and Cardiff 52. Together that is more than 3,200 people with one council, one planning
+        commission and one voice in front of the state, the county and the highway department, instead of
+        three small ones that can each be talked to separately.</p>
+      <p>It has been done here before, in pieces. In 1965 Brookside's new water line was laid out to serve Watson
+        and Cardiff too, and Republic, Daisy City and Pinckney City along with them, because one system for
+        all of them made more sense than none. The creek has never cared where the town lines are.</p>
+      <div class="hz-src"><a href="fivemile-heritage.html#the-towns">2020 census, on the Heritage page</a>, <span>Birmingham Post-Herald, 8 October 1965, p. 4</span></div>
+    </div>
+  </section>
+
+  <section class="blk" id="what-it-takes">
+    <div class="hd"><h2>What it would take</h2></div>
+    <div class="panel">
+      <p>Alabama law already has a way. Towns whose limits touch can consolidate: each town council passes an
+        ordinance saying it wants to, and then the voters in each town decide at the same election. A town
+        that does not touch the others can join too, if its limits come within a mile of theirs. The places
+        along the creek that were never chartered would come in afterward, by asking to be annexed.</p>
+      <p>Nothing about this happens without a vote of the people who live here. That is the right way for it
+        to happen, and it is why the first step is people knowing it is possible.</p>
+      <div class="hz-src"><a href="https://law.justia.com/codes/alabama/2006/8577/11-42-101.html" target="_blank" rel="noopener">Code of Alabama 11-42-101</a>, <a href="https://law.justia.com/codes/alabama/2013/title-11/title-2/section-11-42-150/" target="_blank" rel="noopener">Code of Alabama 11-42-150</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="what-to-do">
+    <div class="hd"><h2>What to do now</h2></div>
+    <div class="panel">
+      <p>Go to your council meeting and ask the question out loud: what is this town's plan for when the
+        Beltline gets here? The dates and places for all three councils are on the <a href="fivemile-civic.html">Civic page &rarr;</a>.</p>
+      <p>Talk to your neighbors in the next town over. The people in Graysville, Cardiff, and Brookside have
+        more in common with each other than with anybody drawing lines on a highway map.</p>
+      <p>And write in. If you want to be counted in on this, or you think it is wrong and want to say why,
+        send it. Both are worth hearing.</p>
+    </div>
+  </section>
+
+  <div class="send">
+    <h2>Count me in</h2>
+    <p>Your name, your town or holler, and anything you want said. It goes to the site inbox.</p>
+    <a class="btn" href="mailto:fivemilec@gmail.com?subject=One%20Five%20Mile">fivemilec@gmail.com</a>
+  </div>
+
+</main>
+</div>
+
+<script defer src="fivemile-common.js"></script>
+<script defer src="/fivemile-pwa.js"></script>
+</body>
+</html>
