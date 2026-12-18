@@ -6286,7 +6286,8 @@ to it goes.
 site and the first version was boring. The page now has a live sum of the three towns' 2020 census counts, the 1998 Birmingham News
 column by Paul Foreman that first put the idea in print, a timeline that ends
 in the present, and the consolidation steps. A brown hero and a sign on form were tried and
-taken out at Joe's word: the hero read as gimmicky, and he is not ready to
+taken out at Joe's word, and so was a live sum of the three towns' census
+counts, which undersold what this is: the hero read as gimmicky, and he is not ready to
 collect names yet. The column is shown as two recropped excerpts with the
 archive viewer's highlighting removed, plus a summary, not the whole column,
 because the words are the paper's. The originals stay in `_src`, which is not

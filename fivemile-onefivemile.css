@@ -1,19 +1,8 @@
 /* ===========================================================================
    fivemile-onefivemile.css
-   One Five Mile, the position page: a live sum of the three towns, the
-   1998 clipping set as paper, and a timeline that ends in the present. Same tokens as everywhere else. See DECISIONS.md 92.
+   One Five Mile, the position page: the 1998 clipping set as paper, and a timeline that ends in the present. Same tokens as everywhere else. See DECISIONS.md 92.
    =========================================================================== */
 
-.ofm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.ofm-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #3D2810;background:#FAF6EE;color:#3D2810;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.ofm-chip b{font-family:var(--mono);font-weight:500;font-size:13px;opacity:.8}
-.ofm-chip.on,.ofm-chip[aria-pressed="true"]{background:#3D2810;color:#FAF6EE}
-.ofm-total{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.ofm-num{font-weight:800;font-size:clamp(3rem,14vw,4.5rem);line-height:1;color:#C8102E;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
-.ofm-unit{font-family:var(--mono);font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:#4a3418}
-.ofm-bar{height:12px;background:#EADFC9;border-radius:999px;margin:14px 0 12px;overflow:hidden}
-.ofm-bar span{display:block;height:100%;background:#C8102E;border-radius:999px;transition:width .5s cubic-bezier(.15,.85,.25,1)}
-.ofm-said{font-weight:700;color:#1C1208;font-size:17px;margin:0 0 14px}
 
 .ofm-clip{display:grid;gap:18px}
 @media (min-width:760px){.ofm-clip{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
