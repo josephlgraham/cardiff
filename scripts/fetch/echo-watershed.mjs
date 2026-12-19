@@ -54,22 +54,24 @@ const NAMES_THE_CREEK = /five\s*mile/i;
 
 /* Column ids from cwa_rest_services.metadata. Asking for the ones we use keeps
    the download to a quarter of a megabyte instead of everything ECHO holds. */
-const COLUMNS = [
-  1,   // CWPName
-  2,   // SourceID, the NPDES permit
-  4,   // CWPCity
-  24,  // FacLat
-  25,  // FacLong
-  26,  // CWPTotalDesignFlowNmbr
-  51,  // CWPPermitStatusDesc
-  66,  // CWPDateLastInspection
-  101, // CWPQtrsWithNC
-  102, // CWPViolStatus
-  103, // CWPQtrsWithSNC
-  159, // CWPStateWaterBodyName
-  163, // RadWBDHuc12s
-  170  // RadWBDHuc12
-].join(',');
+/* ECHO picks columns by number, and in autumn 2026 it renumbered them: every
+   number after 18 moved by one or two, the file quietly matched nothing, and
+   the list sat at its September copy for three months. So the columns are
+   named here and their numbers are read from ECHO's own metadata each run. */
+const COLUMN_NAMES = [
+  'CWPName', 'SourceID', 'CWPCity', 'FacLat', 'FacLong',
+  'CWPTotalDesignFlowNmbr', 'CWPPermitStatusDesc', 'CWPDateLastInspection',
+  'CWPQtrsWithNC', 'CWPViolStatus', 'CWPQtrsWithSNC',
+  'CWPStateWaterBodyName', 'RadWBDHuc12s', 'RadWBDHuc12'
+];
+
+async function columnIds() {
+  const meta = JSON.parse(await getText(`${BASE}.metadata?output=JSON`, 60000));
+  const byName = new Map(((meta.Results || {}).ResultColumns || []).map((c) => [c.ObjectName, c.ColumnID]));
+  const missing = COLUMN_NAMES.filter((n) => !byName.has(n));
+  if (missing.length) throw new Error(`ECHO metadata lacks ${missing.join(', ')}`);
+  return COLUMN_NAMES.map((n) => byName.get(n)).join(',');
+}
 
 /* A permit that has been terminated is not discharging. Kept in the file as a
    count, because "there used to be sixty more" is part of the story, but out
@@ -116,13 +118,16 @@ function matchesCreek(record) {
 
 export async function fetchWatershedFacilities({ parseCsvRows }) {
   const query = await getText(
-    `${BASE}.get_facilities?output=JSON&p_huc=${BASIN_HUC8}`, 60000
+    // The state goes in with the basin. Since autumn 2026 ECHO times out on a
+    // bare p_huc search and answers the same search with p_st in well under a
+    // second. The basin is all in Alabama, so nothing is lost by it.
+    `${BASE}.get_facilities?output=JSON&p_st=AL&p_huc=${BASIN_HUC8}`, 60000
   );
   const results = JSON.parse(query).Results || {};
   const qid = results.QueryID;
   if (!qid) throw new Error('ECHO returned no query id for the basin search');
 
-  const csv = await getText(`${BASE}.get_download?qid=${qid}&qcolumns=${COLUMNS}`);
+  const csv = await getText(`${BASE}.get_download?qid=${qid}&qcolumns=${await columnIds()}`);
   if (csv.trimStart().startsWith('<')) throw new Error('ECHO returned HTML rather than CSV');
   const { records } = parseCsvRows(csv);
 

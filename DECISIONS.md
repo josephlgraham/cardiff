@@ -6407,3 +6407,13 @@ reads without the script and search engines see every word. Adamsville and
 Forestdale are added as next door, with census figures. That camp families
 moved there as they did better is said as family memory, not as record,
 because no source found so far states it.
+
+## 100. ECHO columns are read by name
+**Decided:** December 2026.
+
+The What goes in permit list sat at its 20 September copy for three months.
+ECHO had started timing out on a bare basin search, and it had renumbered the
+columns the download picks by number, so the fetch either failed or matched
+nothing, and both look like a quiet month from outside. The basin search now
+carries p_st=AL, and the column numbers are looked up from ECHO's metadata by
+name on every run. The refresh also brought in the 2024 assessment cycle.

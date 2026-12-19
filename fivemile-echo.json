@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-20T19:33:35.839Z",
+  "updatedAt": "2026-12-19T04:54:39.706Z",
   "source": "US EPA ECHO, Clean Water Act facility search",
   "source_url": "https://echo.epa.gov/",
   "note": "Every figure here comes from EPA. Quarters in noncompliance are out of the last twelve. This file records what EPA published and links to it, and says nothing else about any facility.",
@@ -20,7 +20,7 @@
     "assessment_unit": "AL03160111-0407-102",
     "waterbody_name": "Fivemile Creek",
     "condition": "Impaired - With Restoration Plan",
-    "reporting_cycle": "2022",
+    "reporting_cycle": "2024",
     "causes_impaired": [
       "AMMONIA",
       "METALS (OTHER THAN MERCURY)",
@@ -40,9 +40,9 @@
     "read_from_permit": "ALG120453"
   },
   "counts": {
-    "basin_rows_scanned": 1935,
-    "in_watershed_active": 50,
-    "in_watershed_terminated": 77
+    "basin_rows_scanned": 1955,
+    "in_watershed_active": 49,
+    "in_watershed_terminated": 78
   },
   "facilities": [
     {
@@ -98,8 +98,8 @@
       "quarters_in_significant_noncompliance": 11,
       "violation_status": "No",
       "last_inspection": "01/29/2026",
-      "lat": 33.58945,
-      "lon": -86.76989,
+      "lat": 33.59313,
+      "lon": -86.76998,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG180917",
       "main_violation": "Failure to Report DMR - Not Received",
       "main_violation_quarters": 11,
@@ -128,7 +128,7 @@
       "quarters_in_noncompliance": 8,
       "quarters_in_significant_noncompliance": 0,
       "violation_status": "Yes",
-      "last_inspection": "08/28/2026",
+      "last_inspection": "11/17/2026",
       "lat": 33.557464,
       "lon": -86.799671,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0003247",
@@ -148,7 +148,7 @@
           "quarters": 1
         }
       ],
-      "inspections": 5,
+      "inspections": 6,
       "formal_enforcement_actions": 0,
       "total_penalties": "$0"
     },
@@ -306,7 +306,7 @@
       "name": "ALLWORTH LLC",
       "permit": "AL0032298",
       "city": "BIRMINGHAM",
-      "status": "Effective",
+      "status": "Admin Continued",
       "receiving_water": "FIVEMILE CREEK",
       "hydrologic_units": [
         {
@@ -429,6 +429,22 @@
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG140474"
     },
     {
+      "name": "BROOKSIDE SQUARE CWF",
+      "permit": "AL0084271",
+      "city": "BROOKSIDE",
+      "status": "Effective",
+      "receiving_water": "FIVEMILE CREEK",
+      "hydrologic_units": [],
+      "design_flow_mgd": 0.045,
+      "quarters_in_noncompliance": 1,
+      "quarters_in_significant_noncompliance": 0,
+      "violation_status": "Yes",
+      "last_inspection": "08/23/2024",
+      "lat": 33.625814,
+      "lon": -86.874208,
+      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0084271"
+    },
+    {
       "name": "FIVE MILE CREEK WRF",
       "permit": "AL0026913",
       "city": "FULTONDALE",
@@ -444,7 +460,7 @@
       "quarters_in_noncompliance": 1,
       "quarters_in_significant_noncompliance": 0,
       "violation_status": "No",
-      "last_inspection": "08/19/2026",
+      "last_inspection": "11/19/2026",
       "lat": 33.5937,
       "lon": -86.8619,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0026913"
@@ -487,8 +503,8 @@
       "quarters_in_significant_noncompliance": 0,
       "violation_status": "No",
       "last_inspection": "02/10/2026",
-      "lat": 33.641555,
-      "lon": -86.952295,
+      "lat": 33.63184,
+      "lon": -86.94616,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0056120"
     },
     {
@@ -532,22 +548,6 @@
       "lat": 33.60872,
       "lon": -86.890192,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALR10C3X5"
-    },
-    {
-      "name": "BROOKSIDE SQUARE CWF",
-      "permit": "AL0084271",
-      "city": "BROOKSIDE",
-      "status": "Effective",
-      "receiving_water": "FIVEMILE CREEK",
-      "hydrologic_units": [],
-      "design_flow_mgd": 0.045,
-      "quarters_in_noncompliance": 0,
-      "quarters_in_significant_noncompliance": 0,
-      "violation_status": "No",
-      "last_inspection": "08/23/2024",
-      "lat": 33.625814,
-      "lon": -86.874208,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0084271"
     },
     {
       "name": "CAMP KETONA",
@@ -723,7 +723,7 @@
       "quarters_in_noncompliance": 0,
       "quarters_in_significant_noncompliance": 0,
       "violation_status": "No",
-      "last_inspection": null,
+      "last_inspection": "09/29/2026",
       "lat": 33.601549,
       "lon": -86.863706,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALR10C7HU"
@@ -840,8 +840,8 @@
       "quarters_in_significant_noncompliance": 0,
       "violation_status": "No",
       "last_inspection": "02/08/2022",
-      "lat": 33.571916,
-      "lon": -86.76663,
+      "lat": 33.570556,
+      "lon": -86.766667,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG640033"
     },
     {
@@ -875,27 +875,6 @@
       "lat": 33.570687,
       "lon": -86.790747,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG110517"
-    },
-    {
-      "name": "RYDER  0315A",
-      "permit": "ALG340792",
-      "city": "BIRMINGHAM",
-      "status": "Effective",
-      "receiving_water": "VILLAGE CREEK",
-      "hydrologic_units": [
-        {
-          "code": "031601110406",
-          "name": "Upper Fivemile Creek"
-        }
-      ],
-      "design_flow_mgd": 0,
-      "quarters_in_noncompliance": 0,
-      "quarters_in_significant_noncompliance": 0,
-      "violation_status": "No",
-      "last_inspection": null,
-      "lat": 33.56437,
-      "lon": -86.7834,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG340792"
     },
     {
       "name": "SHARON HEIGHTS MOBILE HOME PARK",
@@ -955,7 +934,7 @@
       "quarters_in_noncompliance": 0,
       "quarters_in_significant_noncompliance": 0,
       "violation_status": "No",
-      "last_inspection": "11/03/2017",
+      "last_inspection": "11/10/2026",
       "lat": 33.5884,
       "lon": -86.7651,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG020004"
