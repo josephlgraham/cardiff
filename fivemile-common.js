@@ -88,6 +88,7 @@ window.FivemileCreekLines = Object.freeze({
     { label: 'The place', items: [
       { href: 'fivemile-guide.html',    label: 'Field Guide' },
       { href: 'fivemile-heritage.html', label: 'Heritage' },
+      { href: 'fivemile-onefivemile.html', label: 'One Five Mile' },
       { href: 'fivemile-gallery.html',  label: 'Gallery' },
       { href: 'fivemile-discharges.html', label: 'What goes in' },
       // The hub. Its other three rooms, the weather log, the creek log, and

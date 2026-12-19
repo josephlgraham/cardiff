@@ -6394,5 +6394,5 @@ index in the archive gets them too.
 
 The page drops its noindex, goes in the sitemap and so in the site search,
 and the words One creek, one community in the front page's About FIVEMILE
-link to it. It is not in the main nav; that is Joe's call if he wants it
-there. On desktop the map and the tally beside it are one height.
+link to it. Joe then asked for it in the main nav, between Heritage and
+Archive, on every page and in the menu. On desktop the map and the tally beside it are one height.
