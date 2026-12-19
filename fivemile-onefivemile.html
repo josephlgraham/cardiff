@@ -93,67 +93,122 @@
   </section>
 
   <!-- THE CLIPPING ------------------------------------------------------------
-       The column that put the idea in print, recropped from the newspaper page
-       with the archive viewer's highlighting taken out. Two excerpts and a
-       summary, not the whole column: the words are the paper's. The originals
-       are kept outside the repo.
+       The column that put the idea in print. The head of it only, the photo
+       and the headline, set on its own; the argument is told in our words
+       with one short quote. The newspaper page is kept outside the repo.
        ---------------------------------------------------------------------- -->
   <section class="blk" id="not-new">
     <div class="hd"><h2>This idea is not new</h2><span class="hd-note">9 December 1998</span></div>
     <div class="ofm-clip">
-      <div class="ofm-paper">
-        <div class="ofm-paper-mast">The Birmingham News &middot; Wednesday, December 9, 1998 &middot; Page 1</div>
-        <div class="ofm-pages">
-          <figure class="ofm-page is-on" data-page="0">
-            <img src="fivemile_photos/civic/foreman-1998-headline.webp" width="624" height="1068" alt="A newspaper column with a head and shoulders photograph of a man in a collared shirt and tie, captioned Paul Foreman, under which the headline reads Cities must unite in order to be a force. The text begins: Forest Hills, Ala., population 60,000, give or take a few hundred; the second largest city in the state's most-populous county." loading="lazy" decoding="async">
-          </figure>
-          <figure class="ofm-page" data-page="1">
-            <img src="fivemile_photos/civic/foreman-1998-what-if.webp" width="568" height="788" alt="A passage of newspaper column text. It asks what if Graysville and Brookside were to disincorporate and Adamsville were to annex those towns, plus Forestdale, Minor and other unincorporated areas, to create the City of Forest Hills, and admits it would be tough to get such a movement past the Legislature." loading="lazy" decoding="async">
-          </figure>
-        </div>
-        <div class="ofm-pager">
-          <button type="button" class="ofm-step is-on" data-go="0">The headline</button>
-          <button type="button" class="ofm-step" data-go="1">The what if</button>
-        </div>
-      </div>
+      <figure class="ofm-paper">
+        <img src="fivemile_photos/civic/foreman-1998-headline.webp" width="456" height="832" alt="A newspaper column head: a photograph of a man in a collared shirt and tie, captioned Paul Foreman, over the headline Cities must unite in order to be a force." loading="lazy" decoding="async">
+        <figcaption>The Birmingham News, 9 December 1998, page 1</figcaption>
+      </figure>
       <div class="ofm-clip-bd">
         <p class="ofm-quote">&ldquo;Cities must unite in order to be a force.&rdquo;</p>
-        <p>Twenty eight years ago Paul Foreman, editor of the West and Bessemer Cutoff News, put it on the
-          front page. Forestdale, Adamsville, Graysville, Brookside, Minor and the unincorporated places
-          around them, he wrote, would only get what they deserved by acting as one political body. He
-          tied it to the same road: US 78 should have been fixed a generation before, and the Northern
-          Beltline was supposed to make up for it.</p>
-        <p>His version had Adamsville annex everybody into a city he called Forest Hills, big enough to
-          demand the Beltline instead of begging for it. If people did not like the name, he wrote, they could
-          pick another. Ours keeps the towns' own names and starts with the three on the creek.
-          The argument is the same one. It just never got anybody loud enough behind it.</p>
-        <div class="hz-src"><span>Paul Foreman, Cities must unite in order to be a force, Birmingham News, 9 December 1998, p. 1</span></div>
+        <p>Paul Foreman, editor of the West and Bessemer Cutoff News, made the case on a front page
+          twenty eight years ago. Adamsville, Graysville, Brookside, Forestdale, Minor and the unincorporated
+          places between them were each too small to be heard on their own. Put together, he counted a city
+          of about 60,000, second in size only to Birmingham in the county, big enough to demand the road
+          and the services everyone around them already had instead of asking for them.</p>
+        <p>What he liked best was who would live there. He called them &ldquo;a diverse lot of working
+          folks,&rdquo; as likely to live in a doublewide outside Brookside as in a two story house on an
+          Adamsville cul de sac, as likely to work in a strip mine as in a hospital. It would not be another
+          Hoover or Vestavia Hills, he wrote. It would be a suburb with big shoulders, a suburb that works.</p>
+        <p>His version had Adamsville annex everybody under a new name. Ours keeps the towns' own names and
+          follows the creek. The argument has not changed. It just never had enough people saying it.</p>
+        <div class="hz-src"><span>Paul Foreman, Cities must unite in order to be a force, The Birmingham News, 9 December 1998, p. 1</span></div>
       </div>
     </div>
+  </section>
+
+  <!-- THE MAP -----------------------------------------------------------------
+       Every town and census place along the creek and next to it, drawn from
+       fivemile-onefivemile-map.json, which scripts/build-onefivemile-map.mjs
+       writes from the 2020 Census, the ACS, USGS and OpenStreetMap. Tap a
+       place and the figures beside it count it in. See DECISIONS.md 95.
+       ---------------------------------------------------------------------- -->
+  <section class="blk" id="together">
+    <div class="hd"><h2>Put it together</h2><span class="hd-note">2020 census</span></div>
+    <div class="ofm-sets" role="group" aria-label="Ready made towns">
+      <button type="button" class="ofm-set is-on" data-set="home">The three towns</button>
+      <button type="button" class="ofm-set" data-set="foreman">Foreman's 1998 city</button>
+      <button type="button" class="ofm-set" data-set="creek">The whole creek</button>
+      <button type="button" class="ofm-set" data-set="all">Everyone on the map</button>
+    </div>
+    <div class="ofm-atlas">
+      <div class="ofm-map panel" id="ofmMap"><p class="empty">&mdash;</p></div>
+      <div class="ofm-tally panel" id="ofmTally" aria-live="polite"><p class="empty">&mdash;</p></div>
+    </div>
+    <div class="ofm-places" id="ofmPlaces" role="group" aria-label="Places"></div>
+    <div class="hz-src ofm-src">People, homes and land: <a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-main.html" target="_blank" rel="noopener">2020 Census &#8599;</a>.
+      Who lives here, homeowners, age and income: <a href="https://censusreporter.org/" target="_blank" rel="noopener">American Community Survey 2020 to 2024 estimates, by way of Census Reporter &#8599;</a>.
+      The creek: <a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS &#8599;</a>.
+      Interstates: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors &#8599;</a>.</div>
   </section>
 
   <!-- THE TIMELINE ------------------------------------------------------------ -->
   <section class="blk" id="the-road">
     <div class="hd"><h2>The road is coming</h2><span class="hd-note">Northern Beltline</span></div>
     <ol class="ofm-time">
-      <li><span class="ofm-yr">1965</span><p>Brookside's new water line is laid out to serve Watson and Cardiff too, and Republic, Daisy City and Pinckney City with them. One system for all of them made more sense than none.</p><div class="hz-src"><span>Birmingham Post-Herald, 8 October 1965, p. 4</span></div></li>
-      <li><span class="ofm-yr">1998</span><p>A front page column says the towns out here must unite to be a force, and names the Northern Beltline as the thing to demand.</p></li>
-      <li class="is-now"><span class="ofm-yr">2026</span><p>The first 1.88 miles of the Beltline open in September, between Highway 79 and Highway 75. Planning maps have shown interchanges at Graysville, on US 78, and a connector to I-22 near Brookside.</p><div class="hz-src"><a href="https://www.alreporter.com/2026/09/30/birmingham-northern-beltline-opens-first-segment-after-delays/" target="_blank" rel="noopener">Alabama Political Reporter</a>, <a href="https://governor.alabama.gov/newsroom/2026/09/governor-ivey-announces-first-phase-of-birmingham-northern-beltline-now-open-to-traffic/" target="_blank" rel="noopener">Office of the Governor</a>, <a href="https://wiki.aaroads.com/wiki/Birmingham_Northern_Beltline" target="_blank" rel="noopener">AARoads</a></div></li>
-      <li><span class="ofm-yr">2027</span><p>The state expects to let contracts for the next eight miles, west to US 31 at Gardendale.</p></li>
-      <li class="is-goal"><span class="ofm-yr">Before it gets here</span><p>One town, with its zoning settled and its voice organized, before the dates for this stretch are set. After is too late.</p></li>
+      <li><span class="ofm-yr">1965</span><p>Brookside lays out its new water line to serve Watson and Cardiff too, and Republic, Daisy City and Pinckney City with them. One system for all of them made more sense than none.</p><div class="hz-src"><span>Birmingham Post-Herald, 8 October 1965, p. 4</span></div></li>
+      <li><span class="ofm-yr">1997</span><p>The Environmental Protection Agency reviews the routes on offer and warns against the longest, the one with the most stream crossings and wetlands lost. That is the route the state picks.</p><div class="hz-src"><a href="https://en.wikipedia.org/wiki/Birmingham_Northern_Beltline#History" target="_blank" rel="noopener">Wikipedia &#8599;</a></div></li>
+      <li><span class="ofm-yr">1998</span><p>A front page column says the towns out here must unite to be a force, and names the Beltline as the thing to demand.</p><div class="hz-src"><span>The Birmingham News, 9 December 1998, p. 1</span></div></li>
+      <li><span class="ofm-yr">2001</span><p>Congress puts up $60 million to buy right of way and do the first engineering. Land buying goes on through the county for years after.</p><div class="hz-src"><a href="https://en.wikipedia.org/wiki/Birmingham_Northern_Beltline#History" target="_blank" rel="noopener">Wikipedia &#8599;</a></div></li>
+      <li class="is-now"><span class="ofm-yr">2026</span><p>The first 1.88 miles open in September, between Highway 79 and Highway 75 near Pinson. The state now puts the whole road at $6.19 billion.</p><div class="hz-src"><a href="https://governor.alabama.gov/newsroom/2026/09/governor-ivey-announces-first-phase-of-birmingham-northern-beltline-now-open-to-traffic/" target="_blank" rel="noopener">Office of the Governor &#8599;</a>, <a href="https://www.alreporter.com/2026/09/30/birmingham-northern-beltline-opens-first-segment-after-delays/" target="_blank" rel="noopener">Alabama Political Reporter &#8599;</a>, <a href="https://insideclimatenews.org/news/25062026/alabama-birmingham-northern-beltline-wetlands-permit/" target="_blank" rel="noopener">Inside Climate News &#8599;</a></div></li>
+      <li><span class="ofm-yr">2027</span><p>Contracts for the next 9.5 miles could be let by the end of the year, with the state aiming to finish that stretch within five years.</p><div class="hz-src"><a href="https://insideclimatenews.org/news/25062026/alabama-birmingham-northern-beltline-wetlands-permit/" target="_blank" rel="noopener">Inside Climate News &#8599;</a></div></li>
+      <li class="is-goal"><span class="ofm-yr">Before it gets here</span><p>One town, with its zoning settled and its voice organized, before the lines on this end are drawn for good. After is too late.</p></li>
     </ol>
+  </section>
+
+  <!-- THE RAMP ----------------------------------------------------------------
+       What the published plans say about the Beltline at this end of the
+       creek, and nothing they do not. The street by street alignment has not
+       been published. NEEDS-CONFIRMATION: which properties the Brookside
+       interchange would take, if a reader has an ALDOT map or letter.
+       ---------------------------------------------------------------------- -->
+  <section class="blk" id="the-ramp">
+    <div class="hd"><h2>The ramp in Brookside</h2><span class="hd-note">What is on paper</span></div>
+    <div class="panel ofm-ramp">
+      <p>Families along this creek have lived for a generation with the Beltline drawn across their part of
+        the map. Here is what the published plans actually show.</p>
+      <ul class="ofm-facts">
+        <li><b>An interchange in Brookside.</b> The Beltline crosses I-22 in Graysville, but the hills there
+          make a direct interchange too costly, so the plans tie the two together in Brookside instead. A
+          connector numbered I-222 would run 2.26 miles from I-22 north to the Beltline, past Forestdale Bend
+          Road and McDonald Hollow. <span class="hz-src"><a href="https://www.aaroads.com/guides/i-022-east-birmingham-al" target="_blank" rel="noopener">AARoads &#8599;</a></span></li>
+        <li><b>Two more nearby.</b> The same plans show an interchange at US 78, the Adamsville Parkway, in
+          Graysville, and another at New Found Road and Brookside Mount Olive Road at Mount Olive.
+          <span class="hz-src"><a href="https://en.wikipedia.org/wiki/Birmingham_Northern_Beltline#Exit_list" target="_blank" rel="noopener">Wikipedia exit list &#8599;</a>, <a href="https://wiki.aaroads.com/wiki/Birmingham_Northern_Beltline" target="_blank" rel="noopener">AARoads Wiki &#8599;</a></span></li>
+        <li><b>None of this end is final.</b> The state's 2024 project documents say it does not plan to
+          finalize the route or buy land for the western half of the Beltline within the next twenty years.
+          <span class="hz-src"><a href="https://insideclimatenews.org/news/25062026/alabama-birmingham-northern-beltline-wetlands-permit/" target="_blank" rel="noopener">Inside Climate News, June 2026 &#8599;</a></span></li>
+        <li><b>The record is public.</b> The 1997 environmental impact statement and its 2012 and 2024
+          reevaluations are public documents, and people have commented on them.
+          <span class="hz-src"><a href="https://www.selc.org/wp-content/uploads/2024/10/2024-9-30-SELC-comments-on-2024-Reevaluation.pdf" target="_blank" rel="noopener">Comments on the 2024 reevaluation &#8599;</a></span></li>
+      </ul>
+      <p>That last point is the opening. A line that is not final is a line that can still be argued
+        about, and the towns that get listened to are the ones organized enough to show up.</p>
+      <p class="ofm-ask">If you have a letter, a map or a right of way notice from the highway department about
+        the Beltline, send a photo of it to <a href="mailto:fivemilec@gmail.com">fivemilec@gmail.com</a>. What
+        turns up goes here, with its source.</p>
+    </div>
   </section>
 
   <!-- HOW --------------------------------------------------------------------- -->
   <section class="blk" id="what-it-takes">
     <div class="hd"><h2>How it would happen</h2><span class="hd-note">Alabama law</span></div>
     <ol class="ofm-steps">
-      <li><b>Each council says yes.</b><span>Each town council passes an ordinance saying it wants to consolidate.</span></li>
-      <li><b>The voters decide.</b><span>People in each town vote at the same election. Nothing happens without that vote.</span></li>
-      <li><b>Neighbors can join.</b><span>A town that does not touch the others can come in too, if its limits are within a mile.</span></li>
-      <li><b>The hollers come in.</b><span>Places that were never chartered can ask to be annexed into the new town.</span></li>
+      <li><b>Neighbors sign a petition.</b><span>It starts with the voters, not the councils. A petition signed by at least a quarter of the registered voters in each town goes to its council.</span></li>
+      <li><b>Each council calls the vote.</b><span>Each council passes an ordinance to consolidate and sets an election at least 30 days out, held the same day in every town.</span></li>
+      <li><b>Every town has to say yes.</b><span>The ballot reads for consolidation or against it. It passes only if a majority votes yes in each town, counted separately. No town is pulled in by its neighbors' votes.</span></li>
+      <li><b>The town picks its name.</b><span>The new town can keep the name of one of the old ones or take a new one.</span></li>
+      <li><b>Wards, then an election.</b><span>Each mayor and one council member from each town draw the wards together. A mayor and council for the whole town are elected within 30 days after.</span></li>
+      <li><b>Nothing is lost in the move.</b><span>Town property, debts and contracts carry over to the new town, and any lawsuit already in court goes on as before.</span></li>
+      <li><b>Neighbors a mile off can join.</b><span>A town that does not touch the others can still come in if its limits are within a mile, and voters who live between the towns get a polling place too.</span></li>
+      <li><b>The hollers come in.</b><span>Places that never took a charter can ask to be annexed into the new town once it exists.</span></li>
     </ol>
-    <div class="hz-src ofm-src"><a href="https://law.justia.com/codes/alabama/2006/8577/11-42-101.html" target="_blank" rel="noopener">Code of Alabama 11-42-101</a>, <a href="https://law.justia.com/codes/alabama/2013/title-11/title-2/section-11-42-150/" target="_blank" rel="noopener">Code of Alabama 11-42-150</a></div>
+    <div class="hz-src ofm-src"><a href="https://getpocketlaw.com/law/state_alabama/section-11-42-101-mode-of-consolidation-when-municipalities-to-form-new-corporate-organization_dd54df660c93" target="_blank" rel="noopener">Code of Alabama 11-42-101 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657527745" target="_blank" rel="noopener">11-42-103 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657527785" target="_blank" rel="noopener">11-42-106 &#8599;</a>, <a href="https://law.justia.com/codes/alabama/2013/title-11/title-2/section-11-42-150/" target="_blank" rel="noopener">11-42-150 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657528025" target="_blank" rel="noopener">11-42-152 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657528061" target="_blank" rel="noopener">11-42-155 &#8599;</a></div>
   </section>
 
 

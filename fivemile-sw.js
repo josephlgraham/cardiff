@@ -223,7 +223,10 @@
 // v103 links the front page fact to its sources and gives its tab room
 // under the section rule. index.html and fivemile-cards.css changed.
 // See DECISIONS.md 94.
-const CACHE_NAME = 'fivemile-v103';
+// v104 rebuilds One Five Mile: a map to build a town on, read from the new
+// fivemile-onefivemile-map.json, the new clipping, the ramp in Brookside.
+// See DECISIONS.md 95.
+const CACHE_NAME = 'fivemile-v104';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

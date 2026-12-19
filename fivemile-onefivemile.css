@@ -6,25 +6,19 @@
 
 .ofm-clip{display:grid;gap:18px}
 @media (min-width:760px){.ofm-clip{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
-.ofm-paper{background:#fbfaf6;border:1px solid #DDCFB8;border-radius:14px;padding:14px 14px 12px;box-shadow:0 1px 0 #DDCFB8}
-.ofm-paper-mast{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#4a3418;border-bottom:2px solid #1C1208;padding-bottom:7px;margin-bottom:10px}
-.ofm-pages{position:relative}
-.ofm-page{margin:0;display:none}
-.ofm-page.is-on{display:block}
-.ofm-page img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-.ofm-pager{display:flex;gap:8px;margin-top:12px}
-.ofm-step{flex:1;min-height:44px;border-radius:10px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer}
-.ofm-step.is-on{background:#C8102E;border-color:#C8102E;color:#fff}
+.ofm-paper{margin:0;background:#fbfaf6;border:1px solid #DDCFB8;border-radius:14px;padding:16px;max-width:340px;justify-self:center;width:100%}
+.ofm-paper img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.ofm-paper figcaption{margin-top:10px;font-family:var(--mono);font-size:11px;color:#7a6650;text-align:center}
 .ofm-clip-bd p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
 .ofm-quote{font-weight:800;font-size:1.6rem!important;line-height:1.15!important;color:#1C1208!important;letter-spacing:-0.02em;margin:0 0 12px}
 
 .ofm-time{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid #DDCFB8}
-.ofm-time li{position:relative;padding:0 0 22px 14px}
-.ofm-time li::before{content:"";position:absolute;left:-31px;top:4px;width:15px;height:15px;border-radius:50%;background:#FAF6EE;border:3px solid #3D2810}
+.ofm-time li{position:relative;margin:0 0 14px 14px;padding:14px 16px 14px;background:#FAF6EE;border:1px solid #DDCFB8;border-radius:14px}
+.ofm-time li::before{content:"";position:absolute;left:-48px;top:18px;width:15px;height:15px;border-radius:50%;background:#FAF6EE;border:3px solid #3D2810}
 .ofm-time li.is-now::before{background:#C8102E;border-color:#C8102E;box-shadow:0 0 0 0 rgba(200,16,46,.5);animation:ofm-pulse 1.8s infinite}
 .ofm-time li.is-goal::before{background:#3D2810}
 @keyframes ofm-pulse{70%{box-shadow:0 0 0 12px rgba(200,16,46,0)}100%{box-shadow:0 0 0 0 rgba(200,16,46,0)}}
-.ofm-yr{font-weight:800;font-size:1.35rem;color:#1C1208;letter-spacing:-0.01em}
+.ofm-yr{display:block;font-weight:800;font-size:1.35rem;color:#1C1208;letter-spacing:-0.01em}
 .ofm-time li.is-goal .ofm-yr{color:#C8102E}
 .ofm-time p{font-size:16.5px;color:#4a3418;margin:4px 0 0;line-height:1.5}
 .ofm-time.is-armed li{opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .5s}
@@ -44,3 +38,52 @@
 /* The motto, set large at the head of the page. Ink, heavy sans, a red rule
    under it, and nothing moving. */
 .ofm-big{font-weight:800!important;font-size:clamp(2rem,9vw,3.4rem)!important;line-height:1.02!important;letter-spacing:-0.02em;color:#1C1208!important;margin:2px 0 16px!important;padding-bottom:14px;border-bottom:4px solid #C8102E}
+
+/* The map you build a town on. See DECISIONS.md 95. */
+.ofm-sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ofm-set{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer}
+.ofm-set.is-on{background:#3D2810;border-color:#3D2810;color:#F2E8D5}
+.ofm-atlas{display:grid;gap:12px}
+@media (min-width:900px){.ofm-atlas{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.ofm-map{padding:8px}
+.ofm-map svg{display:block;width:100%;height:auto}
+.ofm-ctx{fill:#f7f1e6;stroke:none}
+.ofm-shape{fill:#e8d8ba;stroke:#9c8564;stroke-width:1.5;cursor:pointer;transition:fill .2s}
+.ofm-shape:hover{fill:#f0d9d0}
+.ofm-shape.is-on{fill:#C8102E;fill-opacity:.82;stroke:#7d0a1d}
+.ofm-road{fill:none;stroke:#8a7a66;stroke-width:3;stroke-opacity:.55;pointer-events:none}
+.ofm-creek{fill:none;stroke:#2f6f9a;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ofm-lbl{font:700 30px 'Plus Jakarta Sans',sans-serif;fill:#1C1208;text-anchor:middle;paint-order:stroke;stroke:#FAF6EE;stroke-width:6px;stroke-linejoin:round;cursor:pointer;opacity:0;transition:opacity .2s}
+.ofm-lbl.is-home,.ofm-lbl.is-on{opacity:1}
+.ofm-lbl.is-on{fill:#fff;stroke:#7d0a1d}
+.ofm-credit{font:400 16px var(--mono);fill:#7a6650;text-anchor:end;pointer-events:none}
+.ofm-tally .ofm-total{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:4px solid #C8102E;margin-bottom:12px}
+.ofm-num{font-weight:800;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1;letter-spacing:-0.03em;color:#1C1208}
+.ofm-unit{font-size:16px;color:#4a3418}
+.ofm-rank{font-size:16.5px!important;color:#1C1208!important;font-weight:600;line-height:1.45;margin:0 0 12px!important}
+.ofm-dl{margin:0;display:grid;gap:0}
+.ofm-dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #DDCFB8}
+.ofm-dl dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a6650;align-self:center}
+.ofm-dl dd{margin:0;font-weight:700;font-size:17px;color:#1C1208;text-align:right}
+.ofm-mixhd{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a6650;margin:16px 0 8px!important}
+.ofm-mix{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#DDCFB8}
+.ofm-mix span{display:block;height:100%;transition:width .4s}
+.m0{background:#d9c7a7}.m1{background:#3D2810}.m2{background:#C8102E}.m3{background:#2f6f9a}
+.ofm-key{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ofm-key li{font-size:15.5px;color:#4a3418;display:flex;align-items:center;gap:8px}
+.ofm-key i{width:12px;height:12px;border-radius:3px;flex:none}
+.ofm-key b{margin-left:auto;color:#1C1208}
+.ofm-last{margin-top:14px!important}
+.ofm-none{font-size:2rem;color:#7a6650;margin:0}
+.ofm-places{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ofm-place{min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ofm-place b{font:400 12px var(--mono);color:#7a6650}
+.ofm-place.is-on{background:#C8102E;border-color:#C8102E;color:#fff}
+.ofm-place.is-on b{color:#ffe3e7}
+
+/* The ramp: what the plans say, each point with its source. */
+.ofm-facts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.ofm-facts li{font-size:16.5px;color:#4a3418;line-height:1.5;padding:12px 0 0;border-top:1px solid #DDCFB8}
+.ofm-facts b{color:#1C1208}
+.ofm-facts .hz-src{display:block}
+.ofm-ask{font-weight:600;color:#1C1208!important}

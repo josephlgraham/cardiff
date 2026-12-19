@@ -6330,3 +6330,32 @@ plain text, and now links them. The dated newspaper items (On this day, and
 the Archive's this time of year) have no free copies online, so they keep
 their printed citations until a link exists; add a `url` to a row in
 `fivemile-heritage-days.json` when one turns up and wire it the same way.
+
+## 95. One Five Mile: a map to build a town on, and the ramp in Brookside
+**Decided:** December 2026, at Joe's word. Amends 92.
+
+- **The map.** Seventeen towns and census places along Five Mile Creek and
+  beside it, drawn from 2020 Census shapes with the creek from USGS and the
+  interstates from OpenStreetMap. Tapping a place, or a name in the row under
+  the map, counts it in: people, homes and land from the 2020 Census; who
+  lives there, homeowners, median age and household income from the ACS
+  5 year estimates by way of Census Reporter, whose page for the last place
+  tapped is linked. The rank is among every city and town with land in
+  Jefferson County, leaving out the ones inside the new town. Ages and
+  incomes are shown as a range, never averaged, because a median of medians
+  is not a median. An income whose margin of error is over half the figure
+  is left out. Four ready made sets: the three towns (the default), Foreman's
+  1998 city, the places the creek runs through, and everyone on the map.
+  `scripts/build-onefivemile-map.mjs` writes `fivemile-onefivemile-map.json`
+  by hand, not on a schedule, as in 84.
+- **The clipping** is Joe's crop of the head of the column, alone, with no
+  pager. The argument is told in our words with one short quote, leaning on
+  the mix of people Foreman described.
+- **The ramp in Brookside.** What the published plans show, each point with
+  its source: the I-222 connector and interchange in Brookside, the
+  interchanges at Graysville and Mount Olive, and the state's own 2024 word
+  that the western half is not final. The street level alignment has not
+  been published; readers are asked to send any ALDOT letter or map.
+- **How it would happen** grew to eight steps, each from the Code of Alabama
+  and linked.
+- The timeline entries sit on cards.
