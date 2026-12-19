@@ -240,7 +240,10 @@
 // v110 writes the twelve places' sum into One Five Mile as text. See 98.
 // v111 turns Along the creek into a mosaic and adds Adamsville and
 // Forestdale. See DECISIONS.md 99.
-const CACHE_NAME = 'fivemile-v111';
+// v112 puts the newspaper index in the Archive search. fivemile-search.js
+// and fivemile-archive.css changed, and fivemile-newspapers.json is new.
+// See DECISIONS.md 101.
+const CACHE_NAME = 'fivemile-v112';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

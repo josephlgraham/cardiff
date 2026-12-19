@@ -20,7 +20,8 @@
 
    THE MATCHES. Every page in sitemap.xml, read as the page itself, plus every
    story, every date on the calendar, every field guide entry, every species on
-   the sightings roll and every photograph. The sitemap is the list of pages,
+   the sightings roll, every photograph and every clipping in the newspaper
+   index. The sitemap is the list of pages,
    so there is no list in here to fall out of step with the site, which is the
    rule every room in the archive keeps. See DECISIONS.md 36.
 
@@ -54,6 +55,7 @@
   var GUIDE_FILE = 'fivemile-guide.json';
   var PHOTO_FILE = 'fivemile-home-anchor.json';
   var SIGHTINGS_FILE = 'fivemile-observations.json';
+  var PAPERS_FILE = 'fivemile-newspapers.json';
   var GARDEN_PAGE = 'fivemile-garden.html';
   var SITEMAP = 'sitemap.xml';
 
@@ -2631,6 +2633,50 @@
     });
   }
 
+  /* The newspaper index. A clipping has no page of its own and no free copy
+     online, so the row is not a link: it prints the paper, the date and the
+     page, which is how a reader finds it, and its one way out is the Heritage
+     chapter it belongs to. The names printed in the clipping are its heading,
+     so a person typed by name ranks the clippings that name them first.
+     Its url goes on the row the day a free copy turns up. See DECISIONS.md 94
+     and 101. */
+  function paperIndex() {
+    return once('papers', function () {
+      return fetchJson(PAPERS_FILE).then(function (data) {
+        var chapters = (data && data.chapters) || {};
+        return (data && Array.isArray(data.items) ? data.items : []).map(function (item) {
+          var chapter = chapters[item.chapter] || null;
+          return record({
+            kind: 'paper', item: item, chapter: chapter, key: String(item.date || ''),
+            title: item.head, head: (item.names || []).join(' '), text: item.line,
+            extra: [(item.towns || []).join(' '), item.cite, String(item.date || '').slice(0, 4), chapter ? chapter.title : ''].join(' ')
+          });
+        });
+      });
+    });
+  }
+  function paperHtml(rec, q) {
+    var item = rec.item;
+    var names = (item.names || []).filter(function (name) {
+      var hay = fold(name);
+      return q.strict.some(function (t) { return t.re.test(hay); });
+    });
+    var links = '';
+    if (item.url) {
+      links += '<a class="k-more" href="' + esc(item.url) + '" target="_blank" rel="noopener">The page <span aria-hidden="true">&rarr;</span></a>';
+    }
+    if (rec.chapter) {
+      links += '<a class="k-more" href="' + esc(rec.chapter.href) + '">Heritage: ' + esc(rec.chapter.title) + ' <span aria-hidden="true">&rarr;</span></a>';
+    }
+    return '<div class="card-stub story paper find-hit"><div class="k-bd">' +
+      '<div class="k-top"><span class="k-src">' + esc(item.cite) + '</span></div>' +
+      '<h3>' + esc(item.head) + '</h3>' +
+      '<div class="w">' + snippet(item.line, q) + '</div>' +
+      (names.length ? '<div class="w p-names">Named: ' + snippet(names.join(', '), q) + '</div>' : '') +
+      (links ? '<div class="k-links">' + links + '</div>' : '') +
+      '</div></div>';
+  }
+
   function hitHtml(label, href, heading, body) {
     return '<a class="card-stub story find-hit" href="' + esc(href) + '"><div class="k-bd">' +
       '<div class="k-top"><span class="k-src">' + esc(label) + '</span></div>' +
@@ -2649,7 +2695,8 @@
       storiesAll().catch(function () { return []; }),
       guideIndex().catch(function () { return []; }),
       rollIndex().catch(function () { return []; }),
-      photoIndex().catch(function () { return []; })
+      photoIndex().catch(function () { return []; }),
+      paperIndex().catch(function () { return []; })
     ]).then(function (sets) {
       function scored(list) {
         return list.map(function (rec) { return { rec: rec, points: score(rec, q) }; })
@@ -2691,6 +2738,12 @@
         return b.points - a.points || (a.rec.key < b.rec.key ? 1 : -1);
       });
       if (stories.length) groups.push({ name: 'Stories', rows: stories.map(function (x) { return storyHtml(x.rec); }) });
+
+      /* Oldest first among the equally good, so a name reads as a life. */
+      var papers = scored(sets[6]).sort(function (a, b) {
+        return b.points - a.points || (a.rec.key < b.rec.key ? -1 : a.rec.key > b.rec.key ? 1 : 0);
+      });
+      if (papers.length) groups.push({ name: 'Newspapers', rows: papers.map(function (x) { return paperHtml(x.rec, q); }) });
 
       var guide = scored(sets[3]).filter(function (x) { return !found || x.rec.sp.id !== found.guideId; })
         .sort(function (a, b) { return b.points - a.points; });

@@ -6421,3 +6421,29 @@ name on every run. The refresh also brought in the 2024 assessment cycle.
 A clean read now also writes the day into fivemile-echo-check.json, and
 check-freshness.mjs opens its issue if that day is more than three days old,
 so a broken fetch is no longer silent. Joe asked for the alarm.
+
+## 101. The newspaper index is searchable
+**Decided:** December 2026, Joe's ask.
+
+A search for a person from the history files came up empty, because the
+clippings lived only on Joe's laptop and in `_src/`, and the search reads
+only what the site keeps. `fivemile-newspapers.json` is now the newspaper
+index: one row per clipping in the FIVEMILE history files, with the date, a
+headline, the towns, the names printed in it, a line in our own words, the
+paper, date and page, and the Heritage chapter it belongs to. No scans and
+no transcriptions go in, so the repo stays small and nothing copyrighted is
+republished.
+
+The search reads it with everything else and shows matches under
+Newspapers. A row is not a link, because there is no free copy online to
+link to: it prints the citation, per 94, and its one way out is its
+Heritage chapter. When a free copy turns up, give the row a `url` and the
+search shows it.
+
+What stays out: the Tombrello items until the family gives its blessing,
+the lynching reports, which belong to the lynching-record work, anything
+from the Graham family book, and anything that points at Joe himself.
+Recent articles with people who may be living carry a summary and public
+officials' names only. Joe approved family names such as Charlie, Joseph
+and Claude Country, who appear in print as Cardiff's mayor and aldermen.
+

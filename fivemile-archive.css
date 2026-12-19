@@ -258,6 +258,14 @@ p.arc-count{margin:0 0 16px}
    town would. */
 .find-hit .k-top .k-src{margin-left:0}
 .find-hit .w b{font-weight:700;color:var(--ink)}
+/* A clipping from the newspaper index. Not a link, like the species row:
+   the citation is how a reader finds it, and its way out is its own .k-more,
+   so the card does not light up as if the whole thing went somewhere. See
+   DECISIONS.md 101. */
+.card-stub.paper .k-bd{padding:12px 16px 4px}
+.card-stub.paper:hover{border-color:var(--fm-rule)}
+.card-stub.paper:hover h3{color:inherit}
+.card-stub.paper .p-names{margin-top:4px;font-family:var(--mono);font-size:12.5px}
 .find-more{margin-top:0}
 .find-more .rows{padding-bottom:4px}
 
