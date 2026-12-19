@@ -912,3 +912,7 @@ a.card-feature:hover .cf-go{text-decoration:underline}
 .hd a{font-family:var(--mono);font-size:11.5px;color:var(--red);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
 .hd a:hover{text-decoration:underline}
 .card-tab .t-src{margin:10px 0 0;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--fm-muted,#6B6156)}
+.card-tab .t-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* The front page's From the record card. Its tab sits 17px above the card,
+   so the card needs room under the section rule. */
+#homeFact{margin-top:24px}

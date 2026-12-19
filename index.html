@@ -301,6 +301,7 @@
         <span class="t-tab">Cardiff</span>
         <h3 class="t-title">Named for a town in Wales</h3>
         <p class="t-note">Price named the mine for Cardiff in Wales, and the town took the mine's name. It is one of four places in Jefferson County named for somewhere in Britain.</p>
+        <p class="t-src"><a href="https://en.wikipedia.org/wiki/Cardiff,_Alabama" target="_blank" rel="noopener">Wikipedia &#8599;</a>, <a href="https://www.bhamwiki.com/w/Cardiff" target="_blank" rel="noopener">Bhamwiki &#8599;</a></p>
       </div>
     </div>
   </section>
@@ -1097,13 +1098,19 @@ function paintFact(heritage, days){
   var pool = heritage.facts.filter(function(f){ return f.home && f.title && f.note; });
   if(!pool.length) return;
   var f = pool[Math.floor(Math.random() * pool.length)];
+  /* Every source links to the original when there is one to link to. A
+     newspaper page with no free copy online prints its date and page. */
   var src = (f.source || []).map(function(k){ return heritage.sources && heritage.sources[k]; })
-    .filter(Boolean).map(function(r){ return r.name; });
+    .filter(Boolean).map(function(r){
+      return r.url
+        ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + ' &#8599;</a>'
+        : esc(r.name) + (r.cite ? ', ' + esc(r.cite) : '');
+    });
   target.innerHTML = '<div class="card-tab brief">' +
     '<span class="t-tab">' + esc(f.town) + (f.when ? ', ' + esc(f.when) : '') + '</span>' +
     '<h3 class="t-title">' + esc(f.title) + '</h3>' +
     '<p class="t-note">' + esc(f.note) + '</p>' +
-    (src.length ? '<p class="t-src">' + esc(src.join(', ')) + '</p>' : '') +
+    (src.length ? '<p class="t-src">' + src.join(', ') + '</p>' : '') +
   '</div>';
 }
 

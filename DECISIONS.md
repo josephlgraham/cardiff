@@ -6320,3 +6320,13 @@ committed. Styles and script are `fivemile-onefivemile.css` and `.js`.
 
 Joe also floated using flood dates and other big dates as pop ups in the
 almanac. Not built yet.
+
+## 94. Always link back to the source
+**Decided:** December 2026, Joe's standing rule for the whole site.
+
+Whenever something on the site came from a source that is online, it links
+to it. The front page's From the record card was printing source names as
+plain text, and now links them. The dated newspaper items (On this day, and
+the Archive's this time of year) have no free copies online, so they keep
+their printed citations until a link exists; add a `url` to a row in
+`fivemile-heritage-days.json` when one turns up and wire it the same way.

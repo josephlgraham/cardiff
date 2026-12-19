@@ -164,6 +164,12 @@ phone numbers, meeting times, quotes, or history. Use an em dash placeholder and
 an HTML comment reading NEEDS-CONFIRMATION. Saying something is unknown is
 always better than guessing, and a reader here may well know the real answer.
 
+**Link back to the source whenever there is one.** Every fact, item, or
+card that came from somewhere links to the original, opening in a new tab.
+Where there is nothing online to link to, such as a newspaper page with no
+free copy, print the citation (paper, date, page) so a reader can find it.
+Joe's standing rule, December 2026. See DECISIONS.md 94.
+
 **Never explain the UI in copy.** No "click here to see", no "this section
 shows". The site should be intuitive, not annotated.
 
