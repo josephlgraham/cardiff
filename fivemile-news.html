@@ -94,14 +94,18 @@
 .two-eq > div > .hd{flex:none}
 .two-eq .card-dept{flex:1}
 #newsUpcoming{flex:1;display:flex;flex-direction:column;gap:10px}
-#newsUpcoming .card-stub{flex:1 0 auto;margin-bottom:0}
-/* One event has nothing to share the column with, so growing it turns a 76px
-   row into a card the full height of the morning report beside it. It keeps
-   its own height instead and the spare space falls below it. Two or more
-   divide the column between them, which is what the rule above is for. */
-#newsUpcoming .card-stub:only-child{flex:0 0 auto}
-/* Two lines of blurb, so all four stubs start from the same intrinsic height
-   and the extra space divides evenly. The full note is on the calendar. */
+/* Stubs keep their own height. Stretched to the height of the morning report
+   beside them, two dates turned into two tall boxes of nothing (Joe, December
+   2026). The column reaches further ahead instead, up to five dates in the
+   next month, and a link to the calendar sits at the foot to finish it level.
+   See DECISIONS.md 96. */
+#newsUpcoming .card-stub{flex:0 0 auto;margin-bottom:0}
+#newsUpcoming .up-more{margin-top:auto;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:10px 16px;
+  border:1px dashed var(--rule,#DDCFB8);border-radius:14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--red,#C8102E);text-decoration:none}
+#newsUpcoming .up-more:hover{border-style:solid}
+/* Two lines of blurb, so the stubs read as a set. The full note is on the
+   calendar. */
 #newsUpcoming .k-bd .w{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Highs across the three towns, west to east. One line, monospaced, so it
@@ -701,7 +705,8 @@ function paintNotice(alerts){
    COMING UP
    Every lane, not only civic, because a reader on the news page wants to
    know about the church dinner as much as the council meeting. Ten days
-   out, which is close enough to still be worth planning around.
+   out at first, and up to a month when ten days is thin, so the column is
+   never two lonely cards. See DECISIONS.md 96.
 
    The tag reads Calendar on every one of them, the same as the homepage.
    A .tag answers which page a thing lives on and nothing else, so the lane
@@ -714,9 +719,11 @@ function paintUpcoming(){
   var items = (data && typeof data.getUpcomingCalendar === 'function')
     ? data.getUpcomingCalendar(new Date()) : null;
 
-  var soon = Array.isArray(items) ? items.filter(function(item){
-    return item.start && item.daysUntil >= 0 && item.daysUntil <= 10;
-  }).sort(function(a, b){return a.start - b.start}).slice(0, 4) : [];
+  var ahead = Array.isArray(items) ? items.filter(function(item){
+    return item.start && item.daysUntil >= 0 && item.daysUntil <= 31;
+  }).sort(function(a, b){return a.start - b.start}) : [];
+  var near = ahead.filter(function(item){ return item.daysUntil <= 10; });
+  var soon = (near.length >= 4 ? near : ahead).slice(0, 5);
 
   if(!soon.length){
     target.innerHTML = '<div class="empty">&mdash;</div>';
@@ -735,7 +742,8 @@ function paintUpcoming(){
         '<h3>' + esc(entry.title) + '</h3>' +
         '<div class="w">' + esc(firstSentence(entry.summary) || entry.dateLabel || '') + '</div>' +
       '</div></a>';
-  }).join('');
+  }).join('') +
+  '<a class="up-more" href="fivemile-calendar.html"><span>The rest of the month</span><span aria-hidden="true">&rarr;</span></a>';
 }
 
 /* =====================================================================

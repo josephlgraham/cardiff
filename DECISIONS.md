@@ -6366,3 +6366,13 @@ their printed citations until a link exists; add a `url` to a row in
   Birmingham stay drawn for bearings but cannot be picked, and the whole
   creek set is gone. The motto at the head is centered and fills the card:
   one line wide, two lines narrow.
+
+## 96. Coming up on the news page keeps its cards their own size
+**Decided:** December 2026, at Joe's word.
+
+The stubs used to grow to fill the column beside the morning report, so a
+week with two dates showed two tall boxes of nothing on desktop. Now each
+stub keeps its own height. The column looks ten days ahead and, when that
+gives fewer than four dates, up to a month, five at most. A dashed link to
+the calendar sits at the foot and takes up whatever space is left, so the
+two columns still finish level.
