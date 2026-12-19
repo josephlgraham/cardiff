@@ -14,9 +14,9 @@
    written below and filled by rule, the same way the edition is. Nothing is
    generated. See DECISIONS.md 74 and 102.
 
-   BIRTHDAYS. The footer form asks for a first name, a town, and a birthday's
+   BIRTHDAYS. The footer form asks for a first name, a place, and a birthday's
    month and day, never the year, and only when the reader ticks "Give me a
-   shoutout". A shoutout prints the first name and the town and nothing else.
+   shoutout". A shoutout prints the first name and the place and nothing else.
    Names live in a private Google Sheet and in the sent email only: this
    script never writes one into the repo, because the repo is public.
 
@@ -40,6 +40,9 @@ const API = 'https://api.buttondown.com/v1';
 const STATE_FILE = 'fivemile-newsletter.json';
 const PREVIEW_FILE = path.join('_src', 'newsletter-preview.html');
 const TOWNS = ['Graysville', 'Cardiff', 'Brookside'];
+/* Every place the footer form offers, so a shoutout prints only a place the
+   site knows. Keep in step with LETTER_PLACES in fivemile-common.js. */
+const PLACES = TOWNS.concat(['Adamsville', 'Alden', 'Blossburg', 'Chetopa', 'Coalburg', 'Daisey City', 'Dogtown', 'Edgewater', 'Forestdale', 'Linn Crossing', 'Maytown', 'McDonald Chapel', 'Mineral Springs', 'Minor', 'Mount Olive', 'Mulga', 'New Town', 'Pinckney City', 'Republic', 'Scarlet Town', 'Sylvan Springs', 'Watson']);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -292,7 +295,7 @@ function birthdaysFor(list, monthKey) {
     if (!Number.isInteger(day) || day < 1 || day > daysIn) continue;
     const name = cleanName(x.name);
     if (!name) continue;
-    people.push({ name, town: TOWNS.includes(x.town) ? x.town : null, day });
+    people.push({ name, town: PLACES.includes(x.town) ? x.town : null, day });
   }
   return people.sort((a, b) => a.day - b.day || a.name.localeCompare(b.name));
 }

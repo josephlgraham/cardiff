@@ -5,13 +5,13 @@
    script.google.com, and it holds no key in its text. See DECISIONS.md 102.
 
    WHY IT EXISTS. Buttondown's free plan keeps no subscriber details beyond
-   the address, so a first name, a town and a birthday have nowhere to go
+   the address, so a first name, a place and a birthday have nowhere to go
    there. The footer form posts to a Google Form instead. This script:
 
      1. on every response, adds the address to Buttondown, which sends its
         own confirmation email, and
      2. answers the monthly letter's question "whose birthday is in month M?"
-        with first name, town and day only, for people who ticked the
+        with first name, place and day only, for people who ticked the
         shoutout box and are still subscribed.
 
    SETUP, ONCE.
@@ -24,11 +24,11 @@
        for a month, which is the same names and towns the letter prints. */
 
 var API = 'https://api.buttondown.com/v1';
-var TOWNS = ['Graysville', 'Cardiff', 'Brookside'];
+var PLACES = ['Graysville', 'Cardiff', 'Brookside', 'Adamsville', 'Alden', 'Blossburg', 'Chetopa', 'Coalburg', 'Daisey City', 'Dogtown', 'Edgewater', 'Forestdale', 'Linn Crossing', 'Maytown', 'McDonald Chapel', 'Mineral Springs', 'Minor', 'Mount Olive', 'Mulga', 'New Town', 'Pinckney City', 'Republic', 'Scarlet Town', 'Sylvan Springs', 'Watson'];
 var FIELDS = [
   ['email', 'Email'],
   ['first_name', 'First name'],
-  ['town', 'Town'],
+  ['town', 'Place'],
   ['shoutout', 'Birthday shoutout'],
   ['birthday_month', 'Birthday month'],
   ['birthday_day', 'Birthday day']
@@ -44,7 +44,6 @@ function setup() {
     form.setDescription('Sign up for the FIVEMILE monthly letter.');
     form.setCollectEmail(false);
     form.setLimitOneResponsePerUser(false);
-    form.setRequireLogin(false);
     form.setShowLinkToRespondAgain(false);
     form.setConfirmationMessage('Thanks. Check your email to confirm.');
     FIELDS.forEach(function (f) { form.addTextItem().setTitle(f[1]).setRequired(f[0] === 'email'); });
@@ -192,7 +191,7 @@ function doGet(e) {
       var town = String(row[at.town] || '');
       out.push({
         name: String(row[at.first_name] || '').trim(),
-        town: TOWNS.indexOf(town) === -1 ? '' : town,
+        town: PLACES.indexOf(town) === -1 ? '' : town,
         day: Number(row[at.birthday_day])
       });
     });
