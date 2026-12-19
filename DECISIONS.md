@@ -6376,3 +6376,15 @@ stub keeps its own height. The column looks ten days ahead and, when that
 gives fewer than four dates, up to a month, five at most. A dashed link to
 the calendar sits at the foot and takes up whatever space is left, so the
 two columns still finish level.
+
+## 97. The sun and moon line is today's only, and every full and new moon is a date
+**Decided:** December 2026, at Joe's word. Corrects 93.
+
+Decision 93 put the almanac's sun and moon line under every day on the
+calendar. Joe meant today only: the dateline for today keeps sunrise, sunset,
+daylight and the moon, and the other days show only their date. Every full
+moon and new moon is now a row of its own in the Sky lane, on the local date
+it falls, with the time it happens, worked out by `fivemile-sky.js`. A night
+that already carries a named moon (harvest, hunter's) keeps that row and gets
+no second one. The rows come from `fivemile-calendar-core.js`, so the date
+index in the archive gets them too.

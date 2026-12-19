@@ -199,13 +199,15 @@
     return '<div class="cal-item">' + C.stubHtml(item) + add + "</div>";
   }
 
+  /* The sun and moon line is today's only. Joe asked for the almanac's date
+     at the top of the calendar, not under every day. See DECISIONS.md 97. */
   function dayHtml(date, list, today) {
     var isToday = date.getTime() === today.getTime();
     return '<section class="cal-day' + (isToday ? " is-today" : "") + '">' +
              '<div class="dateline">' +
                '<h2 class="dl-date">' + DAYS_LONG[date.getDay()] + ", " +
                  C.MONTH_FULL[date.getMonth()] + " " + date.getDate() + "</h2>" +
-               skyHtml(date) +
+               (isToday ? skyHtml(date) : "") +
              "</div>" +
              (list.length ? '<div class="rows">' + list.map(stubWithAdd).join("") + "</div>" : "") +
            "</section>";

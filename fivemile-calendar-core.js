@@ -406,6 +406,38 @@
       });
     }
 
+    /* Every full moon and new moon in the month, worked out by the sky
+       engine, on the local date they fall. A night with a named moon on it
+       already, the harvest moon or the hunter's, keeps the name and does not
+       get a second row. No engine, no rows. See DECISIONS.md 97. */
+    var sky = window.FivemileSky;
+    if (sky && typeof sky.nextMoonPhase === "function") {
+      [["Full Moon", "Full moon", "full"], ["New Moon", "New moon", "new"]].forEach(function (pair) {
+        var probe = new Date(year, month - 1, 1, 0, 0, 0);
+        for (var n = 0; n < 3; n += 1) {
+          var hit = sky.nextMoonPhase(probe, pair[0]);
+          if (!hit || hit.getMonth() + 1 !== month || hit.getFullYear() !== year) break;
+          var day = atNoon(year, month, hit.getDate());
+          var named = items.some(function (it) { return !it.word && sameDay(it.date, day) && /moon/i.test(it.title); });
+          if (!named) {
+            var h = hit.getHours(), mm = hit.getMinutes();
+            items.push({
+              date: day,
+              word: null,
+              title: pair[1],
+              blurb: "The moon is " + pair[2] + " at " + (h % 12 || 12) + ":" + pad2(mm) + (h < 12 ? " AM." : " PM."),
+              url: "",
+              subject: "sky",
+              town: "",
+              shiftNote: "",
+              sort: day.getTime() + 0.5
+            });
+          }
+          probe = new Date(hit.getTime() + 86400000);
+        }
+      });
+    }
+
     items.forEach(function (item) {
       item.today = !!today && !item.word && sameDay(item.date, today);
     });
