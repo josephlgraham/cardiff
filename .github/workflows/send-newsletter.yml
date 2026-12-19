@@ -49,6 +49,7 @@ jobs:
       - name: Draft or send the letter
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BIRTHDAYS_URL: ${{ secrets.BIRTHDAYS_URL }}
           MODE: ${{ github.event.inputs.mode }}
           EDITION: ${{ github.event.inputs.edition }}
         run: |

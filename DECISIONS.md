@@ -6449,33 +6449,42 @@ and Claude Country, who appear in print as Cardiff's mayor and aldermen.
 
 
 ## 102. The monthly letter goes out through Buttondown
-**Decided:** December 2026, Joe's ask.
+**Decided:** December 2026, Joe's ask. Free plan only, his call.
 
 Joe asked for a monthly email: what happened last month and what is coming
-up, with birthday shoutouts. It is the one exception to "no third party form
+up, with birthday shoutouts, sent through Buttondown, at no cost, and with
+one seamless sign up. It is the one exception to "no third party form
 services" in CLAUDE.md, made on purpose. Sending email is the one thing a
-static site cannot do for itself, and Buttondown is the smallest way to do
-it: a plain form in the footer, posted to Buttondown only when a reader
-presses Sign up. No script on the page talks to it, no key is in the page,
-and every other page rule stands.
+static site cannot do for itself.
+
+Buttondown's free plan keeps nothing about a subscriber but the address, so
+the footer form posts to a Google Form in Joe's account instead, into a
+hidden frame so the reader never leaves the page. A Google Apps Script
+beside it (`scripts/apps-script/letter-signup.gs`, live copy at
+script.google.com) adds each address to Buttondown, which sends its own
+confirmation email, and keeps the rest in a private sheet. No script on the
+page fetches anything and no key is in the page.
 
 The letter is `scripts/build-newsletter.mjs`, run by
 `.github/workflows/send-newsletter.yml` on the 3rd, the day after the
 edition. It reads the frozen edition for the month and the month ahead, the
-story index for stories from the three towns, and Buttondown's subscriber
-list for birthdays. Every sentence is written in the script and filled by
-rule, as in 74. Obituaries stay out, per 22. Every story and date links to
-its source, per 94.
+story index for stories from the three towns, and asks the Apps Script for
+the month's birthdays. Every sentence is written in the script and filled
+by rule, as in 74. Obituaries stay out, per 22. Every story and date links
+to its source, per 94.
 
 Birthdays: the form asks for month and day, never the year, and only when
 the reader ticks "Give me a shoutout". The letter prints the first name and
-the town and nothing else, and a name that is not plain letters is left out
-rather than printed mangled. Names live in Buttondown and in the sent email
-only. The repo is public, so no name is ever committed:
-`fivemile-newsletter.json` holds only which edition went out and when.
+the town and nothing else, only for readers still subscribed, and a name
+that is not plain letters is left out rather than printed mangled. Names
+live in the private sheet and in the sent email only. The repo is public,
+so no name is ever committed: `fivemile-newsletter.json` holds only which
+edition went out and when.
 
 Draft first. While `autoSend` in `fivemile-newsletter.json` is false, the
-schedule only leaves a draft in Buttondown for Joe to read and send. The
-key is the `BUTTONDOWN_API_KEY` repository secret and nowhere else. Mail
-goes from news.fivemile.now, a subdomain given over to Buttondown with two
-NS records at the registrar, so it never touches the site's own DNS.
+schedule only leaves a draft in Buttondown for Joe to read and send.
+Secrets: `BUTTONDOWN_API_KEY` in GitHub and in the Apps Script's script
+properties, and the Apps Script's web app address as `BIRTHDAYS_URL` in
+GitHub. Mail goes from news.fivemile.now, a subdomain given over to
+Buttondown with two NS records at the registrar, so it never touches the
+site's own DNS.

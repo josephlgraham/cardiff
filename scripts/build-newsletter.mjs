@@ -10,15 +10,15 @@
    It reads the frozen edition (fivemile-editions/YYYY-MM.json) for how the
    month went and what the month ahead holds, the story index
    (news-archive/YYYY-MM.json) for the month's stories from the three towns,
-   and Buttondown's subscriber list for birthday shoutouts. Every sentence is
+   and the sign up desk for birthday shoutouts. Every sentence is
    written below and filled by rule, the same way the edition is. Nothing is
    generated. See DECISIONS.md 74 and 102.
 
    BIRTHDAYS. The footer form asks for a first name, a town, and a birthday's
    month and day, never the year, and only when the reader ticks "Give me a
    shoutout". A shoutout prints the first name and the town and nothing else.
-   Names live in Buttondown and in the sent email only: this script never
-   writes one into the repo, because the repo is public.
+   Names live in a private Google Sheet and in the sent email only: this
+   script never writes one into the repo, because the repo is public.
 
    DRAFT FIRST. fivemile-newsletter.json holds autoSend. While it is false the
    schedule only leaves a draft in Buttondown for Joe to read and send. It
@@ -261,19 +261,19 @@ function headers(key, extra) {
   return { Authorization: 'Token ' + key, 'Content-Type': 'application/json', ...(extra || {}) };
 }
 
-async function allSubscribers(key) {
-  const out = [];
-  let url = API + '/subscribers?type=regular';
-  for (let guard = 0; url && guard < 200; guard++) {
-    const res = await fetch(url, { headers: headers(key) });
-    if (!res.ok) throw new Error('Buttondown subscribers: HTTP ' + res.status + ' ' + (await res.text()).slice(0, 300));
-    const body = await res.json();
-    out.push(...(body.results || []));
-    url = body.next || null;
-  }
-  return out;
+/* Birthdays come from the sign up desk, a Google Apps Script beside the
+   Google Form the footer posts to (scripts/apps-script/letter-signup.gs).
+   Buttondown's free plan keeps no details beyond the address. The desk
+   answers with first name, town and day, only for readers who ticked the
+   shoutout box and are still subscribed. Its address is the secret
+   BIRTHDAYS_URL. */
+async function shoutouts(url, monthKey) {
+  const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'month=' + monthOf(monthKey), { redirect: 'follow' });
+  if (!res.ok) throw new Error('Birthday list: HTTP ' + res.status);
+  const list = await res.json();
+  if (!Array.isArray(list)) throw new Error('Birthday list: not a list');
+  return list;
 }
-
 /* A first name is printed as typed, after this: letters, spaces, hyphens,
    apostrophes and periods only, at most 24 characters. Anything that does not
    come through whole is left out rather than printed mangled. */
@@ -282,26 +282,20 @@ function cleanName(raw) {
   if (!s || s.length > 24 || !/^[\p{L}][\p{L} .'\u2019-]*$/u.test(s)) return null;
   return s;
 }
-function truthy(v) { return v === true || ['yes', 'on', 'true', '1'].includes(String(v || '').toLowerCase()); }
 
-function birthdaysFor(subscribers, monthKey) {
+function birthdaysFor(list, monthKey) {
   const month = monthOf(monthKey);
+  const daysIn = new Date(2024, month, 0).getDate();
   const people = [];
-  for (const sub of subscribers) {
-    const m = sub.metadata || {};
-    if (!truthy(m.shoutout)) continue;
-    if (Number(m.birthday_month) !== month) continue;
-    const day = Number(m.birthday_day);
-    const daysIn = new Date(2024, month, 0).getDate();
+  for (const x of list) {
+    const day = Number(x.day);
     if (!Number.isInteger(day) || day < 1 || day > daysIn) continue;
-    const name = cleanName(m.first_name);
+    const name = cleanName(x.name);
     if (!name) continue;
-    const town = TOWNS.includes(m.town) ? m.town : null;
-    people.push({ name, town, day });
+    people.push({ name, town: TOWNS.includes(x.town) ? x.town : null, day });
   }
   return people.sort((a, b) => a.day - b.day || a.name.localeCompare(b.name));
 }
-
 async function createEmail(key, subject, body, send) {
   const res = await fetch(API + '/emails', {
     method: 'POST',
@@ -346,20 +340,21 @@ async function main() {
   }
 
   const key = process.env.BUTTONDOWN_API_KEY || '';
+  if (!key && mode !== 'preview') throw new Error('BUTTONDOWN_API_KEY is not set.');
+  const desk = process.env.BIRTHDAYS_URL || '';
   let birthdays = [];
-  if (key) {
+  if (desk) {
     try {
-      birthdays = birthdaysFor(await allSubscribers(key), ed.ahead.month);
+      birthdays = birthdaysFor(await shoutouts(desk, ed.ahead.month), ed.ahead.month);
     } catch (e) {
       // A letter without birthdays is better than no letter, but a send with
       // a broken list would skip somebody, so a send stops here.
       if (mode === 'send') throw e;
-      console.warn('Could not read subscribers, so no birthdays: ' + e.message);
+      console.warn('Could not read the birthday list: ' + e.message);
     }
-  } else if (mode !== 'preview') {
-    throw new Error('BUTTONDOWN_API_KEY is not set.');
+  } else if (mode === 'send') {
+    throw new Error('BIRTHDAYS_URL is not set.');
   }
-
   /* Two made up names so a preview shows what a shoutout looks like. Preview
      only: a draft or a send never takes this. */
   if (mode === 'preview' && has('--sample-birthdays')) {

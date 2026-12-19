@@ -96,7 +96,7 @@ scheduled GitHub Action or by hand.
 There is no backend. No database, no Supabase, no serverless functions, no
 third party form services, no ad networks. If a feature seems to need one, say
 so and stop rather than adding one. The one exception is the monthly letter:
-the footer's sign up form posts to Buttondown, and a scheduled job mails the
+the footer's sign up form posts to a Google Form that feeds Buttondown, and a scheduled job mails the
 letter. See DECISIONS.md 102.
 
 Nothing on a page talks to the outside world. The browser reads JSON files
