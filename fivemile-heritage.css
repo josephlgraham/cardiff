@@ -394,7 +394,7 @@ section.blk[id]{scroll-margin-top:18px}
    Below 900px this all collapses back to the stack, which is correct on a
    phone: there is no width to give the names. */
 @media (min-width:900px){
-  #along-the-creek .hz-row{
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-row{
     display:grid;
     grid-template-columns:210px minmax(0,1fr);
     column-gap:38px;
@@ -402,12 +402,12 @@ section.blk[id]{scroll-margin-top:18px}
     padding-top:24px;
     padding-bottom:24px;
   }
-  #along-the-creek .hz-id{grid-column:1;position:sticky;top:20px}
-  #along-the-creek .hz-id .hz-top{margin-bottom:6px}
-  #along-the-creek .hz-id .hz-title{font-size:20px}
-  #along-the-creek .hz-note,
-  #along-the-creek .hz-src{grid-column:2}
-  #along-the-creek .hz-note{max-width:64ch}
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-id{grid-column:1;position:sticky;top:20px}
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-id .hz-top{margin-bottom:6px}
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-id .hz-title{font-size:20px}
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-note,
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-src{grid-column:2}
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-note{max-width:64ch}
 }
 
 /* The source line. Mono, quiet, and under every single entry, because a fact
@@ -579,3 +579,35 @@ section.blk[id]{scroll-margin-top:18px}
   .hz-title{font-size:17.5px}
 }
 
+
+/* THE MOSAIC
+   Along the creek as tiles instead of a list (Joe, December 2026). The list
+   is still the markup, so it reads whole without the script and a search
+   engine sees every word; fivemile-heritage-mosaic.js turns it into tiles.
+   A tile shows the name, the dates and its first sentence. Tap it and it
+   opens across the full width with everything, and a long one scrolls inside
+   itself. Bigger tiles are the places the record has more on. See 99. */
+#along-the-creek .hz-panel.is-mosaic{background:none;border:none;padding:0}
+.hz-list.is-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
+@media (min-width:700px){.hz-list.is-mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.is-mosaic .hz-row{background:var(--card);border:1px solid var(--fm-rule);border-radius:14px;padding:14px 14px 14px 22px;
+  cursor:pointer;display:flex;flex-direction:column;min-height:132px;transition:border-color .2s}
+.is-mosaic .hz-row:last-child{border-bottom:1px solid var(--fm-rule)}
+.is-mosaic .hz-row::before{left:10px;top:14px;bottom:14px}
+.is-mosaic .hz-row:hover{border-color:#b9a68a}
+.is-mosaic .hz-row.t-wide{grid-column:span 2}
+.is-mosaic .hz-row.t-big{grid-column:span 2;grid-row:span 2}
+.is-mosaic .hz-title{font-size:19px}
+.is-mosaic .t-big .hz-title{font-size:24px}
+.is-mosaic .hz-tease{font-size:15.5px;line-height:1.45;color:var(--ink2);margin:6px 0 0;display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:3;overflow:hidden}
+.is-mosaic .t-big .hz-tease{-webkit-line-clamp:7;font-size:16.5px}
+.is-mosaic .hz-more{display:none}
+.is-mosaic .hz-open{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--red);background:none;border:none;text-align:left;cursor:pointer;min-height:32px;padding-left:0}
+.is-mosaic .hz-next .hz-when::after{content:" \00b7  next door"}
+.is-mosaic .hz-row.is-open{grid-column:1 / -1;grid-row:auto;cursor:default;border-color:#3D2810}
+.is-mosaic .is-open .hz-tease{display:none}
+.is-mosaic .is-open .hz-more{display:block;max-height:70vh;overflow:auto;padding-right:6px;margin-top:6px;overscroll-behavior:contain}
+.is-mosaic .is-open .hz-title{font-size:24px}
+.is-mosaic .is-open .hz-note{max-width:68ch}

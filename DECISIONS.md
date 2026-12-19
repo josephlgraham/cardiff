@@ -6396,3 +6396,14 @@ The page drops its noindex, goes in the sitemap and so in the site search,
 and the words One creek, one community in the front page's About FIVEMILE
 link to it. Joe then asked for it in the main nav, between Heritage and
 Archive, on every page and in the menu. On desktop the map and the tally beside it are one height.
+
+## 99. Along the creek is a mosaic, with Adamsville and Forestdale next door
+**Decided:** December 2026, at Joe's word.
+
+The places on the heritage hub are tiles: name, dates and first sentence,
+sized by how much the record holds. A tap opens one across the full width,
+and a long one scrolls inside itself. The list is still the markup, so it
+reads without the script and search engines see every word. Adamsville and
+Forestdale are added as next door, with census figures. That camp families
+moved there as they did better is said as family memory, not as record,
+because no source found so far states it.

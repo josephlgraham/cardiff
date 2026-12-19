@@ -238,7 +238,9 @@
 // v109 puts One Five Mile in the nav between Heritage and Archive on every
 // page, and in the menu. See DECISIONS.md 98.
 // v110 writes the twelve places' sum into One Five Mile as text. See 98.
-const CACHE_NAME = 'fivemile-v110';
+// v111 turns Along the creek into a mosaic and adds Adamsville and
+// Forestdale. See DECISIONS.md 99.
+const CACHE_NAME = 'fivemile-v111';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -329,6 +331,7 @@ const PRECACHE_URLS = [
   '/fivemile-sky.js',
   '/fivemile-skynow.js',
   '/fivemile-heritage.js',
+  '/fivemile-heritage-mosaic.js',
   '/fivemile-heritage-days.js',
   '/fivemile-brand.js',
   '/fivemile-intro.js',
