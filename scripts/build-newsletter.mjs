@@ -1,0 +1,393 @@
+/* The monthly letter.
+
+     node scripts/build-newsletter.mjs                       what the schedule runs: draft or send, by fivemile-newsletter.json
+     node scripts/build-newsletter.mjs --preview             write the letter to _src/newsletter-preview.html, touch nothing else
+     node scripts/build-newsletter.mjs --draft               put it in Buttondown as a draft
+     node scripts/build-newsletter.mjs --send                send it to every subscriber
+     node scripts/build-newsletter.mjs --edition 2026-11     use that edition rather than the newest one
+
+   WHAT IT IS. A short email that goes out the day after the monthly edition.
+   It reads the frozen edition (fivemile-editions/YYYY-MM.json) for how the
+   month went and what the month ahead holds, the story index
+   (news-archive/YYYY-MM.json) for the month's stories from the three towns,
+   and Buttondown's subscriber list for birthday shoutouts. Every sentence is
+   written below and filled by rule, the same way the edition is. Nothing is
+   generated. See DECISIONS.md 74 and 102.
+
+   BIRTHDAYS. The footer form asks for a first name, a town, and a birthday's
+   month and day, never the year, and only when the reader ticks "Give me a
+   shoutout". A shoutout prints the first name and the town and nothing else.
+   Names live in Buttondown and in the sent email only: this script never
+   writes one into the repo, because the repo is public.
+
+   DRAFT FIRST. fivemile-newsletter.json holds autoSend. While it is false the
+   schedule only leaves a draft in Buttondown for Joe to read and send. It
+   records each issue by edition month so one is never sent twice.
+
+   THE KEY. BUTTONDOWN_API_KEY comes from the environment, which in Actions is
+   a repository secret. It is never written to a file. */
+
+process.env.TZ = 'America/Chicago';
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const at = (...p) => path.join(ROOT, ...p);
+const SITE = 'https://fivemile.now/';
+const API = 'https://api.buttondown.com/v1';
+const STATE_FILE = 'fivemile-newsletter.json';
+const PREVIEW_FILE = path.join('_src', 'newsletter-preview.html');
+const TOWNS = ['Graysville', 'Cardiff', 'Brookside'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+  'August', 'September', 'October', 'November', 'December'];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const SMALL = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const THIRD_WORD = { above: 'warmer than normal', normal: 'near normal', below: 'cooler than normal' };
+const TURNING_NAMES = {
+  'spring-equinox': 'spring equinox', 'summer-solstice': 'summer solstice',
+  'fall-equinox': 'fall equinox', 'autumn-equinox': 'fall equinox', 'winter-solstice': 'winter solstice'
+};
+/* An issue older than this is not sent on a schedule. A run that was missed
+   for weeks should not drop last month's dates into somebody's inbox. */
+const STALE_DAYS = 12;
+const MAX_STORIES = 8;
+
+/* ---------- words ---------- */
+function monthOf(key) { return Number(key.slice(5, 7)); }
+function monthName(key) { return MONTHS[monthOf(key) - 1]; }
+function onDay(dateKey) { return MONTHS[Number(dateKey.slice(5, 7)) - 1] + ' ' + Number(dateKey.slice(8)); }
+function dayOfWeek(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return DAYS[new Date(y, m - 1, d, 12).getDay()];
+}
+function words(n) { return n >= 0 && n <= 10 ? SMALL[n] : n.toLocaleString('en-US'); }
+function counted(n, one, many) { return words(n) + ' ' + (n === 1 ? one : many); }
+function times(n) { return n === 1 ? 'once' : n === 2 ? 'twice' : words(n) + ' times'; }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function listWords(items) {
+  if (items.length < 2) return items.join('');
+  if (items.length === 2) return items[0] + ' and ' + items[1];
+  return items.slice(0, -1).join(', ') + ', and ' + items[items.length - 1];
+}
+function hoursMinutesWords(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  const unit = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+  if (!h) return unit(m, 'minute', 'minutes');
+  return unit(h, 'hour', 'hours') + (m ? ' and ' + unit(m, 'minute', 'minutes') : '');
+}
+function esc(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* ---------- the email's HTML ----------
+   Email clients ignore stylesheets, so every style is inline. Plus Jakarta
+   Sans falls back to the system sans, and there are no italics and no serif.
+   Buttondown wraps this in its own template, which carries the unsubscribe
+   link. */
+const S = {
+  h2: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:20px;line-height:1.3;color:#1C1208;margin:32px 0 10px;padding-top:18px;border-top:1px solid #DDCFB8;',
+  h3: 'font-family:DM Mono,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:#C8102E;margin:22px 0 6px;',
+  p: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.55;color:#4a3418;margin:0 0 12px;',
+  lede: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.55;color:#1C1208;font-weight:700;margin:0 0 12px;',
+  li: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.5;color:#4a3418;margin:0 0 10px;',
+  ul: 'margin:0 0 12px;padding-left:20px;',
+  a: 'color:#C8102E;',
+  small: 'font-family:DM Mono,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.06em;color:#7a6548;'
+};
+const h2 = (t) => '<h2 style="' + S.h2 + '">' + esc(t) + '</h2>';
+const h3 = (t) => '<h3 style="' + S.h3 + '">' + esc(t) + '</h3>';
+const p = (html) => '<p style="' + S.p + '">' + html + '</p>';
+const link = (href, text) => '<a href="' + esc(href) + '" style="' + S.a + '">' + esc(text) + '</a>';
+const door = (page, text) => p(link(SITE + page, text + ' \u2192'));
+const ul = (items) => '<ul style="' + S.ul + '">' + items.map((i) => '<li style="' + S.li + '">' + i + '</li>').join('') + '</ul>';
+
+/* ---------- sections ---------- */
+function monthSection(ed, stories) {
+  const name = monthName(ed.month);
+  const out = [h2(name + ' along the creek')];
+
+  const s = ed.was.station;
+  if (s) {
+    const say = [];
+    if (s.tempDiff != null) {
+      say.push(Math.abs(s.tempDiff) < 0.5
+        ? 'The average of the highs and lows came to ' + s.avg + ' degrees, right at normal for ' + name + '.'
+        : 'The average of the highs and lows came to ' + s.avg + ' degrees, ' + Math.abs(s.tempDiff).toFixed(1) + ' degrees ' +
+          (s.tempDiff > 0 ? 'warmer' : 'cooler') + ' than normal for ' + name + '.');
+    }
+    say.push('The hottest day was ' + onDay(s.hot.date) + ' at ' + s.hot.value + ' degrees, and the coldest night was ' +
+      onDay(s.cold.date) + ' at ' + s.cold.value + '.');
+    say.push('Our station measured ' + s.rain.toFixed(2) + ' inches of rain, against a normal of ' + s.rainNormal.toFixed(2) +
+      ' at the Birmingham airport.' + (s.wettest ? ' The wettest day was ' + onDay(s.wettest.date) + ', with ' + s.wettest.value.toFixed(2) + ' inches.' : ''));
+    out.push(h3('Weather'), p(esc(say.join(' '))), door('fivemile-weather-archive.html', 'Weather log'));
+  }
+
+  const c = ed.was.creek;
+  if (c) {
+    const say = [c.daysHigh
+      ? 'Five Mile Creek reached the high water line, ' + c.line + ' feet at Republic, on ' + counted(c.daysHigh, 'day', 'days') + ', in ' +
+        counted(c.rises, 'separate rise', 'separate rises') + '.'
+      : 'Five Mile Creek never reached the high water line, ' + c.line + ' feet at Republic.'];
+    if (c.typicalPeak != null) {
+      const ratio = c.peak.value / c.typicalPeak;
+      const how = ratio >= 1.05 ? 'higher than' : ratio <= 0.95 ? 'lower than' : 'about the same as';
+      say.push('Its highest reading, ' + c.peak.value.toFixed(2) + ' feet on ' + onDay(c.peak.date) + ', was ' + how +
+        ' the ' + c.typicalPeak.toFixed(2) + ' feet it reaches in a typical ' + name + '.');
+    }
+    out.push(h3('The creek'), p(esc(say.join(' '))), door('fivemile-creek-archive.html', 'Creek log'));
+  }
+
+  const si = ed.was.sightings;
+  if (si && si.count) {
+    out.push(h3('Sightings'), p(esc(cap(counted(si.count, 'species was', 'species were')) +
+      ' recorded in Graysville, Cardiff, and Brookside for the first time on file' +
+      (si.names.length ? ', among them ' + listWords(si.names) : '') + '.')), door('fivemile-nature.html', 'Nature Watch'));
+  }
+
+  out.push(h3('In the news'));
+  if (stories.length) {
+    out.push(ul(stories.map((st) => link(st.url, st.title) + '<br><span style="' + S.small + '">' +
+      esc(st.outlet) + ', ' + esc(st.town) + ', ' + esc(onDay(localKey(st.published_at))) + '</span>')));
+  } else {
+    out.push(p(esc('No story about Graysville, Cardiff, or Brookside ran in ' + name + '.')));
+  }
+  out.push(door('fivemile-news-archive.html', 'Story index'));
+  return out.join('');
+}
+
+function aheadSection(ed) {
+  const a = ed.ahead;
+  const name = monthName(a.month);
+  const out = [h2(name + ' ahead')];
+
+  const say = [];
+  if (a.noaa) {
+    const piece = (call, kind) => {
+      const noun = kind === 'temp' ? 'temperature' : 'rain';
+      if (call.cat === 'equal') return 'no lean either way on ' + noun;
+      const warm = kind === 'temp';
+      const word = call.cat === 'above' ? (warm ? 'warmer' : 'wetter') : call.cat === 'below' ? (warm ? 'cooler' : 'drier') : 'near normal';
+      return call.prob != null && call.prob <= 33 ? 'a slight lean toward a ' + word + ' than normal month'
+        : 'a ' + call.prob + ' percent chance of a ' + word + ' than normal month';
+    };
+    say.push('NOAA\'s Climate Prediction Center gives these three towns ' + piece(a.noaa.temp, 'temp') + ', and on rain ' + piece(a.noaa.rain, 'rain') + '.');
+  }
+  if (a.fivemile) {
+    say.push(a.fivemile.cat === 'none'
+      ? 'FIVEMILE has no call for ' + name + ', because the record has no clear lean.'
+      : 'FIVEMILE\'s call is a ' + THIRD_WORD[a.fivemile.cat] + ' ' + name + '. After a month like this one, ' + name +
+        ' has come in that way in ' + a.fivemile.hits + ' of ' + a.fivemile.n + ' years at the airport.');
+  }
+  const n = a.normals;
+  if (n) {
+    const move = (from, to) => (to > from ? 'rise from ' : to < from ? 'fall from ' : 'hold at ') + from + (to !== from ? ' to ' + to : '');
+    say.push('Normal highs ' + move(n.highFrom, n.highTo) + ' degrees over the month, and normal rain is ' + n.rain.toFixed(2) + ' inches.');
+  }
+  if (say.length) out.push(h3('The outlook'), p(esc(say.join(' '))));
+
+  const sky = a.sky;
+  if (sky) {
+    const change = sky.last - sky.first;
+    const t = ['The days ' + (change < 0 ? 'lose ' : 'gain ') + hoursMinutesWords(Math.abs(change)) + ' of daylight over ' + name + '.'];
+    if (sky.turning && TURNING_NAMES[sky.turning.name]) t.push('The ' + TURNING_NAMES[sky.turning.name] + ' comes on ' + onDay(sky.turning.date) + '.');
+    out.push(h3('The sun'), p(esc(t.join(' '))));
+  }
+
+  if (a.dates && a.dates.length) {
+    out.push(h3('Dates'), ul(a.dates.map((d) =>
+      '<b>' + esc(dayOfWeek(d.date) + ', ' + onDay(d.date)) + '.</b> ' +
+      (d.url ? link(d.url, d.title) : esc(d.title)) + (d.blurb ? '. ' + esc(d.blurb) : '.'))),
+      door('fivemile-calendar.html', 'Calendar'));
+  }
+  return out.join('');
+}
+
+function birthdaySection(monthKey, people) {
+  if (!people.length) return '';
+  const name = monthName(monthKey);
+  return h2('Birthdays in ' + name) +
+    ul(people.map((x) => '<b>' + esc(x.name) + '</b>' + (x.town ? ' of ' + esc(x.town) : '') + ', ' + esc(name + ' ' + x.day))) +
+    p(esc('Happy birthday from FIVEMILE.'));
+}
+
+function letterHtml(ed, stories, birthdays) {
+  const editionPage = 'fivemile-edition-' + ed.month + '.html';
+  return [
+    ed.lede ? '<p style="' + S.lede + '">' + esc(ed.lede) + '</p>' : '',
+    monthSection(ed, stories),
+    aheadSection(ed),
+    birthdaySection(ed.ahead.month, birthdays),
+    h2('The whole edition'),
+    p(link(SITE + editionPage, ed.title) + esc(', with how NOAA\'s outlook and FIVEMILE\'s call for ' + monthName(ed.month) + ' did.')),
+    p('<span style="' + S.small + '">FIVEMILE. One creek. One community. ' + link(SITE, 'fivemile.now') + '</span>')
+  ].join('\n');
+}
+
+/* ---------- inputs ---------- */
+function localKey(iso) {
+  const d = new Date(iso);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+async function readJson(rel, fallback) {
+  try { return JSON.parse(await fs.readFile(at(rel), 'utf8')); } catch (e) {
+    if (fallback !== undefined) return fallback;
+    throw e;
+  }
+}
+
+async function latestEdition() {
+  const files = (await fs.readdir(at('fivemile-editions'))).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).sort();
+  if (!files.length) throw new Error('No edition on file.');
+  return files[files.length - 1].slice(0, 7);
+}
+
+/* Stories about the three towns, newest first. Obituaries never go out in a
+   notification of any kind, and this is one. See DECISIONS.md 22. */
+async function townStories(monthKey) {
+  const file = await readJson(path.join('news-archive', monthKey + '.json'), { stories: [] });
+  return (file.stories || [])
+    .filter((s) => TOWNS.includes(s.town) && s.section !== 'obituaries' && !(s.tags || []).includes('Obituary') && s.url && s.title)
+    .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)))
+    .slice(0, MAX_STORIES)
+    .sort((a, b) => TOWNS.indexOf(a.town) - TOWNS.indexOf(b.town) || String(a.published_at).localeCompare(String(b.published_at)));
+}
+
+/* ---------- Buttondown ---------- */
+function headers(key, extra) {
+  return { Authorization: 'Token ' + key, 'Content-Type': 'application/json', ...(extra || {}) };
+}
+
+async function allSubscribers(key) {
+  const out = [];
+  let url = API + '/subscribers?type=regular';
+  for (let guard = 0; url && guard < 200; guard++) {
+    const res = await fetch(url, { headers: headers(key) });
+    if (!res.ok) throw new Error('Buttondown subscribers: HTTP ' + res.status + ' ' + (await res.text()).slice(0, 300));
+    const body = await res.json();
+    out.push(...(body.results || []));
+    url = body.next || null;
+  }
+  return out;
+}
+
+/* A first name is printed as typed, after this: letters, spaces, hyphens,
+   apostrophes and periods only, at most 24 characters. Anything that does not
+   come through whole is left out rather than printed mangled. */
+function cleanName(raw) {
+  const s = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!s || s.length > 24 || !/^[\p{L}][\p{L} .'\u2019-]*$/u.test(s)) return null;
+  return s;
+}
+function truthy(v) { return v === true || ['yes', 'on', 'true', '1'].includes(String(v || '').toLowerCase()); }
+
+function birthdaysFor(subscribers, monthKey) {
+  const month = monthOf(monthKey);
+  const people = [];
+  for (const sub of subscribers) {
+    const m = sub.metadata || {};
+    if (!truthy(m.shoutout)) continue;
+    if (Number(m.birthday_month) !== month) continue;
+    const day = Number(m.birthday_day);
+    const daysIn = new Date(2024, month, 0).getDate();
+    if (!Number.isInteger(day) || day < 1 || day > daysIn) continue;
+    const name = cleanName(m.first_name);
+    if (!name) continue;
+    const town = TOWNS.includes(m.town) ? m.town : null;
+    people.push({ name, town, day });
+  }
+  return people.sort((a, b) => a.day - b.day || a.name.localeCompare(b.name));
+}
+
+async function createEmail(key, subject, body, send) {
+  const res = await fetch(API + '/emails', {
+    method: 'POST',
+    headers: headers(key, send ? { 'X-Buttondown-Live-Dangerously': 'true' } : {}),
+    body: JSON.stringify({ subject, body, status: send ? 'about_to_send' : 'draft' })
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error('Buttondown create email: HTTP ' + res.status + ' ' + text.slice(0, 400));
+  return JSON.parse(text);
+}
+
+/* ---------- main ---------- */
+function arg(name) {
+  const i = process.argv.indexOf(name);
+  return i === -1 ? null : process.argv[i + 1] || null;
+}
+const has = (name) => process.argv.includes(name);
+
+async function main() {
+  const state = await readJson(STATE_FILE, { autoSend: false, issues: [] });
+  const mode = has('--preview') ? 'preview' : has('--send') ? 'send' : has('--draft') ? 'draft' : (state.autoSend ? 'send' : 'draft');
+  const scheduled = !has('--preview') && !has('--send') && !has('--draft');
+  const month = arg('--edition') || await latestEdition();
+  const ed = await readJson(path.join('fivemile-editions', month + '.json'));
+  const subject = 'FIVEMILE: ' + monthName(ed.month) + ' along the creek, ' + monthName(ed.ahead.month) + ' ahead';
+
+  const done = (state.issues || []).filter((x) => x.edition === month);
+  if (mode !== 'preview' && done.some((x) => x.status === 'sent')) {
+    console.log('The letter for the ' + month + ' edition already went out. Nothing to do.');
+    return;
+  }
+  if (scheduled && mode === 'draft' && done.some((x) => x.status === 'draft')) {
+    console.log('A draft for the ' + month + ' edition is already in Buttondown. Nothing to do.');
+    return;
+  }
+  if (scheduled) {
+    const age = (Date.now() - new Date(ed.built + 'T12:00:00').getTime()) / 86400000;
+    if (age > STALE_DAYS) {
+      console.log('The newest edition, ' + month + ', was built ' + Math.round(age) + ' days ago. Too old to mail on a schedule.');
+      return;
+    }
+  }
+
+  const key = process.env.BUTTONDOWN_API_KEY || '';
+  let birthdays = [];
+  if (key) {
+    try {
+      birthdays = birthdaysFor(await allSubscribers(key), ed.ahead.month);
+    } catch (e) {
+      // A letter without birthdays is better than no letter, but a send with
+      // a broken list would skip somebody, so a send stops here.
+      if (mode === 'send') throw e;
+      console.warn('Could not read subscribers, so no birthdays: ' + e.message);
+    }
+  } else if (mode !== 'preview') {
+    throw new Error('BUTTONDOWN_API_KEY is not set.');
+  }
+
+  /* Two made up names so a preview shows what a shoutout looks like. Preview
+     only: a draft or a send never takes this. */
+  if (mode === 'preview' && has('--sample-birthdays')) {
+    birthdays = [{ name: 'Jordan', town: 'Graysville', day: 4 }, { name: 'Sam', town: 'Brookside', day: 19 }];
+  }
+  const stories = await townStories(ed.month);
+  const html = letterHtml(ed, stories, birthdays);
+  console.log(subject + ': ' + stories.length + ' stories, ' + (ed.ahead.dates || []).length + ' dates, ' + birthdays.length + ' birthdays.');
+
+  if (mode === 'preview') {
+    const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + esc(subject) + '</title></head><body style="margin:0;background:#F2E8D5;">' +
+      '<div style="max-width:620px;margin:0 auto;padding:28px 22px;background:#FAF6EE;">' +
+      '<p style="' + S.small + '">Subject: ' + esc(subject) + (has('--sample-birthdays') ? '<br>PREVIEW: the two birthdays are made up samples' : '') + '</p>' + html + '</div></body></html>';
+    await fs.mkdir(at('_src'), { recursive: true });
+    await fs.writeFile(at(PREVIEW_FILE), page);
+    console.log('Wrote ' + PREVIEW_FILE);
+    return;
+  }
+
+  const email = await createEmail(key, subject, '<!-- buttondown-editor-mode: fancy -->' + html, mode === 'send');
+  state.issues = (state.issues || []).filter((x) => !(x.edition === month && x.status === 'draft' && mode === 'send'));
+  state.issues.push({ edition: month, status: mode === 'send' ? 'sent' : 'draft', email: email.id || null, at: new Date().toISOString() });
+  await fs.writeFile(at(STATE_FILE), JSON.stringify(state, null, 2) + '\n');
+  console.log((mode === 'send' ? 'Sent' : 'Drafted') + ' in Buttondown: ' + (email.id || '(no id returned)'));
+}
+
+main().catch((error) => {
+  console.error(error.message || error);
+  process.exit(1);
+});
