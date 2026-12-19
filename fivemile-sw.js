@@ -237,7 +237,8 @@
 // The page, its styles and index.html changed. See DECISIONS.md 98.
 // v109 puts One Five Mile in the nav between Heritage and Archive on every
 // page, and in the menu. See DECISIONS.md 98.
-const CACHE_NAME = 'fivemile-v109';
+// v110 writes the twelve places' sum into One Five Mile as text. See 98.
+const CACHE_NAME = 'fivemile-v110';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
