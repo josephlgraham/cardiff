@@ -87,3 +87,14 @@
 .ofm-facts b{color:#1C1208}
 .ofm-facts .hz-src{display:block}
 .ofm-ask{font-weight:600;color:#1C1208!important}
+
+/* The motto fills the card. One line across on a wide screen, two lines on
+   a narrow one, each set as wide as the card allows. Sized against the card
+   itself, so it holds at any width. */
+.top .panel.intro{container-type:inline-size}
+.ofm-big{text-align:center;white-space:nowrap;font-size:6.6cqi!important;line-height:1!important}
+@media (max-width:759px){
+  .ofm-big span{display:block}
+  .ofm-big{font-size:11.1cqi!important;line-height:1.02!important}
+}
+.ofm-clip-bd.panel .hz-src{margin-top:4px}

@@ -226,7 +226,9 @@
 // v104 rebuilds One Five Mile: a map to build a town on, read from the new
 // fivemile-onefivemile-map.json, the new clipping, the ramp in Brookside.
 // See DECISIONS.md 95.
-const CACHE_NAME = 'fivemile-v104';
+// v105 sets the One Five Mile motto across the card, puts the column's text
+// on a card, and narrows the map to the twelve places Joe chose. See 95.
+const CACHE_NAME = 'fivemile-v105';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

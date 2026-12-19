@@ -51,20 +51,16 @@ const PLACES = [
   { name: 'Adamsville', creek: true, foreman: true },
   { name: 'Graysville', creek: true, foreman: true, home: true },
   { name: 'Edgewater' },
-  { name: 'Pleasant Grove' },
   { name: 'McDonald Chapel' },
   { name: 'Minor', foreman: true },
   { name: 'Cardiff', creek: true, home: true },
   { name: 'Brookside', creek: true, foreman: true, home: true },
   { name: 'Forestdale', foreman: true },
   { name: 'Mount Olive' },
-  { name: 'Gardendale' },
-  { name: 'Fultondale', creek: true },
-  { name: 'Tarrant', creek: true },
-  { name: 'Center Point', creek: true }
 ];
-const CONTEXT = ['Birmingham'];
-const BOX = { south: 33.500, north: 33.745, west: -87.075, east: -86.640 };
+/* Drawn for bearings, not offered: Joe's list is the twelve above. */
+const CONTEXT = ['Birmingham', 'Pleasant Grove', 'Gardendale', 'Fultondale'];
+const BOX = { south: 33.505, north: 33.712, west: -87.072, east: -86.835 };
 const W = 1000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

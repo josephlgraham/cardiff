@@ -26,7 +26,6 @@
   var SETS = {
     home: function (p) { return p.home; },
     foreman: function (p) { return p.foreman; },
-    creek: function (p) { return p.creek; },
     all: function () { return true; }
   };
 

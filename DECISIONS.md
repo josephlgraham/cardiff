@@ -6359,3 +6359,10 @@ their printed citations until a link exists; add a `url` to a row in
 - **How it would happen** grew to eight steps, each from the Code of Alabama
   and linked.
 - The timeline entries sit on cards.
+- **Amended the same night.** The map offers only the twelve places Joe
+  marked: Maytown, Sylvan Springs, Mulga, Adamsville, Graysville, Edgewater,
+  McDonald Chapel, Minor, Cardiff, Brookside, Forestdale and Mount Olive.
+  Others can ask to join later. Pleasant Grove, Gardendale, Fultondale and
+  Birmingham stay drawn for bearings but cannot be picked, and the whole
+  creek set is gone. The motto at the head is centered and fills the card:
+  one line wide, two lines narrow.
