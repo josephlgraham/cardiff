@@ -233,7 +233,9 @@
 // v107 keeps the sun and moon line on today only and adds every full and
 // new moon to the calendar. fivemile-calendar.js and fivemile-calendar-core.js
 // changed. See DECISIONS.md 97.
-const CACHE_NAME = 'fivemile-v107';
+// v108 publishes One Five Mile and evens the map with the tally beside it.
+// The page, its styles and index.html changed. See DECISIONS.md 98.
+const CACHE_NAME = 'fivemile-v108';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

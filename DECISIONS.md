@@ -6388,3 +6388,11 @@ it falls, with the time it happens, worked out by `fivemile-sky.js`. A night
 that already carries a named moon (harvest, hunter's) keeps that row and gets
 no second one. The rows come from `fivemile-calendar-core.js`, so the date
 index in the archive gets them too.
+
+## 98. One Five Mile is published
+**Decided:** 19 December 2026, at Joe's word. Ends the unlisted part of 92.
+
+The page drops its noindex, goes in the sitemap and so in the site search,
+and the words One creek, one community in the front page's About FIVEMILE
+link to it. It is not in the main nav; that is Joe's call if he wants it
+there. On desktop the map and the tally beside it are one height.

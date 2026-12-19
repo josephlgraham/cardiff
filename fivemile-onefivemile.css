@@ -44,7 +44,10 @@
 .ofm-set{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer}
 .ofm-set.is-on{background:#3D2810;border-color:#3D2810;color:#F2E8D5}
 .ofm-atlas{display:grid;gap:12px}
-@media (min-width:900px){.ofm-atlas{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+/* Side by side, the map and the tally are one height: the taller sets it and
+   the map sits centered in its card. */
+@media (min-width:900px){.ofm-atlas{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+  .ofm-map{display:flex;align-items:center}}
 .ofm-map{padding:8px}
 .ofm-map svg{display:block;width:100%;height:auto}
 .ofm-ctx{fill:#f7f1e6;stroke:none}
