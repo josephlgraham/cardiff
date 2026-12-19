@@ -220,7 +220,10 @@
 // takes The three towns off heritage and the home page, and takes the News
 // heading off the news page. Calendar, almanac, archive, heritage, home and
 // news pages, scripts and styles all changed. See DECISIONS.md 93.
-const CACHE_NAME = 'fivemile-v102';
+// v103 links the front page fact to its sources and gives its tab room
+// under the section rule. index.html and fivemile-cards.css changed.
+// See DECISIONS.md 94.
+const CACHE_NAME = 'fivemile-v103';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
