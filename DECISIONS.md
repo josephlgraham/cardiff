@@ -6417,3 +6417,7 @@ columns the download picks by number, so the fetch either failed or matched
 nothing, and both look like a quiet month from outside. The basin search now
 carries p_st=AL, and the column numbers are looked up from ECHO's metadata by
 name on every run. The refresh also brought in the 2024 assessment cycle.
+
+A clean read now also writes the day into fivemile-echo-check.json, and
+check-freshness.mjs opens its issue if that day is more than three days old,
+so a broken fetch is no longer silent. Joe asked for the alarm.

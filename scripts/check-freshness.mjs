@@ -15,8 +15,9 @@
    schedules ask for. GitHub runs the ten minute job every three to seven hours,
    so a reading gets twelve before it counts. The longest gap between two news
    stories since August was 37 hours, so the newest story gets four days.
-   ECHO is left out on purpose: it rewrites its file only when EPA's data moves,
-   so a quiet month and a dead feed look the same from here.
+   ECHO rewrites its list only when EPA's data moves, so it is read from
+   fivemile-echo-check.json instead, the day of the last clean read. That
+   went quiet for three months in 2026 before anybody saw. See DECISIONS.md 100.
 
    A new feed gets a line in CHECKS. See DECISIONS.md 79.
 
@@ -92,6 +93,10 @@ const CHECKS = [
   {
     key: 'sheet-notices', label: 'Notices from the Google Sheet', job: DAILY, file: 'fivemile-hollers.json',
     kind: 'day', limit: 3, read: (j) => j.updated
+  },
+  {
+    key: 'echo', label: 'The EPA permit list on What goes in', job: DAILY, file: 'fivemile-echo-check.json',
+    kind: 'day', limit: 3, read: (j) => j.checkedOn
   }
 ];
 

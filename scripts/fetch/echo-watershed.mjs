@@ -39,6 +39,17 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT_FILE = path.join(ROOT, 'fivemile-echo.json');
+/* The day of the last run that read ECHO cleanly, whether or not the list
+   moved. The list only rewrites when EPA's data changes, so without this a
+   quiet month and a broken fetch look the same. check-freshness.mjs reads it.
+   A date and not a time, so it commits once a day at most. See DECISIONS.md 100. */
+const CHECK_FILE = path.join(ROOT, 'fivemile-echo-check.json');
+
+async function markChecked(active) {
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+  await fs.writeFile(CHECK_FILE, JSON.stringify({ checkedOn: day, active }, null, 2) + '\n', 'utf8');
+}
+
 const USER_AGENT = 'fivemile.now data refresh (fivemilec@gmail.com)';
 
 const BASE = 'https://echodata.epa.gov/echo/cwa_rest_services';
@@ -319,9 +330,11 @@ export async function updateEchoFile(deps) {
   const strip = (value) => value ? value.replace(/"updatedAt": "[^"]*",?\n/, '') : value;
   if (strip(current) === strip(text)) {
     console.log(`   ECHO: ${facilities.length} active, ${terminated} terminated, unchanged.`);
+    await markChecked(facilities.length);
     return payload;
   }
   await fs.writeFile(OUT_FILE, text, 'utf8');
+  await markChecked(facilities.length);
   console.log(`   ECHO: ${facilities.length} active, ${terminated} terminated, written.`);
   return payload;
 }
