@@ -28,8 +28,11 @@ on:
 permissions:
   contents: write
 
+# Its own lane. It used to share data-refresh-main with the refreshes, and a
+# manual run sat queued behind that group with nothing running. It only
+# writes fivemile-newsletter.json, and the record step rebases and retries.
 concurrency:
-  group: data-refresh-main
+  group: monthly-letter
   cancel-in-progress: false
 
 jobs:
