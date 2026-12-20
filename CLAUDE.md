@@ -5,7 +5,11 @@ three towns at the lower end of Five Mile Creek. Weather, creek conditions,
 civic dates, local history, and things worth knowing about. Live at
 fivemile.now.
 
-Run by Joe Graham. Contact fivemilec@gmail.com.
+Run by Joe Graham. Contact hello@fivemile.now. Each job has its own address
+(hello, news, editor, joe, photos, creek, history, letter, all @fivemile.now),
+forwarded by Porkbun to fivemilec@gmail.com and listed in `fivemile-brand.js`.
+Pages use the one that fits. Fetch scripts keep the Gmail address in their
+User-Agent, since no reader sees it.
 
 Joe's personal address never appears on the site. Every contact point, every
 mailto, and every form target is the site address. If you are copying a form

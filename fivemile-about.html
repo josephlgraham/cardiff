@@ -204,7 +204,7 @@
   <section class="blk abt reveal">
     <div class="hd"><h2>Send us something</h2></div>
     <div class="panel">
-      <p>Photographs, announcements, and events are welcome from anybody in any of the three towns. Write to <a id="sendMail" href="mailto:fivemilec@gmail.com">fivemilec@gmail.com</a>.</p>
+      <p>Photographs, announcements, and events are welcome from anybody in any of the three towns. Write to <a id="sendMail" href="mailto:news@fivemile.now">news@fivemile.now</a>.</p>
       <p>By sending us a photograph you are giving us permission to publish it on this site with your name, unless you tell us not to.</p>
     </div>
   </section>
@@ -223,7 +223,7 @@
   <section class="blk abt reveal">
     <div class="hd"><h2>If we get something wrong</h2></div>
     <div class="panel">
-      <p>Tell us and we will fix it. Write to <a id="fixMail" href="mailto:fivemilec@gmail.com">fivemilec@gmail.com</a>. Somebody reading this almost certainly knows more about some corner of these three towns than the site does, and that is the point.</p>
+      <p>Tell us and we will fix it. Write to <a id="fixMail" href="mailto:editor@fivemile.now">editor@fivemile.now</a>. Somebody reading this almost certainly knows more about some corner of these three towns than the site does, and that is the point.</p>
     </div>
   </section>
 
@@ -233,7 +233,7 @@
       <p>My name is Joe Graham and I put the site together.</p>
       <p>My family has been in this part of Jefferson County for eight generations. The Graham side is from Mount Olive, where we still keep a family burying ground. My mother's people lived closer to the water. My grandfather kept a garden in Republic, and that is where I learned this creek, crossing the underwater bridge and fishing with him on hot afternoons.</p>
       <p>I served on the Cardiff town council, in Seat One, from 2018 until February 2024. I watched the town's government come apart from the inside, and that is part of why this site exists.</p>
-      <p>Most of the photographs here are mine. If you have one you would like to see featured, send it to <a id="authorMail" href="mailto:fivemilec@gmail.com">fivemilec@gmail.com</a>.</p>
+      <p>Most of the photographs here are mine. If you have one you would like to see featured, send it to <a id="authorMail" href="mailto:photos@fivemile.now">photos@fivemile.now</a>.</p>
     </div>
   </section>
 
@@ -262,7 +262,7 @@
       </div>
       <div class="support-btns">
         <a href="https://venmo.com/josephlgraham" class="support-btn support-btn-primary">Venmo Joe</a>
-        <a class="support-btn support-btn-ghost" id="supportMail" href="mailto:fivemilec@gmail.com?subject=Support%20for%20FIVEMILE">Email Joe</a>
+        <a class="support-btn support-btn-ghost" id="supportMail" href="mailto:joe@fivemile.now?subject=Support%20for%20FIVEMILE">Email Joe</a>
       </div>
     </div>
   </section>
@@ -277,15 +277,17 @@
    fivemile-brand.js rather than a find and replace across the site. The href
    in the markup is the same address, so the links work with JS off. */
 if(window.BRAND && window.BRAND.email){
-  var mail = window.BRAND.email;
+  var mail = window.BRAND.email, box = window.BRAND.mail || {};
+  var job = {"sendMail":"news","fixMail":"editor","authorMail":"photos"};
   ['sendMail','fixMail','authorMail'].forEach(function(id){
     var el = document.getElementById(id);
     if(!el) return;
-    el.href = 'mailto:' + mail;
-    el.textContent = mail;
+    var addr = box[job[id]] || mail;
+    el.href = 'mailto:' + addr;
+    el.textContent = addr;
   });
   var support = document.getElementById('supportMail');
-  if(support) support.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Support for ' + (window.BRAND.name || 'FIVEMILE'));
+  if(support) support.href = 'mailto:' + (box.joe || mail) + '?subject=' + encodeURIComponent('Support for ' + (window.BRAND.name || 'FIVEMILE'));
 }
 
 var obs = new IntersectionObserver(function(entries){

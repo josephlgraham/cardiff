@@ -341,7 +341,7 @@
   <div class="send reveal">
     <h2>Send us something</h2>
     <p>Photographs, announcements, and anything happening that other people ought to know about. Graysville, Cardiff, Brookside, Coalburg, and Republic, all welcome.</p>
-    <a class="btn" id="sendMail" href="mailto:fivemilec@gmail.com">fivemilec@gmail.com</a>
+    <a class="btn" id="sendMail" href="mailto:news@fivemile.now">news@fivemile.now</a>
   </div>
 
 </main>
@@ -1127,8 +1127,8 @@ function drawTicks(){
 /* --- boot ---------------------------------------------------------------- */
 if(window.BRAND && window.BRAND.email){
   var mail = document.getElementById('sendMail');
-  mail.href = 'mailto:' + window.BRAND.email;
-  mail.textContent = window.BRAND.email;
+  mail.href = 'mailto:' + window.BRAND.mail.news;
+  mail.textContent = window.BRAND.mail.news;
 }
 
 loadAnchor();

@@ -191,7 +191,7 @@
     </div>
   </section>
 
-  <p class="abt-close reveal">Something wrong, or something we should know? Write to <a id="sendMail" href="mailto:fivemilec@gmail.com">fivemilec@gmail.com</a>.</p>
+  <p class="abt-close reveal">Something wrong, or something we should know? Write to <a id="sendMail" href="mailto:letter@fivemile.now">letter@fivemile.now</a>.</p>
 </main>
 </div>
 
@@ -200,15 +200,17 @@
    fivemile-brand.js rather than a find and replace across the site. The href
    in the markup is the same address, so the links work with JS off. */
 if(window.BRAND && window.BRAND.email){
-  var mail = window.BRAND.email;
+  var mail = window.BRAND.email, box = window.BRAND.mail || {};
+  var job = {"sendMail":"letter","fixMail":"editor","authorMail":"photos"};
   ['sendMail','fixMail','authorMail'].forEach(function(id){
     var el = document.getElementById(id);
     if(!el) return;
-    el.href = 'mailto:' + mail;
-    el.textContent = mail;
+    var addr = box[job[id]] || mail;
+    el.href = 'mailto:' + addr;
+    el.textContent = addr;
   });
   var support = document.getElementById('supportMail');
-  if(support) support.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Support for ' + (window.BRAND.name || 'FIVEMILE'));
+  if(support) support.href = 'mailto:' + (box.joe || mail) + '?subject=' + encodeURIComponent('Support for ' + (window.BRAND.name || 'FIVEMILE'));
 }
 
 var obs = new IntersectionObserver(function(entries){

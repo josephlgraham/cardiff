@@ -416,7 +416,7 @@
     <p>Weather alerts, conditions, and the creek gauge do not wait for an edition. They are read again every few hours, day and night, and every reading here carries the time it was taken.</p>
     <p>When a photograph appears beside a headline, it is the picture the outlet itself published for sharing, loaded from that outlet's own server and credited to them. We never copy a photograph onto this site and we never take one out of the body of an article. If you publish here and you would rather we did not show your pictures at all, say so and we will turn them off for your site the same day.</p>
     <p class="outlets" id="sourceList">&mdash;</p>
-    <p style="margin-top:12px"><a href="mailto:fivemilec@gmail.com" id="fixMail">Corrections and takedowns</a> go to the same address as everything else.</p>
+    <p style="margin-top:12px"><a href="mailto:editor@fivemile.now" id="fixMail">Corrections and takedowns</a> go to editor@fivemile.now.</p>
   </div>
 
 </main>
@@ -1226,8 +1226,9 @@ if(window.BRAND && window.BRAND.email){
   ['sendMail','fixMail'].forEach(function(id){
     var mail = document.getElementById(id);
     if(!mail) return;
-    mail.href = 'mailto:' + window.BRAND.email;
-    if(id === 'sendMail') mail.textContent = window.BRAND.email;
+    var addr = (window.BRAND.mail && window.BRAND.mail[id === 'fixMail' ? 'editor' : 'news']) || window.BRAND.email;
+    mail.href = 'mailto:' + addr;
+    if(id === 'sendMail') mail.textContent = addr;
   });
 }
 

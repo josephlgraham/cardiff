@@ -20,7 +20,19 @@ window.BRAND = {
   creek: "Five Mile Creek",
 
   domain: "fivemile.now",
-  email: "fivemilec@gmail.com",
+  /* The general inbox. Each job has its own address too, all forwarded by
+     Porkbun to one place, so a page asks for the one that fits. */
+  email: "hello@fivemile.now",
+  mail: {
+    hello:   "hello@fivemile.now",
+    news:    "news@fivemile.now",
+    editor:  "editor@fivemile.now",
+    joe:     "joe@fivemile.now",
+    photos:  "photos@fivemile.now",
+    creek:   "creek@fivemile.now",
+    history: "history@fivemile.now",
+    letter:  "letter@fivemile.now"
+  },
 
   /* LOCKED ORDER. Graysville, Cardiff, Brookside. West to east.
      This is NOT the direction the creek flows, and that is intentional.

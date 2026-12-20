@@ -41,7 +41,7 @@
       "@id": "https://fivemile.now/#org",
       "name": "FIVEMILE",
       "url": "https://fivemile.now/",
-      "email": "fivemilec@gmail.com",
+      "email": "hello@fivemile.now",
       "description": "A community publication for Graysville, Cardiff, and Brookside, the three towns at the lower end of Five Mile Creek in Jefferson County, Alabama."
     },
     {
@@ -324,8 +324,8 @@
 <script>
 if(window.BRAND && window.BRAND.email){
   var mail = document.getElementById('sendMail');
-  mail.href = 'mailto:' + window.BRAND.email;
-  mail.textContent = window.BRAND.email;
+  mail.href = 'mailto:' + window.BRAND.mail.history;
+  mail.textContent = window.BRAND.mail.history;
 }
 </script>
 <script src="fivemile-common.js"></script>

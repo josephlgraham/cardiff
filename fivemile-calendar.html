@@ -234,7 +234,7 @@ function submitCalendarDate(){
   }
   var subject=encodeURIComponent('FIVEMILE calendar date: '+type+' · '+date);
   var body=encodeURIComponent('Name: '+(name||'')+'\nEmail: '+email+'\nDate: '+date+'\nType: '+type+'\n\n'+details);
-  window.location.href='mailto:'+'fivemilec@gmail.com'+'?subject='+subject+'&body='+body;
+  window.location.href='mailto:'+'news@fivemile.now'+'?subject='+subject+'&body='+body;
   document.getElementById('calendarForm').innerHTML='<div class="submit-done">Your mail app should be opening now.</div>';
 }
 </script>
