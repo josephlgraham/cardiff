@@ -2791,13 +2791,24 @@
   var newsMonths = [];
   var newsLoaded = {};
   var newsCurrent = '';
+  var running = [];
 
-  function storyRow(story) {
+  /* One story, one headline. Each month is folded by the rule in
+     fivemile-stories-core.js, the same one the news page uses, so the vote
+     four outlets covered is one row with the other three named under it.
+     Every report is still in the file and still findable. See DECISIONS.md 104. */
+  function fold(stories) {
+    return window.FivemileStories ? window.FivemileStories.group(stories) : stories.map(function (s) {
+      return { lead: s, link: s.url, also: [], reports: [s] };
+    });
+  }
+
+  function storyCard(story, link) {
     var when = story.published_at ? String(story.published_at).slice(0, 10) : '';
     var tags = (Array.isArray(story.tags) ? story.tags : []).slice(0, 2).map(function (tag) {
       return '<span class="tag" data-beat="' + esc(String(tag).toLowerCase().replace(/[^a-z]/g, '')) + '">' + esc(tag) + '</span>';
     }).join('');
-    return '<a class="card-stub story" href="' + esc(story.url) + '" target="_blank" rel="noreferrer">' +
+    return '<a class="card-stub story" href="' + esc(link || story.url) + '" target="_blank" rel="noreferrer">' +
       '<div class="k-bd">' +
         '<div class="k-top">' +
           '<span class="town-badge">' + esc(story.town || 'Regional') + '</span>' +
@@ -2808,12 +2819,32 @@
       '</div></a>';
   }
 
-  function renderStories(stories, countLabel) {
+  function storyRow(g) {
+    var card = storyCard(g.lead, g.link);
+    var bits = g.also.filter(function (o) { return o.url; }).map(function (o) {
+      return '<a href="' + esc(o.url) + '" target="_blank" rel="noreferrer">' + esc(o.outlet || '') + '</a>';
+    });
+    var thread = window.FivemileStories ? window.FivemileStories.runningStoryOf(g.lead, running) : null;
+    if (thread && thread.id !== runningId()) {
+      bits.push('<a class="sa-run" href="fivemile-news-archive.html?story=' + encodeURIComponent(thread.id) + '">' +
+        'Follow the story &rarr;</a>');
+    }
+    if (!bits.length) return card;
+    return '<div class="story-set">' + card + '<p class="story-also">' +
+      (g.also.length ? '<span class="sa-k">Also</span>' : '') + bits.join('') + '</p></div>';
+  }
+
+  function renderStories(groups, countLabel) {
     var host = byId('newsRows');
     if (!host) return;
-    host.innerHTML = stories.length ? stories.map(storyRow).join('') : '<div class="empty">&mdash;</div>';
+    host.innerHTML = groups.length ? groups.map(storyRow).join('') : '<div class="empty">&mdash;</div>';
     var count = byId('newsCount');
     if (count) count.textContent = countLabel;
+  }
+
+  function foldedLabel(groups, reports) {
+    return plural(groups.length, 'story', 'stories') +
+      (reports > groups.length ? ' from ' + plural(reports, 'report', 'reports') : '');
   }
 
   function monthStories(key) {
@@ -2826,13 +2857,22 @@
     });
   }
 
+  function newestFirst(a, b) { return String(b.published_at || '').localeCompare(String(a.published_at || '')); }
+
   function showMonth(key) {
     newsCurrent = key;
     var ready = newsLoaded[key] ? Promise.resolve(newsLoaded[key]) : monthStories(key);
     ready.then(function (stories) {
       if (newsCurrent !== key) return;
-      renderStories(stories, monthLabel(key) + ' · ' + plural(stories.length, 'story', 'stories'));
+      var groups = fold(stories.slice().sort(newestFirst));
+      renderStories(groups, monthLabel(key) + ' · ' + foldedLabel(groups, stories.length));
     });
+  }
+
+  function allMonths() {
+    return Promise.all(newsMonths.map(function (month) {
+      return newsLoaded[month.month] ? Promise.resolve(newsLoaded[month.month]) : monthStories(month.month);
+    }));
   }
 
   function runSearch(term) {
@@ -2841,9 +2881,7 @@
       showMonth(newsCurrent);
       return;
     }
-    Promise.all(newsMonths.map(function (month) {
-      return newsLoaded[month.month] ? Promise.resolve(newsLoaded[month.month]) : monthStories(month.month);
-    })).then(function () {
+    allMonths().then(function () {
       var hits = [];
       newsMonths.forEach(function (month) {
         (newsLoaded[month.month] || []).forEach(function (story) {
@@ -2853,20 +2891,92 @@
           if (hay.indexOf(needle) > -1) hits.push(story);
         });
       });
-      hits.sort(function (a, b) { return String(b.published_at || '').localeCompare(String(a.published_at || '')); });
-      renderStories(hits, 'Every month · ' + plural(hits.length, 'match', 'matches'));
+      hits.sort(newestFirst);
+      var groups = fold(hits);
+      renderStories(groups, 'Every month · ' + plural(groups.length, 'match', 'matches'));
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+     RUNNING STORIES
+
+     A story that runs for months, named by hand in
+     fivemile-running-stories.json. The index lists them above the months, and
+     ?story=<id> gives one of them its own page: every report, oldest first,
+     folded by the same rule, so a reader can follow it from the first word to
+     the last. See DECISIONS.md 104.
+     ------------------------------------------------------------------------- */
+  function runningId() {
+    var match = /[?&]story=([^&#]+)/.exec(window.location.search || '');
+    return match ? decodeURIComponent(match[1]) : '';
+  }
+
+  function paintRunningList() {
+    var block = byId('runningBlock');
+    var rows = byId('runningRows');
+    if (!block || !rows || !running.length) return;
+    rows.innerHTML = running.map(function (r) {
+      var since = r.from ? (r.to ? longDate(r.from) + ' to ' + longDate(r.to) : 'Since ' + longDate(r.from)) : '';
+      return '<a class="card-stub story" href="fivemile-news-archive.html?story=' + encodeURIComponent(r.id) + '">' +
+        '<div class="k-bd"><div class="k-top">' +
+          '<span class="town-badge">' + esc(r.town || 'Regional') + '</span>' +
+          (since ? '<span class="k-src">' + esc(since) + '</span>' : '') +
+        '</div><h3>' + esc(r.name) + '</h3></div></a>';
+    }).join('');
+    block.hidden = false;
+  }
+
+  function showRunning(story) {
+    var rule = window.FivemileStories;
+    ['newsReelWrap', 'newsFindWrap', 'runningBlock'].forEach(function (id) {
+      var el = byId(id);
+      if (el) el.hidden = true;
+    });
+    var head = byId('runningHead');
+    if (head) head.hidden = false;
+    setText('runningName', story.name);
+    document.title = story.name + ' · FIVEMILE';
+    var wanted = newsMonths.filter(function (m) {
+      return (!story.from || m.month >= story.from.slice(0, 7)) && (!story.to || m.month <= story.to.slice(0, 7));
+    });
+    Promise.all(wanted.map(function (m) {
+      return newsLoaded[m.month] ? Promise.resolve(newsLoaded[m.month]) : monthStories(m.month);
+    })).then(function (files) {
+      var reports = [];
+      files.forEach(function (list) {
+        list.forEach(function (s) { if (rule.runningStoryOf(s, [story])) reports.push(s); });
+      });
+      reports.sort(function (a, b) { return newestFirst(b, a); });
+      var groups = fold(reports);
+      var first = reports.length ? String(reports[0].published_at).slice(0, 10) : '';
+      var last = reports.length ? String(reports[reports.length - 1].published_at).slice(0, 10) : '';
+      var span = reports.length
+        ? ' · ' + (first.slice(0, 4) === last.slice(0, 4) ? shortDate(first) : longDate(first)) + ' to ' + longDate(last)
+        : '';
+      setText('newsStamp', story.town + span);
+      renderStories(groups, foldedLabel(groups, reports.length));
     });
   }
 
   function loadNews() {
     var reel = byId('newsReel');
     if (!reel) return;
-    loadJson(NEWS_INDEX).then(function (data) {
+    Promise.all([
+      loadJson(NEWS_INDEX),
+      loadJson('fivemile-running-stories.json').catch(function () { return null; })
+    ]).then(function (got) {
+      var data = got[0];
+      running = (got[1] && Array.isArray(got[1].stories)) ? got[1].stories : [];
       newsMonths = (data && Array.isArray(data.months) ? data.months : []);
       if (!newsMonths.length) return;
 
+      var wanted = runningId();
+      var story = running.filter(function (r) { return r.id === wanted; })[0];
+      if (story && window.FivemileStories) { showRunning(story); return; }
+
+      paintRunningList();
       var oldest = newsMonths[newsMonths.length - 1];
-      setText('newsStamp', plural(num(data.total) || 0, 'story', 'stories') + ' · back to ' + monthLabel(oldest.month));
+      setText('newsStamp', plural(num(data.total) || 0, 'report', 'reports') + ' · back to ' + monthLabel(oldest.month));
 
       var counts = {};
       newsMonths.forEach(function (month) { counts[month.month] = month.count; });

@@ -90,9 +90,17 @@
         there. This is the whole reason for having a site instead of a group: a thing that mattered in March
         is still findable in November.</p>
     </div>
+    <div id="runningHead" hidden>
+      <p class="run-back"><a href="fivemile-news-archive.html">&larr; Every story</a></p>
+      <h2 class="run-name" id="runningName">&mdash;</h2>
+    </div>
+    <div id="runningBlock" hidden>
+      <div class="hd"><h2 id="running-stories">Running stories</h2></div>
+      <div id="runningRows"></div>
+    </div>
     <p class="arc-count" id="newsStamp">&mdash;</p>
-    <div class="reel" id="newsReel" role="group" aria-label="Stories by month"></div>
-    <div class="arc-find">
+    <div id="newsReelWrap"><div class="reel" id="newsReel" role="group" aria-label="Stories by month"></div></div>
+    <div class="arc-find" id="newsFindWrap">
       <input type="search" id="newsFind" placeholder="Search every story on file" aria-label="Search every story on file" autocomplete="off">
       <span class="arc-count" id="newsCount">&mdash;</span>
     </div>
@@ -104,7 +112,8 @@
   <p class="src-note">
     <strong>Where this comes from</strong>
     Headlines and summaries from the outlets that published them, gathered twice a day and written into the
-    month they belong to. Every row links back to the original, and the outlet is named on it. Nothing is
+    month they belong to. Every row links back to the original, and the outlet is named on it. When several
+    outlets covered the same story it runs once, under the first headline, with the others named beneath it. Nothing is
     rewritten here and nothing is ever pruned. Obituaries run on the
     <a href="fivemile-news.html">news page</a> and are kept the same way.
   </p>
@@ -116,6 +125,7 @@
 </div><!-- /page -->
 
 <script src="fivemile-common.js"></script>
+<script src="fivemile-stories-core.js"></script>
 <script src="fivemile-archive.js"></script>
 <script src="/fivemile-pwa.js"></script>
 </body>
