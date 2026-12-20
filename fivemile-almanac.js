@@ -58,15 +58,12 @@
   const creekMood = FA.creekMood;
   const trendEmoji = FA.trendEmoji;
 
-  const ALMANAC_FACTS = [
-    { kicker: "Five Mile Creek", title: "Creek bends make their own weather", body: "Creek bottoms often hold cooler dawn air, a touch more humidity, and a little extra growing time compared with the nearby ridges." },
-    { kicker: "Old Garden Sense", title: "Leaf mulch is future soil", body: "A pile of leaves on the ground here is not clutter. It is moisture retention, weed suppression, and next season's garden structure." },
-    { kicker: "Moon Lore", title: "Bright nights change movement", body: "People who hunt, fish, and garden all watch the moon because brighter nights can change feeding, visibility, and when the woods feel active." },
-    { kicker: "Watershed Note", title: "Rain upstream still counts here", body: "A creek can rise from weather you never felt at home. Watching upstream rain is part of reading local water." },
-    { kicker: "Fieldcraft", title: "Morning tells on the ground", body: "The first hour after sunrise shows dew lines, tracks, spider webs, and fresh disturbance better than the middle of the day does." },
-    { kicker: "Season Marker", title: "Dogwoods are a clock", body: "People have long used bloom timing as a rough local calendar because plants respond to accumulated warmth, not just the date on paper." },
-    { kicker: "Fishing Note", title: "Stable weather usually helps", body: "A few settled days often make creek fish more predictable than a sharp front swinging through overnight." }
-  ];
+  /* One thing worth knowing. The items are in fivemile-fieldcraft.json, each
+     with the months it belongs to and the source it rests on, and the card
+     shows one of the items in season, a different one each day. The page that
+     holds all of them, fivemile-fieldcraft.html, reads the same file and asks
+     the same question, so the two always agree on today's. See DECISIONS.md 105. */
+  const FIELDCRAFT_URL = "fivemile-fieldcraft.json";
 
   let latestWeatherPayload = null;
   let watershedLeadGauge = null;
@@ -739,7 +736,7 @@
   function lightningNote(alerts) {
     const thunderAlert = (alerts || []).find((alert) => /thunderstorm|tornado|lightning/i.test((alert.event || "") + " " + (alert.headline || "")));
     if (thunderAlert) {
-      return '<div class="alert-banner"><strong>⚡ Lightning caution:</strong> Any active thunderstorm warning, watch, or nearby thunder mention should be treated like real lightning risk over these three towns.</div>';
+      return '<div class="alert-banner"><strong>⚡ Lightning caution:</strong> Any active thunderstorm warning, watch, or nearby thunder mention should be treated like real lightning risk over our area.</div>';
     }
     return '<div class="alert-calm"><strong>⚡ Lightning desk:</strong> No lightning-related public alert is active right now. Direct strike tracking can come later if we add a dedicated source.</div>';
   }
@@ -773,7 +770,7 @@
 
     const thunderAlert = alerts.find((alert) => /thunderstorm|tornado|lightning/i.test((alert.event || "") + " " + (alert.headline || "")));
     const lightning = thunderAlert
-      ? '<div class="alert-banner"><strong>Lightning caution:</strong> Any active thunderstorm warning, watch, or nearby thunder mention should be treated like real lightning risk over these three towns.</div>'
+      ? '<div class="alert-banner"><strong>Lightning caution:</strong> Any active thunderstorm warning, watch, or nearby thunder mention should be treated like real lightning risk over our area.</div>'
       : "";
 
     if (card) card.style.display = "";
@@ -1123,7 +1120,7 @@
     setText("airUpdated", airQualityLabel(data));
     setHTML("airBody",
       '<div class="report-stack">' +
-        '<div class="report-row"><div class="report-label">🌫️ Air quality index</div><div class="report-value">' + escapeHtml((current.category || "Air snapshot") + (Number.isFinite(aqi) ? " · AQI " + Math.round(aqi) : "")) + '</div><div class="report-note">' + escapeHtml(current.label || current.note || "Live air quality snapshot for these three towns.") + "</div></div>" +
+        '<div class="report-row"><div class="report-label">🌫️ Air quality index</div><div class="report-value">' + escapeHtml((current.category || "Air snapshot") + (Number.isFinite(aqi) ? " · AQI " + Math.round(aqi) : "")) + '</div><div class="report-note">' + escapeHtml(current.label || current.note || "Live air quality snapshot for our area.") + "</div></div>" +
         '<div class="report-row"><div class="report-label">🫁 Fine particles</div><div class="report-value">' + escapeHtml(Number.isFinite(pm25) ? pm25.toFixed(1) + " " + (current.pm25Unit || "μg/m³") : "—") + '</div><div class="report-note">PM2.5 often shows up as the kind of extra haze you feel in your chest and notice in the night sky.</div></div>' +
         '<div class="report-row"><div class="report-label">☀️ Ozone</div><div class="report-value">' + escapeHtml(Number.isFinite(ozone) ? ozone.toFixed(1) + " " + (current.ozoneUnit || "μg/m³") : "—") + '</div><div class="report-note">' + escapeHtml(current.note || "Outdoor air can feel different when ozone or particulates start creeping up.") + "</div></div>" +
       "</div>" +
@@ -1210,11 +1207,31 @@
     setText("deskNatureLight", (Math.round(FA.dayLengthHours(sun) * 10) / 10) + " hours");
   }
 
-  function buildFact(date) {
-    const fact = ALMANAC_FACTS[FA.dayOfYear(date) % ALMANAC_FACTS.length];
-    setText("factKicker", fact.kicker);
-    setText("factTitle", fact.title);
-    setText("factBody", fact.body);
+  async function buildFact(date) {
+    try {
+      const response = await fetch(FIELDCRAFT_URL, { cache: "no-cache" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      const fact = FA.fieldcraftForDay(data.items, date);
+      if (!fact) return;
+      setText("factKicker", fact.kicker);
+      setText("factTitle", fact.title);
+      setText("factBody", fact.body);
+      const src = document.getElementById("factSource");
+      const first = (fact.sources || [])[0];
+      if (src && first && /^https:\/\//.test(first.url)) {
+        src.textContent = "";
+        const link = document.createElement("a");
+        link.href = first.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = first.name;
+        src.appendChild(link);
+        src.hidden = false;
+      }
+    } catch (error) {
+      console.warn("Fieldcraft unavailable", error);
+    }
   }
 
   /* -------------------------------------------------------------------------

@@ -704,7 +704,7 @@ function noaaSentence(o, monthKey, future) {
   const temp = piece(o.temp, 'temp');
   let rain = piece(o.rain, 'rain');
   if (o.temp.cat !== 'equal' && o.rain.cat !== 'equal') rain = rain.replace(' ' + month, ' one');
-  const verb = future ? 'gives these three towns' : 'gave these three towns';
+  const verb = future ? 'gives our area' : 'gave our area';
   if (o.temp.cat === 'equal' && o.rain.cat === 'equal') {
     return 'NOAA\'s Climate Prediction Center ' + (future ? 'has' : 'had') + ' no lean either way for ' + month + ', on temperature or on rain.';
   }
@@ -818,7 +818,7 @@ function wasSection(ed) {
       return n + (i === 0 ? (x.n === 1 ? ' was' : ' were') : '') + ' about ' + x.town;
     });
     const say = [cap(counted(st.count, 'story', 'stories')) + ' ran in ' + name + ', not counting obituaries.',
-      cap(t[0]) + ', ' + t[1] + ', and ' + t[2] + '. The rest were about the county and the places around the three towns.'];
+      cap(t[0]) + ', ' + t[1] + ', and ' + t[2] + '. The rest were about the county and the places around us.'];
     if (st.startsLate) say.push('The story index starts on ' + onDay(st.startsLate) + '.');
     cards.push(card('Stories', 'News page',
       rows(st.towns.map((x) => ['📰', x.town, String(x.n)])) + paras(say) + door('fivemile-news-archive.html', 'Story index')));
@@ -827,7 +827,7 @@ function wasSection(ed) {
   if (si) {
     const say = cap(counted(si.count, 'species was', 'species were')) + ' recorded in Graysville, Cardiff, and Brookside for the first time on file' +
       (si.names.length ? ', among them ' + listWords(si.names) : '') + '.';
-    cards.push(card('Sightings', 'Three towns', rows([['🦉', 'New to the roll', String(si.count)]]) + paras([say]) +
+    cards.push(card('Sightings', 'Our area', rows([['🦉', 'New to the roll', String(si.count)]]) + paras([say]) +
       door('fivemile-nature.html', 'Nature Watch')));
   }
   if (!cards.length) return '';
@@ -901,7 +901,7 @@ function callsSection(ed, sayings) {
   const ft = c.fivemileTally;
   const tally = [];
   if (c.noaaTally.since) {
-    tally.push('Since ' + monthYear(c.noaaTally.since) + ', NOAA\'s temperature outlook for these three towns has been right ' +
+    tally.push('Since ' + monthYear(c.noaaTally.since) + ', NOAA\'s temperature outlook for our area has been right ' +
       times(nt.right) + ' and missed ' + times(nt.wrong) + ', with no lean ' + times(nt.none) + '.');
   }
   const fmCalls = ft.right + ft.wrong;
@@ -1048,7 +1048,7 @@ function editionMain(ed, sayings, E, hasPdf) {
     '    The creek is the <a href="https://waterdata.usgs.gov/monitoring-location/02457595/" target="_blank" rel="noopener">USGS gauge on\n' +
     '    Fivemile Creek near Republic</a>. The outlook is the monthly outlook from\n' +
     '    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/30day/" target="_blank" rel="noopener">NOAA\'s Climate Prediction Center</a>,\n' +
-    '    read at the middle of the three towns. The stories are the ones the news page ran, the sightings are iNaturalist\'s\n' +
+    '    read at the middle of our area. The stories are the ones the news page ran, the sightings are iNaturalist\'s\n' +
     '    research grade records, and the dates are the calendar\'s. FIVEMILE\'s call is a rule written down in advance: it looks at how the month just gone\n' +
     '    finished and at what followed every earlier year that started the same way. Every sentence here was written ahead of time and\n' +
     '    filled in from those records, and no edition is changed after it runs.\n' +

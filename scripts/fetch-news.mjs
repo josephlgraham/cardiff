@@ -32,6 +32,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +44,17 @@ const UA = 'FivemileBot/1.0 (+https://fivemile.now/; fivemilec@gmail.com)';
 const ARGS = new Set(process.argv.slice(2));
 const NO_IMAGES = ARGS.has('--no-images');
 const DRY_RUN = ARGS.has('--dry');
+
+/* The rule for which reports are the same story is written once, in the file
+   the pages read, and loaded here the way build-editions.mjs loads the
+   calendar engine. See DECISIONS.md 104. */
+async function loadStoryRule() {
+  const context = vm.createContext({});
+  const file = path.join(ROOT, 'fivemile-stories-core.js');
+  vm.runInContext(await fs.readFile(file, 'utf8'), context, { filename: file });
+  if (!context.FivemileStories) throw new Error('fivemile-stories-core.js did not load');
+  return context.FivemileStories;
+}
 
 /* ===========================================================================
    PHOTOS. The rules, in one place, because this is the part that is easy to
@@ -179,10 +191,10 @@ const SOURCES = [
    punctuation and spacing do not matter. */
 const OUTLET_ALIASES = new Map([
   ['wbma', 'ABC 33/40'], ['abc3340', 'ABC 33/40'], ['wbmaabc3340', 'ABC 33/40'],
-  ['wvtm', 'WVTM 13'], ['wvtm13', 'WVTM 13'],
-  ['wbrcfox6news', 'WBRC'], ['wbrcfox6', 'WBRC'], ['wbrc', 'WBRC'],
+  ['wvtm', 'WVTM 13'], ['wvtm13', 'WVTM 13'], ['wvtmchannel13', 'WVTM 13'], ['wvtm13com', 'WVTM 13'],
+  ['wbrcfox6news', 'WBRC'], ['wbrcfox6', 'WBRC'], ['wbrc', 'WBRC'], ['wbrc6news', 'WBRC'],
   ['alcom', 'AL.com'],
-  ['cbs42', 'CBS 42'], ['wiat', 'CBS 42'],
+  ['cbs42', 'CBS 42'], ['wiat', 'CBS 42'], ['alabamas42', 'CBS 42'], ['alabamas42com', 'CBS 42'],
   ['bhamnow', 'Bham Now'],
   ['birminghamwatch', 'BirminghamWatch'],
   ['thebirminghamtimes', 'Birmingham Times'], ['birminghamtimes', 'Birmingham Times'],
@@ -249,7 +261,8 @@ const NOT_A_PLACE = {
   trafford: [/old trafford/],
   morris: [/philip morris/, /morris county/, /morris brown/, /morris chestnut/],
   kimberly: [/kimberly.clark/],
-  cardiff: [/cardiff, wales/, /cardiff city/, /cardiff university/, /cardiff bay/, /\bwales\b/],
+  cardiff: [/cardiff, wales/, /cardiff city/, /cardiff university/, /cardiff bay/, /\bwales\b/, /\bwelsh\b/,
+    /tyson fury/, /anthony joshua/, /\bboxing\b/, /principality stadium/],
   sandusky: [/sandusky, ohio/, /cedar point/, /jerry sandusky/],
   edgewater: [/edgewater, (florida|new jersey|colorado|maryland|illinois)/],
   'pleasant grove': [/pleasant grove, (utah|texas|california)/],
@@ -835,20 +848,8 @@ function titleFromSummary(title, summary) {
   }).filter((s) => s.title && s.url);
 }
 
-/* Two outlets covering the same wreck should not take two slots. Compare the
-   long words, because their headlines are never worded the same. */
-function longWords(title) {
-  return String(title).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 4);
-}
-function sameStory(a, b) {
-  const mine = longWords(a.title);
-  const theirs = longWords(b.title);
-  if (mine.length < 2 || theirs.length < 2) return false;
-  const shared = mine.filter((w) => theirs.includes(w)).length;
-  return shared / Math.min(mine.length, theirs.length) >= 0.6;
-}
-
 async function build() {
+  const STORIES = await loadStoryRule();
   console.log(`Reading ${SOURCES.length} sources...`);
   const raw = [];
   for (const source of SOURCES) {
@@ -876,15 +877,24 @@ async function build() {
   }
   classified.sort((a, b) => b.score - a.score);
 
-  /* Dedupe. A story from an outlet's own feed always beats the Google copy of
-     the same story, because the real link is worth more than the redirect,
-     and the sort above has already put the higher scoring one first. */
-  const kept = [];
-  for (const story of classified) {
-    if (story.section !== 'obituaries' && kept.some((other) => sameStory(story, other))) continue;
-    if (kept.some((other) => other.url === story.url)) continue;
-    kept.push(story);
-  }
+  /* One story, one headline. The same address twice is the same report and
+     goes. Then reports of the same story fold under the best of them: the sort
+     above has already put the higher scoring one first, which is how a story
+     from an outlet's own feed beats the Google copy of it. The others ride
+     along as `also`, so the page can name and link every outlet that filed it,
+     and the archive keeps every one of them. See DECISIONS.md 104. */
+  const byUrl = new Set();
+  const unique = classified.filter((story) => {
+    if (byUrl.has(story.url)) return false;
+    byUrl.add(story.url);
+    return true;
+  });
+  const kept = STORIES.group(unique).map((g) => {
+    const story = g.lead;
+    story.also = g.also;
+    story.reports = g.reports.filter((r) => r !== story);
+    return story;
+  });
 
   /* Look up pictures only for the stories that will actually appear, and only
      where the feed did not already hand one over. This keeps the number of
@@ -1000,7 +1010,11 @@ function toRecord(story, index) {
     module_target: 'regional_news_tracker',
     is_alert: /warning|watch|closure|outage|evacuat/i.test(story.title),
     is_featured: false,
-    image_url: story.image ? story.image.url : ''
+    image_url: story.image ? story.image.url : '',
+    /* The other outlets that filed the same story, one each, linked. */
+    also: (story.also || []).map((o) => ({
+      outlet: o.outlet, url: o.url, title: o.title, published_at: o.date ? o.date.toISOString() : ''
+    }))
   };
 }
 
@@ -1102,7 +1116,11 @@ async function main() {
     return;
   }
   await fs.writeFile(OUT_FILE, `${JSON.stringify(payload, null, 2)}\n`);
-  await archive(records);
+  /* Every report goes into the archive, the folded ones included, so the
+     story index can name every outlet that filed a story. It folds them
+     again when it reads them. */
+  const folded = stories.flatMap((s) => s.reports || []).map((s, i) => toRecord({ ...s, also: [] }, records.length + i));
+  await archive([...records, ...folded]);
   console.log(`Wrote ${path.basename(OUT_FILE)}`);
 }
 
