@@ -256,7 +256,9 @@
 // new fivemile-fieldcraft.html. The map is off the almanac and the creek card
 // links to the gauge from above. fivemile-almanac.html, fivemile-almanac.js
 // and fivemile-almanac-core.js changed. See DECISIONS.md 105.
-const CACHE_NAME = 'fivemile-v119';
+// v120 rewords the heritage chapters in plainer, more neighborly language.
+// fivemile-heritage.json and the heritage pages changed.
+const CACHE_NAME = 'fivemile-v120';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
