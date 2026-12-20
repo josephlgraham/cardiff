@@ -116,8 +116,13 @@ const card = (inner) => table('<tr><td style="padding:22px 22px 14px;">' + inner
   'background:' + C.card + ';border:1px solid ' + C.line + ';border-radius:14px;') + gap(16);
 const gap = (h) => '<div style="height:' + h + 'px;line-height:' + h + 'px;font-size:1px;">&nbsp;</div>';
 const rule = '<div style="height:1px;background:' + C.line + ';margin:4px 0 12px;font-size:1px;line-height:1px;">&nbsp;</div>';
-const button = (href, text) => '<a href="' + esc(href) + '" style="display:inline-block;background:' + C.red + ';color:#ffffff;font-family:' + SANS +
-  ';font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;padding:13px 22px;border-radius:14px;">' + esc(text) + '</a>';
+/* A button that survives Buttondown and Outlook: the red is on a table cell,
+   and the white text sits on a span, because Buttondown paints link text in
+   its accent color, which is this same red. */
+const button = (href, text) => '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>' +
+  '<td bgcolor="' + C.red + '" style="background:' + C.red + ';border-radius:14px;">' +
+  '<a href="' + esc(href) + '" style="display:inline-block;color:#ffffff;font-family:' + SANS + ';font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;padding:13px 22px;border-radius:14px;">' +
+  '<span style="color:#ffffff;">' + esc(text) + '</span></a></td></tr></table>';
 /* Every town tag is the same: white on masthead brown. The towns have no
    colors. See DECISIONS.md 11. */
 const pill = (town) => '<span style="display:inline-block;font-family:' + MONO + ';font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#ffffff;background:' +
@@ -292,7 +297,7 @@ function letterHtml(ed, stories, birthdays) {
 
   const close = card(h2('The whole edition') +
     p(esc('Everything above and more, with how NOAA\'s outlook and FIVEMILE\'s call for ' + monthName(ed.month) + ' did.')) +
-    '<p style="margin:4px 0 10px;">' + button(SITE + editionPage, 'Read the ' + monthName(ed.month) + ' edition') + '</p>');
+    '<div style="margin:4px 0 10px;">' + button(SITE + editionPage, 'Read the ' + monthName(ed.month) + ' edition') + '</div>');
 
   const foot = '<p style="' + S.small + 'text-align:center;line-height:1.7;margin:4px 0 0;">FIVEMILE. One creek. One community.<br>' +
     '<a href="' + SITE + '" style="color:' + C.soft + ';">fivemile.now</a> \u00b7 ' +
