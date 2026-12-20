@@ -1,4 +1,4 @@
-﻿// FIVEMILE service worker.
+// FIVEMILE service worker.
 // Handles caching, offline support, and pinned-message polling.
 
 // Bumped for the FIVEMILE rebrand. Anyone who installed the site to their home
@@ -245,7 +245,7 @@
 // See DECISIONS.md 101.
 // v113 puts the monthly letter's sign up form in the footer on every page.
 // fivemile-common.js and fivemile-common.css changed. See DECISIONS.md 102.
-const CACHE_NAME = 'fivemile-v114';
+const CACHE_NAME = 'fivemile-v115';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

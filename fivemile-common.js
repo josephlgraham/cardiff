@@ -144,7 +144,7 @@ window.FivemileCreekLines = Object.freeze({
     return '<iframe name="fm-letter-sink" class="fm-letter-sink" title="" tabindex="-1" aria-hidden="true"></iframe>' +
       '<form class="fm-letter" id="fm-letter" action="' + LETTER.action + '" method="post" target="fm-letter-sink">' +
       '<span class="fm-letter-head">The monthly letter</span>' +
-      '<p class="fm-letter-say">How the month went along the creek, the dates ahead, and the birthdays, once a month by email.</p>' +
+      '<p class="fm-letter-say">Once a month we write to tell you how things went along the creek, what is coming up, and whose birthday it is.</p>' +
       '<div class="fm-letter-fields">' +
       '<div class="fm-letter-row">' +
       '<label class="fm-letter-field fm-letter-email"><span>Email</span>' +
@@ -166,7 +166,7 @@ window.FivemileCreekLines = Object.freeze({
       '</div>' +
       '<button type="submit" class="btn primary fm-letter-go">Sign up</button>' +
       '</div>' +
-      '<p class="fm-letter-done" role="status" hidden>Thanks. Check your email for a note to confirm, and the letter comes after that.</p>' +
+      '<p class="fm-letter-done" role="status" hidden>Glad to have you. Look in your email for a note from us and click to confirm, and your first letter will come on the 3rd.</p>' +
       '</form>';
   }
   // The frame cannot be read once Google answers, so the thanks goes up when
