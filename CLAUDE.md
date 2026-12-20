@@ -91,7 +91,7 @@ Four outlets covering one story make one headline, with the others named and
 linked under it. The rule is `fivemile-stories-core.js`, read by every page
 and script that lists news. A story that runs for months is named by hand in
 `fivemile-running-stories.json` and gets its own page in the story index. See
-DECISIONS.md 103.
+DECISIONS.md 104.
 
 The calendar page itself holds one month, with a step to the month either side.
 It is not a rolling window: everything behind and ahead of it is in the date

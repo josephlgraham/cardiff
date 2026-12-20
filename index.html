@@ -945,7 +945,7 @@ function isOffTopic(item){
 }
 /* Two outlets covering the same wreck should not take two of the three slots.
    The gatherer has already folded them; this catches what the desk adds, by
-   the same rule, in fivemile-stories-core.js. See DECISIONS.md 103. */
+   the same rule, in fivemile-stories-core.js. See DECISIONS.md 104. */
 function looksLikeSameStory(item, picked){
   return picked.some(function(other){ return window.FivemileStories.sameStory(item, other) });
 }

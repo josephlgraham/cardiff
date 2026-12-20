@@ -2796,7 +2796,7 @@
   /* One story, one headline. Each month is folded by the rule in
      fivemile-stories-core.js, the same one the news page uses, so the vote
      four outlets covered is one row with the other three named under it.
-     Every report is still in the file and still findable. See DECISIONS.md 103. */
+     Every report is still in the file and still findable. See DECISIONS.md 104. */
   function fold(stories) {
     return window.FivemileStories ? window.FivemileStories.group(stories) : stories.map(function (s) {
       return { lead: s, link: s.url, also: [], reports: [s] };
@@ -2904,7 +2904,7 @@
      fivemile-running-stories.json. The index lists them above the months, and
      ?story=<id> gives one of them its own page: every report, oldest first,
      folded by the same rule, so a reader can follow it from the first word to
-     the last. See DECISIONS.md 103.
+     the last. See DECISIONS.md 104.
      ------------------------------------------------------------------------- */
   function runningId() {
     var match = /[?&]story=([^&#]+)/.exec(window.location.search || '');

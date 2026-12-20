@@ -4,7 +4,7 @@
    One story, one headline. Four outlets covering the same council vote file
    four headlines, worded four ways, and a reader running down the page should
    meet that vote once, with the other three outlets named and linked under
-   it. This file decides which reports are the same story. See DECISIONS.md 103.
+   it. This file decides which reports are the same story. See DECISIONS.md 104.
 
    Four readers, one rule:
 

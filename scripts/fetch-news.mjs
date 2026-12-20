@@ -47,7 +47,7 @@ const DRY_RUN = ARGS.has('--dry');
 
 /* The rule for which reports are the same story is written once, in the file
    the pages read, and loaded here the way build-editions.mjs loads the
-   calendar engine. See DECISIONS.md 103. */
+   calendar engine. See DECISIONS.md 104. */
 async function loadStoryRule() {
   const context = vm.createContext({});
   const file = path.join(ROOT, 'fivemile-stories-core.js');
@@ -882,7 +882,7 @@ async function build() {
      above has already put the higher scoring one first, which is how a story
      from an outlet's own feed beats the Google copy of it. The others ride
      along as `also`, so the page can name and link every outlet that filed it,
-     and the archive keeps every one of them. See DECISIONS.md 103. */
+     and the archive keeps every one of them. See DECISIONS.md 104. */
   const byUrl = new Set();
   const unique = classified.filter((story) => {
     if (byUrl.has(story.url)) return false;

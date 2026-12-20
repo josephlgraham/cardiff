@@ -247,7 +247,7 @@
 // fivemile-common.js and fivemile-common.css changed. See DECISIONS.md 102.
 // v117 folds repeat coverage into one headline and adds running stories.
 // fivemile-stories-core.js is new; the news page, the homepage, the story
-// index and fivemile-cards.css changed. See DECISIONS.md 103.
+// index and fivemile-cards.css changed. See DECISIONS.md 104.
 const CACHE_NAME = 'fivemile-v117';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one

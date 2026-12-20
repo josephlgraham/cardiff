@@ -6490,7 +6490,7 @@ Buttondown with two NS records at the registrar, so it never touches the
 site's own DNS.
 ---
 
-## 103. One story, one headline, and running stories
+## 104. One story, one headline, and running stories
 **Decided:** December 2026, Joe's call
 
 Four outlets covering Brookside's vote to dissolve its police department made

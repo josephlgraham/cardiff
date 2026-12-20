@@ -330,7 +330,7 @@ async function latestEdition() {
    in fivemile-stories-core.js, the same one the news page and the story index
    use. The first report is the headline and the rest are named under it. A
    story that belongs to a running story carries it, so the letter can point
-   at the whole thing. See DECISIONS.md 103. */
+   at the whole thing. See DECISIONS.md 104. */
 async function storyRule() {
   const context = vm.createContext({});
   vm.runInContext(await fs.readFile(at('fivemile-stories-core.js'), 'utf8'), context, { filename: 'fivemile-stories-core.js' });
