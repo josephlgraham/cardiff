@@ -164,7 +164,7 @@
       place: "Bill Noble Park, 5895 Bill Noble Drive, Gardendale",
       windowLabel: "Thursdays, 9:00 AM to 1:00 PM",
       calendarLabel: "Thursdays",
-      summary: "Growers set up on Thursday mornings at Bill Noble Park in Gardendale, which is close enough to be an ordinary errand from any of the three towns. It runs from nine until one, May through September."
+      summary: "Growers set up on Thursday mornings at Bill Noble Park in Gardendale, which is close enough to be an ordinary errand from anywhere in the neighborhood. It runs from nine until one, May through September."
     },
     {
       id: "great-horned-owls",

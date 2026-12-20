@@ -207,8 +207,8 @@ function orgNode() {
     '@id': ORG_ID,
     name: 'FIVEMILE',
     url: SITE,
-    email: 'fivemilec@gmail.com',
-    description: 'A community publication for Graysville, Cardiff, and Brookside, the three towns at the lower end of Five Mile Creek in Jefferson County, Alabama.'
+    email: 'hello@fivemile.now',
+    description: 'A community publication for Graysville, Cardiff, and Brookside, neighbors at the lower end of Five Mile Creek in Jefferson County, Alabama.'
   };
 }
 

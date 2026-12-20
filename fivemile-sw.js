@@ -245,10 +245,13 @@
 // See DECISIONS.md 101.
 // v113 puts the monthly letter's sign up form in the footer on every page.
 // fivemile-common.js and fivemile-common.css changed. See DECISIONS.md 102.
-// v117 folds repeat coverage into one headline and adds running stories.
+// v117 says our area and the neighborhood where the copy said the three
+// towns, across pages, the search, the almanac and the heritage chapters.
+// See DECISIONS.md 103.
+// v118 folds repeat coverage into one headline and adds running stories.
 // fivemile-stories-core.js is new; the news page, the homepage, the story
 // index and fivemile-cards.css changed. See DECISIONS.md 104.
-const CACHE_NAME = 'fivemile-v117';
+const CACHE_NAME = 'fivemile-v118';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

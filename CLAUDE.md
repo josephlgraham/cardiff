@@ -245,8 +245,16 @@ part of the creek. It is wrong as shorthand for the area, and it is wrong as
 the location of the weather station, which is behind the veil above and used to
 be cited this way on nine pages. "Yesterday around Cardiff" and "the most
 visible large mammal in Cardiff" both tell a reader in Graysville that this site
-is about somewhere else. Write these three towns, along the creek, here, or this
-part of Jefferson County. See DECISIONS.md 42.
+is about somewhere else. Write our area, the neighborhood, along the creek,
+here, or this part of Jefferson County. See DECISIONS.md 42 and 103.
+
+**Say our area, not the three towns.** In reader-facing copy the place is "our
+area", "the neighborhood", "around here", or "us", so it reads as somewhere
+people live and not as a coverage zone. "The three towns" and "these three
+towns" are out, Joe's call in December 2026. When the sentence is about the
+towns themselves, name them, Graysville, Cardiff, and Brookside in that order,
+or say "our towns". Code comments and DECISIONS.md can keep the old phrase.
+See DECISIONS.md 103.
 
 Three kinds of `cardiff` are correct and must be left alone:
 

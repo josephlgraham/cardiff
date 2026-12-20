@@ -6488,6 +6488,38 @@ properties, and the Apps Script's web app address as `BIRTHDAYS_URL` in
 GitHub. Mail goes from news.fivemile.now, a subdomain given over to
 Buttondown with two NS records at the registrar, so it never touches the
 site's own DNS.
+
+## 103. Our area and the neighborhood, not the three towns
+
+Joe, December 2026: "Instead of saying things like 'the three towns' or 'in
+these three towns' can we say things like 'in our area' and 'the
+neighborhood'. I want the town to feel more lived in and neighborly for
+readers."
+
+So reader-facing copy no longer calls the place the three towns. It is our
+area, the neighborhood, around here, or us, whichever the sentence wants.
+Where a sentence is really about the towns as towns (which council, which
+one incorporated first, which one a story names) it names them, Graysville,
+Cardiff, and Brookside in town order, or says our towns. This replaces
+"these three towns" in the list of words decision 42 offered for the
+watershed.
+
+What moved: page meta descriptions and the publisher line in the structured
+data, the About page, the heritage hub and chapters (through
+`fivemile-heritage.json` and the build), the hollers quiz, the discharges
+lead line, the weather and creek archives, the almanac labels and lightning
+note, the One Five Mile default set, the calendar's council line, the field
+guide, the season data, the search's sightings answers and tag, and the
+edition builder. The sightings tag is now Our area.
+
+What did not: the frozen edition files in `fivemile-editions/`, so the
+farmers' market sentence in five past editions still says the three towns,
+per 74. The edition pages themselves re-render from the builder, so every
+other sentence in them moved. Code comments, data ids such as
+`rule: "three-towns"` and the `#three-towns` anchor, and this file keep the
+old phrase, because no reader sees them as copy.
+
+The letter and the welcome page moved first, in their own commit.
 ---
 
 ## 104. One story, one headline, and running stories
