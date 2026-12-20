@@ -1,4 +1,4 @@
-// FIVEMILE service worker.
+﻿// FIVEMILE service worker.
 // Handles caching, offline support, and pinned-message polling.
 
 // Bumped for the FIVEMILE rebrand. Anyone who installed the site to their home
@@ -245,7 +245,7 @@
 // See DECISIONS.md 101.
 // v113 puts the monthly letter's sign up form in the footer on every page.
 // fivemile-common.js and fivemile-common.css changed. See DECISIONS.md 102.
-const CACHE_NAME = 'fivemile-v113';
+const CACHE_NAME = 'fivemile-v114';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -349,7 +349,7 @@ const PRECACHE_URLS = [
   '/icons/icon-192.png',
 ];
 
-// ── Install ────────────────────────────────────────────────────────────────
+// â”€â”€ Install â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -364,7 +364,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// ── Activate ───────────────────────────────────────────────────────────────
+// â”€â”€ Activate â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -379,7 +379,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// ── Fetch ──────────────────────────────────────────────────────────────────
+// â”€â”€ Fetch â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -448,7 +448,7 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// ── Ticker state helpers ───────────────────────────────────────────────────
+// â”€â”€ Ticker state helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 async function getStoredMessage() {
   try {
     const cache = await caches.open(STATE_CACHE);
@@ -470,7 +470,7 @@ async function storeMessage(message) {
   );
 }
 
-// ── Core ticker check ──────────────────────────────────────────────────────
+// â”€â”€ Core ticker check â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 async function checkTicker() {
   let data;
   try {
@@ -515,14 +515,14 @@ async function showTickerNotification(message) {
   });
 }
 
-// ── Periodic Sync ──────────────────────────────────────────────────────────
+// â”€â”€ Periodic Sync â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'check-ticker') {
     event.waitUntil(checkTicker());
   }
 });
 
-// ── Message from page ─────────────────────────────────────────────────────
+// â”€â”€ Message from page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'CHECK_TICKER') {
     event.waitUntil
@@ -531,7 +531,7 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// ── Notification click ─────────────────────────────────────────────────────
+// â”€â”€ Notification click â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const targetUrl = (event.notification.data && event.notification.data.url) || '/';

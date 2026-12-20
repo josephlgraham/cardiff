@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRM4E0C4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WVRM4E0C4X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>You are on the list · FIVEMILE</title>
+<meta name="description" content="You are signed up for the FIVEMILE monthly letter.">
+<link rel="canonical" href="https://fivemile.now/fivemile-welcome.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIVEMILE">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="You are on the list · FIVEMILE">
+<meta property="og:description" content="You are signed up for the FIVEMILE monthly letter.">
+<meta property="og:url" content="https://fivemile.now/fivemile-welcome.html">
+<meta property="og:image" content="https://fivemile.now/fivemile-share.jpg">
+<meta property="og:image:alt" content="A common buckeye butterfly with brown and orange eyespots on its open wings, resting on grass seed heads in a green field.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You are on the list · FIVEMILE">
+<meta name="twitter:description" content="You are signed up for the FIVEMILE monthly letter.">
+<meta name="twitter:image" content="https://fivemile.now/fivemile-share.jpg">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#3d2810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair is the wordmark face, loaded on every page for the reason in
+     DECISIONS.md 14. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="fivemile-brand.js"></script>
+<!-- Masthead intro gate. Runs before the first paint. Same as every page.
+     The stored value is a date, so the intro plays once a day. See index.html
+     for the full note and DECISIONS.md 16 for why. -->
+<script>(function(){var d=document.documentElement;try{var t=new Date();var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();var seen=localStorage.getItem('fivemile-intro-seen')===k;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'pending');}catch(e){d.setAttribute('data-intro','done');}setTimeout(function(){if(d.getAttribute('data-intro')==='pending'){d.setAttribute('data-intro','done');}},2600);})();</script>
+<link rel="stylesheet" href="fivemile-common.css">
+<link rel="stylesheet" href="fivemile-cards.css">
+<link rel="stylesheet" href="fivemile-shell.css">
+<style>
+/* About page layout only. The reset, the measure, the section rhythm and the
+   paper grain are all in fivemile-shell.css now, and this block is only what
+   is particular to this page. It sits after the three links because the load
+   order is common, cards, shell, then the page's own file, and the page's own
+   file comes last so it can still win.
+
+   This page is read rather than scanned: no data widgets, no live data, and
+   there never should be any. See DECISIONS.md 32.
+
+   The prose is mounted on panels rather than sitting straight on the paper.
+   That is the same call heritage made and the same object it made it with:
+   card stock inside a hairline at the site's 14px radius. Section heads are
+   .hd out of fivemile-cards.css, which is what every other page uses. See
+   DECISIONS.md 46. */
+:root{
+  --red-mid:#9a0c22;
+  --paper2:#ede0c8;
+  --ink3:#7a5838;
+  --border:rgba(80,44,8,0.13);--border2:rgba(80,44,8,0.24);--rule:rgba(80,44,8,0.15);
+  --r:8px;--r-lg:14px;--ease:220ms ease;
+}
+
+/* Shell leaves the bottom of the wrap at 24px, which is right for a page that
+   ends on a card row. This one ends on a paragraph and wants the air. */
+.wrap{padding-bottom:56px}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* THE PANEL. Same shape and the same numbers as the one in
+   fivemile-heritage.css, redeclared here because this page does not load that
+   file. Anything a reader reads sits on it.
+
+   What does not get one: the section heads. A .hd is a short label with an ink
+   rule under it, which is furniture rather than a body of text, and a box
+   drawn around a label is a box with a label in it. */
+/* .panel is in fivemile-cards.css, which this page loads ahead of this block.
+   It was written here and moved when the calendar wanted the same card stock
+   under its opening. The mobile padding moved with it. */
+
+/* There is no head block. The page opens on a .hd over a panel, the same as
+   every other page, and the opening paragraph is a paragraph. See DECISIONS.md
+   46. */
+
+/* The 34px section rhythm is section.blk out of the shell. .abt is only the
+   prose scope, so a section carries both.
+
+   There is no .abt p rule any more. It set a 1.8 line and a .9rem gap, which
+   made this the one page on the site whose paragraphs did not read like the
+   rest, and every paragraph here sits in a .panel, where fivemile-shell.css
+   and fivemile-cards.css already set the size, the line, the colour and the
+   gap. Do not put a page local paragraph rule back. */
+.abt strong{color:var(--ink);font-weight:700}
+/* A link in the prose is red and bold. A support button is not prose and must
+   be carved out by hand: .abt a outweighs .support-btn-primary, so without the
+   :not() the Venmo button is red type on a red fill and reads as an empty
+   block. */
+.abt a:not(.support-btn){color:var(--red);font-weight:700;text-decoration:none}
+.abt a:not(.support-btn):hover,.abt a:not(.support-btn):focus-visible{text-decoration:underline}
+
+/* Support. The one panel on the page with buttons in it. The buttons do not
+   grow to a third of a thousand pixels each: they take their content and sit
+   left, which is what they did at the old measure. */
+.support-uses{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.1rem}
+.support-use{font-family:var(--mono);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);
+  background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:7px 12px}
+.support-btns{display:flex;flex-wrap:wrap;gap:10px}
+.support-btn{flex:0 1 240px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:10px;text-decoration:none;font-size:1rem;font-weight:700;padding:11px 18px;transition:background var(--ease),color var(--ease),border-color var(--ease)}
+.support-btn-primary{background:var(--red);color:#fff;border:1px solid var(--red)}
+.support-btn-primary:hover,.support-btn-primary:focus-visible{background:var(--red-mid);border-color:var(--red-mid)}
+.support-btn-ghost{background:var(--paper);color:var(--ink);border:1px solid var(--border2)}
+.support-btn-ghost:hover,.support-btn-ghost:focus-visible{border-color:var(--red);color:var(--red)}
+
+/* The closing band. Same object as heritage's .src-note, which exists because
+   a rule with type under it was the last thing on those pages still sitting
+   straight on the paper. It was the last thing on this one too. */
+.abt-close{margin-top:40px;padding:22px 24px;background:var(--card);
+  border:1px solid var(--fm-rule);border-radius:14px;
+  font-size:16.5px;line-height:1.6;color:var(--fm-muted)}
+
+@media(max-width:760px){
+  .wrap{padding-bottom:44px}
+  .abt-close{padding:20px 18px}
+  .support-btn{flex:1 1 200px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="topo-canvas"></canvas>
+<div class="page">
+
+<header class="cardiff-masthead">
+  <div class="mh-identity">
+    <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
+    <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
+    <div class="mh-mobile-pills">
+      <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
+    </div>
+  </div>
+  <nav class="mh-tabs">
+    <a href="index.html" id="tab-home">Home</a>
+    <a href="fivemile-news.html" id="tab-news">News</a>
+    <a href="fivemile-calendar.html" id="tab-calendar">Calendar</a>
+    <a href="fivemile-almanac.html" id="tab-almanac">Almanac</a>
+    <a href="fivemile-guide.html" id="tab-guide">Field Guide</a>
+    <a href="fivemile-heritage.html" id="tab-heritage">Heritage</a>
+    <a href="fivemile-onefivemile.html" id="tab-onefivemile">One Five Mile</a>
+    <a href="fivemile-archive.html" id="tab-archive">Archive</a>
+  </nav>
+  <div class="announce-strip">
+    <div class="announce-strip-scroll"><span class="announce-strip-text"></span></div>
+  </div>
+</header>
+<!-- Loaded here, synchronously, so the wordmark is split before the first
+     paint. Do not move this to the end of the body and do not add defer. -->
+<script src="fivemile-intro.js"></script>
+
+<main tabindex="-1" class="wrap" id="main">
+
+
+  <section class="blk abt reveal">
+    <div class="hd"><h1>You are on the list</h1></div>
+    <div class="panel">
+      <p>The letter comes out once a month, on the 3rd, the day after the monthly edition. It tells you how the month went along Five Mile Creek, what the creek and the weather did, which stories ran from Graysville, Cardiff, and Brookside, and the dates worth knowing in the month ahead.</p>
+      <p>If you asked for a birthday shoutout, it runs in the letter for your birthday month with your first name and your place. Never the year.</p>
+    </div>
+  </section>
+
+  <section class="blk abt reveal">
+    <div class="hd"><h2>Until the 3rd</h2></div>
+    <div class="panel">
+      <ul class="p-list">
+        <li><i aria-hidden="true">🌊</i><span><b><a href="fivemile-almanac.html#the-creek">The creek</a>.</b> The gauge on Five Mile Creek at Republic is read again every few hours.</span></li>
+        <li><i aria-hidden="true">📰</i><span><b><a href="fivemile-news.html">The news</a>.</b> It comes out in a morning edition and an evening one, and everything that ran is kept in the story index.</span></li>
+        <li><i aria-hidden="true">📅</i><span><b><a href="fivemile-calendar.html">The calendar</a>.</b> Council meetings, the siren test, the full moons, and whatever is happening this weekend.</span></li>
+        <li><i aria-hidden="true">🗞️</i><span><b><a href="fivemile-edition-archive.html">The editions</a>.</b> Every month so far, with how NOAA's outlook and FIVEMILE's own call did.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="abt-close reveal">Something wrong, or something we should know? Write to <a id="sendMail" href="mailto:fivemilec@gmail.com">fivemilec@gmail.com</a>.</p>
+</main>
+</div>
+
+<script>
+/* The inbox renders from BRAND so that changing the address is one edit in
+   fivemile-brand.js rather than a find and replace across the site. The href
+   in the markup is the same address, so the links work with JS off. */
+if(window.BRAND && window.BRAND.email){
+  var mail = window.BRAND.email;
+  ['sendMail','fixMail','authorMail'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.href = 'mailto:' + mail;
+    el.textContent = mail;
+  });
+  var support = document.getElementById('supportMail');
+  if(support) support.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Support for ' + (window.BRAND.name || 'FIVEMILE'));
+}
+
+var obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e, i){
+    if(e.isIntersecting){
+      setTimeout(function(){ e.target.classList.add('visible') }, i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el) });
+</script>
+<script src="fivemile-common.js"></script>
+<script src="/fivemile-pwa.js"></script>
+</body>
+</html>
