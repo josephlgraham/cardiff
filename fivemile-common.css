@@ -699,6 +699,99 @@ a[hidden]{
   text-align:left;
 }
 
+/* The monthly letter, above the site map. A card like every other box, 16px
+   inputs so a phone does not zoom in on focus, 44px rows for a thumb. The
+   birthday fields open only when the shoutout box is ticked. A browser
+   without :has() shows them all the time, which still works.
+   See DECISIONS.md 102. */
+.fm-letter{
+  background:var(--card,#faf6ee);
+  border:1px solid var(--rule,#ddcfb8);
+  border-radius:14px;
+  padding:1.1rem 1.2rem 1.2rem;
+  margin-bottom:1.6rem;
+}
+.fm-letter-head{
+  display:block;
+  font-family:var(--mono);
+  font-size:0.7rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-weight:500;
+  color:var(--red,#c8102e);
+  margin-bottom:0.35rem;
+}
+.fm-letter-say{
+  font-size:16.5px;
+  line-height:1.5;
+  color:var(--ink2,#4a3418);
+  margin:0 0 0.9rem;
+}
+.fm-letter-row,
+.fm-letter-bday{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0.7rem;
+  margin-bottom:0.8rem;
+}
+@media(min-width:700px){
+  .fm-letter-row{grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1.3fr);}
+}
+.fm-letter-field{display:flex;flex-direction:column;gap:0.25rem;min-width:0;}
+.fm-letter-field span{
+  font-family:var(--mono);
+  font-size:0.66rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--ink3,#7a6548);
+}
+.fm-letter input[type="email"],
+.fm-letter input[type="text"],
+.fm-letter select{
+  min-height:44px;
+  font-family:var(--sans);
+  font-size:16px;
+  color:var(--ink,#1c1208);
+  background:#fff;
+  border:1px solid var(--rule,#ddcfb8);
+  border-radius:8px;
+  padding:0 0.7rem;
+  width:100%;
+  box-sizing:border-box;
+}
+.fm-letter-check{
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  min-height:44px;
+  font-size:16px;
+  color:var(--ink,#1c1208);
+  cursor:pointer;
+  margin-bottom:0.4rem;
+}
+.fm-letter-check input{width:22px;height:22px;accent-color:var(--red,#c8102e);flex:none;}
+.fm-letter-bday{display:none;grid-template-columns:minmax(0,2fr) minmax(0,1fr);}
+.fm-letter:has(.fm-letter-shout:checked) .fm-letter-bday{display:grid;}
+@supports not selector(:has(a)){
+  .fm-letter-bday{display:grid;}
+}
+.fm-letter-note{
+  grid-column:1/-1;
+  margin:0;
+  font-size:0.82rem;
+  line-height:1.5;
+  color:var(--ink3,#7a6548);
+}
+.fm-letter-go{min-height:44px;padding:0 1.4rem;}
+.fm-letter-sink{position:absolute;width:0;height:0;border:0;visibility:hidden;}
+.fm-letter-done{
+  margin:0;
+  font-size:16.5px;
+  line-height:1.5;
+  font-weight:700;
+  color:var(--ink,#1c1208);
+}
+
 /* Footer nav is the site map. Four named columns, grouped the way somebody
    would go looking for something. Tight on a mouse, 44px rows on a finger:
    the tap target floor in CLAUDE.md is about thumbs, so it applies on touch

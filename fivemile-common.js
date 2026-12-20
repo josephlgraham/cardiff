@@ -114,6 +114,76 @@ window.FivemileCreekLines = Object.freeze({
     return s === '' ? 'index' : s;
   }
 
+  // The monthly letter. A plain form posted to a Google Form, the one outside
+  // service a page sends anything to, and only when a reader presses the
+  // button. No fetch and no key. The post lands in a hidden frame so the
+  // reader stays on the page, and the form then says to check for the
+  // confirmation email. A small script beside the Google Form adds the address
+  // to the mailing list, which sends that email. The birthday asks for month
+  // and day, never the year, and opens only when "Give me a shoutout" is
+  // ticked, which the stylesheet does with :has(). See DECISIONS.md 102.
+  var LETTER = {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSd_XbTT4zz3TeEtkg7s1kyulyBoHGY5sdmc8RzEQFBtGS7mbw/formResponse',
+    names: { email: 'entry.1088940754', first_name: 'entry.1937432858', town: 'entry.1624580441',
+      shoutout: 'entry.478760640', birthday_month: 'entry.1206439887', birthday_day: 'entry.125079236' }
+  };
+  // The three towns first, west to east, then every other place along the
+  // creek that the site writes about: the Heritage camps and the One Five
+  // Mile places, A to Z. A shoutout prints the place as chosen here.
+  var LETTER_PLACES = ['Adamsville', 'Alden', 'Blossburg', 'Chetopa', 'Coalburg', 'Daisey City', 'Dogtown', 'Edgewater', 'Forestdale', 'Linn Crossing', 'Maytown', 'McDonald Chapel', 'Mineral Springs', 'Minor', 'Mount Olive', 'Mulga', 'New Town', 'Pinckney City', 'Republic', 'Scarlet Town', 'Sylvan Springs', 'Watson'];
+  var LETTER_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  function buildLetterForm() {
+    var n = LETTER.names;
+    var months = '<option value="">Month</option>';
+    for (var m = 0; m < 12; m++) months += '<option value="' + (m + 1) + '">' + LETTER_MONTHS[m] + '</option>';
+    var days = '<option value="">Day</option>';
+    for (var d = 1; d <= 31; d++) days += '<option value="' + d + '">' + d + '</option>';
+    var places = '';
+    for (var q = 0; q < LETTER_PLACES.length; q++) places += '<option>' + LETTER_PLACES[q] + '</option>';
+    return '<iframe name="fm-letter-sink" class="fm-letter-sink" title="" tabindex="-1" aria-hidden="true"></iframe>' +
+      '<form class="fm-letter" id="fm-letter" action="' + LETTER.action + '" method="post" target="fm-letter-sink">' +
+      '<span class="fm-letter-head">The monthly letter</span>' +
+      '<p class="fm-letter-say">How the month went along the creek, the dates ahead, and the birthdays, once a month by email.</p>' +
+      '<div class="fm-letter-fields">' +
+      '<div class="fm-letter-row">' +
+      '<label class="fm-letter-field fm-letter-email"><span>Email</span>' +
+      '<input type="email" name="' + n.email + '" required autocomplete="email" inputmode="email"></label>' +
+      '<label class="fm-letter-field"><span>First name</span>' +
+      '<input type="text" name="' + n.first_name + '" autocomplete="given-name" maxlength="24"></label>' +
+      '<label class="fm-letter-field"><span>Place</span>' +
+      '<select name="' + n.town + '"><option value="">Choose</option>' +
+      '<option>Graysville</option><option>Cardiff</option><option>Brookside</option>' +
+      '<optgroup label="Along the creek">' + places + '</optgroup>' +
+      '<option value="Elsewhere">Somewhere else</option></select></label>' +
+      '</div>' +
+      '<label class="fm-letter-check"><input type="checkbox" name="' + n.shoutout + '" value="yes" class="fm-letter-shout">' +
+      '<span>Give me a shoutout on my birthday</span></label>' +
+      '<div class="fm-letter-bday">' +
+      '<label class="fm-letter-field"><span>Birthday month</span><select name="' + n.birthday_month + '">' + months + '</select></label>' +
+      '<label class="fm-letter-field"><span>Day</span><select name="' + n.birthday_day + '">' + days + '</select></label>' +
+      '<p class="fm-letter-note">Never the year. The letter prints your first name and place only.</p>' +
+      '</div>' +
+      '<button type="submit" class="btn primary fm-letter-go">Sign up</button>' +
+      '</div>' +
+      '<p class="fm-letter-done" role="status" hidden>Thanks. Check your email for a note to confirm, and the letter comes after that.</p>' +
+      '</form>';
+  }
+  // The frame cannot be read once Google answers, so the thanks goes up when
+  // the post is sent. A form the browser refuses as invalid never fires
+  // submit, so a missing address never gets thanked.
+  function wireLetterForm() {
+    var form = document.getElementById('fm-letter');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+      var fields = form.querySelector('.fm-letter-fields');
+      var done = form.querySelector('.fm-letter-done');
+      setTimeout(function () {
+        if (fields) fields.hidden = true;
+        if (done) done.hidden = false;
+      }, 0);
+    });
+  }
   function buildFooter() {
     var here = pageKey(window.location.pathname);
     // Each column is a named group. The name is a span rather than a heading, so
@@ -143,6 +213,7 @@ window.FivemileCreekLines = Object.freeze({
 
     return '<footer class="cardiff-site-footer" id="cardiff-site-footer">' +
       '<div class="cardiff-site-footer-inner">' +
+      buildLetterForm() +
       '<nav class="cardiff-site-footer-nav" aria-label="All pages">' +
       '<ul class="fnav-cols">' + cols + '</ul></nav>' +
       '<div class="cardiff-site-footer-copy">Copyright ' + brand + ' ' + year + '</div>' +
@@ -157,6 +228,7 @@ window.FivemileCreekLines = Object.freeze({
     var page = document.querySelector('.page') || document.body;
     if (!page) return;
     page.insertAdjacentHTML('beforeend', buildFooter());
+    wireLetterForm();
   }
 
   function loadAppLayer() {
