@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T10:56:57.609Z",
+  "updatedAt": "2026-12-20T14:47:38.556Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -25,8 +25,8 @@
     "morningReport": {
       "amount": 0,
       "lowTemp": 25,
-      "highTemp": 25,
-      "windGust": 0,
+      "highTemp": 37,
+      "windGust": 1,
       "label": "Since midnight",
       "isMorning": true,
       "coverageStart": "2026-12-20"
@@ -48,17 +48,13 @@
       "source_type": "watershed_gauge",
       "stage_ft": 1.2,
       "discharge_cfs": 20,
-      "water_temp_f": 43.2,
-      "dissolved_oxygen_mgl": 11,
-      "specific_conductance_uscm": 521,
+      "water_temp_f": 41.9,
+      "dissolved_oxygen_mgl": 11.4,
+      "specific_conductance_uscm": 522,
       "trend": "steady",
-      "rise_rate_ft_per_hr": -0.007,
-      "updated_at": "2026-12-20T10:00:00+00:00",
+      "rise_rate_ft_per_hr": 0,
+      "updated_at": "2026-12-20T14:00:00+00:00",
       "stage_history": [
-        {
-          "at": "2026-11-20T11:00:00+00:00",
-          "stage_ft": 1.11
-        },
         {
           "at": "2026-11-20T17:00:00+00:00",
           "stage_ft": 1.1
@@ -532,7 +528,11 @@
           "stage_ft": 1.22
         },
         {
-          "at": "2026-12-20T10:00:00+00:00",
+          "at": "2026-12-20T09:00:00+00:00",
+          "stage_ft": 1.2
+        },
+        {
+          "at": "2026-12-20T14:00:00+00:00",
           "stage_ft": 1.2
         }
       ],
@@ -551,14 +551,14 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 2.97,
-      "discharge_cfs": 209,
+      "stage_ft": 2.96,
+      "discharge_cfs": 205,
       "water_temp_f": null,
       "dissolved_oxygen_mgl": null,
       "specific_conductance_uscm": null,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-20T10:00:00+00:00",
+      "rise_rate_ft_per_hr": -0.007,
+      "updated_at": "2026-12-20T14:00:00+00:00",
       "stage_history": [],
       "note": "This reach looks fairly steady right now."
     }
