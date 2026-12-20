@@ -403,6 +403,22 @@ async function createEmail(key, subject, body, send) {
   return JSON.parse(text);
 }
 
+/* A draft already made for this edition is updated in place rather than made
+   again. Buttondown refuses a second email with the same subject
+   (email_duplicate), and Joe should only ever have one draft to read. If the
+   draft was deleted in Buttondown, a new one is made. */
+async function updateEmail(key, id, subject, body, send) {
+  const res = await fetch(API + '/emails/' + encodeURIComponent(id), {
+    method: 'PATCH',
+    headers: headers(key, send ? { 'X-Buttondown-Live-Dangerously': 'true' } : {}),
+    body: JSON.stringify(send ? { subject, body, status: 'about_to_send' } : { subject, body })
+  });
+  const text = await res.text();
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error('Buttondown update email: HTTP ' + res.status + ' ' + text.slice(0, 400));
+  return JSON.parse(text);
+}
+
 /* ---------- main ---------- */
 function arg(name) {
   const i = process.argv.indexOf(name);
@@ -470,8 +486,12 @@ async function main() {
     return;
   }
 
-  const email = await createEmail(key, subject, '<!-- buttondown-editor-mode: plaintext -->\n' + html, mode === 'send');
-  state.issues = (state.issues || []).filter((x) => !(x.edition === month && x.status === 'draft' && mode === 'send'));
+  const body = '<!-- buttondown-editor-mode: plaintext -->\n' + html;
+  const drafted = done.filter((x) => x.status === 'draft' && x.email).pop();
+  let email = drafted ? await updateEmail(key, drafted.email, subject, body, mode === 'send') : null;
+  if (drafted && email) console.log('Updated the draft already in Buttondown.');
+  if (!email) email = await createEmail(key, subject, body, mode === 'send');
+  state.issues = (state.issues || []).filter((x) => !(x.edition === month && x.status === 'draft'));
   state.issues.push({ edition: month, status: mode === 'send' ? 'sent' : 'draft', email: email.id || null, at: new Date().toISOString() });
   await fs.writeFile(at(STATE_FILE), JSON.stringify(state, null, 2) + '\n');
   console.log((mode === 'send' ? 'Sent' : 'Drafted') + ' in Buttondown: ' + (email.id || '(no id returned)'));
