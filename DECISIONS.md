@@ -5744,7 +5744,7 @@ asks of a reader, and the names land at about 15px.
 with a spot, decision 52, and iNaturalist withholds the location on most of
 them anyway. Pins are not available and would be invented if they were.
 
-**Where it appears.** The almanac's creek section, under the depth chart. The
+**Where it appears.** (Amended by 105: it is no longer on the almanac.) The almanac's creek section, under the depth chart. The
 creek room in the archive, saying where the gauge that wrote every row on that
 page sits. About, as the ground the whole site covers. And the charters
 chapter, because the lines on it are the ones that chapter is about: Graysville
@@ -6566,3 +6566,43 @@ removed: it was Cardiff, Wales. `NOT_A_PLACE` now catches that kind.
 **Revisit if:** two different stories fold together, or one story stays
 split. Fix it with a word on `SAME`, `WEAK` or `INCIDENT` in the core file,
 not by loosening the numbers.
+
+---
+
+## 105. Fieldcraft by the season, and the gauge from above
+**Decided:** December 2026, at Joe's word. Amends 84.
+
+Joe likes the One thing worth knowing card on the almanac and found it stuck
+on the same sentence. It had seven items in the script, stepped through by
+the day of the year, none of them sourced and none of them seasonal.
+
+- **The items are a file.** `fivemile-fieldcraft.json`, written by hand,
+  31 items. Each has a kicker (Fieldcraft, Weather sense, The creek, Garden,
+  Birds, Woods and yard, On the road), a title, a body, the months it runs,
+  and its sources. Every month has at least eight in season.
+- **Every item rests on a source and links it**, per 94: mostly the Alabama
+  Extension and the National Weather Service, and every one was read against
+  its page before it went in. The one exception is Morning tells on the
+  ground, Joe's favorite of the original seven, which is observation rather
+  than a fact anybody published. Four of the seven were dropped because no
+  source said them: creek bends make their own weather, bright nights change
+  movement, dogwoods are a clock, and stable weather helps fishing. A new
+  item needs a page that says it, and figures go in only as the page gives
+  them.
+- **Which one shows.** Of the items whose months take in today, the one at
+  the day of the year, counted round. `FA.fieldcraftForDay` in
+  `fivemile-almanac-core.js` decides it, and the card and the page both ask
+  it, so they cannot disagree.
+- **The page.** `fivemile-fieldcraft.html`, in the sitemap and so in the
+  search, opens on everything in season with today's first, then what is
+  still to come this season, then the rest of the year a season at a time. The almanac card's head
+  carries the door to it.
+- **The map is off the almanac.** Joe did not want the big static map there.
+  The creek card instead links to Google Earth on the gauge's coordinates
+  (33.59705, -86.86805, from the USGS record in `fivemile-creek-samples.json`,
+  the same point the area map draws), which opens in a new tab and so calls
+  nobody while the page loads. The map stays on About, the creek room and the
+  charters chapter.
+
+**Revisit if:** an item's source page moves or changes what it says, or Joe
+wants an item for a month that is thin.

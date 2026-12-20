@@ -251,7 +251,12 @@
 // v118 folds repeat coverage into one headline and adds running stories.
 // fivemile-stories-core.js is new; the news page, the homepage, the story
 // index and fivemile-cards.css changed. See DECISIONS.md 104.
-const CACHE_NAME = 'fivemile-v118';
+// v119 turns the almanac's One thing worth knowing into fieldcraft by the
+// season, read from the new fivemile-fieldcraft.json, with every item on the
+// new fivemile-fieldcraft.html. The map is off the almanac and the creek card
+// links to the gauge from above. fivemile-almanac.html, fivemile-almanac.js
+// and fivemile-almanac-core.js changed. See DECISIONS.md 105.
+const CACHE_NAME = 'fivemile-v119';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -291,6 +296,11 @@ const PRECACHE_URLS = [
   '/fivemile-nightsky.html',
   '/fivemile-nature.html',
   '/fivemile-kitchen.html',
+  // Every fieldcraft item, a door from the almanac's One thing worth
+  // knowing, with the one file it and the almanac card both read.
+  '/fivemile-fieldcraft.html',
+  '/fivemile-fieldcraft.js',
+  '/fivemile-fieldcraft.json',
   // The archive hub and its six rooms. Same footing as the almanac desks: a
   // reader who opened one and lost signal should get the page rather than the
   // offline card.
@@ -303,8 +313,8 @@ const PRECACHE_URLS = [
   '/fivemile-calendar-archive.html',
   '/fivemile-edition-archive.html',
   '/fivemile-species-archive.html',
-  /* The area map. One file, 64KB, and the almanac is precached, so a
-     reader who loses signal on the creek section still has the map. */
+  /* The area map. One file, 64KB, and About and the creek room are
+     precached, so a reader who loses signal there still has the map. */
   '/fivemile-area-map.svg',
   '/offline.html',
   '/fivemile-common.css',

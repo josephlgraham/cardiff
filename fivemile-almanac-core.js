@@ -177,6 +177,21 @@
     return Math.floor((date - start) / 86400000);
   }
 
+  /* Today's item from fivemile-fieldcraft.json: the ones whose months take
+     in today, in file order, stepped through one a day. The almanac card and
+     the fieldcraft page both ask this, so they agree. See DECISIONS.md 105. */
+  function fieldcraftInSeason(items, date) {
+    const month = date.getMonth() + 1;
+    return (Array.isArray(items) ? items : []).filter((item) =>
+      item && Array.isArray(item.months) && item.months.indexOf(month) !== -1);
+  }
+
+  function fieldcraftForDay(items, date) {
+    const season = fieldcraftInSeason(items, date);
+    if (!season.length) return null;
+    return season[dayOfYear(date) % season.length];
+  }
+
   function formatClock(date) {
     return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
   }
@@ -990,6 +1005,8 @@
     fetchJSON: fetchJSON,
 
     dayOfYear: dayOfYear,
+    fieldcraftInSeason: fieldcraftInSeason,
+    fieldcraftForDay: fieldcraftForDay,
     formatClock: formatClock,
     minutesToTime: minutesToTime,
     getSunTimes: getSunTimes,
