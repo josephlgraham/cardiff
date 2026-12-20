@@ -62,7 +62,7 @@
      with the months it belongs to and the source it rests on, and the card
      shows one of the items in season, a different one each day. The page that
      holds all of them, fivemile-fieldcraft.html, reads the same file and asks
-     the same question, so the two always agree on today's. See DECISIONS.md 103. */
+     the same question, so the two always agree on today's. See DECISIONS.md 105. */
   const FIELDCRAFT_URL = "fivemile-fieldcraft.json";
 
   let latestWeatherPayload = null;

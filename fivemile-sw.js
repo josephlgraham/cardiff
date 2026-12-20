@@ -249,7 +249,7 @@
 // season, read from the new fivemile-fieldcraft.json, with every item on the
 // new fivemile-fieldcraft.html. The map is off the almanac and the creek card
 // links to the gauge from above. fivemile-almanac.html, fivemile-almanac.js
-// and fivemile-almanac-core.js changed. See DECISIONS.md 103.
+// and fivemile-almanac-core.js changed. See DECISIONS.md 105.
 const CACHE_NAME = 'fivemile-v117';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one

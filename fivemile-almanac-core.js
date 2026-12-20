@@ -179,7 +179,7 @@
 
   /* Today's item from fivemile-fieldcraft.json: the ones whose months take
      in today, in file order, stepped through one a day. The almanac card and
-     the fieldcraft page both ask this, so they agree. See DECISIONS.md 103. */
+     the fieldcraft page both ask this, so they agree. See DECISIONS.md 105. */
   function fieldcraftInSeason(items, date) {
     const month = date.getMonth() + 1;
     return (Array.isArray(items) ? items : []).filter((item) =>

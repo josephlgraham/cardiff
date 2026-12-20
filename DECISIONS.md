@@ -5744,7 +5744,7 @@ asks of a reader, and the names land at about 15px.
 with a spot, decision 52, and iNaturalist withholds the location on most of
 them anyway. Pins are not available and would be invented if they were.
 
-**Where it appears.** (Amended by 103: it is no longer on the almanac.) The almanac's creek section, under the depth chart. The
+**Where it appears.** (Amended by 105: it is no longer on the almanac.) The almanac's creek section, under the depth chart. The
 creek room in the archive, saying where the gauge that wrote every row on that
 page sits. About, as the ground the whole site covers. And the charters
 chapter, because the lines on it are the ones that chapter is about: Graysville
@@ -6491,7 +6491,7 @@ site's own DNS.
 
 ---
 
-## 103. Fieldcraft by the season, and the gauge from above
+## 105. Fieldcraft by the season, and the gauge from above
 **Decided:** December 2026, at Joe's word. Amends 84.
 
 Joe likes the One thing worth knowing card on the almanac and found it stuck

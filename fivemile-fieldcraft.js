@@ -2,7 +2,7 @@
    thing worth knowing card reads, and lays out every item: the ones in season
    now first, today's at the top, then what is still to come this season, and
    the rest of the year a season at a time. Today's item is picked by
-   FA.fieldcraftForDay, the same call the almanac makes. See DECISIONS.md 103.
+   FA.fieldcraftForDay, the same call the almanac makes. See DECISIONS.md 105.
 
    Every string from the file goes in as text, and a source is linked only
    when its address is https. */
