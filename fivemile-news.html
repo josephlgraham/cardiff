@@ -425,6 +425,7 @@
 <script src="fivemile-season-data.js"></script>
 <script src="fivemile-sky.js"></script>
 <script src="fivemile-skynow.js"></script>
+<script src="fivemile-stories-core.js"></script>
 <script>
 /* ===========================================================================
    News. Everything on this page is read from a JSON file in the repo or
@@ -898,21 +899,28 @@ function scoreItem(item){
   score += Math.max(0, 8 - age * 1.5);
   return score;
 }
-/* Two outlets covering the same wreck should not take two slots, and their
-   headlines never match exactly. Comparing the long words catches it without
-   needing the stories to be worded the same. */
-function longWords(title){
-  return String(title).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
-    .filter(function(word){return word.length > 4});
-}
-function looksLikeSameStory(item, picked){
-  var mine = longWords(item.title);
-  if(mine.length < 2) return false;
-  return picked.some(function(other){
-    var theirs = longWords(other.title);
-    if(!theirs.length) return false;
-    var shared = mine.filter(function(word){return theirs.indexOf(word) > -1}).length;
-    return shared / Math.min(mine.length, theirs.length) >= 0.6;
+/* One story, one headline. fivemile-stories-core.js decides which reports
+   are the same story, for this page, the gatherer, the story index and the
+   letter alike. The headline is the best of them; every other outlet that
+   filed it is named under it and linked. Obituaries never fold: two people can
+   share a surname and both notices belong here. See DECISIONS.md 104. */
+function outletKey(name){return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '')}
+function foldStories(list){
+  return window.FivemileStories.group(list).map(function(g){
+    var story = g.lead;
+    story.link = g.link || story.link;
+    var seen = {}, also = [];
+    seen[outletKey(story.source)] = true;
+    function add(o){
+      var key = outletKey(o.source);
+      if(!key || !o.link || seen[key]) return;
+      seen[key] = true;
+      also.push({source: o.source, link: o.link});
+    }
+    g.also.forEach(add);
+    g.reports.forEach(function(r){ (r.also || []).forEach(add) });
+    story.also = also;
+    return story;
   });
 }
 /* Obituaries stay up until the service has been and gone. Everything else
@@ -947,7 +955,10 @@ function normalizeStory(item){
     tags: Array.isArray(item.tags) ? item.tags : [],
     obit: item.obit || null,
     section: item.section || '',
-    image: image
+    image: image,
+    also: (Array.isArray(item.also) ? item.also : []).map(function(o){
+      return {source: o.outlet || o.source || '', link: o.url || o.link || ''};
+    })
   };
   story.section = sectionOf(story);
   if(!story.town) story.town = placeOf(story);
@@ -975,7 +986,22 @@ function tagsHtml(story){
     return '<span class="tag" data-beat="' + esc(b.key) + '">' + esc(b.label) + '</span>';
   }).join('');
 }
+/* The other outlets that filed the story, under the card rather than inside
+   it, because the card is already one link and a link cannot hold another. */
+function alsoHtml(story){
+  if(!story.also || !story.also.length) return '';
+  return '<p class="story-also"><span class="sa-k">Also</span>' + story.also.map(function(o){
+    return '<a href="' + esc(o.link) + '" target="_blank" rel="noreferrer">' + esc(o.source) + '</a>';
+  }).join('') + '</p>';
+}
+function withAlso(card, story){
+  var also = alsoHtml(story);
+  return also ? '<div class="story-set">' + card + also + '</div>' : card;
+}
 function rowHtml(story){
+  return withAlso(rowCardHtml(story), story);
+}
+function rowCardHtml(story){
   return '<a class="card-stub story" href="' + esc(story.link) + '" target="_blank" rel="noreferrer">' +
     shotHtml(story) +
     '<div class="k-bd">' +
@@ -989,6 +1015,9 @@ function rowHtml(story){
     '</div></a>';
 }
 function leadHtml(story){
+  return withAlso(leadCardHtml(story), story);
+}
+function leadCardHtml(story){
   var hasPhoto = story.image && story.image.url;
   return '<a class="card-lead' + (hasPhoto ? '' : ' no-photo') + '" href="' + esc(story.link) + '" target="_blank" rel="noreferrer">' +
     (hasPhoto
@@ -1061,7 +1090,9 @@ function fillSection(key, stories, limit){
 function listOutlets(stories){
   var outlets = [];
   stories.forEach(function(story){
-    if(story.source && outlets.indexOf(story.source) === -1) outlets.push(story.source);
+    [story].concat(story.also || []).forEach(function(o){
+      if(o.source && outlets.indexOf(o.source) === -1) outlets.push(o.source);
+    });
   });
   var line = document.getElementById('sourceList');
   line.hidden = !outlets.length;
@@ -1101,15 +1132,7 @@ function fillFromArchive(){
       return (b.date ? b.date.getTime() : 0) - (a.date ? a.date.getTime() : 0);
     });
 
-    var kept = [], seen = {};
-    ranked.forEach(function(story){
-      var key = (story.title + '|' + story.source).toLowerCase();
-      if(seen[key]) return;
-      seen[key] = true;
-      if(looksLikeSameStory(story, kept)) return;
-      kept.push(story);
-    });
-    kept = kept.slice(0, 8);
+    var kept = foldStories(ranked).slice(0, 8);
     if(!kept.length) return;
 
     var rows = document.getElementById('recentRows');
@@ -1131,16 +1154,9 @@ function paintNews(live, desk){
     return story.title && story.link && story.section !== 'skip' && isFresh(story);
   }).sort(function(a, b){return scoreItem(b) - scoreItem(a)});
 
-  /* One pass to drop the same wreck covered by three outlets. Obituaries are
-     exempt: two people can share a surname and both notices belong here. */
-  var kept = [], seen = {};
-  pool.forEach(function(story){
-    var key = (story.title + '|' + story.source).toLowerCase();
-    if(seen[key]) return;
-    seen[key] = true;
-    if(story.section !== 'obituaries' && looksLikeSameStory(story, kept)) return;
-    kept.push(story);
-  });
+  /* One pass to fold the same wreck covered by three outlets into one
+     headline. Obituaries are exempt; see foldStories. */
+  var kept = foldStories(pool);
 
   var by = {towns: [], nearby: [], creek: [], county: [], obituaries: []};
   kept.forEach(function(story){ if(by[story.section]) by[story.section].push(story) });

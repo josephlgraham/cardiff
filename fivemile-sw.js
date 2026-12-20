@@ -248,7 +248,10 @@
 // v117 says our area and the neighborhood where the copy said the three
 // towns, across pages, the search, the almanac and the heritage chapters.
 // See DECISIONS.md 103.
-const CACHE_NAME = 'fivemile-v117';
+// v118 folds repeat coverage into one headline and adds running stories.
+// fivemile-stories-core.js is new; the news page, the homepage, the story
+// index and fivemile-cards.css changed. See DECISIONS.md 104.
+const CACHE_NAME = 'fivemile-v118';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -330,6 +333,7 @@ const PRECACHE_URLS = [
   // the figures on its fifth panel.
   '/fivemile-calendar.js',
   '/fivemile-calendar-core.js',
+  '/fivemile-stories-core.js',
   '/fivemile-season-data.js',
   '/turnings.json',
   '/fivemile-almanac-core.js',

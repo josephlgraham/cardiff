@@ -462,3 +462,14 @@ p.arc-count{margin:0 0 16px}
 .otd-line{font-size:16.5px;color:#4a3418;margin:6px 0 4px;line-height:1.5}
 @media (max-width:420px){.otd-row{grid-template-columns:1fr;gap:4px}.otd-when{flex-direction:row;align-items:baseline;gap:10px}}
 .otd .hz-src{margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--fm-muted);line-height:1.5}
+
+/* Running stories. A story that runs for months, named by hand in
+   fivemile-running-stories.json, listed above the months and given its own
+   page at ?story=<id>. See DECISIONS.md 104. */
+#runningBlock{margin:0 0 26px}
+.run-back{margin:0}
+.run-back a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:12px;
+  letter-spacing:.06em;color:var(--red);text-decoration:none}
+.run-back a:hover{text-decoration:underline}
+.run-name{margin:0 0 6px;font-size:24px;line-height:1.25}
+.story-also a.sa-run{color:var(--masthead)}
