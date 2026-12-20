@@ -106,6 +106,8 @@ const S = {
 const h2 = (t) => '<h2 style="' + S.h2 + '">' + esc(t) + '</h2>';
 const h3 = (t) => '<h3 style="' + S.h3 + '">' + esc(t) + '</h3>';
 const p = (html) => '<p style="' + S.p + '">' + html + '</p>';
+/* Buttondown paints every link in its accent color over the inline style, so a
+   headline that should read in ink carries its color on a span inside. */
 const link = (href, text) => '<a href="' + esc(href) + '" style="' + S.a + '">' + esc(text) + '</a>';
 const door = (page, text) => '<p style="' + S.p + 'margin:0 0 4px;font-weight:700;font-size:15px;"><a href="' + esc(SITE + page) +
   '" style="color:' + C.red + ';text-decoration:none;">' + esc(text) + ' \u2192</a></p>';
@@ -192,7 +194,7 @@ function monthSection(ed, stories) {
   if (stories.length) {
     out.push(stories.map((st, i) => (i ? rule : '') +
       '<div style="margin:0 0 6px;">' + pill(st.town) + '</div>' +
-      '<p style="' + S.p + 'margin:0 0 4px;"><a href="' + esc(st.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;">' + esc(st.title) + '</a></p>' +
+      '<p style="' + S.p + 'margin:0 0 4px;"><a href="' + esc(st.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;"><span style="color:' + C.ink + ';">' + esc(st.title) + '</span></a></p>' +
       '<p style="' + S.small + 'margin:0 0 ' + (st.also.length || st.running ? '4px' : '12px') + ';">' + esc(st.outlet) + ', ' + esc(onDay(localKey(st.published_at))) + '</p>' +
       (st.also.length ? '<p style="' + S.small + 'margin:0 0 ' + (st.running ? '4px' : '12px') + ';">Also ' +
         st.also.map((o) => '<a href="' + esc(o.url) + '" style="' + S.a + '">' + esc(o.outlet) + '</a>').join(', ') + '</p>' : '') +
@@ -248,7 +250,7 @@ function aheadSection(ed) {
     out.push(table(a.dates.map((d, i) => {
       const mon = MONTHS[Number(d.date.slice(5, 7)) - 1].slice(0, 3).toUpperCase();
       const title = d.url
-        ? '<a href="' + esc(d.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;">' + esc(d.title) + '</a>'
+        ? '<a href="' + esc(d.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;"><span style="color:' + C.ink + ';">' + esc(d.title) + '</span></a>'
         : '<span style="color:' + C.ink + ';font-weight:700;">' + esc(d.title) + '</span>';
       return '<tr><td width="58" valign="top" style="padding:' + (i ? 12 : 2) + 'px 14px 12px 0;">' +
         table('<tr><td style="padding:7px 4px 8px;text-align:center;">' +
