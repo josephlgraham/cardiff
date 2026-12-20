@@ -376,7 +376,7 @@
     if (source === 'station') {
       return 'From the FIVEMILE weather station' + (station && station.first ? ', whose log starts on ' + onDate(station.first) + '.' : '.');
     }
-    return 'From the official National Weather Service record kept at the Birmingham airport, southeast of the three towns. ' +
+    return 'From the official National Weather Service record kept at the Birmingham airport, southeast of here. ' +
       'It is the long record and the right one for knowing what normal is, and it is not a reading from here.';
   }
 
@@ -1374,7 +1374,7 @@
       }
       return card({
         kicker: subject === 'rain' ? 'Rain' : 'Temperature', tag: tag, say: say, cells: cells,
-        note: 'NOAA\'s 1991 to 2020 normals for the official record at the Birmingham airport, southeast of the three towns.',
+        note: 'NOAA\'s 1991 to 2020 normals for the official record at the Birmingham airport, southeast of here.',
         door: WEATHER_DOOR
       });
     });
@@ -1753,7 +1753,7 @@
     if (!/\b(snow\w*|flurr\w*|blizzard)\b/.test(ctx.q)) return null;
     var r = ctx.rest;
     var snow = function (d) { return num(d.snow); };
-    var note = 'Our station does not measure snow, so this is the official National Weather Service record kept at the Birmingham airport, southeast of the three towns. A trace is not counted.';
+    var note = 'Our station does not measure snow, so this is the official National Weather Service record kept at the Birmingham airport, southeast of here. A trace is not counted.';
     if (/\b(last time|last snow\w*|most recent\w*|how long (since|has it been))\b/.test(r) || (/\bwhen\b/.test(r) && !ctx.win)) {
       return lastWhere(AIRPORT_DIR, addDays(today(), -1), function (d) { return snow(d) != null && snow(d) >= 0.1; }).then(function (day) {
         if (!day) return null;
@@ -2459,8 +2459,8 @@
         var recent = data && Array.isArray(data.observations) ? data.observations : [];
         if (!counts || !recent.length) return null;
         return card({
-          kicker: 'Sightings', tag: 'Three towns',
-          say: ['People have recorded ' + counts.species_in_window + ' species in the three towns in the past ' + (num(counts.window_days) === 365 ? 'year' : counts.window_days + ' days') + ', in ' + counts.in_window + ' sightings.',
+          kicker: 'Sightings', tag: 'Our area',
+          say: ['People have recorded ' + counts.species_in_window + ' species in our area in the past ' + (num(counts.window_days) === 365 ? 'year' : counts.window_days + ' days') + ', in ' + counts.in_window + ' sightings.',
             'The most recent was the ' + recent[0].name + ', on ' + onDate(recent[0].observedOn) + '.'],
           table: { head: ['Species', 'Seen'], rows: recent.slice(0, 8).map(function (o) { return [o.name, labelDate(o.observedOn)]; }) },
           note: note, door: door
@@ -2473,10 +2473,10 @@
          not that nobody has seen one, only that no record of one is on file.
          When the field guide knows the animal, the guide entry comes with it. */
       if (!hits.length) {
-        var nothing = 'No sighting on record in the three towns matches ' + properCase(asTyped(ctx.raw, q) || q.phrase, [TOWN_ORDER.join(' ')]) + '.';
+        var nothing = 'No sighting on record in our area matches ' + properCase(asTyped(ctx.raw, q) || q.phrase, [TOWN_ORDER.join(' ')]) + '.';
         return answerGuide(ctx).then(function (entry) {
           if (entry) { entry.say.unshift(nothing); return entry; }
-          return card({ kicker: 'Sightings', tag: 'Three towns', say: [nothing], note: note, door: rollDoor, withMatches: true });
+          return card({ kicker: 'Sightings', tag: 'Our area', say: [nothing], note: note, door: rollDoor, withMatches: true });
         });
       }
       hits.sort(function (a, b) { return a.last < b.last ? 1 : -1; });
@@ -2484,14 +2484,14 @@
       var say = [];
       var lead = /\b(has|have) (anyone|anybody|someone|people)\b/.test(ctx.q) ? 'Yes. ' : yesNo(ctx, true);
       if (hits.length === 1) {
-        say.push(lead + hits[0].name + ' has been recorded ' + times(num(hits[0].count)) + ' in the three towns, ' +
+        say.push(lead + hits[0].name + ' has been recorded ' + times(num(hits[0].count)) + ' in our area, ' +
           (num(hits[0].count) === 1 ? 'on ' : 'most recently on ') + onDate(hits[0].last) + '.');
       } else {
-        say.push(lead + cap(counted(hits.length, 'kind matches', 'kinds match')) + ', recorded ' + times(recorded) + ' in all across the three towns.');
+        say.push(lead + cap(counted(hits.length, 'kind matches', 'kinds match')) + ', recorded ' + times(recorded) + ' in all across our area.');
         say.push('The most recent was the ' + hits[0].name + ', on ' + onDate(hits[0].last) + '.');
       }
       return card({
-        kicker: 'Sightings', tag: 'Three towns', say: say,
+        kicker: 'Sightings', tag: 'Our area', say: say,
         table: { head: ['Species', 'Times', 'Last seen'], rows: hits.slice(0, 20).map(function (row) { return [row.name, String(row.count), labelDate(row.last)]; }) },
         note: note, door: rollDoor
       });
@@ -2533,7 +2533,7 @@
       if (!best.inat) return result;
       return fetchJson(SIGHTINGS_FILE).then(function (data) {
         var row = (data && Array.isArray(data.roll) ? data.roll : []).filter(function (r) { return r.taxon === best.inat; })[0];
-        if (row) result.say.push('It has been recorded ' + times(num(row.count)) + ' in the three towns, ' + (num(row.count) === 1 ? 'on ' : 'most recently on ') + onDate(row.last) + '.');
+        if (row) result.say.push('It has been recorded ' + times(num(row.count)) + ' in our area, ' + (num(row.count) === 1 ? 'on ' : 'most recently on ') + onDate(row.last) + '.');
         return result;
       }).catch(function () { return result; });
     });
@@ -2758,7 +2758,7 @@
         groups.push({ name: 'Sightings', rows: seen.map(function (x) {
           var row = x.rec.row;
           return hitHtml(row.group || 'Nature Watch', 'fivemile-nature.html', row.name,
-            esc('Recorded ' + times(num(row.count)) + ' in the three towns, ' + (num(row.count) === 1 ? 'on ' : 'most recently on ') + onDate(row.last) + '.'));
+            esc('Recorded ' + times(num(row.count)) + ' in our area, ' + (num(row.count) === 1 ? 'on ' : 'most recently on ') + onDate(row.last) + '.'));
         }) });
       }
 
@@ -3017,11 +3017,11 @@
       if (!row || !row.first) return null;
       var n = num(row.count) || 1;
       var inGuide = (parts[1] && Array.isArray(parts[1].species) ? parts[1].species : []).filter(function (sp) { return sp.inat === row.taxon || (row.guide && sp.id === row.guide); })[0];
-      var say = [row.name + ' has been recorded ' + times(n) + ' in the three towns, ' +
+      var say = [row.name + ' has been recorded ' + times(n) + ' in our area, ' +
         (n === 1 || row.first === row.last ? 'on ' + onDate(row.first) : 'first on ' + onDate(row.first) + ' and most recently on ' + onDate(row.last)) + '.'];
       if (inGuide) say.push('It is in the field guide too.');
       return card({
-        kicker: 'Sightings', tag: row.group || 'Three towns', say: say,
+        kicker: 'Sightings', tag: row.group || 'Our area', say: say,
         note: parts[0].note || '',
         door: inGuide ? { href: 'fivemile-guide.html#' + inGuide.id, label: 'Field guide' } : { href: 'fivemile-species-archive.html', label: 'Species list' }
       });
@@ -3113,7 +3113,7 @@
       return card({
         kicker: 'Stories', tag: 'News page',
         say: ['Of the ' + all.length + ' stories on file, ' + parts[0] + ', ' + parts[1] + ', and ' + parts[2] + '.',
-          'The rest are about the county and the places around the three towns.'],
+          'The rest are about the county and the places around us.'],
         door: { href: 'fivemile-news-archive.html', label: 'Story index' }
       });
     });
@@ -3149,14 +3149,14 @@
     makeFact(function () { return 'How high has the creek ever been on a ' + todayWords() + '?'; }, creekOnThisDate),
     makeFact('Which year did the creek run high most often?', creekBusiestYear),
     makeFact('What lives and grows along the creek?', guideEntry),
-    makeFact('What has been spotted in the three towns?', sightingFromTheRoll),
-    makeFact('What is the story behind the three towns?', heritageParagraph),
+    makeFact('What has been spotted in our area?', sightingFromTheRoll),
+    makeFact('What is the story behind the neighborhood?', heritageParagraph),
     makeFact(function () {
       var last = lastSolstice();
       if (!last) return null;
       return last.name === 'summer-solstice' ? 'How much daylight have we lost since June?' : 'How much daylight have we gained since December?';
     }, daylightSinceSolstice),
-    makeFact('Which of the three towns makes the news most?', townsInTheStories)
+    makeFact('Which of our towns makes the news most?', townsInTheStories)
   ];
 
   /* THE DECK AND THE QUESTION ON THE BUTTON

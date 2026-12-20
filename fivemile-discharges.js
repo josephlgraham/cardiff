@@ -119,7 +119,7 @@
     setText('dcLeadStamp', spell(late.length) + ' ' + plural(late.length, 'business', 'businesses'));
     setText('dcLeadLine',
       spell(late.length).charAt(0).toUpperCase() + spell(late.length).slice(1) + ' ' +
-      plural(late.length, 'business', 'businesses') + ' upstream of these three towns ' +
+      plural(late.length, 'business', 'businesses') + ' upstream of our neighborhood ' +
       plural(late.length, 'has', 'have') + ' a permit to put something into Five Mile Creek, and ' +
       plural(late.length, 'has', 'have') + ' not filed a report saying what.');
 
