@@ -183,7 +183,7 @@ function monthSection(ed, stories) {
   const si = ed.was.sightings;
   if (si && si.count) {
     out.push(h3('Sightings'), p(esc(cap(counted(si.count, 'species was', 'species were')) +
-      ' recorded in Graysville, Cardiff, and Brookside for the first time on file' +
+      ' seen in our neighborhood for the first time on file' +
       (si.names.length ? ', among them ' + listWords(si.names) : '') + '.')), door('fivemile-nature.html', 'Nature Watch'));
   }
 
@@ -194,7 +194,7 @@ function monthSection(ed, stories) {
       '<p style="' + S.p + 'margin:0 0 4px;"><a href="' + esc(st.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;">' + esc(st.title) + '</a></p>' +
       '<p style="' + S.small + 'margin:0 0 12px;">' + esc(st.outlet) + ', ' + esc(onDay(localKey(st.published_at))) + '</p>').join(''));
   } else {
-    out.push(p(esc('No story about Graysville, Cardiff, or Brookside ran in ' + name + '.')));
+    out.push(p(esc('Nothing from our neighborhood made the news in ' + name + '.')));
   }
   out.push(door('fivemile-news-archive.html', 'Story index'));
   return card(out.join(''));
@@ -215,7 +215,7 @@ function aheadSection(ed) {
       return call.prob != null && call.prob <= 33 ? 'a slight lean toward a ' + word + ' than normal month'
         : 'a ' + call.prob + ' percent chance of a ' + word + ' than normal month';
     };
-    say.push('NOAA\'s Climate Prediction Center gives these three towns ' + piece(a.noaa.temp, 'temp') + ', and on rain ' + piece(a.noaa.rain, 'rain') + '.');
+    say.push('NOAA\'s Climate Prediction Center gives our area ' + piece(a.noaa.temp, 'temp') + ', and on rain ' + piece(a.noaa.rain, 'rain') + '.');
   }
   if (a.fivemile) {
     say.push(a.fivemile.cat === 'none'
