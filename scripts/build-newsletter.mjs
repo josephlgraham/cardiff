@@ -86,26 +86,63 @@ function esc(v) {
 }
 
 /* ---------- the email's HTML ----------
-   Email clients ignore stylesheets, so every style is inline. Plus Jakarta
-   Sans falls back to the system sans, and there are no italics and no serif.
-   Buttondown wraps this in its own template, which carries the unsubscribe
-   link. */
+   Built the way email has to be: tables for layout and every style inline,
+   because Gmail and Outlook ignore stylesheets and most of modern CSS. Plus
+   Jakarta Sans falls back to the system sans, and there are no italics and no
+   serif. The look follows the site: the brown masthead and red strip, paper
+   behind cards with a 14px radius, mono for labels. Buttondown wraps this in
+   its own template, which carries the unsubscribe link. */
+const SANS = 'Plus Jakarta Sans,Helvetica,Arial,sans-serif';
+const MONO = 'DM Mono,Menlo,Consolas,monospace';
+const C = { red: '#C8102E', paper: '#F2E8D5', card: '#FAF6EE', ink: '#1C1208', ink2: '#4a3418', mast: '#3D2810', line: '#DDCFB8', soft: '#7a6548' };
+/* The town colors, from fivemile-brand.js. */
+const TOWN_COLOR = { Graysville: '#3D2810', Cardiff: '#8A6D3B', Brookside: '#C8102E' };
 const S = {
-  h2: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:20px;line-height:1.3;color:#1C1208;margin:32px 0 10px;padding-top:18px;border-top:1px solid #DDCFB8;',
-  h3: 'font-family:DM Mono,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:#C8102E;margin:22px 0 6px;',
-  p: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.55;color:#4a3418;margin:0 0 12px;',
-  lede: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.55;color:#1C1208;font-weight:700;margin:0 0 12px;',
-  li: 'font-family:Plus Jakarta Sans,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.5;color:#4a3418;margin:0 0 10px;',
-  ul: 'margin:0 0 12px;padding-left:20px;',
-  a: 'color:#C8102E;',
-  small: 'font-family:DM Mono,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.06em;color:#7a6548;'
+  h2: 'font-family:' + SANS + ';font-size:22px;line-height:1.25;font-weight:800;color:' + C.ink + ';margin:0 0 4px;',
+  h3: 'font-family:' + MONO + ';font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:' + C.red + ';margin:20px 0 6px;',
+  p: 'font-family:' + SANS + ';font-size:16.5px;line-height:1.55;color:' + C.ink2 + ';margin:0 0 12px;',
+  a: 'color:' + C.red + ';',
+  small: 'font-family:' + MONO + ';font-size:12px;letter-spacing:0.06em;color:' + C.soft + ';'
 };
 const h2 = (t) => '<h2 style="' + S.h2 + '">' + esc(t) + '</h2>';
 const h3 = (t) => '<h3 style="' + S.h3 + '">' + esc(t) + '</h3>';
 const p = (html) => '<p style="' + S.p + '">' + html + '</p>';
 const link = (href, text) => '<a href="' + esc(href) + '" style="' + S.a + '">' + esc(text) + '</a>';
-const door = (page, text) => p(link(SITE + page, text + ' \u2192'));
-const ul = (items) => '<ul style="' + S.ul + '">' + items.map((i) => '<li style="' + S.li + '">' + i + '</li>').join('') + '</ul>';
+const door = (page, text) => '<p style="' + S.p + 'margin:0 0 4px;font-weight:700;font-size:15px;"><a href="' + esc(SITE + page) +
+  '" style="color:' + C.red + ';text-decoration:none;">' + esc(text) + ' \u2192</a></p>';
+const table = (inner, style) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;' + (style || '') + '">' + inner + '</table>';
+const card = (inner) => table('<tr><td style="padding:22px 22px 14px;">' + inner + '</td></tr>',
+  'background:' + C.card + ';border:1px solid ' + C.line + ';border-radius:14px;') + gap(16);
+const gap = (h) => '<div style="height:' + h + 'px;line-height:' + h + 'px;font-size:1px;">&nbsp;</div>';
+const rule = '<div style="height:1px;background:' + C.line + ';margin:4px 0 12px;font-size:1px;line-height:1px;">&nbsp;</div>';
+const button = (href, text) => '<a href="' + esc(href) + '" style="display:inline-block;background:' + C.red + ';color:#ffffff;font-family:' + SANS +
+  ';font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;padding:13px 22px;border-radius:14px;">' + esc(text) + '</a>';
+const pill = (town) => '<span style="display:inline-block;font-family:' + MONO + ';font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#ffffff;background:' +
+  (TOWN_COLOR[town] || C.soft) + ';border-radius:999px;padding:3px 9px;">' + esc(town) + '</span>';
+
+/* The figures across the top: the month in three numbers, taken from what
+   the edition has. A tile is a label and a number, not a sentence. */
+function tiles(ed) {
+  const out = [];
+  const s = ed.was.station;
+  const c = ed.was.creek;
+  const si = ed.was.sightings;
+  if (s && s.avg != null) out.push({ big: String(s.avg), unit: '\u00b0', label: 'Average temperature' });
+  if (s && s.rain != null) out.push({ big: s.rain.toFixed(2), unit: ' in', label: 'Rain at our station' });
+  if (c && c.peak) out.push({ big: c.peak.value.toFixed(2), unit: ' ft', label: 'Creek high, ' + onDay(c.peak.date) });
+  if (si && si.count) out.push({ big: String(si.count), label: 'New species on file' });
+  if (ed.ahead.dates && ed.ahead.dates.length) out.push({ big: String(ed.ahead.dates.length), label: 'Dates in ' + monthName(ed.ahead.month) });
+  const pick = out.slice(0, 3);
+  if (!pick.length) return '';
+  const w = Math.floor(100 / pick.length);
+  return table('<tr>' + pick.map((x, i) =>
+    '<td width="' + w + '%" valign="top" style="padding:0 ' + (i === pick.length - 1 ? 0 : 5) + 'px 0 ' + (i === 0 ? 0 : 5) + 'px;">' +
+    table('<tr><td style="padding:14px 12px;text-align:center;">' +
+      '<div style="font-family:' + SANS + ';font-size:26px;line-height:1.1;font-weight:800;color:' + C.ink + ';white-space:nowrap;">' + esc(x.big) + (x.unit ? '<span style="font-size:15px;font-weight:700;">' + esc(x.unit) + '</span>' : '') + '</div>' +
+      '<div style="font-family:' + MONO + ';font-size:11px;line-height:1.35;letter-spacing:0.08em;text-transform:uppercase;color:' + C.soft + ';margin-top:6px;">' + esc(x.label) + '</div>' +
+      '</td></tr>', 'background:' + C.card + ';border:1px solid ' + C.line + ';border-radius:14px;') +
+    '</td>').join('') + '</tr>') + gap(16);
+}
 
 /* ---------- sections ---------- */
 function monthSection(ed, stories) {
@@ -152,13 +189,15 @@ function monthSection(ed, stories) {
 
   out.push(h3('In the news'));
   if (stories.length) {
-    out.push(ul(stories.map((st) => link(st.url, st.title) + '<br><span style="' + S.small + '">' +
-      esc(st.outlet) + ', ' + esc(st.town) + ', ' + esc(onDay(localKey(st.published_at))) + '</span>')));
+    out.push(stories.map((st, i) => (i ? rule : '') +
+      '<div style="margin:0 0 6px;">' + pill(st.town) + '</div>' +
+      '<p style="' + S.p + 'margin:0 0 4px;"><a href="' + esc(st.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;">' + esc(st.title) + '</a></p>' +
+      '<p style="' + S.small + 'margin:0 0 12px;">' + esc(st.outlet) + ', ' + esc(onDay(localKey(st.published_at))) + '</p>').join(''));
   } else {
     out.push(p(esc('No story about Graysville, Cardiff, or Brookside ran in ' + name + '.')));
   }
   out.push(door('fivemile-news-archive.html', 'Story index'));
-  return out.join('');
+  return card(out.join(''));
 }
 
 function aheadSection(ed) {
@@ -200,33 +239,64 @@ function aheadSection(ed) {
   }
 
   if (a.dates && a.dates.length) {
-    out.push(h3('Dates'), ul(a.dates.map((d) =>
-      '<b>' + esc(dayOfWeek(d.date) + ', ' + onDay(d.date)) + '.</b> ' +
-      (d.url ? link(d.url, d.title) : esc(d.title)) + (d.blurb ? '. ' + esc(d.blurb) : '.'))),
-      door('fivemile-calendar.html', 'Calendar'));
+    out.push(h3('Dates'));
+    out.push(table(a.dates.map((d, i) => {
+      const mon = MONTHS[Number(d.date.slice(5, 7)) - 1].slice(0, 3).toUpperCase();
+      const title = d.url
+        ? '<a href="' + esc(d.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;">' + esc(d.title) + '</a>'
+        : '<span style="color:' + C.ink + ';font-weight:700;">' + esc(d.title) + '</span>';
+      return '<tr><td width="58" valign="top" style="padding:' + (i ? 12 : 2) + 'px 14px 12px 0;">' +
+        table('<tr><td style="padding:7px 4px 8px;text-align:center;">' +
+          '<div style="font-family:' + MONO + ';font-size:11px;letter-spacing:0.1em;color:' + C.red + ';">' + mon + '</div>' +
+          '<div style="font-family:' + SANS + ';font-size:22px;line-height:1.1;font-weight:800;color:' + C.ink + ';">' + Number(d.date.slice(8)) + '</div>' +
+          '<div style="font-family:' + MONO + ';font-size:10px;letter-spacing:0.08em;color:' + C.soft + ';">' + dayOfWeek(d.date).slice(0, 3).toUpperCase() + '</div>' +
+          '</td></tr>', 'background:' + C.paper + ';border-radius:10px;') +
+        '</td><td valign="top" style="padding:' + (i ? 12 : 2) + 'px 0 12px;' + (i ? 'border-top:1px solid ' + C.line + ';' : '') + '">' +
+        '<p style="' + S.p + 'margin:0 0 4px;">' + title + '</p>' +
+        (d.blurb ? '<p style="' + S.p + 'font-size:15px;margin:0;">' + esc(d.blurb) + '</p>' : '') +
+        '</td></tr>';
+    }).join('')), gap(8), door('fivemile-calendar.html', 'Calendar'));
   }
-  return out.join('');
+  return card(out.join(''));
 }
 
 function birthdaySection(monthKey, people) {
   if (!people.length) return '';
   const name = monthName(monthKey);
-  return h2('Birthdays in ' + name) +
-    ul(people.map((x) => '<b>' + esc(x.name) + '</b>' + (x.town ? ' of ' + esc(x.town) : '') + ', ' + esc(name + ' ' + x.day))) +
-    p(esc('Happy birthday from FIVEMILE.'));
+  return card(h2('\uD83C\uDF82 Birthdays in ' + name) + gap(6) +
+    people.map((x, i) => (i ? rule : '') + '<p style="' + S.p + 'margin:0 0 12px;"><b style="color:' + C.ink + ';">' + esc(x.name) + '</b>' +
+      (x.town ? ' of ' + esc(x.town) : '') + '<span style="' + S.small + '"> &nbsp;' + esc(name + ' ' + x.day).toUpperCase() + '</span></p>').join('') +
+    p(esc('Happy birthday from all of us along the creek.')));
 }
 
 function letterHtml(ed, stories, birthdays) {
   const editionPage = 'fivemile-edition-' + ed.month + '.html';
-  return [
-    ed.lede ? '<p style="' + S.lede + '">' + esc(ed.lede) + '</p>' : '',
-    monthSection(ed, stories),
-    aheadSection(ed),
-    birthdaySection(ed.ahead.month, birthdays),
-    h2('The whole edition'),
-    p(link(SITE + editionPage, ed.title) + esc(', with how NOAA\'s outlook and FIVEMILE\'s call for ' + monthName(ed.month) + ' did.')),
-    p('<span style="' + S.small + '">FIVEMILE. One creek. One community. ' + link(SITE, 'fivemile.now') + '</span>')
-  ].join('\n');
+  const issue = monthName(ed.ahead.month) + ' ' + ed.ahead.month.slice(0, 4);
+  const masthead = table(
+    '<tr><td style="background:' + C.mast + ';padding:22px 24px 18px;border-radius:14px 14px 0 0;">' +
+      '<a href="' + SITE + '" style="text-decoration:none;"><span style="font-family:' + SANS + ';font-size:32px;line-height:1;font-weight:800;letter-spacing:0.04em;color:' + C.card + ';">FIVEMILE</span></a>' +
+      '<div style="font-family:' + SANS + ';font-size:14px;line-height:1.4;color:#E9DCC3;margin-top:6px;">One creek. One community.</div>' +
+    '</td></tr>' +
+    '<tr><td style="background:' + C.red + ';height:6px;line-height:6px;font-size:1px;">&nbsp;</td></tr>' +
+    '<tr><td style="background:' + C.card + ';padding:14px 24px;border:1px solid ' + C.line + ';border-top:0;border-radius:0 0 14px 14px;">' +
+      '<span style="' + S.small + 'color:' + C.red + ';letter-spacing:0.12em;text-transform:uppercase;">The monthly letter \u00b7 ' + esc(issue) + '</span>' +
+      (ed.lede ? '<p style="' + S.p + 'color:' + C.ink + ';font-size:18px;font-weight:700;margin:8px 0 2px;">' + esc(ed.lede) + '</p>' : '') +
+    '</td></tr>') + gap(16);
+
+  const close = card(h2('The whole edition') +
+    p(esc('Everything above and more, with how NOAA\'s outlook and FIVEMILE\'s call for ' + monthName(ed.month) + ' did.')) +
+    '<p style="margin:4px 0 10px;">' + button(SITE + editionPage, 'Read the ' + monthName(ed.month) + ' edition') + '</p>');
+
+  const foot = '<p style="' + S.small + 'text-align:center;line-height:1.7;margin:4px 0 0;">FIVEMILE. One creek. One community.<br>' +
+    '<a href="' + SITE + '" style="color:' + C.soft + ';">fivemile.now</a> \u00b7 ' +
+    '<a href="mailto:letter@fivemile.now" style="color:' + C.soft + ';">letter@fivemile.now</a></p>';
+
+  const body = masthead + tiles(ed) + monthSection(ed, stories) + aheadSection(ed) + birthdaySection(ed.ahead.month, birthdays) + close + foot;
+  return table('<tr><td align="center" style="padding:20px 12px 28px;">' +
+    '<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->' +
+    '<div style="max-width:600px;margin:0 auto;text-align:left;">' + body + '</div>' +
+    '<!--[if mso]></td></tr></table><![endif]-->' +
+    '</td></tr>', 'background:' + C.paper + ';');
 }
 
 /* ---------- inputs ---------- */
@@ -370,15 +440,14 @@ async function main() {
   if (mode === 'preview') {
     const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + esc(subject) + '</title></head><body style="margin:0;background:#F2E8D5;">' +
-      '<div style="max-width:620px;margin:0 auto;padding:28px 22px;background:#FAF6EE;">' +
-      '<p style="' + S.small + '">Subject: ' + esc(subject) + (has('--sample-birthdays') ? '<br>PREVIEW: the two birthdays are made up samples' : '') + '</p>' + html + '</div></body></html>';
+      '<p style="' + S.small + 'text-align:center;margin:0;padding:14px 12px 0;">Subject: ' + esc(subject) + (has('--sample-birthdays') ? '<br>PREVIEW: the two birthdays are made up samples' : '') + '</p>' + html + '</body></html>';
     await fs.mkdir(at('_src'), { recursive: true });
     await fs.writeFile(at(PREVIEW_FILE), page);
     console.log('Wrote ' + PREVIEW_FILE);
     return;
   }
 
-  const email = await createEmail(key, subject, '<!-- buttondown-editor-mode: fancy -->' + html, mode === 'send');
+  const email = await createEmail(key, subject, '<!-- buttondown-editor-mode: plaintext -->\n' + html, mode === 'send');
   state.issues = (state.issues || []).filter((x) => !(x.edition === month && x.status === 'draft' && mode === 'send'));
   state.issues.push({ edition: month, status: mode === 'send' ? 'sent' : 'draft', email: email.id || null, at: new Date().toISOString() });
   await fs.writeFile(at(STATE_FILE), JSON.stringify(state, null, 2) + '\n');
