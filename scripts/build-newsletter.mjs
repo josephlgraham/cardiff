@@ -31,6 +31,7 @@ process.env.TZ = 'America/Chicago';
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -192,7 +193,11 @@ function monthSection(ed, stories) {
     out.push(stories.map((st, i) => (i ? rule : '') +
       '<div style="margin:0 0 6px;">' + pill(st.town) + '</div>' +
       '<p style="' + S.p + 'margin:0 0 4px;"><a href="' + esc(st.url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none;">' + esc(st.title) + '</a></p>' +
-      '<p style="' + S.small + 'margin:0 0 12px;">' + esc(st.outlet) + ', ' + esc(onDay(localKey(st.published_at))) + '</p>').join(''));
+      '<p style="' + S.small + 'margin:0 0 ' + (st.also.length || st.running ? '4px' : '12px') + ';">' + esc(st.outlet) + ', ' + esc(onDay(localKey(st.published_at))) + '</p>' +
+      (st.also.length ? '<p style="' + S.small + 'margin:0 0 ' + (st.running ? '4px' : '12px') + ';">Also ' +
+        st.also.map((o) => '<a href="' + esc(o.url) + '" style="' + S.a + '">' + esc(o.outlet) + '</a>').join(', ') + '</p>' : '') +
+      (st.running ? '<p style="' + S.small + 'margin:0 0 12px;">' +
+        link(SITE + 'fivemile-news-archive.html?story=' + encodeURIComponent(st.running.id), 'Follow the story: ' + st.running.name + ' \u2192') + '</p>' : '')).join(''));
   } else {
     out.push(p(esc('Nothing from our neighborhood made the news in ' + name + '.')));
   }
@@ -318,12 +323,30 @@ async function latestEdition() {
   return files[files.length - 1].slice(0, 7);
 }
 
-/* Stories about the three towns, newest first. Obituaries never go out in a
-   notification of any kind, and this is one. See DECISIONS.md 22. */
+/* Stories about the three towns. Obituaries never go out in a notification
+   of any kind, and this is one. See DECISIONS.md 22.
+
+   Four outlets filing the same council vote are one story, folded by the rule
+   in fivemile-stories-core.js, the same one the news page and the story index
+   use. The first report is the headline and the rest are named under it. A
+   story that belongs to a running story carries it, so the letter can point
+   at the whole thing. See DECISIONS.md 103. */
+async function storyRule() {
+  const context = vm.createContext({});
+  vm.runInContext(await fs.readFile(at('fivemile-stories-core.js'), 'utf8'), context, { filename: 'fivemile-stories-core.js' });
+  if (!context.FivemileStories) throw new Error('fivemile-stories-core.js did not load');
+  return context.FivemileStories;
+}
+
 async function townStories(monthKey) {
+  const rule = await storyRule();
+  const running = await readJson('fivemile-running-stories.json', { stories: [] });
   const file = await readJson(path.join('news-archive', monthKey + '.json'), { stories: [] });
-  return (file.stories || [])
+  const reports = (file.stories || [])
     .filter((s) => TOWNS.includes(s.town) && s.section !== 'obituaries' && !(s.tags || []).includes('Obituary') && s.url && s.title)
+    .sort((a, b) => String(a.published_at).localeCompare(String(b.published_at)));
+  return rule.group(reports)
+    .map((g) => ({ ...g.lead, url: g.link || g.lead.url, also: g.also, running: rule.runningStoryOf(g.lead, running.stories) }))
     .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)))
     .slice(0, MAX_STORIES)
     .sort((a, b) => TOWNS.indexOf(a.town) - TOWNS.indexOf(b.town) || String(a.published_at).localeCompare(String(b.published_at)));

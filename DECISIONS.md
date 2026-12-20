@@ -6488,3 +6488,49 @@ properties, and the Apps Script's web app address as `BIRTHDAYS_URL` in
 GitHub. Mail goes from news.fivemile.now, a subdomain given over to
 Buttondown with two NS records at the registrar, so it never touches the
 site's own DNS.
+---
+
+## 103. One story, one headline, and running stories
+**Decided:** December 2026, Joe's call
+
+Four outlets covering Brookside's vote to dissolve its police department made
+four headlines in the November letter, worded four ways. The old dedupe
+compared long words and needed 60 percent of them to match, which four
+newsrooms never do. A reader should meet a story once, with every outlet that
+covered it named and linked, because of 94.
+
+**The rule** is in `fivemile-stories-core.js`, written once and read by the
+gatherer, the news page, the homepage, the story index and the letter. The
+scripts load it with node's vm, as `build-editions.mjs` loads the calendar
+engine. Two reports are the same story when they are about the same town,
+ran within 36 hours of each other, and their headlines share two words that
+carry the news once synonyms are folded (dissolve, disband, abolish and shut
+down are one word; department, council and the town's own name count for
+nothing). In Birmingham, Jefferson County and Regional, two shared incident
+words such as "dead" and "wreck" are not enough, because a big place has two
+fatal wrecks most weekends. A story is capped at three days from its first
+report so a week of developments does not chain into one row. The same
+headline is the same story wherever it is filed.
+
+The first report in the reader's order is the headline. Every other outlet is
+named once on a strip under the card, as its own 44px link, at its own
+address rather than the Google redirect where both are on file. Obituaries
+never fold. The gatherer now archives every report it folds, so the story
+index can name every outlet; it folds them again when it reads them.
+
+**Running stories** are the long arc no three day rule should guess at. They
+are named by hand in `fivemile-running-stories.json`: an id, a name, a town,
+the words a headline must carry (`not` words optional), and the first day it
+covers. The story index lists them above the months and gives each its own
+page at `fivemile-news-archive.html?story=<id>`, every report oldest first,
+folded by the same rule. A story row that belongs to one links to it, and so
+does the letter.
+
+**Data fixed at the same time:** outlet spellings in the archive normalized
+(WBRC 6 News, WVTM Channel 13, wvtm13.com, Alabama's 42), with the aliases
+added to `OUTLET_ALIASES`, and a Tyson Fury story filed under Cardiff
+removed: it was Cardiff, Wales. `NOT_A_PLACE` now catches that kind.
+
+**Revisit if:** two different stories fold together, or one story stays
+split. Fix it with a word on `SAME`, `WEAK` or `INCIDENT` in the core file,
+not by loosening the numbers.

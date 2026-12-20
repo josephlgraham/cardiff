@@ -348,6 +348,7 @@
 </div>
 
 <script src="fivemile-season-data.js"></script>
+<script src="fivemile-stories-core.js"></script>
 <script>
 /* ===========================================================================
    Homepage. Everything on this page is read from a JSON file in the repo or
@@ -942,21 +943,11 @@ function isOffTopic(item){
   if(OFF_TOPIC.some(function(word){return hay.indexOf(word) > -1})) return true;
   return looksLikeAName(item.title);
 }
-/* Two outlets covering the same wreck should not take two of the three slots,
-   and their headlines never match exactly. Comparing the long words catches
-   it without needing the stories to be worded the same. */
-function longWords(title){
-  return String(title).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
-    .filter(function(word){return word.length > 4});
-}
+/* Two outlets covering the same wreck should not take two of the three slots.
+   The gatherer has already folded them; this catches what the desk adds, by
+   the same rule, in fivemile-stories-core.js. See DECISIONS.md 103. */
 function looksLikeSameStory(item, picked){
-  var mine = longWords(item.title);
-  if(mine.length < 2) return false;
-  return picked.some(function(other){
-    var theirs = longWords(other.title);
-    var shared = mine.filter(function(word){return theirs.indexOf(word) > -1}).length;
-    return shared / Math.min(mine.length, theirs.length) >= 0.6;
-  });
+  return picked.some(function(other){ return window.FivemileStories.sameStory(item, other) });
 }
 function townOf(item){
   var hay = (item.title + ' ' + item.description);
@@ -981,7 +972,8 @@ function normalizeStory(item){
     description: plainText(item.description || item.summary || ''),
     date: parseDate(item.date || item.published_at || item.updatedAt || ''),
     priority: Number(item.priority || item.priority_level || 0),
-    pinned: Boolean(item.pinned || item.isPinned || item.is_featured)
+    pinned: Boolean(item.pinned || item.isPinned || item.is_featured),
+    town: item.town || ''
   };
 }
 

@@ -668,6 +668,24 @@ a.card-tab:hover .t-title{color:var(--red)}
 .card-stub.story:hover h3{color:var(--red)}
 .k-src{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--fm-muted)}
 
+/* .story-set  ·  one story, more than one outlet
+
+   Four outlets covering the same vote are one story, so they make one card:
+   the headline from the best of them, and the rest named on a strip fastened
+   to its foot, each its own link. The strip is outside the card because the
+   card is already a link and a link cannot hold another. It carries the
+   card's paper and border, and the card gives up its bottom corners and its
+   gap, so the two read as one piece. Each outlet is a 44px target, the floor
+   in CLAUDE.md. See DECISIONS.md 103. */
+.story-set{margin-bottom:10px}
+.story-set > .card-stub,.story-set > .card-lead{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.story-also{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:0;padding:0 16px;
+  background:var(--card);border:1px solid var(--fm-rule);border-top:0;
+  border-radius:0 0 var(--fm-card-r) var(--fm-card-r);font-family:var(--mono);font-size:12px}
+.story-also .sa-k{color:var(--fm-muted);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.story-also a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);text-decoration:none}
+.story-also a:hover{text-decoration:underline}
+
 /* ---------------------------------------------------------------------------
    05  POSTCARD  .card-post  ·  image locked to 16:9  ·  two across
 
