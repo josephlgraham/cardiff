@@ -95,8 +95,6 @@ function esc(v) {
 const SANS = 'Plus Jakarta Sans,Helvetica,Arial,sans-serif';
 const MONO = 'DM Mono,Menlo,Consolas,monospace';
 const C = { red: '#C8102E', paper: '#F2E8D5', card: '#FAF6EE', ink: '#1C1208', ink2: '#4a3418', mast: '#3D2810', line: '#DDCFB8', soft: '#7a6548' };
-/* The town colors, from fivemile-brand.js. */
-const TOWN_COLOR = { Graysville: '#3D2810', Cardiff: '#8A6D3B', Brookside: '#C8102E' };
 const S = {
   h2: 'font-family:' + SANS + ';font-size:22px;line-height:1.25;font-weight:800;color:' + C.ink + ';margin:0 0 4px;',
   h3: 'font-family:' + MONO + ';font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:' + C.red + ';margin:20px 0 6px;',
@@ -117,8 +115,10 @@ const gap = (h) => '<div style="height:' + h + 'px;line-height:' + h + 'px;font-
 const rule = '<div style="height:1px;background:' + C.line + ';margin:4px 0 12px;font-size:1px;line-height:1px;">&nbsp;</div>';
 const button = (href, text) => '<a href="' + esc(href) + '" style="display:inline-block;background:' + C.red + ';color:#ffffff;font-family:' + SANS +
   ';font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;padding:13px 22px;border-radius:14px;">' + esc(text) + '</a>';
+/* Every town tag is the same: white on masthead brown. The towns have no
+   colors. See DECISIONS.md 11. */
 const pill = (town) => '<span style="display:inline-block;font-family:' + MONO + ';font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#ffffff;background:' +
-  (TOWN_COLOR[town] || C.soft) + ';border-radius:999px;padding:3px 9px;">' + esc(town) + '</span>';
+  C.mast + ';border-radius:999px;padding:3px 9px;">' + esc(town) + '</span>';
 
 /* The figures across the top: the month in three numbers, taken from what
    the edition has. A tile is a label and a number, not a sentence. */
