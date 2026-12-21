@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T22:16:03.941Z",
+  "updatedAt": "2026-12-21T01:24:51.356Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -13,7 +13,7 @@
     "first": "2026-09-21",
     "last": "2026-12-19"
   },
-  "summary": "It is dry across the area today, and Five Mile Creek at Republic is holding fairly steady. Lead stage is 1.20 ft with about 20.0 cfs moving through the channel. Month-to-date rain is 1.30 inches.",
+  "summary": "It is dry across the area today, and Five Mile Creek at Republic is holding fairly steady. Lead stage is 1.19 ft with about 19.3 cfs moving through the channel. Month-to-date rain is 1.30 inches.",
   "rainContext": {
     "today": 0,
     "monthToDate": 1.2999999999999998,
@@ -46,14 +46,14 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 1.2,
-      "discharge_cfs": 20,
-      "water_temp_f": 47.3,
-      "dissolved_oxygen_mgl": 15.4,
-      "specific_conductance_uscm": 523,
+      "stage_ft": 1.19,
+      "discharge_cfs": 19.3,
+      "water_temp_f": 46.6,
+      "dissolved_oxygen_mgl": 12.2,
+      "specific_conductance_uscm": 522,
       "trend": "steady",
       "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-20T21:00:00+00:00",
+      "updated_at": "2026-12-21T01:00:00+00:00",
       "stage_history": [
         {
           "at": "2026-11-21T02:45:00+00:00",
@@ -528,8 +528,12 @@
           "stage_ft": 1.2
         },
         {
-          "at": "2026-12-20T21:00:00+00:00",
+          "at": "2026-12-20T19:30:00+00:00",
           "stage_ft": 1.2
+        },
+        {
+          "at": "2026-12-21T01:00:00+00:00",
+          "stage_ft": 1.19
         }
       ],
       "note": "This reach looks fairly steady right now."
@@ -553,8 +557,8 @@
       "dissolved_oxygen_mgl": null,
       "specific_conductance_uscm": null,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0.013,
-      "updated_at": "2026-12-20T21:00:00+00:00",
+      "rise_rate_ft_per_hr": 0,
+      "updated_at": "2026-12-21T01:00:00+00:00",
       "stage_history": [],
       "note": "This reach looks fairly steady right now."
     }
