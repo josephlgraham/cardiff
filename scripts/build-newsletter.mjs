@@ -2,6 +2,7 @@
 
      node scripts/build-newsletter.mjs                       what the schedule runs: draft or send, by fivemile-newsletter.json
      node scripts/build-newsletter.mjs --preview             write the letter to _src/newsletter-preview.html, touch nothing else
+     node scripts/build-newsletter.mjs --web                 write the newest letter, without birthdays, to fivemile-letter.html
      node scripts/build-newsletter.mjs --draft               put it in Buttondown as a draft
      node scripts/build-newsletter.mjs --send                send it to every subscriber
      node scripts/build-newsletter.mjs --edition 2026-11     use that edition rather than the newest one
@@ -40,6 +41,11 @@ const SITE = 'https://fivemile.now/';
 const API = 'https://api.buttondown.com/v1';
 const STATE_FILE = 'fivemile-newsletter.json';
 const PREVIEW_FILE = path.join('_src', 'newsletter-preview.html');
+/* The newest letter as a page on the site, so a reader who signs up between
+   letters can read the one they just missed. The welcome page links to it.
+   It never carries birthdays: a reader agreed to a shoutout in the email,
+   not to their name and birthday sitting on the open web. */
+const WEB_FILE = 'fivemile-letter.html';
 const TOWNS = ['Graysville', 'Cardiff', 'Brookside'];
 /* Every place the footer form offers, so a shoutout prints only a place the
    site knows. Keep in step with LETTER_PLACES in fivemile-common.js. */
@@ -435,8 +441,9 @@ const has = (name) => process.argv.includes(name);
 
 async function main() {
   const state = await readJson(STATE_FILE, { autoSend: false, issues: [] });
-  const mode = has('--preview') ? 'preview' : has('--send') ? 'send' : has('--draft') ? 'draft' : (state.autoSend ? 'send' : 'draft');
-  const scheduled = !has('--preview') && !has('--send') && !has('--draft');
+  const webOnly = has('--web');
+  const mode = webOnly ? 'preview' : has('--preview') ? 'preview' : has('--send') ? 'send' : has('--draft') ? 'draft' : (state.autoSend ? 'send' : 'draft');
+  const scheduled = !has('--preview') && !has('--send') && !has('--draft') && !webOnly;
   const month = arg('--edition') || await latestEdition();
   const ed = await readJson(path.join('fivemile-editions', month + '.json'));
   const subject = 'FIVEMILE: ' + monthName(ed.month) + ' along the creek, ' + monthName(ed.ahead.month) + ' ahead';
@@ -476,12 +483,23 @@ async function main() {
   }
   /* Two made up names so a preview shows what a shoutout looks like. Preview
      only: a draft or a send never takes this. */
-  if (mode === 'preview' && has('--sample-birthdays')) {
+  if (mode === 'preview' && has('--sample-birthdays') && !webOnly) {
     birthdays = [{ name: 'Jordan', town: 'Graysville', day: 4 }, { name: 'Sam', town: 'Brookside', day: 19 }];
   }
   const stories = await townStories(ed.month);
   const html = letterHtml(ed, stories, birthdays);
   console.log(subject + ': ' + stories.length + ' stories, ' + (ed.ahead.dates || []).length + ' dates, ' + birthdays.length + ' birthdays.');
+
+  const webHtml = birthdays.length ? letterHtml(ed, stories, []) : html;
+  const writeWeb = async () => {
+    const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<meta name="robots" content="noindex"><title>' + esc(subject) + '</title>' +
+      '<link rel="icon" href="icons/icon-192.png"><meta property="og:image" content="https://fivemile.now/fivemile-card.jpg">' +
+      '</head><body style="margin:0;background:#F2E8D5;">' + webHtml + '</body></html>';
+    await fs.writeFile(at(WEB_FILE), page);
+    console.log('Wrote ' + WEB_FILE);
+  };
+  if (webOnly) { await writeWeb(); return; }
 
   if (mode === 'preview') {
     const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -501,6 +519,7 @@ async function main() {
   state.issues = (state.issues || []).filter((x) => !(x.edition === month && x.status === 'draft'));
   state.issues.push({ edition: month, status: mode === 'send' ? 'sent' : 'draft', email: email.id || null, at: new Date().toISOString() });
   await fs.writeFile(at(STATE_FILE), JSON.stringify(state, null, 2) + '\n');
+  if (mode === 'send') await writeWeb();
   console.log((mode === 'send' ? 'Sent' : 'Drafted') + ' in Buttondown: ' + (email.id || '(no id returned)'));
 }
 
