@@ -6650,6 +6650,12 @@ wants an item for a month that is thin.
   for every line.
 - **A little formal is fine** around serious things. The heritage chapters and
   the law do not need to sound like talk. They do need to be plain.
+- **Explain what is not black and white.** Say what a thing means and what it
+  doesn't mean, in plain words, when the truth is in between.
+- **It must not read like AI wrote it.** Joe's example is the habit of listing
+  and grouping. The ramp section on One Five Mile was four bold lead-ins and is
+  now paragraphs, the merger steps past the election are prose, and the front
+  page's About lost its inventory.
 
 One Five Mile was reworded to it first, from about seventh grade to about
 fifth by the Flesch-Kincaid formula. The places' names and Foreman's own words

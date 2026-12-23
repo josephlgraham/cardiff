@@ -263,7 +263,9 @@
 // v122 lines the One Five Mile place buttons up with the cards.
 // v123 rewords One Five Mile to sound more like talk. See DECISIONS.md 107.
 // v124 puts One Five Mile in plainer words. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v124';
+// v125 rewords the front page's About and turns two lists on One Five Mile
+// into paragraphs. See DECISIONS.md 107.
+const CACHE_NAME = 'fivemile-v125';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

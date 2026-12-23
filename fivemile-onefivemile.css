@@ -97,11 +97,8 @@
 .ofm-place.is-on{background:#C8102E;border-color:#C8102E;color:#fff}
 .ofm-place.is-on b{color:#ffe3e7}
 
-/* The ramp: what the plans say, each point with its source. */
-.ofm-facts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
-.ofm-facts li{font-size:16.5px;color:#4a3418;line-height:1.5;padding:12px 0 0;border-top:1px solid #DDCFB8}
-.ofm-facts b{color:#1C1208}
-.ofm-facts .hz-src{display:block}
+/* The ramp: what the plans say, each paragraph with its source under it. */
+.ofm-ramp .hz-src{display:block;margin-top:4px}
 .ofm-ask{font-weight:600;color:#1C1208!important}
 
 /* The motto fills the card. One line across on a wide screen, two lines on
@@ -159,3 +156,5 @@
 .ofm-place{flex:1 1 auto;justify-content:space-between}
 @media (max-width:1023px){.ofm-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:599px){.ofm-places{grid-template-columns:repeat(2,minmax(0,1fr))}.ofm-place{padding:6px 9px;gap:4px;text-align:left}}
+@media (min-width:640px){.ofm-steps li:last-child:nth-child(odd){grid-column:1/-1}}
+.ofm-after{margin-top:12px}
