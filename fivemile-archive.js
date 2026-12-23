@@ -872,14 +872,14 @@
     var share = stats.above + ' of ' + plural(stats.compared, 'day', 'days');
     if (stats.full) {
       var count = creek.fullYears.length;
-      return 'In ' + stats.year + ' the creek ran above its usual level on ' + share +
-        (stats.rank ? ', and by the water that went through it was the ' + rankPhrase(stats.rank, count) +
-          ' of the ' + count + ' full years on file' : '') + '.';
+      return 'In ' + stats.year + ' the creek ran higher than usual on ' + share + '.' +
+        (stats.rank ? ' By how much water came down it, that was the ' + rankPhrase(stats.rank, count) +
+          ' of the ' + count + ' full years we have.' : '');
     }
     if (stats.year === creek.lastYear) {
-      return 'So far in ' + stats.year + ' the creek has run above its usual level on ' + share + '.';
+      return 'So far in ' + stats.year + ' the creek has run higher than usual on ' + share + '.';
     }
-    return 'From ' + shortDate(stats.rows[0].date) + ' on, the creek ran above its usual level on ' + share +
+    return 'From ' + shortDate(stats.rows[0].date) + ' on, the creek ran higher than usual on ' + share +
       ' in ' + stats.year + '.';
   }
 
@@ -1314,7 +1314,7 @@
     if (!entry || !text) return;
     grid.shown = { year: year, month: month };
     text.textContent = MONTHS_FULL[month] + ' ' + year + ' ran ' + entry.step.word + ', at ' +
-      flowFigure(entry.flow) + ' cfs on average.';
+      flowFigure(entry.flow) + ' cubic feet of water a second on average.';
     if (go) {
       go.setAttribute('data-month', year + '-' + pad2(month + 1));
       go.textContent = MONTHS[month] + ' ' + year + ' ↑';
@@ -3338,13 +3338,14 @@
     var low = qualityEnds(rows, function (row) { return row.conductance.at_low_flow; });
     var flow = qualityEnds(rows, function (row) { return row.flow ? row.flow.median : null; });
     if (all && low) {
-      var say = 'The first five whole years read about ' + Math.round(all.was) +
-        ' microsiemens through the year and the last five about ' + Math.round(all.now) +
-        '. Taking only each year\u2019s low flow days, when there is least water to spread it through, the same two figures are ' +
-        Math.round(low.was) + ' and ' + Math.round(low.now) + '.';
+      var say = 'In the first five years a typical day read about ' + Math.round(all.was) +
+        ', and in the last five it read about ' + Math.round(all.now) +
+        '. When the creek is low there\u2019s less water to thin the minerals out, so we checked the low days by themselves. They went from ' +
+        Math.round(low.was) + ' to ' + Math.round(low.now) + '.';
       if (flow) {
-        say += ' Flow over the same years went from a median of ' + flow.was.toFixed(0) +
-          ' cubic feet a second to ' + flow.now.toFixed(0) + ', so the fall is not the creek simply running higher.';
+        say += ' The creek\u2019s flow on a typical day went from ' + flow.was.toFixed(0) +
+          ' cubic feet a second to ' + flow.now.toFixed(0) + '.' + (all.now < all.was * 0.85 && Math.abs(flow.now / flow.was - 1) < 0.15
+            ? ' That\u2019s close to the same, so extra water probably isn\u2019t what brought the number down.' : '');
       }
       setText('qualitySaltSay', say);
     }
@@ -3356,9 +3357,9 @@
     var warm = qualityEnds(rows, function (row) { return row.temperature ? row.temperature.median : null; });
     if (warm) {
       var move = warm.now - warm.was;
-      setText('qualityWarmSay', 'The first five whole years run about ' + warm.was.toFixed(1) +
-        ' degrees through the year and the last five about ' + warm.now.toFixed(1) + ', ' +
-        (move >= 0 ? 'up ' : 'down ') + Math.abs(move).toFixed(1) + ' degrees across ' + (last - first) + ' years.');
+      setText('qualityWarmSay', 'In the first five years a typical day was about ' + warm.was.toFixed(1) +
+        ' degrees, and in the last five it was about ' + warm.now.toFixed(1) + '. That\u2019s ' +
+        (move >= 0 ? 'up ' : 'down ') + Math.abs(move).toFixed(1) + ' degrees in ' + (last - first) + ' years.');
     }
   }
 
@@ -3416,9 +3417,9 @@
 
     var rising = rows.every(function (row, i) { return i === 0 || row.median > rows[i - 1].median; });
     var falling = rows.every(function (row, i) { return i === 0 || row.median < rows[i - 1].median; });
-    var note = rising ? 'Every decade on file runs flashier than the one before it.'
-      : falling ? 'Every decade on file runs steadier than the one before it.'
-      : 'These do not run in order. On this record the creek is not getting flashier, and it is not getting steadier either.';
+    var note = rising ? 'Every ten years the creek has gotten flashier.'
+      : falling ? 'Every ten years the creek has gotten steadier.'
+      : 'It goes up and down from one ten years to the next. So we can\u2019t say the creek is getting flashier, and we can\u2019t say it\u2019s getting steadier.';
 
     host.innerHTML = table + '<p class="arc-say">' + note + '</p>';
   }
@@ -3445,22 +3446,22 @@
     var counts = data.counts || {};
     var say = [];
     if (counts.median != null) {
-      say.push('The middle year on this record scores ' + counts.median.toFixed(2) + '.');
+      say.push('The middle year scores ' + counts.median.toFixed(2) + '.');
     }
     if (counts.steadiest && counts.flashiest) {
-      say.push('The steadiest was ' + counts.steadiest.year + ' at ' + counts.steadiest.flashiness.toFixed(2) +
-        '. The flashiest was ' + counts.flashiest.year + ' at ' + counts.flashiest.flashiness.toFixed(2) + '.');
+      say.push('The steadiest year was ' + counts.steadiest.year + ', at ' + counts.steadiest.flashiness.toFixed(2) +
+        '. The flashiest was ' + counts.flashiest.year + ', at ' + counts.flashiest.flashiness.toFixed(2) + '.');
     }
     /* One day out of the record, because an index is an abstraction and a
        reader who has seen this creek do it will recognise the day. */
     var rise = data.biggest_rise;
     if (rise && rise.times) {
-      var day = 'The sharpest rise on the record is ' + esc(prosaicDate(rise.date)) + ', when the creek went from ' +
+      var day = 'The fastest it ever came up was ' + esc(prosaicDate(rise.date)) + '. It went from ' +
         Math.round(rise.from).toLocaleString('en-US') + ' cubic feet a second to ' +
-        Math.round(rise.to).toLocaleString('en-US') + ' in a day';
+        Math.round(rise.to).toLocaleString('en-US') + ' in one day';
       if (rise.crest != null && rise.depth_from != null) {
-        day += ', and crested at ' + rise.crest.toFixed(1) + ' feet after sitting at ' +
-          rise.depth_from.toFixed(1) + ' feet the day before';
+        day += '. It was ' +
+          rise.depth_from.toFixed(1) + ' feet deep the day before, and it got up to ' + rise.crest.toFixed(1) + ' feet';
       }
       say.push(day + '.');
     }
@@ -3468,8 +3469,8 @@
     if (wet) {
       /* Short sentences on purpose. This is the caveat that keeps the chart
          honest and it is no use to anybody who gives up halfway through it. */
-      say.push('Wet years score higher. Of the ' + wet.take + ' wettest years on file, ' +
-        wet.wettest_in_flashier_half + ' are in the flashier half. Of the ' + wet.take + ' driest, ' +
+      say.push('Wet years score higher, so one high year doesn\u2019t mean much. Of the ' + wet.take + ' wettest years, ' +
+        wet.wettest_in_flashier_half + ' are in the flashier half. Of the ' + wet.take + ' driest, only ' +
         wet.driest_in_flashier_half + (wet.driest_in_flashier_half === 1 ? ' is.' : ' are.'));
     }
     setText('flashSay', say.join(' '));
@@ -3582,20 +3583,20 @@
        days later and its metals were taken then, so the gap is a date and not
        a thing nobody looked for. */
     var late = stations.filter(function (station) { return (station.also_sampled || []).length; });
-    var note = 'Black Creek runs down past the first two of these and into Five Mile Creek just below the third, ' +
-      'so the last column is that creek before any of Black Creek has reached it.';
+    var note = 'Black Creek runs past the first two spots and goes into Five Mile Creek just below the third. ' +
+      'So the last column is Five Mile Creek before any of Black Creek gets to it.';
     /* The name of the top station is the evidence, so it is printed rather
        than left for whoever follows the link. It is the USGS's, and it is the
        USGS that is saying it. */
     if (stations[0] && stations[0].name) {
-      note += ' The USGS named the first one itself: ' + esc(sentenceName(stations[0].name)) + '.';
+      note += ' The first one\u2019s name comes from the USGS: ' + esc(sentenceName(stations[0].name)) + '.';
     }
     if (late.length === 1) {
       /* Said as a gap rather than a date, because the date is already at the
          top of the card and a second one in the sentence reads like a
          timetable. */
       var apart = Math.round(Math.abs(Date.parse(late[0].also_sampled[0]) - Date.parse(block.date)) / 864e5);
-      note += ' The empty cells are readings it took there ' +
+      note += ' The empty spaces are tests that were done there ' +
         (apart === 1 ? 'a day later' : apart + ' days later') + ' instead.';
     }
 
@@ -3608,14 +3609,14 @@
     var bigger = compare.filter(function (row) { return row.times >= 2; }).slice(0, 3);
     var reads = '';
     if (bigger.length) {
-      reads = 'Set against the Five Mile Creek reading above them, the Black Creek water carried ' +
+      reads = 'Next to the Five Mile Creek water, the Black Creek water had ' +
         bigger.map(function (row, i) {
           return (i && i === bigger.length - 1 ? 'and ' : '') + timesWord(row.times) + ' times the ' + esc(readingWord(row.name));
         }).join(bigger.length > 2 ? ', ' : ' ') + '.';
     }
     var less = compare.filter(function (row) { return /oxygen/i.test(row.name) && row.times < 1; })[0];
     if (less) {
-      reads += (reads ? ' ' : '') + 'It held less oxygen: ' + less.black + ' milligrams a litre against ' +
+      reads += (reads ? ' ' : '') + 'It had less oxygen too, ' + less.black + ' milligrams in a liter. Five Mile Creek had ' +
         less.fivemile + '.';
     }
 
@@ -3629,7 +3630,7 @@
     var mainFlow = stations.filter(function (station) { return station.creek === 'Five Mile Creek' && station.flow; })[0];
     if (blackFlow && mainFlow) {
       var cfs = function (value) { return value < 1 ? 'less than one cubic foot of water a second' : Math.round(value) + ' cubic feet a second'; };
-      reads += (reads ? ' ' : '') + 'Black Creek is a much smaller stream. Above the drainage it was carrying ' +
+      reads += (reads ? ' ' : '') + 'But Black Creek is a much smaller creek, and it doesn\u2019t bring much water with it. Above the drainage it was carrying ' +
         cfs(blackFlow.flow.cfs) + ' on ' + esc(prosaicDate(blackFlow.flow.date).replace(/, \d{4}$/, '')) +
         '. Five Mile Creek above both was carrying ' + cfs(mainFlow.flow.cfs) + ' on ' +
         esc(prosaicDate(mainFlow.flow.date).replace(/, \d{4}$/, '')) + '.';
@@ -3648,14 +3649,14 @@
        stops. See DECISIONS.md 86. */
     var unfinal = stations.filter(function (station) { return !/^(final|accepted|validated)$/i.test(station.status || ''); });
     var caveat = unfinal.length === stations.length
-      ? 'The USGS has never marked any of these readings as final.'
+      ? 'The USGS never marked any of these as final, so they haven\u2019t had a last check.'
       : unfinal.length
-        ? 'The USGS has never marked some of these readings as final.'
+        ? 'The USGS never marked some of these as final, so they haven\u2019t had a last check.'
         : '';
 
     /* Prose sized, because an 11.5px caption is the smallest link on the page
        and these three are the only way to the record behind the table. */
-    var links = 'All three are on the USGS site: ' + stations.map(function (station, i) {
+    var links = 'You can see all three on the USGS site: ' + stations.map(function (station, i) {
       return (i && i === stations.length - 1 ? 'and ' : '') +
         '<a href="' + esc(station.usgs_url) + '" target="_blank" rel="noopener">' +
         esc(shortStation(station).replace(', ', ' ')) + '</a>';
@@ -3793,30 +3794,30 @@
          fifteen in a year, and two of those years have none, which is why
          there is no line drawn through it. Every figure is off the file, so
          the sentence stays true if the record ever fills in. */
-      var say = 'Somebody has measured it ' + tally(oxygen.samples, 'time', 'times') + ' between ' +
+      var say = 'People have tested for it ' + tally(oxygen.samples, 'time', 'times') + ' between ' +
         String(oxygen.first || '').slice(0, 4) + ' and ' + String(oxygen.last || '').slice(0, 4) +
         ', at ' + plural(oxygen.stations, 'place', 'places') + ' along the creek.';
       if (oxygen.median_per_year && oxygen.years_with_any) {
-        say += ' That is thinner than it sounds: about ' +
-          plural(oxygen.median_per_year, 'sample', 'samples') + ' in a year, spread over ' +
-          oxygen.years_with_any + ' of those ' + oxygen.years_in_span + ' years';
+        say += ' That isn\u2019t as many as it sounds. It\u2019s about ' +
+          plural(oxygen.median_per_year, 'sample', 'samples') + ' in a year, and only ' +
+          oxygen.years_with_any + ' of those ' + oxygen.years_in_span + ' years have any';
         if (oxygen.thinnest_year != null) {
-          say += ', and the leanest of them holds ' + oxygen.thinnest_year;
+          say += '. The fewest was ' + oxygen.thinnest_year;
         }
         say += '.';
       }
-      say += ' The middle reading is ' + oxygen.median.toFixed(1) + ' milligrams a litre.';
+      say += ' The middle reading is ' + oxygen.median.toFixed(1) + ' milligrams in a liter.';
       if (oxygen.under_five) {
-        say += ' There are ' + tally(oxygen.under_five, 'reading', 'readings') + ' under 5';
+        say += ' There are ' + tally(oxygen.under_five, 'reading', 'readings') + ' under 5, and that\u2019s low enough to be hard on fish';
         /* The zeros are said out loud, and so is the fact that they are one
            station in one year, because a reader who is told the creek read
            zero and not told that is being misled by arithmetic. */
         if (oxygen.zeros) {
-          say += ', and ' + oxygen.zeros + ' of those are zero';
+          say += '. Of those, ' + oxygen.zeros + ' are zero';
           if (oxygen.zeros_at_one_station === oxygen.zeros && oxygen.zeros_at_one_station_years.length === 1) {
-            say += ', all of them at one station in ' + oxygen.zeros_at_one_station_years[0];
+            say += ', and all of them came from one spot in ' + oxygen.zeros_at_one_station_years[0];
           } else if (oxygen.zeros_at_one_station > 1 && oxygen.zeros_at_one_station_years.length === 1) {
-            say += ', ' + oxygen.zeros_at_one_station + ' of them at one station in ' +
+            say += ', ' + oxygen.zeros_at_one_station + ' of them from one spot in ' +
               oxygen.zeros_at_one_station_years[0];
           }
         }
@@ -3857,10 +3858,9 @@
             '<td>' + esc(sampleSpan(row)) + '</td></tr>';
         }).join('') +
         '</tbody></table></div>' +
-        '<p class="arc-say">Every one of these is on the Water Quality Portal under the name it is listed by here, ' +
-        'and the whole record, sample by sample, can be pulled from ' +
-        '<a href="https://www.waterqualitydata.us/" target="_blank" rel="noopener">waterqualitydata.us</a> ' +
-        'by hydrologic unit.</p>' +
+        '<p class="arc-say">Each spot goes by the name it has on the Water Quality Portal. You can get every sample ' +
+        'yourself at <a href="https://www.waterqualitydata.us/" target="_blank" rel="noopener">waterqualitydata.us</a>. ' +
+        'Search there with the two numbers below. They stand for the land that drains to this creek.</p>' +
         '<p class="arc-note">' + Object.keys((data && data.hucs) || {}).map(function (huc) {
           return esc(huc) + ' ' + esc(data.hucs[huc]);
         }).join(' \u00b7 ') + '</p>';

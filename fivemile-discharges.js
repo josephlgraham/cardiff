@@ -119,20 +119,20 @@
     setText('dcLeadStamp', spell(late.length) + ' ' + plural(late.length, 'business', 'businesses'));
     setText('dcLeadLine',
       spell(late.length).charAt(0).toUpperCase() + spell(late.length).slice(1) + ' ' +
-      plural(late.length, 'business', 'businesses') + ' upstream of our neighborhood ' +
+      plural(late.length, 'business', 'businesses') + ' upstream of us ' +
       plural(late.length, 'has', 'have') + ' a permit to put something into Five Mile Creek, and ' +
-      plural(late.length, 'has', 'have') + ' not filed a report saying what.');
+      'the EPA says the reports on what they put in are missing.');
 
     var sub = byId('dcLeadSub');
     if (sub) {
       sub.textContent =
-        'The longest of them has gone ' + spanFromQuarters(longest) + ' without sending in the paperwork ' +
-        'the permit asks for, and the EPA has marked it every quarter of that time. ' +
+        (late.length === 1 ? 'It has' : 'One of them has') + ' been missing reports for ' + spanFromQuarters(longest) + '. ' +
+        (longest % 4 === 0 ? '' : 'A quarter is three months. ') +
         (fined === 0
-          ? 'Not one of them has been fined a dollar over it.'
-          : spell(fined) + ' of them ' + plural(fined, 'has', 'have') + ' been fined.') +
-        ' This does not mean anything harmful went into the creek. It means that for as long as those ' +
-        'reports have been missing, nobody has been in a position to say either way.';
+          ? 'The EPA doesn\u2019t show a fine for any of them.'
+          : 'The EPA shows fines for ' + spell(fined) + ' of them.') +
+        ' That doesn\u2019t mean something bad went into the creek. It means nobody can say for sure, because ' +
+        'the numbers aren\u2019t there.';
     }
 
     var host = byId('dcLeadList');
@@ -161,12 +161,12 @@
     var sub = byId('dcConditionSub');
     if (sub) {
       var name = a.waterbody_name || 'This creek';
-      var bits = 'That is the wording the EPA uses for ' + name + '. A restoration plan being on the ' +
-        'books means somebody has set a cleanup target for this water, not that the work is finished. ' +
-        'The four lines below are the uses the EPA measures a creek against, and what it found for ' +
-        'this one.';
+      var bits = 'Those are the EPA\u2019s words for ' + name + '. Impaired means the water isn\u2019t clean enough for ' +
+        'everything it should be good for. A restoration plan means there\u2019s a goal for cleaning it up. It doesn\u2019t ' +
+        'mean the work is done. The first boxes are what the EPA says is wrong. The ones under them are what a creek ' +
+        'should be good for, and Not Supporting means this one isn\u2019t good enough for that yet.';
       sub.innerHTML = esc(bits) +
-        (a.epa_url ? ' <a href="' + esc(a.epa_url) + '" target="_blank" rel="noopener">Read the EPA report on this waterbody</a>.' : '');
+        (a.epa_url ? ' <a href="' + esc(a.epa_url) + '" target="_blank" rel="noopener">Read the EPA\u2019s report on this creek</a>.' : '');
     }
 
     var causes = byId('dcCauses');
@@ -218,11 +218,11 @@
     var note = byId('dcOxygenNote');
     if (note && record) {
       note.textContent =
-        'Oxygen depletion is one of the things the creek is listed as impaired for, so the daily low is ' +
-        'the number that matters rather than the daily average: a creek can average comfortably and still ' +
-        'run low before dawn. Across ' + record.days + ' days from ' + longDate(record.first) + ' to ' + longDate(record.last) +
-        ', the lowest the creek got was ' + record.lowest.toFixed(1) + ' mg/l, on ' + longDate(record.lowest_on) + '. ' +
-        'Conductance is a rough measure of how much dissolved material the water is carrying.';
+        'Low oxygen is one of the reasons the creek is on the EPA\u2019s list. Fish need it to breathe, and it usually ' +
+        'drops the most just before daylight. So we go by the lowest reading of each day and not the average. In the ' +
+        record.days + ' days from ' + longDate(record.first) + ' to ' + longDate(record.last) +
+        ', the lowest it got was ' + record.lowest.toFixed(1) + ' milligrams in a liter of water (mg/l), on ' + longDate(record.lowest_on) + '. ' +
+        'Conductance tells you about how much salt and other minerals are in the water.';
     }
   }
 
@@ -245,8 +245,8 @@
     if (!rows.length) return;
 
     var head = '<table class="fac-table"><thead><tr>' +
-      '<th>Facility</th><th>Permit</th><th class="opt">Discharges to</th>' +
-      '<th class="opt">Last inspected</th><th class="num">Quarters out of compliance</th>' +
+      '<th>Business</th><th>Permit</th><th class="opt">Drains to</th>' +
+      '<th class="opt">Last inspected</th><th class="num">Quarters marked</th>' +
       '</tr></thead><tbody>';
 
     var body = rows.map(function (f) {
@@ -264,9 +264,9 @@
       return '<div class="fac-card">' +
         '<a class="fac-name" href="' + esc(f.echo_url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a>' +
         '<div class="fac-row"><span>Permit</span><span>' + esc(f.permit) + '</span></div>' +
-        '<div class="fac-row"><span>Discharges to</span><span>' + esc(f.receiving_water || '—') + '</span></div>' +
+        '<div class="fac-row"><span>Drains to</span><span>' + esc(f.receiving_water || '—') + '</span></div>' +
         '<div class="fac-row"><span>Last inspected</span><span>' + esc(f.last_inspection || 'none recorded') + '</span></div>' +
-        '<div class="fac-row"><span>Noncompliance</span><span>' + ncCell(f) + '</span></div>' +
+        '<div class="fac-row"><span>Quarters marked</span><span>' + ncCell(f) + '</span></div>' +
         '</div>';
     }).join('') + '</div>';
 
@@ -277,8 +277,8 @@
       return num(f.quarters_in_noncompliance) >= SUSTAINED;
     }).length;
     setText('dcStamp',
-      rows.length + ' permits in force · ' + sustained + ' in noncompliance a year or more · ' +
-      (counts.in_watershed_terminated || 0) + ' terminated');
+      rows.length + ' permits now · ' + sustained + ' marked for a year or more · ' +
+      (counts.in_watershed_terminated || 0) + ' ended');
   }
 
   function boot() {

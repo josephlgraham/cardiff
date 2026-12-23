@@ -292,7 +292,8 @@
 // DECISIONS.md 113.
 // v144 puts a correction on the January and March editions. See
 // DECISIONS.md 114.
-const CACHE_NAME = 'fivemile-v144';
+// v145 rewords the creek log and what goes in. See DECISIONS.md 107.
+const CACHE_NAME = 'fivemile-v145';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
