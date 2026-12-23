@@ -6656,3 +6656,24 @@ fifth by the Flesch-Kincaid formula. The places' names and Foreman's own words
 stayed. Other pages move over as they are touched, and what a script writes is
 changed in the script, not in the page it writes. An edition already published
 stays as it was, since editions are frozen. See 74.
+
+---
+
+## 108. Cardiff-Lynns Crossing Road has its own page, off the top menu
+**Decided:** December 2026. Joe's biggest concern, kept off One Five Mile by 106.
+
+- **Where it is.** `fivemile-lynns-crossing.html`, in the sitemap and so in the
+  search. The top menu is full, so it is reached from a short panel on the front
+  page, from Linn Crossing on Heritage, and from the obituary on Cardiff's page.
+- **Both sides, and no verdict.** The county's position and Brookside's are given
+  as WBRC reported them. The page says what the law turns on and what we have
+  not found. It does not say who is right, and it names no neighbor.
+- **On record only.** Nothing told in private goes on it.
+- **County Road 71.** The federal trestle survey uses that number at Linn
+  Crossing. The page does not say it is this road's number, because no source
+  has tied the two together yet.
+- **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
+  the Town Hall one in 106. It carries no date because we have not found one.
+
+**Revisit if:** the county and Brookside settle it, a record shows when the road
+came into Brookside, or the road is paved.
