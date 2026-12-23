@@ -258,8 +258,8 @@
 // and fivemile-almanac-core.js changed. See DECISIONS.md 105.
 // v120 rewords the heritage chapters in plainer, more neighborly language.
 // fivemile-heritage.json and the heritage pages changed.
-// v121 rewords One Five Mile and adds Cardiff's obituary and the road.
-// fivemile-onefivemile.html and its styles changed. See DECISIONS.md 106.
+// v121 rewords One Five Mile, adds the ladder of cities under the map, adds
+// fivemile-cardiff.html, and takes the civic page down. See DECISIONS.md 106.
 const CACHE_NAME = 'fivemile-v121';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
@@ -275,7 +275,6 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/fivemile-calendar.html',
-  '/fivemile-civic.html',
   '/fivemile-guide.html',
   '/fivemile-heritage.html',
   // The seven heritage chapters. Same footing as the almanac desks and the

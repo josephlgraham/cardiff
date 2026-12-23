@@ -103,7 +103,28 @@
 .ofm-clip-bd.panel .hz-src{margin-top:4px}
 .ofm-sum-line{font-size:16.5px;color:#1C1208;font-weight:600;line-height:1.5;margin:16px 0 0}
 
-/* The two roads open to Cardiff, above the steps, and the door to heritage. */
+/* The line above the steps, and a door set under a card. */
 .ofm-law{margin-bottom:12px}
 .ofm-more{margin:10px 0 0!important}
 .ofm-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#C8102E}
+
+/* The ladder. Every rung is placed by transform, so a tap slides the new town
+   past its neighbors. The window shows nine rungs and follows the new town. */
+.ofm-ladder{margin-top:12px}
+.ofm-ladder .ofm-mixhd{margin:0 0 10px!important;font-weight:400}
+.ofm-rungs{position:relative;height:378px;overflow:hidden}
+.ofm-rung{position:absolute;left:0;right:0;top:0;height:42px;display:grid;grid-template-columns:26px 124px minmax(0,1fr) 66px;gap:8px;align-items:center;padding:0 8px;border-radius:10px;font-size:16px;color:#4a3418;transition:transform .6s cubic-bezier(.3,.9,.3,1),opacity .4s}
+.ofm-rung i{font:400 12px var(--mono);color:#7a6650;text-align:right}
+.ofm-rung b{font-weight:600;white-space:nowrap}
+.ofm-rung em{font-style:normal;font-weight:600;text-align:right}
+.ofm-rung u{display:block;height:12px;border-radius:6px;background:#d9c7a7;text-decoration:none;min-width:3px;transition:width .6s}
+.ofm-rung.is-us{background:#C8102E;color:#fff;z-index:2}
+.ofm-rung.is-us i,.ofm-rung.is-us b,.ofm-rung.is-us em{color:#fff}
+.ofm-rung.is-us b,.ofm-rung.is-us em{font-weight:800}
+.ofm-rung.is-us u{background:#F2E8D5}
+.ofm-rung.is-gone{opacity:0}
+@media (prefers-reduced-motion:reduce){.ofm-rung,.ofm-rung u{transition:none}}
+
+/* Cardiff's page. */
+.ofm-hall{margin:0 0 14px}
+.ofm-obit-bd p{font-size:16.5px;color:#4a3418;line-height:1.6;margin:0 0 14px}

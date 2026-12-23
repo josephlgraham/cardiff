@@ -88,6 +88,52 @@
       b.setAttribute('aria-pressed', yes ? 'true' : 'false');
     });
     $('ofmTally').innerHTML = tally(picked);
+    paintLadder(picked);
+  }
+
+  /* --- the ladder ---------------------------------------------------------
+     Every city and town with land in Jefferson County, largest first, and the
+     new town among them. A town that joins leaves the list, as it does in the
+     tally's rank. Bars are measured against the largest rung on show. */
+  var RUNG = 42, SHOW = 9;
+  var rungs = null;
+
+  function drawLadder() {
+    var row = function (cls, name) {
+      return '<div class="ofm-rung' + cls + '"><i></i><b>' + esc(name) + '</b><span><u></u></span><em></em></div>';
+    };
+    $('ofmLadder').innerHTML = data.rank.map(function (r) { return row('', r[0]); }).join('') + row(' is-us', 'Our new town');
+    var els = $('ofmLadder').querySelectorAll('.ofm-rung');
+    rungs = data.rank.map(function (r, i) { return { name: r[0], people: r[1], el: els[i] }; });
+    rungs.push({ us: true, people: 0, el: els[els.length - 1] });
+    $('ofmLadder').setAttribute('role', 'img');
+  }
+
+  function paintLadder(picked) {
+    var joined = {};
+    picked.forEach(function (p) { joined[p.name] = true; });
+    var us = rungs[rungs.length - 1];
+    us.people = picked.reduce(function (a, p) { return a + p.people; }, 0);
+    us.el.querySelector('b').textContent = picked.length === 1 ? picked[0].name : 'Our new town';
+
+    var list = rungs.filter(function (r) { return r.us ? picked.length : !joined[r.name]; });
+    list.sort(function (a, b) { return b.people - a.people || (a.us ? -1 : b.us ? 1 : 0); });
+    var at = picked.length ? list.indexOf(us) : list.length - 1;
+    var top = Math.max(0, Math.min(list.length - SHOW, at - Math.floor(SHOW / 2)));
+    var most = list[top].people;
+
+    rungs.forEach(function (r) {
+      var i = list.indexOf(r);
+      r.el.classList.toggle('is-gone', i < 0);
+      if (i < 0) return;
+      r.el.style.transform = 'translateY(' + (i - top) * RUNG + 'px)';
+      r.el.querySelector('i').textContent = i + 1;
+      r.el.querySelector('em').textContent = fmt(r.people);
+      r.el.querySelector('u').style.width = Math.min(100, 100 * r.people / most) + '%';
+    });
+    $('ofmLadder').setAttribute('aria-label', list.slice(top, top + SHOW).map(function (r, i) {
+      return (top + i + 1) + ', ' + r.el.querySelector('b').textContent + ', ' + fmt(r.people);
+    }).join('; '));
   }
 
   function tally(picked) {
@@ -149,6 +195,7 @@
       data = d;
       drawMap();
       drawChips();
+      drawLadder();
       useSet('home');
     }).catch(function () { /* the dash stays */ });
   }

@@ -6609,20 +6609,27 @@ wants an item for a month that is thin.
 
 ---
 
-## 106. One Five Mile talks it over, and carries Cardiff's obituary
+## 106. One Five Mile talks it over, and Cardiff gets its own page
 **Decided:** December 2026, from Joe's own words. Amends 92, 95 and 98.
 
 - **The tone.** Joe does not want the page to be pushy. It opens on the pride
   people here take in a small town and puts the merger as an idea to talk
   over, not a demand. The title stays One Five Mile.
 - **The idea changed.** It is Graysville and Brookside merging, maybe, with
-  Cardiff and the hollers able to come in with them. Cardiff may be better off
-  unincorporating than staying dormant. The page says both ways open to
-  Cardiff, each linked to the Code of Alabama, and that its residents decide.
-- **The obituary is for the town government.** It says plainly that Cardiff is
-  still a town on paper. Every date in it is on the heritage pages or in
-  `fivemile-newspapers.json`.
-- **Cardiff-Lynns Crossing Road** has its own section. The county and Brookside
-  each say the road is the other's, and the page reports both.
+  Cardiff and the hollers able to come in with them. The page is not about
+  Cardiff: how a dormant town restarts or unincorporates is not on it, and
+  neither is Cardiff-Lynns Crossing Road. Both were drafted and taken out at
+  Joe's word.
+- **The ladder.** Under the map, every city and town with land in Jefferson
+  County by 2020 population, nine at a time, with the new town sliding up or
+  down as places are tapped. It reads the `rank` list the tally already used,
+  and a town that joins drops off the list.
+- **The obituary** is `fivemile-cardiff.html`, unlisted: noindex, not in the
+  nav or the sitemap, reached from the word Cardiff in the opening. It says
+  plainly that Cardiff is still a town on paper. The photograph is the
+  Historic American Buildings Survey's, from the Library of Congress. The
+  caption carries no date because the published ones do not agree.
+- **The civic page is down.** Joe believed it already was. Its address sends
+  a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
   County, and all twelve places on the map by name.
