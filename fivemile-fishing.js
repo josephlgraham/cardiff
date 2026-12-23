@@ -54,18 +54,18 @@
      creek usually reaches each of those temperatures.
      ------------------------------------------------------------------------- */
   const FISHING_YEAR = {
-    0: { lead: "Cold and slow", note: "Water in the forties. Everything holds deep and eats little. Catfish are the realistic target." },
-    1: { lead: "First warming", note: "A run of mild days can lift the shallows enough to move bass out of the deep water for an afternoon." },
-    2: { lead: "Pre-spawn", note: "Bass feed hard as the water climbs through the fifties. One of the better months of the year." },
-    3: { lead: "Bass spawn", note: "The low sixties put spotted and largemouth bass on beds. Handle and release spawning fish quickly." },
-    4: { lead: "Bream move up", note: "Water past sixty eight and the bluegill start bedding in the shallows. Easiest fishing of the year." },
-    5: { lead: "Full summer pattern", note: "Everything works early and late. The middle of the day belongs to the shade and the deep bends." },
-    6: { lead: "Hot and low", note: "Low, clear, warm water. First light or nothing, and catfish after dark." },
-    7: { lead: "The hard month", note: "Warmest water of the year and the least oxygen in it. Fish the moving water and the shade." },
-    8: { lead: "Cooling off", note: "The first cool nights drop the water back into a range the bass will work again." },
-    9: { lead: "Fall feeding", note: "Shortening days push everything to eat. Bass move shallow again and stay catchable all day." },
-    10: { lead: "Slowing down", note: "Water back through the fifties. The bite gets shorter and more predictable each week." },
-    11: { lead: "Winter holding", note: "Deep, slow, and quiet. Fish are still there and still eat, just not much and not often." }
+    0: { lead: "Cold and slow", note: "The water is in the forties. Fish stay deep and don't eat much. Catfish are your best bet." },
+    1: { lead: "First warming", note: "A few mild days can warm the shallow water enough to bring bass up for an afternoon." },
+    2: { lead: "Bass get hungry", note: "Bass eat hard before they lay their eggs, as the water warms through the fifties. It's one of the better months." },
+    3: { lead: "Bass spawn", note: "When the water gets to the low sixties, bass make their nests. If you catch one now, let it go quickly." },
+    4: { lead: "Bream move up", note: "Once the water passes 68 degrees, bluegill make their nests in the shallows. It's the easiest fishing of the year." },
+    5: { lead: "Early and late", note: "Most anything will bite early and late. In the middle of the day, fish the shade and the deep bends." },
+    6: { lead: "Hot and low", note: "The water is low, clear and warm. Go at first light, or try for catfish after dark." },
+    7: { lead: "The hard month", note: "The water is the warmest it gets, and it has the least oxygen. Fish where it's moving or in the shade." },
+    8: { lead: "Cooling off", note: "The first cool nights bring the water down to where bass will bite again." },
+    9: { lead: "Fall feeding", note: "The days get shorter and the fish eat more. Bass come back to the shallows, and you can catch them all day." },
+    10: { lead: "Slowing down", note: "The water drops back through the fifties. The fish bite for less of the day each week." },
+    11: { lead: "Deep and quiet", note: "The fish are still there. They're deep, and they don't eat much or often." }
   };
 
   /* -------------------------------------------------------------------------
@@ -79,19 +79,19 @@
   const RISE_STAGES = [
     {
       key: "first", icon: "🌧️", name: "The first few hours",
-      note: "The best window a rise gives you. Runoff washes worms and grubs off the bank into the channel and the fish move to the edges to take them. Catfish first, then everything else. Fish the margins and the mouths of the little feeder branches, not the middle."
+      note: "This is a good time to go. Rain washes worms and grubs into the creek, and the fish come to the edges to get them, catfish first. Fish the edges and where the little branches run in. Leave the middle alone."
     },
     {
-      key: "coloring", icon: "🟫", name: "Coloring up",
-      note: "Visibility drops and the fish that hunt by sight start losing interest. Catfish do not care and stay on, because they work by smell. Bass move tight against anything solid and wait for something to come past them."
+      key: "coloring", icon: "🟫", name: "Getting muddy",
+      note: "The water gets muddy, and fish that hunt by sight can't see to eat. Catfish find food by smell, so they don't mind. Bass tuck in next to a rock or a log and wait."
     },
     {
-      key: "high", icon: "🌊", name: "Up and pushing",
-      note: "Past a certain speed a fish spends more holding station than it gets back from eating, so it leaves the channel. Everything is in the slack water: behind rocks, inside the bends, up in the flooded grass at the edge. The main channel is a treadmill and nothing feeds on one."
+      key: "high", icon: "🌊", name: "High and fast",
+      note: "The middle is too fast for a fish to stay in and eat. They move to calm water, behind rocks or up in the flooded grass at the edge. Stay back from the bank when it's like this."
     },
     {
-      key: "falling", icon: "⬇️", name: "Falling and clearing",
-      note: "Usually the best of the whole event and the part most people miss. The creek is still carrying everything the rain brought and is no longer running hard enough to make feeding expensive. Fish drop back to the ordinary lies and eat."
+      key: "falling", icon: "⬇️", name: "Going down and clearing up",
+      note: "This is usually the best time of all, and most people miss it. The food is still in the water, but the creek has slowed down. The fish go back to their usual spots and eat."
     }
   ];
 
@@ -139,13 +139,13 @@
      eighty is the band nearly everything here feeds in, and it falls off hard
      at both ends rather than stopping at a cliff. */
   function waterVerdict(water) {
-    if (!Number.isFinite(water)) return { verdict: "fair", word: "No reading", note: "The gauge is not sending a water temperature and the estimate needs the weather station." };
-    if (water >= 88) return { verdict: "tough", word: "Too warm", note: "Above the range anything here feeds comfortably in. First light, the shade, and the moving water are all that is left." };
-    if (water >= 82) return { verdict: "slow", word: "Warm", note: "Warm enough that the middle of the day is a write-off. Everything worth doing happens at the two ends." };
-    if (water >= 68) return { verdict: "good", word: "In the band", note: "The range bream and catfish both want, and bass will still work the edges of it." };
-    if (water >= 58) return { verdict: "good", word: "In the band", note: "Comfortable for bass and getting there for everything else. This is the best water of the year." };
-    if (water >= 50) return { verdict: "fair", word: "Cool", note: "Fish are still eating, just slowly and not far. Slow the bait down and fish the deeper water." };
-    return { verdict: "slow", word: "Cold", note: "Everything is holding deep and eating very little. Catfish are the realistic target." };
+    if (!Number.isFinite(water)) return { verdict: "fair", word: "No reading", note: "We don't have a water temperature right now." };
+    if (water >= 88) return { verdict: "tough", word: "Too warm", note: "It's too warm for most fish to eat. Try first light, in moving water or shade." };
+    if (water >= 82) return { verdict: "slow", word: "Warm", note: "It's warm, so skip the middle of the day. Go early or late." };
+    if (water >= 68) return { verdict: "good", word: "Just right", note: "Bream and catfish both like the water this warm. Bass will still bite too." };
+    if (water >= 58) return { verdict: "good", word: "Just right", note: "Bass like the water like this, and the other fish are coming around. It doesn't get much better." };
+    if (water >= 50) return { verdict: "fair", word: "Cool", note: "Fish are still eating, but they won't go far for it. Move your bait slowly and fish the deeper water." };
+    return { verdict: "slow", word: "Cold", note: "The fish are deep and hardly eating. Catfish are your best bet." };
   }
 
   /* The barometer. The trend does more than the level: a falling glass ahead of
@@ -153,19 +153,19 @@
      classic dead afternoon. The station reports the trend, so this reads it
      rather than guessing from a single number. */
   function pressureVerdict(pressure, trend) {
-    if (trend === "falling") return { verdict: "good", word: "Falling", note: "A falling glass ahead of a front is the oldest reliable sign in fishing, and the hours before the weather arrives are the ones to take." };
-    if (trend === "rising") return { verdict: "slow", word: "Rising", note: "A rising glass behind a front is the hardest weather there is to fish. Everything settles deep and stays slow to commit for a day or so." };
-    if (pressure.label === "High and settled") return { verdict: "good", word: "Settled", note: "Steady high pressure means fish hold predictable edges and ambush cover, so a plan is worth making." };
-    if (pressure.label === "Lower pressure") return { verdict: "fair", word: "Low", note: "The barometer is low and holding, which is not the sharp change that switches a bite on, but not the dead flat behind a front either." };
-    return { verdict: "fair", word: "Steady", note: "The barometer is giving no strong signal either way, so the water and the light will decide today rather than the weather." };
+    if (trend === "falling") return { verdict: "good", word: "Falling", note: "The air pressure is dropping, which often means a storm front is coming. People have always said fish bite better in the hours before it gets here." };
+    if (trend === "rising") return { verdict: "slow", word: "Rising", note: "The air pressure is going up, which often means a front just went by. Fishing can be hard for a day or so after that." };
+    if (pressure.label === "High and settled") return { verdict: "good", word: "Settled", note: "The weather is settled. Fish tend to be where you'd expect them, near the edges and close to cover." };
+    if (pressure.label === "Lower pressure") return { verdict: "fair", word: "Low", note: "The air pressure is low and staying there. That doesn't help much, and it doesn't hurt much." };
+    return { verdict: "fair", word: "Steady", note: "The air pressure isn't doing much today. Go by the water and the time of day." };
   }
 
   function creekVerdict(stage, trend, rate, mood) {
-    if (!Number.isFinite(stage)) return { verdict: "fair", word: "No reading", note: "The Republic gauge is not answering, so judge the water from the bank." };
-    if (stage >= window.FivemileCreekLines.high) return { verdict: "tough", word: "High", note: "Fast, higher water deserves a respectful eye, and nothing feeds in a current it cannot hold station in." };
-    if (trend === "falling" && stage >= 1.8) return { verdict: "good", word: "Dropping", note: "The falling side of a rise, which is usually the best few hours the creek gives you all month." };
-    if (trend === "rising") return { verdict: "good", word: "Rising", note: "Coming up, which means food going into the channel and fish moving to the edges to meet it." };
-    if (stage < 1.2) return { verdict: "fair", word: "Low", note: "Low and clear. Everything can see you coming, so keep off the skyline and fish the deeper holes." };
+    if (!Number.isFinite(stage)) return { verdict: "fair", word: "No reading", note: "We can't get a reading from Republic right now, so look at the water before you go in." };
+    if (stage >= window.FivemileCreekLines.high) return { verdict: "tough", word: "High", note: "The creek is high and fast. Stay back from it. The fish aren't eating in water like this anyway." };
+    if (trend === "falling" && stage >= 1.8) return { verdict: "good", word: "Dropping", note: "The creek is going back down. That's usually some of the best fishing of the month." };
+    if (trend === "rising") return { verdict: "good", word: "Rising", note: "The creek is coming up and washing food in. The fish move to the edges to get it." };
+    if (stage < 1.2) return { verdict: "fair", word: "Low", note: "The water is low and clear, so the fish can see you coming. Stay low, keep back, and fish the deeper holes." };
     return { verdict: "good", word: "Steady", note: mood.note };
   }
 
@@ -201,19 +201,19 @@
     let note;
     if (read.risingNow) {
       v = "good";
-      note = "The creek is coming up, which washes food into the channel and is the best few hours a catfish will give you all month.";
+      note = "The creek is coming up and washing food in. That's about as good as catfishing gets.";
     } else if (water >= 70 && oxygen.verdict !== "tough") {
       v = "good";
-      note = "Warm water and a steady creek. Fish the deeper bends through the day and the shallow edges after dark.";
+      note = "The water is warm. Fish the deep bends in the day and the shallow edges after dark.";
     } else if (water < 55) {
       v = "fair";
-      note = "Cold, so they are deep and slow, but catfish keep eating through winter better than anything else here does.";
+      note = "It's cold, so they're deep and slow. But catfish keep eating in winter better than anything else here.";
     } else {
-      note = "Nothing against them today. A bait that smells, fished on the bottom in the deepest bend you can reach.";
+      note = "It's a fair day for them. Use a bait that smells and put it on the bottom of the deepest bend you can reach.";
     }
     if (oxygen.verdict === "tough") {
       v = "slow";
-      note = "Oxygen is low enough to put even the catfish off, and they are the last ones to stop.";
+      note = "There isn't much oxygen in the water. Even catfish slow down then, and they're the last to quit.";
     }
     rows.push({ key: "catfish", icon: "🐟", name: "Catfish", verdict: v, note: note });
 
@@ -222,15 +222,15 @@
     v = "fair";
     if (water < 50 || water > 88) {
       v = "slow";
-      note = "The water is outside the range a bass will move far in. Fish slowly, deep, and expect one rather than several.";
+      note = "Bass won't go far for food in water like this. Fish deep and slow, and be happy with one.";
     } else if (read.pressure.verdict === "good" && water >= 55 && water <= 80) {
       v = "good";
-      note = "Settled weather and water in the band. Bass will be holding the obvious edges, so fish where a bend, a hole, and a fallen tree meet.";
+      note = "The weather is good for bass and so is the water. Look for a fallen tree by a deep hole in a bend.";
     } else if (read.pressure.verdict === "slow") {
       v = "slow";
-      note = "A rising glass behind a front scatters bass and slows them down. Fish the structure you are surest of and give it longer.";
+      note = "Bass slow down when the air pressure goes up. Fish the spot you trust most, and give it more time.";
     } else {
-      note = "Nothing decisive either way. Work the current seams for spotted bass and the slack water for largemouth.";
+      note = "It could go either way today. Try where fast water meets slow for spotted bass, and calm water for largemouth.";
     }
     rows.push({ key: "bass", icon: "🐠", name: "Bass", verdict: v, note: note });
 
@@ -238,13 +238,13 @@
        fishing of the year when the answer is yes. */
     if (water >= 70 && water <= 86 && oxygen.verdict !== "tough") {
       v = "good";
-      note = "Warm shallows and quiet banks. Bluegill and shellcracker are the easiest fishing on this creek right now and the best thing to take a child to.";
+      note = "Bluegill and shellcracker are the easiest fish to catch in the creek right now. It's a good day to take a kid.";
     } else if (water >= 64) {
       v = "fair";
-      note = "Close. They are there and they will bite, but the beds are the thing and the water needs a few more degrees for that.";
+      note = "They'll bite, but it gets a lot better when they're on their nests. The water isn't right for that yet.";
     } else {
       v = "slow";
-      note = "Too cold for the shallows to be worth working. They are still around, just deep and uninterested.";
+      note = "It's too cold for them in the shallows. They're still in there, but they're deep and not hungry.";
     }
     rows.push({ key: "bream", icon: "🐡", name: "Bream", verdict: v, note: note });
 
@@ -328,11 +328,11 @@
       setText("riseNoticeHead", "The creek is coming up");
       setText("riseNoticeBody", "Republic has it rising " + speed +
         (Number.isFinite(stage) ? ", at " + stage.toFixed(2) + " feet" : "") +
-        ". The first hours of a rise are the best fishing a creek this size gives you, and the middle of it is the worst. Which of those you are in is marked below.");
+        ". The fishing can be good in the first few hours. Once the creek is high and fast, stay back from it.");
     }
     setText("riseStageStamp", current
       ? RISE_STAGES.find(function (entry) { return entry.key === current; }).name
-      : "None of them today");
+      : "Not up today");
     setText("riseStamp", Number.isFinite(stage)
       ? stage.toFixed(2) + " ft at Republic, " + (trend || "steady")
       : "—");
@@ -459,23 +459,22 @@
 
     if (Number.isFinite(read.water)) {
       parts.push("The creek is running " + Math.round(read.water) + " degrees" +
-        (read.waterMeasured ? " at Republic" : " by estimate, the gauge not being able to say") +
+        (read.waterMeasured ? " at Republic" : ", as best we can work out") +
         (Number.isFinite(read.oxygenValue)
-          ? ", with " + read.oxygenValue.toFixed(1) + " milligrams of oxygen a litre in it, which is "
+          ? ". It has " + read.oxygenValue.toFixed(1) + " milligrams of oxygen in every liter. That's "
             + read.oxygen.label.toLowerCase() + "."
           : "."));
     }
 
     if (Number.isFinite(read.stage)) {
-      parts.push("It stands at " + read.stage.toFixed(2) + " feet, " +
-        (read.trend === "steady" || !read.trend ? "holding" : read.trend) + ", so " +
-        read.mood.note.charAt(0).toLowerCase() + read.mood.note.slice(1));
+      parts.push("It's at " + read.stage.toFixed(2) + " feet and " +
+        (read.trend === "steady" || !read.trend ? "holding" : read.trend) + ". " + read.mood.note);
     }
 
     if (read.pressureLabel) parts.push(read.pressure.note);
 
     if (sol && sol.best) {
-      parts.push("The moon puts the strongest of the four feeding periods around " +
+      parts.push("If you go by the moon, the best time is around " +
         clock(sol.best.mid) + ".");
     }
 
@@ -502,7 +501,7 @@
     const mood = FA.creekMood(stage);
 
     paintTile("fishCreek", Number.isFinite(stage) ? stage.toFixed(2) + " ft" : null,
-      Number.isFinite(stage) ? mood.label + ". " + mood.note : "The Republic gauge is not answering right now.");
+      Number.isFinite(stage) ? mood.label + ". " + mood.note : "We can't get a reading from Republic right now.");
     FA.setTileMark("fishCreek", FA.trendEmoji(trend), mood.label);
 
     /* Measured beats estimated, and the tile says which one it is showing. */
@@ -513,10 +512,10 @@
 
     paintTile("fishWater", Number.isFinite(water) ? Math.round(water) + "°F" : null,
       measured
-        ? "Measured in the creek at Republic, alongside the stage."
+        ? "Measured in the creek at Republic."
         : wx
-          ? "Estimated from air temperature and the season. The gauge is not sending a water reading today."
-          : "Neither the gauge nor the weather station is answering.");
+          ? "Worked out from the air temperature and the season. The gauge isn't sending a water temperature today."
+          : "We can't get a reading right now.");
 
     const oxygenValue = creek ? creek.oxygen : NaN;
     const oxygen = FA.oxygenNote(oxygenValue);
@@ -527,9 +526,9 @@
     renderRise(stage, trend, rate);
     markFishBands(water);
 
-    const pressure = wx ? FA.pressureNote(wx.pressureIn) : { label: "Steady", note: "The station is not reporting a barometer right now.", icon: "🧭" };
+    const pressure = wx ? FA.pressureNote(wx.pressureIn) : { label: "Steady", note: "We don't have an air pressure reading right now.", icon: "🧭" };
     const pressureTrend = wx && wx.raw ? wx.raw.pressureTrend : null;
-    const pressureRead = wx ? pressureVerdict(pressure, pressureTrend) : { verdict: "fair", word: "No reading", note: "The station is not reporting a barometer right now." };
+    const pressureRead = wx ? pressureVerdict(pressure, pressureTrend) : { verdict: "fair", word: "No reading", note: "We don't have an air pressure reading right now." };
     const waterRead = waterVerdict(water);
     const creekRead = creekVerdict(stage, trend, rate, mood);
 
@@ -551,10 +550,10 @@
       factorRow("🌡️", "Water temperature",
         Number.isFinite(water) ? Math.round(water) + "°F " + (measured ? "measured at Republic" : "estimated from the air") : "No reading",
         waterRead.verdict, waterRead.word, waterRead.note),
-      factorRow(oxygen.icon, "Dissolved oxygen",
+      factorRow(oxygen.icon, "Oxygen in the water",
         Number.isFinite(oxygenValue) ? oxygenValue.toFixed(1) + " mg/L at Republic" : "No reading",
         oxygen.verdict, oxygen.label, oxygen.note),
-      factorRow("🧭", "The barometer",
+      factorRow("🧭", "Air pressure",
         wx && Number.isFinite(wx.pressureIn) ? wx.pressureIn.toFixed(2) + " in, " + (pressureTrend || "steady") : "No reading",
         pressureRead.verdict, pressureRead.word, pressureRead.note),
       factorRow("🌊", "The creek",
@@ -588,7 +587,7 @@
       paintTile("fishWindow", clock(pick.mid),
         pick.label + ", " + (pick.kind === "major" ? "a major period" : "a minor one") +
         (pick !== sol.best
-          ? ", and the best of the four within reach of daylight. The strongest today is " +
+          ? ", and the best one near daylight. The strongest today is " +
             sol.best.label.toLowerCase() + " at " + clock(sol.best.mid) + ", in the dark."
           : ", and the strongest of today's four."));
       FA.setTileMark("fishWindow", pick.kind === "major" ? "🌕" : "🌒", pick.label);
@@ -596,10 +595,10 @@
       const window = FA.bestFishingWindow(wx);
       paintTile("fishWindow", window.time, window.note);
     } else {
-      paintTile("fishWindow", null, "The daily window needs either the sky arithmetic or the station reading.");
+      paintTile("fishWindow", null, "We can't work out a best time right now.");
     }
 
-    setText("fishNarrative", narrative(read, sol) || "Neither the gauge nor the station is answering right now, so there is nothing to read off.");
+    setText("fishNarrative", narrative(read, sol) || "We can't get a reading from the creek or the weather station right now.");
   }
 
   function boot() {

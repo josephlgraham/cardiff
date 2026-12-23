@@ -273,7 +273,8 @@
 // v130 rewords the front page's About, turns two lists on One Five Mile into
 // paragraphs, puts the coal towns on its map, adds the 1754 snake, and
 // credits the Town Hall photograph. See DECISIONS.md 106 and 107.
-const CACHE_NAME = 'fivemile-v130';
+// v131 rewords the fishing page in plainer words. See DECISIONS.md 107.
+const CACHE_NAME = 'fivemile-v131';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
