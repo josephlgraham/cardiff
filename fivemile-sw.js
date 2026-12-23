@@ -278,7 +278,8 @@
 // fixes which ground frosts first. See DECISIONS.md 107.
 // v133 shrinks the 1754 snake. The files saved at install now come from the
 // server, not from the browser's own copy, which can be ten minutes old.
-const CACHE_NAME = 'fivemile-v133';
+// v134 takes styles and scripts from the network first. See DECISIONS.md 111.
+const CACHE_NAME = 'fivemile-v134';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -418,6 +419,27 @@ self.addEventListener('activate', (event) => {
 });
 
 // â”€â”€ Fetch â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Styles and scripts: ask the server first, and skip the browser's own copy,
+// which can be ten minutes old. If there is no answer in four seconds, or no
+// connection, use the saved one. See DECISIONS.md 111.
+const CODE_WAIT_MS = 4000;
+function freshCode(event) {
+  const request = event.request;
+  const saved = () => caches.match(request, { ignoreSearch: true });
+  const network = fetch(request.url, { cache: 'no-cache' }).then((response) => {
+    if (response.ok) {
+      const clone = response.clone();
+      event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)));
+    }
+    return response;
+  });
+  const late = new Promise((resolve) => setTimeout(resolve, CODE_WAIT_MS))
+    .then(saved)
+    .then((copy) => copy || network);
+  return Promise.race([network, late])
+    .catch(() => saved().then((copy) => copy || Response.error()));
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -447,7 +469,13 @@ self.addEventListener('fetch', (event) => {
   const isJson = url.pathname.endsWith('.json');
   const isDataScript = DATA_SCRIPTS.indexOf(url.pathname) !== -1;
   const isNavigate = request.mode === 'navigate';
-  const isAsset = /\.(?:css|js|svg|png|jpg|jpeg|webp|ico|woff2?|ttf)$/.test(url.pathname);
+  const isCode = /\.(?:css|js)$/.test(url.pathname);
+  const isAsset = /\.(?:svg|png|jpg|jpeg|webp|ico|woff2?|ttf)$/.test(url.pathname);
+
+  if (isCode && !isDataScript) {
+    event.respondWith(freshCode(event));
+    return;
+  }
 
   // Network-first for JSON, for the data scripts above, and for navigation
   if (isJson || isDataScript || isNavigate) {
