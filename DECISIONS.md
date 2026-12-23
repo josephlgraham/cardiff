@@ -6631,12 +6631,25 @@ wants an item for a month that is thin.
   plainly that Cardiff is still a town on paper. The photograph is the
   Historic American Buildings Survey's, from the Library of Congress. It is
   shown whole, negative edge and handwritten survey number included, because
-  Joe likes the notes in the margin: `photos/town-hall-full.jpg`. The caption
-  carries no date because the published ones do not agree.
+  Joe likes the notes in the margin: `photos/town-hall-full.jpg`. Published
+  dates do not agree, so the caption follows the survey's own caption sheet
+  (al1082cap.pdf): Jet Lowe, spring 1993.
 - **The civic page is down.** Joe believed it already was. Its address sends
   a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
-  County, and all twelve places on the map by name.
+  County, and every place on the map by name.
+- **Our coal towns are the core.** At Joe's word, December 2026, the town the
+  page starts with is the places on Along the creek in Heritage, in the same
+  order, less Coalburg, which is mostly inside Birmingham. That is fifteen.
+  The twelve that are not census places are dots from USGS GNIS, spelled as
+  Heritage spells them. They have no count, and the page says so instead of
+  guessing. Which town a dot is inside comes from the 2020 census shapes.
+  Republic and Watson stay in, with what happened there in 2011. Adamsville
+  and Forestdale are a second set. Sylvan Springs can't be picked and is
+  drawn for bearings only.
+- **Join, or Die.** Joe wanted the snake because it stirs people. It is the
+  Boston Gazette's copy of 21 May 1754, beside Foreman's column as an older
+  case of the same argument, and the words say it is stronger than we mean.
 
 ---
 
@@ -6650,6 +6663,12 @@ wants an item for a month that is thin.
   for every line.
 - **A little formal is fine** around serious things. The heritage chapters and
   the law do not need to sound like talk. They do need to be plain.
+- **Explain what is not black and white.** Say what a thing means and what it
+  doesn't mean, in plain words, when the truth is in between.
+- **It must not read like AI wrote it.** Joe's example is the habit of listing
+  and grouping. The ramp section on One Five Mile was four bold lead-ins and is
+  now paragraphs, the merger steps past the election are prose, and the front
+  page's About lost its inventory.
 
 One Five Mile was reworded to it first, from about seventh grade to about
 fifth by the Flesch-Kincaid formula. The places' names and Foreman's own words
