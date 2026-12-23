@@ -448,11 +448,11 @@
 
     paintTile("creekStage", values.current || formatFeet(stageNow), mood.label + ". " + mood.note);
     paintTile("creekFlow", formatCfs(discharge), Number.isFinite(discharge)
-      ? "Cubic feet a second past the Republic gauge, running " + trend + "."
-      : "The gauge is not reporting a flow right now.");
+      ? "How many cubic feet of water go by the gauge every second. It's " + (trend === "steady" ? "holding steady" : trend) + "."
+      : "The gauge isn't sending a flow reading right now.");
     paintTile("creekChange", values.change || "—", Number.isFinite(stageNow)
-      ? "Stage against the same hour yesterday."
-      : "A day of history is needed before this reads anything.");
+      ? "How the creek compares to this time yesterday."
+      : "We need a full day of readings before we can say.");
 
     /* Two of the four marks carry a reading of their own, the way the creek
        mark on the homepage does. The level tile takes the mark the masthead
@@ -470,7 +470,7 @@
      figure with nothing under it is a widget. */
   function paintTile(id, value, sentence) {
     setHTML(id + "Val", value == null ? "&mdash;" : escapeHtml(value));
-    setText(id + "Sub", sentence || "This reading is not coming through right now.");
+    setText(id + "Sub", sentence || "This reading isn't coming through right now.");
   }
 
   function preferredGauge(gauges) {
@@ -617,13 +617,13 @@
      already reconciled against the gauge record. */
   function paintRainTile(rainContext) {
     if (!rainContext || !Number.isFinite(Number(rainContext.monthToDate))) {
-      paintTile("creekRain", null, "Waiting on the station file.");
+      paintTile("creekRain", null, "This reading isn't coming through right now.");
       return;
     }
     const total = Number(rainContext.monthToDate);
     const label = rainContext.monthLabel || "this month";
     paintTile("creekRain", total.toFixed(2) + '"',
-      "Rain measured at our own station so far in " + label + ".");
+      "Rain at our own station so far in " + label + ".");
   }
 
   async function loadWatershed() {
@@ -634,7 +634,7 @@
       const gauges = Array.isArray(data.gauges) ? data.gauges : [];
       const primary = preferredGauge(gauges);
       watershedLeadGauge = primary || null;
-      setText("watershedUpdated", primary ? relativeGaugeTime(primary.updated_at) : "Gauge sync pending");
+      setText("watershedUpdated", primary ? relativeGaugeTime(primary.updated_at) : "—");
       renderWatershedChartPanel();
       paintRainTile(data.rainContext);
       paintCreekWeek(primary);
@@ -645,20 +645,20 @@
       if (Number.isFinite(stage)) {
         const mood = creekMood(stage);
         setText("watershedScience", data.summary ||
-          "Stage is the height of the water at the gauge. Flow is how much of it is going past. Read together they say whether the creek is loafing or working.");
+          "Stage is how high the water is at the gauge. Flow is how much water is going by.");
         const creekPill = document.getElementById("mhCreekPill");
         if (creekPill) creekPill.textContent = mood.icon + " " + stage.toFixed(2) + " ft · " + mood.label;
       } else {
-        setText("watershedScience", "Live creek numbers drop in here after the watershed file refreshes.");
+        setText("watershedScience", "The gauge isn't sending a reading right now.");
       }
     } catch (error) {
       watershedLeadGauge = null;
-      setText("watershedUpdated", "Gauge sync offline");
+      setText("watershedUpdated", "—");
       setText("watershedChartMeta", "Lead gauge · Week view");
-      setHTML("watershedChart", '<div class="watershed-chart-empty">Creek depth is offline until the gauge file comes back.</div>');
-      setText("watershedScience", "Use the weather, the rain totals, and the color of the water as backup clues until the gauge file comes back.");
+      setHTML("watershedChart", '<div class="watershed-chart-empty">&mdash;</div>');
+      setText("watershedScience", "We can't get the gauge right now. The rain totals and the color of the water can give you some idea.");
       ["creekStage", "creekFlow", "creekChange", "creekRain"].forEach(function (id) {
-        paintTile(id, null, "The gauge file is not answering right now.");
+        paintTile(id, null, "This reading isn't coming through right now.");
       });
       paintCreekWeek(null);
       lead.creek = "";
@@ -727,7 +727,7 @@
       setText("watershedForecastUpdated", "Today's high and low");
       setHTML("watershedForecastGrid", orderTowns(places).map(renderForecastPlace).join(""));
     } catch (error) {
-      setText("watershedForecastUpdated", "Forecast sync offline");
+      setText("watershedForecastUpdated", "—");
       /* All three, not Cardiff standing in for the watershed. See CLAUDE.md. */
       setHTML("watershedForecastGrid", orderTowns([]).map(renderForecastPlace).join(""));
     }
@@ -736,7 +736,7 @@
   function lightningNote(alerts) {
     const thunderAlert = (alerts || []).find((alert) => /thunderstorm|tornado|lightning/i.test((alert.event || "") + " " + (alert.headline || "")));
     if (thunderAlert) {
-      return '<div class="alert-banner"><strong>⚡ Lightning caution:</strong> Any active thunderstorm warning, watch, or nearby thunder mention should be treated like real lightning risk over our area.</div>';
+      return '<div class="alert-banner"><strong>⚡ Lightning caution:</strong> If you can hear thunder, you\'re close enough to get hit. Go inside.</div>';
     }
     return '<div class="alert-calm"><strong>⚡ Lightning desk:</strong> No lightning-related public alert is active right now. Direct strike tracking can come later if we add a dedicated source.</div>';
   }
@@ -770,7 +770,7 @@
 
     const thunderAlert = alerts.find((alert) => /thunderstorm|tornado|lightning/i.test((alert.event || "") + " " + (alert.headline || "")));
     const lightning = thunderAlert
-      ? '<div class="alert-banner"><strong>Lightning caution:</strong> Any active thunderstorm warning, watch, or nearby thunder mention should be treated like real lightning risk over our area.</div>'
+      ? '<div class="alert-banner"><strong>Lightning caution:</strong> If you can hear thunder, you\'re close enough to get hit. Go inside.</div>'
       : "";
 
     if (card) card.style.display = "";
@@ -786,16 +786,16 @@
 
   function buildYesterdayNarrative(y) {
     if (!y || !Number.isFinite(y.high) || !Number.isFinite(y.low)) {
-      return "Yesterday's weather summary will appear here after the daily station log compiles.";
+      return "We don't have yesterday's numbers yet.";
     }
     const rain = Number.isFinite(y.rain) ? y.rain : 0;
-    let text = "Yesterday along the creek, temperatures ranged from " + y.low + "° to " + y.high + "°";
+    let text = "Yesterday along the creek it went from " + y.low + "° up to " + y.high + "°";
     if (rain >= 0.01) {
-      text += " with " + formatInches(rain) + " of rain recorded at the station.";
+      text += ", and we got " + formatInches(rain) + " of rain.";
     } else {
-      text += " with no measurable rain.";
+      text += ", and we didn't measure any rain.";
     }
-    text += " The watershed log keeps a running record, and each day’s high, low, and rainfall are preserved in the climate archive.";
+    text += " Every day we've measured is in the weather log.";
     return text;
   }
 
@@ -844,9 +844,8 @@
     lead.yesterday = yesterdaySentence(yHigh, yLow, yRain);
     renderLead();
 
-    // narrative and science
+    // narrative
     setText("wxNarrative", buildYesterdayNarrative({ high: yHigh, low: yLow, rain: yRain }));
-    setText("wxScience", "Daily high, low, and total rainfall give a clear picture of what yesterday brought to the Five Mile Creek watershed.");
 
     buildRainSummary(yRain, rawData);
     buildMorningReport(rain && rain.morningReport ? rain.morningReport : null);
@@ -907,7 +906,7 @@
       return wx;
     } catch (error) {
       latestWeatherPayload = null;
-      setText("wxNarrative", "The weather station data did not load. The rest of the almanac is still available.");
+      setText("wxNarrative", "Our weather station isn't coming through right now.");
       setText("wxYestHigh", "—");
       setText("wxYestLow", "—");
       setText("wxYestRain", "—");
@@ -1120,11 +1119,11 @@
     setText("airUpdated", airQualityLabel(data));
     setHTML("airBody",
       '<div class="report-stack">' +
-        '<div class="report-row"><div class="report-label">🌫️ Air quality index</div><div class="report-value">' + escapeHtml((current.category || "Air snapshot") + (Number.isFinite(aqi) ? " · AQI " + Math.round(aqi) : "")) + '</div><div class="report-note">' + escapeHtml(current.label || current.note || "Live air quality snapshot for our area.") + "</div></div>" +
-        '<div class="report-row"><div class="report-label">🫁 Fine particles</div><div class="report-value">' + escapeHtml(Number.isFinite(pm25) ? pm25.toFixed(1) + " " + (current.pm25Unit || "μg/m³") : "—") + '</div><div class="report-note">PM2.5 often shows up as the kind of extra haze you feel in your chest and notice in the night sky.</div></div>' +
-        '<div class="report-row"><div class="report-label">☀️ Ozone</div><div class="report-value">' + escapeHtml(Number.isFinite(ozone) ? ozone.toFixed(1) + " " + (current.ozoneUnit || "μg/m³") : "—") + '</div><div class="report-note">' + escapeHtml(current.note || "Outdoor air can feel different when ozone or particulates start creeping up.") + "</div></div>" +
+        '<div class="report-row"><div class="report-label">🌫️ Air quality index</div><div class="report-value">' + escapeHtml((current.category || "Air snapshot") + (Number.isFinite(aqi) ? " · AQI " + Math.round(aqi) : "")) + '</div><div class="report-note">' + escapeHtml(current.label || current.note || "The air in our area right now.") + "</div></div>" +
+        '<div class="report-row"><div class="report-label">🫁 Fine particles</div><div class="report-value">' + escapeHtml(Number.isFinite(pm25) ? pm25.toFixed(1) + " " + (current.pm25Unit || "μg/m³") : "—") + '</div><div class="report-note">These are bits of smoke and dust too small to see. They can get deep in your lungs, and they make the sky look hazy.</div></div>' +
+        '<div class="report-row"><div class="report-label">☀️ Ozone</div><div class="report-value">' + escapeHtml(Number.isFinite(ozone) ? ozone.toFixed(1) + " " + (current.ozoneUnit || "μg/m³") : "—") + '</div><div class="report-note">' + escapeHtml(current.note || "Ozone builds up on hot, sunny days. When it's high, it can make it harder to breathe.") + "</div></div>" +
       "</div>" +
-      '<div class="sci-box"><div class="sci-label">🔭 Sky desk crossover</div><p>Cleaner air usually means better transparency, while extra haze can flatten the faint-star contrast even when the clouds behave themselves.</p></div>'
+      '<div class="sci-box"><div class="sci-label">🔭 Seeing the stars</div><p>You can see more stars when the air is clean. Haze can hide the faint ones even on a night with no clouds.</p></div>'
     );
   }
 
@@ -1169,7 +1168,7 @@
       setText("deskFishTag", "Station offline");
       setText("deskFishWater", "—");
       setText("deskFishWindow", "—");
-      setText("deskFishNote", "The daily ratings come back when the weather station file loads.");
+      setText("deskFishNote", "Our weather station isn't coming through right now.");
     }
     setText("deskFishCreek", Number.isFinite(stage) ? creekMood(stage).label : "—");
 
@@ -1181,7 +1180,8 @@
       setText("deskGardenNote", plant.lead);
     }
     const frost = FA.nextFrost(now);
-    setText("deskGardenFrost", frost.days + " days");
+    setText("deskGardenFrostLbl", frost.kind);
+    setText("deskGardenFrost", "About " + frost.label);
     if (wx) {
       setText("deskGardenGround", groundCondition(wx.precipTotal, wx.humidity).title);
     }
@@ -1294,8 +1294,8 @@
     let text = "Five Mile Creek is " + mood.phrase + ", at " + stage.toFixed(2) + " feet";
     if (Number.isFinite(change)) {
       text += Math.abs(change) < 0.01
-        ? " and about where it stood this time yesterday"
-        : " and " + (change < 0 ? "down " : "up ") + Math.abs(change).toFixed(2) + " feet since this time yesterday";
+        ? ", about the same as this time yesterday"
+        : ". That's " + (change < 0 ? "down " : "up ") + Math.abs(change).toFixed(2) + " feet since this time yesterday";
     }
     return text + ".";
   }
@@ -1305,8 +1305,8 @@
     let text = "It got up to " + Math.round(high) + "° yesterday and down to " + Math.round(low) + "°";
     if (Number.isFinite(rain)) {
       text += rain >= 0.01
-        ? ", and the station caught " + rain.toFixed(2) + " inches of rain."
-        : ", with no rain at the station.";
+        ? ", and our station caught " + rain.toFixed(2) + " inches of rain."
+        : ", and it didn't rain at our station.";
     } else {
       text += ".";
     }
@@ -1328,13 +1328,13 @@
         const text = "The water at Republic is " + Math.round(water) + "°F";
         if (!Number.isFinite(oxygen)) return text + ".";
         const tail = {
-          "Plenty": "which is plenty for everything in it",
-          "Comfortable": "which is enough for everything in it to feed normally",
-          "Getting thin": "which is thin enough that the fish feed less",
-          "Low": "which leaves warm water fish working for breath",
-          "Very low": "which is stress rather than fishing weather"
+          "Plenty": "which is plenty for the fish",
+          "Comfortable": "which is enough for the fish to feed like normal",
+          "Getting thin": "low enough that the fish won't eat as much",
+          "Low": "so low that the fish are working to breathe",
+          "Very low": "so low that the fish are in trouble"
         }[FA.oxygenNote(oxygen).label];
-        return text + " and holds " + oxygen.toFixed(1) + " mg/L of oxygen" + (tail ? ", " + tail : "") + ".";
+        return text + ". The oxygen in it is at " + oxygen.toFixed(1) + " mg/L" + (tail ? ", " + tail : "") + ".";
       },
       garden: function () {
         const guide = FA.PLANTING_GUIDE[month];

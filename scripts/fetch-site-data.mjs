@@ -682,15 +682,15 @@ function dailyGaugeRecords(stageRows, flowRows, todayKey) {
 
 function gaugeNote(gauge) {
   if (!Number.isFinite(gauge.stage_ft) && !Number.isFinite(gauge.discharge_cfs)) {
-    return 'Gauge synced without a readable current value.';
+    return 'The gauge isn\'t sending a reading right now.';
   }
   if (gauge.trend === 'rising') {
-    return 'Water is moving up at this watch point.';
+    return 'The water is coming up here.';
   }
   if (gauge.trend === 'falling') {
-    return 'Water is easing back down at this watch point.';
+    return 'The water is going back down here.';
   }
-  return 'This reach looks fairly steady right now.';
+  return 'The water is holding steady here.';
 }
 
 function buildGaugeSnapshot(gauge, readings, stageHistory = []) {
@@ -738,7 +738,7 @@ function buildGaugeSnapshot(gauge, readings, stageHistory = []) {
 function summarizeWatershed(gauges, rain) {
   const lead = gauges.find((gauge) => gauge.role === 'lead') || gauges[0];
   if (!lead || !Number.isFinite(lead.stage_ft)) {
-    return 'The live creek gauge file is ready, but the latest numbers have not synced yet.';
+    return 'The gauge isn\'t sending a reading right now.';
   }
   const rainToday = Number(rain?.today || 0);
   const rainMonth = Number(rain?.monthToDate || 0);
@@ -746,12 +746,12 @@ function summarizeWatershed(gauges, rain) {
      daily read is for all three, so the sentence says where the reading
      applies rather than where the instrument is bolted down. */
   const rainLine = rainToday >= 0.01
-    ? `The area has picked up ${rainToday.toFixed(2)} inches today`
-    : 'It is dry across the area today';
+    ? `We've had ${rainToday.toFixed(2)} inches of rain today`
+    : 'We haven\'t measured any rain today';
   const trendLine = lead.trend === 'rising'
-    ? `and ${lead.label} is climbing`
-    : (lead.trend === 'falling' ? `and ${lead.label} is easing down` : `and ${lead.label} is holding fairly steady`);
-  return `${rainLine}, ${trendLine}. Lead stage is ${lead.stage_ft.toFixed(2)} ft with about ${lead.discharge_cfs?.toFixed(1) || '0.0'} cfs moving through the channel. Month-to-date rain is ${rainMonth.toFixed(2)} inches.`;
+    ? `and ${lead.label} is coming up`
+    : (lead.trend === 'falling' ? `and ${lead.label} is going down` : `and ${lead.label} is holding steady`);
+  return `${rainLine}, ${trendLine}. The water is ${lead.stage_ft.toFixed(2)} feet high at the gauge${Number.isFinite(lead.discharge_cfs) ? `, and about ${Math.round(lead.discharge_cfs)} cubic feet of it go by every second` : ''}. We've had ${rainMonth.toFixed(2)} inches of rain this month.`;
 }
 
 /* Merge a run's completed days into the permanent creek file. Fresh USGS data
@@ -952,49 +952,49 @@ function describeAirQuality(aqi) {
   if (!Number.isFinite(aqi)) {
     return {
       category: 'Pending',
-      label: 'Air quality waiting on a readable index.',
-      note: 'The feed answered, but a clean AQI value was not available in this refresh.'
+      label: 'We don\'t have an air reading right now.',
+      note: 'It should be back the next time we check.'
     };
   }
   if (aqi <= 50) {
     return {
       category: 'Good',
-      label: 'A fairly clean-air day for most people.',
-      note: 'Outdoor work, porch time, and sky watching should not be fighting much haze from the air-quality side.'
+      label: 'The air is clean today.',
+      note: 'It\'s a good day to be outside.'
     };
   }
   if (aqi <= 100) {
     return {
       category: 'Moderate',
-      label: 'Air is generally manageable, but sensitive lungs may notice it.',
-      note: 'Most folks can stay outside normally, though haze or breathing irritation can start to matter for sensitive groups.'
+      label: 'The air is all right for most people.',
+      note: 'If your lungs are easily bothered, you may notice it.'
     };
   }
   if (aqi <= 150) {
     return {
       category: 'Unhealthy for sensitive groups',
-      label: 'Sensitive groups should take the air seriously today.',
-      note: 'Children, older adults, and anyone with asthma or heart and lung concerns may want lighter outdoor effort.'
+      label: 'The air could bother some people today.',
+      note: 'Children, older people, and anyone with asthma or heart or lung trouble should take it easy outside.'
     };
   }
   if (aqi <= 200) {
     return {
       category: 'Unhealthy',
-      label: 'This is a rough air day, not just a dusty one.',
-      note: 'Long outdoor stretches are harder to justify when the AQI is this elevated.'
+      label: 'The air is bad for everybody today.',
+      note: 'Cut down on long or hard work outside.'
     };
   }
   if (aqi <= 300) {
     return {
       category: 'Very unhealthy',
-      label: 'The air is pushing into serious caution territory.',
-      note: 'Outdoor plans deserve real caution while the AQI is this high.'
+      label: 'The air is very bad today.',
+      note: 'Stay inside as much as you can, and put off hard work outside.'
     };
   }
   return {
     category: 'Hazardous',
-    label: 'This is a stay-alert air quality day.',
-    note: 'Air this poor deserves the same kind of respect as a major public-health warning.'
+    label: 'The air is dangerous today.',
+    note: 'Everybody should stay inside.'
   };
 }
 
@@ -1341,7 +1341,20 @@ async function patchRainTotals(weather, archivePayload) {
     if (year !== null && yearMissing.length) console.warn(`This year rain counts no record for ${yearMissing.join(', ')}.`);
     const nextYear = year === null ? null : round(year);
 
-    if (nextWeek !== weather.weeklyRain || nextYear !== weather.yearlyRain) {
+    /* The month, off the same days as the year. The rain log is one sample an
+       hour and can miss the last rain of an evening, so its own month ran a
+       little short of the record. A month with a gap keeps the log's figure. */
+    const monthStart = `${todayKey.slice(0, 7)}-01`;
+    let month = today;
+    for (let dateKey = shiftDayKey(todayKey, -1); month !== null && dateKey >= monthStart; dateKey = shiftDayKey(dateKey, -1)) {
+      const rain = rainOn(dateKey);
+      month = Number.isFinite(rain) ? month + rain : null;
+    }
+    const nextMonth = month === null || !weather.rain ? null : round(month);
+    const monthChanged = nextMonth !== null && nextMonth !== weather.rain.monthToDate;
+
+    if (nextWeek !== weather.weeklyRain || nextYear !== weather.yearlyRain || monthChanged) {
+      if (monthChanged) weather.rain.monthToDate = nextMonth;
       weather.weeklyRain = nextWeek;
       weather.yearlyRain = nextYear;
       await writeJson(WEATHER_FILE, weather);

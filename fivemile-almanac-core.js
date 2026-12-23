@@ -248,14 +248,14 @@
      table. What is kept here is the writing and the icon. Which phase the moon
      is in tonight is fivemile-sky.js's answer and not this file's. */
   const MOON_PHASES = [
-    { name: "New Moon", icon: "🌑", lore: "Dark nights make stars stronger and animal movement easier to hear than see.", science: "A new moon means the moon is roughly between Earth and the sun, so the lit side faces away from us." },
-    { name: "Waxing Crescent", icon: "🌒", lore: "Old almanac readers took the first light as a sign to start adding things back into the week.", science: "The illuminated fraction grows each evening, adding a little more moonlight after sunset." },
-    { name: "First Quarter", icon: "🌓", lore: "Half-lit nights are a good time to notice how moonlight changes the feel of fields and creek bends.", science: "From Earth we see half the near side lit because the moon has moved one quarter of the way around its orbit." },
-    { name: "Waxing Gibbous", icon: "🌔", lore: "This is when the moon begins to dominate the evening sky and stretch useful light later into the night.", science: "The moon is approaching full, so the visible illuminated portion keeps expanding toward a complete disk." },
-    { name: "Full Moon", icon: "🌕", lore: "Bright nights change how the woods look and how people move through them. Even the creek sounds different under a full moon.", science: "The Earth sits roughly between the sun and moon, so the moon's Earth-facing side is fully illuminated." },
-    { name: "Waning Gibbous", icon: "🌖", lore: "After full, the bright hours shift later into the night and toward dawn.", science: "The moon is still mostly lit, but the illuminated area shrinks a little each night after full." },
-    { name: "Last Quarter", icon: "🌗", lore: "Morning people notice this one first. It hangs over the early day rather than the evening.", science: "Again we see a half-lit moon, but now it is the opposite half compared with first quarter." },
-    { name: "Waning Crescent", icon: "🌘", lore: "The moon gives back the night a little at a time before the cycle resets.", science: "Only a thin illuminated slice remains visible before the moon returns to new." }
+    { name: "New Moon", icon: "🌑", lore: "It's dark out, so you can see more stars. You'll hear the animals more than you see them.", science: "The moon is about between us and the sun, so the side that's lit up faces away from us." },
+    { name: "Waxing Crescent", icon: "🌒", lore: "The moon is coming back. Look for a thin slice low in the west after the sun goes down.", science: "We see a little more of the lit side every night." },
+    { name: "First Quarter", icon: "🌓", lore: "Half the moon is lit, and it's up in the evening. That's enough light to see your way across a field.", science: "The moon has gone a quarter of the way around us since the new moon, so we see half of it lit." },
+    { name: "Waxing Gibbous", icon: "🌔", lore: "The moon is big and bright in the evening, and it stays up later every night.", science: "It's getting close to full, so we see more of the lit side every night." },
+    { name: "Full Moon", icon: "🌕", lore: "It's bright enough to walk by. The woods look different under a full moon.", science: "We're about between the sun and the moon, so the whole side facing us is lit up." },
+    { name: "Waning Gibbous", icon: "🌖", lore: "The moon comes up later every night now, and it's still up in the morning.", science: "Most of it is still lit, but we see a little less every night." },
+    { name: "Last Quarter", icon: "🌗", lore: "If you get up early, you'll see this one. It's up in the morning and not in the evening.", science: "Half the moon is lit again, but it's the other half this time." },
+    { name: "Waning Crescent", icon: "🌘", lore: "There's only a thin slice left. Look for it low in the east before the sun comes up.", science: "We see less of the lit side every night until it's a new moon again." }
   ];
 
   /* Days since new, from the sky engine, which takes it off the real angle
@@ -357,9 +357,9 @@
 
   function pressureNote(pressureIn) {
     if (!Number.isFinite(pressureIn)) return { label: "Steady", note: "No pressure signal available.", icon: "🧭" };
-    if (pressureIn >= 30.15) return { label: "High and settled", note: "Usually steadier skies and more predictable creek conditions.", icon: "📈" };
-    if (pressureIn >= 29.95) return { label: "Moderate", note: "A fair-weather middle ground with no strong front signal.", icon: "🧭" };
-    return { label: "Lower pressure", note: "Often means a front is near or the air is turning more unsettled.", icon: "🌦️" };
+    if (pressureIn >= 30.15) return { label: "High and settled", note: "The weather usually holds steady when the pressure is high.", icon: "📈" };
+    if (pressureIn >= 29.95) return { label: "Moderate", note: "The pressure is about in the middle, and that usually means fair weather.", icon: "🧭" };
+    return { label: "Lower pressure", note: "The pressure is low. That often means rain or a change in the weather is close.", icon: "🌦️" };
   }
 
   function groundCondition(precipTotal, humidity) {
@@ -445,18 +445,18 @@
     /* The lines are fivemile-common.js's, which every page loads first. */
     const lines = window.FivemileCreekLines;
     if (!Number.isFinite(stage)) {
-      return { icon: "📡", label: "Gauge watch", phrase: "", boat: "Desk lamp only", note: "Waiting on a fresh creek read." };
+      return { icon: "📡", label: "Gauge watch", phrase: "", boat: "Desk lamp only", note: "The gauge isn't sending a reading right now." };
     }
     if (stage < lines.wadable) {
-      return { icon: "🥾", label: "Low and wadable", phrase: "low and wadable", boat: "Boot water", note: "More boots than boat at this level." };
+      return { icon: "🥾", label: "Low and wadable", phrase: "low and wadable", boat: "Boot water", note: "You'd want boots more than a boat." };
     }
     if (stage < lines.lively) {
-      return { icon: "🛶", label: "Creek-peeking level", phrase: "up enough to look lively", boat: "Canoe daydream", note: "Enough water to look lively without feeling pushy." };
+      return { icon: "🛶", label: "Creek-peeking level", phrase: "up enough to look lively", boat: "Canoe daydream", note: "There's a good bit of water, but it isn't pushing hard." };
     }
     if (stage < lines.high) {
-      return { icon: "🚣", label: "Moving with purpose", phrase: "moving with purpose", boat: "Paddle craft energy", note: "The channel has more muscle and less loafing." };
+      return { icon: "🚣", label: "Moving with purpose", phrase: "moving with purpose", boat: "Paddle craft energy", note: "There's a lot of water, and it's pushing hard." };
     }
-    return { icon: "🛟", label: "High-water caution", phrase: "running high", boat: "No joke boat water", note: "Fast, higher water deserves a respectful eye." };
+    return { icon: "🛟", label: "High-water caution", phrase: "running high", boat: "No joke boat water", note: "The water is high and fast. Stay back from it." };
   }
 
   /* What a dissolved oxygen reading means to a fish, and to somebody deciding
@@ -480,13 +480,13 @@
      it. The advisory says that and it is a block of its own. */
   function oxygenNote(mgl) {
     if (!Number.isFinite(mgl)) {
-      return { label: "Not reporting", verdict: "fair", icon: "🫧", note: "The gauge is not sending an oxygen reading right now." };
+      return { label: "Not reporting", verdict: "fair", icon: "🫧", note: "The gauge isn't sending an oxygen reading right now." };
     }
-    if (mgl >= 7) return { label: "Plenty", verdict: "good", icon: "🫧", note: "Nothing in this creek is short of oxygen at that level." };
-    if (mgl >= 5) return { label: "Comfortable", verdict: "good", icon: "🫧", note: "Enough for everything here to feed normally." };
-    if (mgl >= 4) return { label: "Getting thin", verdict: "fair", icon: "🫧", note: "Low enough that fish feed less and hold where the water is moving." };
-    if (mgl >= 3) return { label: "Low", verdict: "slow", icon: "🫧", note: "Warm water fish are working for breath at this level and they are not eating much." };
-    return { label: "Very low", verdict: "tough", icon: "🫧", note: "That is stress rather than fishing weather. What is left will be in the riffles." };
+    if (mgl >= 7) return { label: "Plenty", verdict: "good", icon: "🫧", note: "There's plenty of oxygen for everything in the creek." };
+    if (mgl >= 5) return { label: "Comfortable", verdict: "good", icon: "🫧", note: "There's enough for the fish to feed like normal." };
+    if (mgl >= 4) return { label: "Getting thin", verdict: "fair", icon: "🫧", note: "It's low enough that fish eat less and stay where the water is moving." };
+    if (mgl >= 3) return { label: "Low", verdict: "slow", icon: "🫧", note: "The fish are working to breathe, and they aren't eating much." };
+    return { label: "Very low", verdict: "tough", icon: "🫧", note: "The fish are in trouble when it's this low. Any that are left will be where the water runs fast over rocks." };
   }
 
   /* Rising, falling, holding. The arrows rather than the chart glyphs, because
