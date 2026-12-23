@@ -45,7 +45,7 @@
 
   function paintTile(id, value, sentence) {
     setHTML(id + "Val", value == null ? "&mdash;" : escapeHtml(value));
-    setText(id + "Sub", sentence || "This reading is not coming through right now.");
+    setText(id + "Sub", sentence || "We can't get this reading right now.");
   }
 
   function renderMonth(guide) {
@@ -77,7 +77,7 @@
     }
 
     setHTML("natureWindows", entries.map(function (entry) {
-      const when = entry.longDateLabel || entry.dateLabel || entry.windowLabel || "Watch the season";
+      const when = entry.longDateLabel || entry.dateLabel || entry.windowLabel || "Dates vary";
       return '<div class="alm-row">' +
         '<div class="alm-mark">' + iconHtml(FA.seasonIcon(entry)) + "</div>" +
         "<div>" +
@@ -132,7 +132,7 @@
       sentence.push(escapeHtml(entry.latin) + ".");
     }
     if (entry.guide) {
-      sentence.push('It is in the <a href="fivemile-guide.html#' + escapeHtml(entry.guide) + '">field guide</a>.');
+      sentence.push('You can read about it in the <a href="fivemile-guide.html#' + escapeHtml(entry.guide) + '">field guide</a>.');
     }
 
     const shot = speciesPhotos[String(entry.taxon)];
@@ -182,9 +182,9 @@
       if (word && licenses.indexOf(word) < 0) licenses.push(word);
     });
     if (!names.length) return "";
-    return '<p class="obs-credit">The pictures show the species and not the sighting. ' +
+    return '<p class="obs-credit">These pictures show what each one looks like. They aren\'t pictures of the ones people saw here.  ' +
       'They were taken by ' + escapeHtml(listWords(names)) +
-      ', and come from iNaturalist under ' + escapeHtml(licenses.join(", ")) + '.</p>';
+      ', and they come from iNaturalist under ' + escapeHtml(licenses.join(", ")) + '.</p>';
   }
 
   /* The block stays out of the page until there is something to put in it. */
@@ -259,8 +259,8 @@
   function narrative(now, guide, sun, wx) {
     const parts = [guide.lead];
     const daylight = Math.round(FA.dayLengthHours(sun) * 10) / 10;
-    parts.push("Sunrise is " + FA.formatClock(sun.rise) + " and sunset is " + FA.formatClock(sun.set) +
-      ", which gives " + daylight + " hours of light.");
+    parts.push("The sun comes up at " + FA.formatClock(sun.rise) + " and goes down at " + FA.formatClock(sun.set) +
+      ", so we get about " + daylight + " hours of light.");
     if (wx) {
       const ground = FA.groundCondition(wx.precipTotal, wx.humidity);
       parts.push(ground.title + ". " + ground.note);
@@ -284,15 +284,15 @@
 
     paintTile("natureMonth", guide.tag, guide.lead);
     paintTile("natureLight", daylight + " hours",
-      "Sunrise " + FA.formatClock(sun.rise) + ", sunset " + FA.formatClock(sun.set) + ". Day length is what most of this responds to.");
+      "The sun comes up at " + FA.formatClock(sun.rise) + " and goes down at " + FA.formatClock(sun.set) + ". Plants and birds go by how long the days are.");
 
     const windows = FA.seasonEntries(now, LANES, 3);
     if (windows.length) {
       const lead = windows.find(function (entry) { return entry.active; }) || windows[0];
       paintTile("natureWindow", lead.title,
-        (lead.longDateLabel || lead.dateLabel || lead.windowLabel || "Watch the season") + ". " + (lead.summary || ""));
+        (lead.longDateLabel || lead.dateLabel || lead.windowLabel || "Dates vary") + ". " + (lead.summary || ""));
     } else {
-      paintTile("natureWindow", null, "Nothing is queued in the next three months.");
+      paintTile("natureWindow", null, "Nothing is coming up in the next three months.");
     }
 
     loadObservations();
@@ -305,7 +305,7 @@
       paintTile("natureGround", ground.title, ground.note);
       FA.setTileMark("natureGround", ground.icon, ground.title);
     } else {
-      paintTile("natureGround", null, "The station file is not answering, so walk the yard and judge it yourself.");
+      paintTile("natureGround", null, "We can't get a reading from our station right now.");
     }
   }
 

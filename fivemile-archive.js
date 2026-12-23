@@ -373,8 +373,11 @@
      whole file rather than inside a month, because a dry spell does not stop at
      the end of January. */
   function longestDryRun(days) {
-    var run = 0, best = 0, endedOn = '';
+    var run = 0, best = 0, endedOn = '', before = '';
     days.forEach(function (day) {
+      /* A day nobody measured might have been wet, so a run stops there. */
+      if (before && daysApart(before, day.date) !== 1) run = 0;
+      before = day.date;
       if ((num(day.rain) || 0) >= 0.01) { run = 0; return; }
       run += 1;
       if (run > best) { best = run; endedOn = day.date; }
@@ -1999,6 +2002,48 @@
   /* -------------------------------------------------------------------------
      Our station
      ------------------------------------------------------------------------- */
+
+
+  /* The days between the first and last on file that our station did not
+     report, each with the airport's reading once that record has loaded. They
+     are shown in the table under the airport's name and are never added to a
+     figure of ours. See DECISIONS.md 72 and 113. */
+  function daysDown(key) {
+    var have = {};
+    wx.station.forEach(function (day) { have[day.date] = true; });
+    var last = wx.station[wx.station.length - 1].date;
+    var length = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
+    var down = [];
+    for (var n = 1; n <= length; n++) {
+      var date = key + '-' + pad2(n);
+      if (have[date] || date < wx.station[0].date || date > last) continue;
+      var other = wx.byDate[date] || {};
+      down.push({ date: date, high: other.high, low: other.low, rain: other.rain, airport: true, held: !!wx.byDate[date] });
+    }
+    return down;
+  }
+
+  function daysDownNote(down) {
+    if (!down.length) return '';
+    var spans = [];
+    down.forEach(function (day) {
+      var open = spans[spans.length - 1];
+      if (open && daysApart(open[1], day.date) === 1) open[1] = day.date;
+      else spans.push([day.date, day.date]);
+    });
+    var when = spans.map(function (span) {
+      return span[0] === span[1] ? 'on ' + shortDate(span[0]) : 'from ' + shortDate(span[0]) + ' to ' + shortDate(span[1]);
+    });
+    var said = when.length < 2 ? when[0] : when.slice(0, -1).join(', ') + ' and ' + when[when.length - 1];
+    var note = 'Our station was down ' + said + ', so we don\u2019t have all the readings we should.';
+    var held = down.filter(function (day) { return day.held; });
+    if (held.length) {
+      note += ' The days marked Airport are from the Birmingham airport. It can rain hard there and stay dry here, so we don\u2019t count those days in our numbers. ' +
+        (held.length === 1 ? 'The airport had ' : 'Over those ' + held.length + ' days the airport had ') + sumRain(held).toFixed(2) + ' inches of rain.';
+    }
+    return '<p class="arc-say">' + esc(note) + '</p>';
+  }
+
   function renderWeatherMonth(days, key) {
     var body = byId('weatherMonth');
     if (!body) return;
@@ -2008,6 +2053,9 @@
       return;
     }
     var sum = weatherSummary(days);
+    var down = daysDown(key);
+    var shown = days.concat(down.filter(function (day) { return day.held; }))
+      .sort(function (a, b) { return a.date.localeCompare(b.date); });
     var rows = '<div class="d-rows">' +
       (sum.warm ? cell('Warmest &middot; ' + esc(shortDate(sum.warm.date)), esc(num(sum.warm.high)) + '&deg;', '⬆️') : '') +
       (sum.cold ? cell('Coldest &middot; ' + esc(shortDate(sum.cold.date)), esc(num(sum.cold.low)) + '&deg;', '⬇️') : '') +
@@ -2020,19 +2068,20 @@
     var table = '<table class="arc-table">' +
       '<thead><tr><th scope="col">Day</th><th scope="col">High</th><th scope="col">Low</th>' +
         '<th scope="col">Rain</th><th scope="col" class="opt">Gust</th></tr></thead><tbody>' +
-      days.map(function (day) {
+      shown.map(function (day) {
         var rainValue = num(day.rain) || 0;
-        return '<tr>' +
-          '<th scope="row"><span>' + esc(weekday(day.date)) + '</span>' + esc(dayNumber(day.date)) + '</th>' +
+        return '<tr' + (day.airport ? ' class="away"' : '') + '>' +
+          '<th scope="row"><span>' + esc(weekday(day.date)) + '</span>' + esc(dayNumber(day.date)) +
+            (day.airport ? '<em>Airport</em>' : '') + '</th>' +
           '<td' + (day === sum.warm ? ' class="peak"' : '') + '>' + (reading(day.high) == null ? '&mdash;' : esc(num(day.high))) + '</td>' +
           '<td' + (day === sum.cold ? ' class="peak"' : '') + '>' + (reading(day.low) == null ? '&mdash;' : esc(num(day.low))) + '</td>' +
-          '<td class="' + (rainValue ? (day === sum.wet ? 'peak' : '') : 'zero') + '">' + rainValue.toFixed(2) + '</td>' +
+          '<td class="' + (rainValue ? (day === sum.wet ? 'peak' : '') : 'zero') + '">' + (day.airport && reading(day.rain) == null ? '&mdash;' : rainValue.toFixed(2)) + '</td>' +
           '<td class="opt">' + (reading(day.maxGust) == null ? '&mdash;' : esc(num(day.maxGust))) + '</td>' +
           '</tr>';
       }).join('') +
       '</tbody></table>';
 
-    body.innerHTML = rows +
+    body.innerHTML = rows + daysDownNote(down) +
       '<div class="arc-plot" id="weatherMonthTemps"></div>' +
       legend([['sw-temp', 'Each day, low to high']]) +
       '<div class="arc-plot" id="weatherMonthRain"></div>' +
@@ -2689,7 +2738,8 @@
       buildReel(reel, keys, function (key) {
         return sumRain(months[key]).toFixed(2) + ' in';
       }, function (key) {
-        renderWeatherMonth(months[key], key);
+        wx.stationMonth = function () { renderWeatherMonth(months[key], key); };
+        wx.stationMonth();
       });
       renderWeatherRecords(days);
     }).catch(function (error) {
@@ -2708,6 +2758,9 @@
         var year = day.date.slice(0, 4);
         (wx.byYear[year] = wx.byYear[year] || []).push(day);
       });
+      /* The station's month went up first. If it has a gap in it, the airport
+         can fill the table in now. */
+      if (wx.stationMonth) wx.stationMonth();
       buildWeatherNormals(parts[1]);
       buildExtremes();
       buildWeatherYears();

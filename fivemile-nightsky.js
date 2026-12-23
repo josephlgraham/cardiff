@@ -21,7 +21,7 @@
 
   function paintTile(id, value, sentence) {
     setHTML(id + "Val", value == null ? "&mdash;" : escapeHtml(value));
-    setText(id + "Sub", sentence || "This reading is not coming through right now.");
+    setText(id + "Sub", sentence || "We can't get this reading right now.");
   }
 
   function shortDate(date) {
@@ -77,8 +77,8 @@
      A month with nothing but an opening line still reads as finished. */
   function renderMonth(entry, monthIndex) {
     setText("skyMonthName", FA.MONTHS_LONG[monthIndex] + " over Five Mile Creek");
-    setText("skyMonthTag", entry && entry.tag ? entry.tag : "Sky desk");
-    setText("skyOpening", entry && entry.opening ? entry.opening : "The sky desk has not filed a note for this month yet.");
+    setText("skyMonthTag", entry && entry.tag ? entry.tag : "—");
+    setText("skyOpening", entry && entry.opening ? entry.opening : "We don't have a note for this month yet.");
     const parts = ["pattern", "planet", "calendar", "special"]
       .map(function (key) { return entry ? entry[key] : null; })
       .filter(function (part) { return part && part.title; });
@@ -111,13 +111,13 @@
        mark, and the tile now has the place marks go, which is the kicker. */
     paintTile("skyMoon", moon.name, moon.science);
     FA.setTileMark("skyMoon", moon.icon, moon.name);
-    paintTile("skyAge", age + (age === 1 ? " day" : " days"), "Days into a cycle that runs twenty nine and a half from one new moon to the next.");
+    paintTile("skyAge", age + (age === 1 ? " day" : " days"), "That's how long it's been since the new moon. It takes about twenty-nine and a half days to go from one to the next.");
     paintTile("skyDark", dark + " hours",
-      "Sun down at " + FA.formatClock(sun.set) + " and up again at " + FA.formatClock(sun.rise) + ". True darkness starts later than sunset.");
+      "The sun goes down at " + FA.formatClock(sun.set) + " and comes up at " + FA.formatClock(sun.rise) + ". It takes an hour or more after sunset to get all the way dark.");
 
     const nextShower = FA.nextMeteorShower(now);
     paintTile("skyNext", nextShower ? nextShower.name : null,
-      nextShower ? "Peaks around " + shortDate(nextShower.when) + ". " + nextShower.note : "");
+      nextShower ? "It peaks around " + shortDate(nextShower.when) + ". " + nextShower.note : "");
 
     setText("moonIcon", moon.icon);
     setText("moonName", moon.name);

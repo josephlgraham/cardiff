@@ -134,7 +134,7 @@ const NODES = {
    fivemile-intro.js and fivemile-pwa.js are left out: one splits the wordmark
    and one registers a service worker, and neither writes a reading. */
 const SCRIPTS = {
-  'index.html': ['fivemile-brand.js', 'fivemile-season-data.js', { inline: true }, 'fivemile-common.js'],
+  'index.html': ['fivemile-brand.js', 'fivemile-season-data.js', 'fivemile-stories-core.js', { inline: true }, 'fivemile-common.js'],
   'fivemile-almanac.html': ['fivemile-brand.js', 'fivemile-common.js', 'fivemile-season-data.js', 'fivemile-app.js', 'fivemile-almanac-core.js', 'fivemile-almanac.js'],
   'fivemile-fishing.html': ['fivemile-brand.js', 'fivemile-common.js', 'fivemile-season-data.js', 'fivemile-app.js', 'fivemile-almanac-core.js', 'fivemile-sky.js', 'fivemile-fishing.js'],
   'fivemile-garden.html': ['fivemile-brand.js', 'fivemile-common.js', 'fivemile-season-data.js', 'fivemile-app.js', 'fivemile-almanac-core.js', 'fivemile-garden.js'],
