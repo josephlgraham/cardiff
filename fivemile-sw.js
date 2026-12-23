@@ -260,7 +260,8 @@
 // fivemile-heritage.json and the heritage pages changed.
 // v121 rewords One Five Mile, adds the ladder of cities under the map, adds
 // fivemile-cardiff.html, and takes the civic page down. See DECISIONS.md 106.
-const CACHE_NAME = 'fivemile-v121';
+// v122 lines the One Five Mile place buttons up with the cards.
+const CACHE_NAME = 'fivemile-v122';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

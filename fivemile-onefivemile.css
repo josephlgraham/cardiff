@@ -153,3 +153,9 @@
   .ofm-lbl.is-on:not(.is-home):not(.is-last){opacity:0}
   .ofm-credit{font-size:24px}
 }
+
+/* The places run edge to edge with the cards above and below: two full rows on
+   a wide screen, three even columns on a tablet, two on a phone. */
+.ofm-place{flex:1 1 auto;justify-content:space-between}
+@media (max-width:1023px){.ofm-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px){.ofm-places{grid-template-columns:repeat(2,minmax(0,1fr))}.ofm-place{padding:6px 9px;gap:4px;text-align:left}}
