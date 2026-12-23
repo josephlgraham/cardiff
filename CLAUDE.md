@@ -223,8 +223,18 @@ sentences, everyday words, one idea at a time. A hard word that has to be there
 gets explained the first time. The conversational voice, doesn't, here's, we'd,
 is for the important points and for getting a message across. A little formal
 is fine around serious things: a death, a flood, the law, the mines.
-Quotations, and wording Joe has given himself, stay exactly as they are. See
-DECISIONS.md 107.
+Quotations, and wording Joe has given himself, stay exactly as they are.
+
+**Explain what is not black and white.** When a thing is partly true, not
+settled, or depends on something, say so in plain words: what it means and what
+it doesn't mean. The Beltline ramp on One Five Mile is the pattern.
+
+**It must not read like AI wrote it.** The main habit to break is listing and
+grouping. No strings of three, no row of bold lead-ins with a sentence after
+each, no grouping things because they come in a set. Say one thing, then the
+next, in paragraphs. A real list, steps in order or a table of dates, is still
+a list. Also out: a sentence that only sums up the one before it, a neat saying
+to close a paragraph, and "not this, but that". See DECISIONS.md 107.
 
 ## File naming
 

@@ -97,11 +97,8 @@
 .ofm-place.is-on{background:#C8102E;border-color:#C8102E;color:#fff}
 .ofm-place.is-on b{color:#ffe3e7}
 
-/* The ramp: what the plans say, each point with its source. */
-.ofm-facts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
-.ofm-facts li{font-size:16.5px;color:#4a3418;line-height:1.5;padding:12px 0 0;border-top:1px solid #DDCFB8}
-.ofm-facts b{color:#1C1208}
-.ofm-facts .hz-src{display:block}
+/* The ramp: what the plans say, each paragraph with its source under it. */
+.ofm-ramp .hz-src{display:block;margin-top:4px}
 .ofm-ask{font-weight:600;color:#1C1208!important}
 
 /* The motto fills the card. One line across on a wide screen, two lines on
@@ -154,8 +151,40 @@
   .ofm-credit{font-size:24px}
 }
 
-/* The places run edge to edge with the cards above and below: two full rows on
-   a wide screen, three even columns on a tablet, two on a phone. */
-.ofm-place{flex:1 1 auto;justify-content:space-between}
-@media (max-width:1023px){.ofm-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:599px){.ofm-places{grid-template-columns:repeat(2,minmax(0,1fr))}.ofm-place{padding:6px 9px;gap:4px;text-align:left}}
+/* The places in two groups, our coal towns and the neighbors, each a grid that
+   meets both edges. Fifteen go five across, three, or two with the last one
+   wide. Eight go four across or two. */
+.ofm-places{display:block}
+.ofm-places .ofm-mixhd{margin:6px 0 8px!important;font-weight:400}
+.ofm-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ofm-place{justify-content:space-between;text-align:left}
+@media (max-width:599px){.ofm-place{padding:6px 9px;gap:4px}}
+@media (max-width:599px){.ofm-chips.is-core .ofm-place:last-child{grid-column:1/-1}}
+@media (min-width:600px){.ofm-chips.is-core{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:760px){.ofm-chips:not(.is-core){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.ofm-chips.is-core{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* The snake, 1754. */
+.ofm-snake{display:grid;gap:14px;margin-bottom:18px}
+.ofm-snake figure{margin:0}
+.ofm-snake img{display:block;width:100%;height:auto;border-radius:8px}
+.ofm-snake figcaption{margin-top:8px;font-family:var(--mono);font-size:12px;color:#7a6650;text-align:center}
+.ofm-snake p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
+@media (min-width:760px){.ofm-snake{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}}
+
+/* The coal towns with no line of their own: a dot, and a name beside it where
+   there is room. On a phone only the last one tapped is named. */
+.ofm-dot{fill:#FAF6EE;stroke:#1C1208;stroke-width:4;cursor:pointer}
+.ofm-dot.is-on{fill:#C8102E;stroke:#fff}
+.ofm-lbl.is-coal{font-size:22px;stroke-width:5px}
+.ofm-lbl.is-coal,.ofm-lbl.is-coal.is-on{opacity:1}
+.ofm-lbl.is-coal.is-on{fill:#1C1208;stroke:#FAF6EE}
+@media (max-width:599px){
+  .ofm-dot{r:13px;stroke-width:5}
+  .ofm-lbl.is-coal,.ofm-lbl.is-coal.is-on{opacity:0;font-size:44px;stroke-width:9px}
+  .ofm-lbl.is-coal.is-last{opacity:1}
+}
+.ofm-out{font-size:16px;color:#4a3418;line-height:1.45;margin:0 0 12px}
+.ofm-core{margin-top:12px}
+@media (min-width:640px){.ofm-steps li:last-child:nth-child(odd){grid-column:1/-1}}
+.ofm-after{margin-top:12px}
