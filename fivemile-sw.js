@@ -279,7 +279,8 @@
 // v133 shrinks the 1754 snake. The files saved at install now come from the
 // server, not from the browser's own copy, which can be ten minutes old.
 // v134 takes styles and scripts from the network first. See DECISIONS.md 111.
-const CACHE_NAME = 'fivemile-v134';
+// v135 lets the list of cities on One Five Mile scroll. See DECISIONS.md 106.
+const CACHE_NAME = 'fivemile-v135';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

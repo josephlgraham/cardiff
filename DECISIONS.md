@@ -6625,7 +6625,8 @@ wants an item for a month that is thin.
   are tapped. On a wide screen the count and nine rungs sit beside the map.
   On a phone it is three rungs that hold to the foot of the screen, so the
   list moves in view of the map and the places. It reads the `rank` list the tally already used,
-  and a town that joins drops off the list.
+  and a town that joins drops off the list. The list scrolls to every other
+  city and town, and a tap on a place brings the new town back into view.
 - **The obituary** is `fivemile-cardiff.html`, unlisted: noindex, not in the
   nav or the sitemap, reached from the word Cardiff in the opening. It says
   plainly that Cardiff is still a town on paper. The photograph is the
