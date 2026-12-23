@@ -6637,13 +6637,14 @@ wants an item for a month that is thin.
 - **The civic page is down.** Joe believed it already was. Its address sends
   a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
-  County, and all eleven places on the map by name.
-- **Coal towns first.** Joe took Sylvan Springs off the list of places a
-  reader can pick, December 2026. It is still drawn for bearings. The page
-  starts with Graysville, Cardiff and Brookside, and a second set adds
-  Adamsville and Forestdale. Which places touch was measured from the 2020
-  census shapes in the map file: Forestdale touches Adamsville but not ours,
-  so it can't come in without it. Eleven places now, not the twelve in 95.
+  County, and every place on the map by name.
+- **Our coal towns are the core.** At Joe's word, December 2026, the town the
+  page starts with is the sixteen places on Along the creek in Heritage, in
+  the same order. The thirteen that are not census places are dots from USGS
+  GNIS, spelled as Heritage spells them. They have no count, and the page says
+  so instead of guessing. Which town a dot is inside comes from the 2020
+  census shapes. Adamsville and Forestdale are a second set. Sylvan Springs
+  can't be picked and is drawn for bearings only.
 
 ---
 

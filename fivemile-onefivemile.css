@@ -151,11 +151,28 @@
   .ofm-credit{font-size:24px}
 }
 
-/* The places run edge to edge with the cards above and below: two full rows on
-   a wide screen, three even columns on a tablet, two on a phone. */
-.ofm-place{flex:1 1 auto;justify-content:space-between}
-/* Eleven places: the last row is widened so it still meets both edges. */
-@media (min-width:600px) and (max-width:1023px){.ofm-places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.ofm-place{grid-column:span 2}.ofm-place:nth-last-child(-n+2){grid-column:span 3}}
-@media (max-width:599px){.ofm-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ofm-place{padding:6px 9px;gap:4px;text-align:left}.ofm-place:last-child{grid-column:1/-1}}
+/* The places in two groups, our coal towns and the neighbors, each a grid that
+   meets both edges: sixteen and eight, so four across or two. */
+.ofm-places{display:block}
+.ofm-places .ofm-mixhd{margin:6px 0 8px!important;font-weight:400}
+.ofm-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ofm-place{justify-content:space-between;text-align:left}
+@media (max-width:599px){.ofm-place{padding:6px 9px;gap:4px}}
+@media (min-width:760px){.ofm-chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* The coal towns with no line of their own: a dot, and a name beside it where
+   there is room. On a phone only the last one tapped is named. */
+.ofm-dot{fill:#FAF6EE;stroke:#1C1208;stroke-width:4;cursor:pointer}
+.ofm-dot.is-on{fill:#C8102E;stroke:#fff}
+.ofm-lbl.is-coal{font-size:22px;stroke-width:5px}
+.ofm-lbl.is-coal,.ofm-lbl.is-coal.is-on{opacity:1}
+.ofm-lbl.is-coal.is-on{fill:#1C1208;stroke:#FAF6EE}
+@media (max-width:599px){
+  .ofm-dot{r:13px;stroke-width:5}
+  .ofm-lbl.is-coal,.ofm-lbl.is-coal.is-on{opacity:0;font-size:44px;stroke-width:9px}
+  .ofm-lbl.is-coal.is-last{opacity:1}
+}
+.ofm-out{font-size:16px;color:#4a3418;line-height:1.45;margin:0 0 12px}
+.ofm-core{margin-top:12px}
 @media (min-width:640px){.ofm-steps li:last-child:nth-child(odd){grid-column:1/-1}}
 .ofm-after{margin-top:12px}

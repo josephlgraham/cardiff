@@ -271,7 +271,7 @@
 // v129 moves Cardiff's start to 1890, rewrites every heritage chapter and folds
 // the heritage timelines. See DECISIONS.md 109.
 // v130 rewords the front page's About, turns two lists on One Five Mile into
-// paragraphs, starts its map with the coal towns, and credits the Town Hall
+// paragraphs, puts the coal towns on its map, and credits the Town Hall
 // photograph. See DECISIONS.md 106 and 107.
 const CACHE_NAME = 'fivemile-v130';
 // Renamed with everything else. These are cache keys rather than files, so

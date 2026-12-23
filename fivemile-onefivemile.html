@@ -14,7 +14,7 @@
 <title>One Five Mile · FIVEMILE</title>
 <!-- Published 19 December 2026 at Joe's word: in the sitemap, so in the
      search, and linked from the front page and the nav. See DECISIONS.md 98. -->
-<meta name="description" content="Small towns on Five Mile Creek in Jefferson County, Alabama: the idea of Graysville and Brookside merging, with Cardiff and the hollers alongside, before the Northern Beltline (I-422).">
+<meta name="description" content="Small towns on Five Mile Creek in Jefferson County, Alabama: the idea of Graysville and Brookside merging, with Cardiff and the old coal towns alongside, before the Northern Beltline (I-422).">
 <link rel="canonical" href="https://fivemile.now/fivemile-onefivemile.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FIVEMILE">
@@ -85,8 +85,8 @@
       <p>People around here are proud to be from a small town, and nobody is in a hurry to lose one. We feel
         the same way. But a small town still has to pave its roads and find enough people to run it, and that
         gets harder every year.</p>
-      <p>So here's the idea. Graysville and Brookside could merge into one town, and <a href="fivemile-cardiff.html">Cardiff</a> and the hollers
-        along Five Mile Creek could come in with them. It wouldn't change where anybody's from. It would mean more hands to do the work, and one voice in Jefferson County when the Northern Beltline, the new
+      <p>So here's the idea. Graysville and Brookside could merge into one town, and <a href="fivemile-cardiff.html">Cardiff</a> and the <a href="fivemile-heritage.html#along-the-creek">old coal
+        towns along Five Mile Creek</a> could come in with them. It wouldn't change where anybody's from. It would mean more hands to do the work, and one voice in Jefferson County when the Northern Beltline, the new
         Interstate 422, heads this way.</p>
       <p>Maybe it works and maybe it doesn't.</p>
       <p>It is worth talking about while there is still time.</p>
@@ -123,7 +123,7 @@
   </section>
 
   <!-- THE MAP -----------------------------------------------------------------
-       The eleven towns and census places to start with, drawn from
+       The coal towns and their neighbors, drawn from
        fivemile-onefivemile-map.json, which scripts/build-onefivemile-map.mjs
        writes from the 2020 Census, the ACS, USGS and OpenStreetMap. Tap a
        place and the figures beside it count it in. See DECISIONS.md 95.
@@ -134,7 +134,7 @@
       <button type="button" class="ofm-set is-on" data-set="home">Our coal towns</button>
       <button type="button" class="ofm-set" data-set="next">Add Adamsville and Forestdale</button>
       <button type="button" class="ofm-set" data-set="foreman">Foreman's 1998 city</button>
-      <button type="button" class="ofm-set" data-set="all">All eleven</button>
+      <button type="button" class="ofm-set" data-set="all">Everybody</button>
     </div>
     <!-- On a wide screen the count and the ladder sit beside the map. On a
          phone the ladder is three rungs that hold to the foot of the screen
@@ -152,17 +152,30 @@
       <div class="ofm-tally panel" id="ofmTally"><p class="empty">&mdash;</p></div>
     </div>
     <!-- Written into the page, not drawn by the script, so a search engine
-         reads the sum of all eleven. Worked out from
+         reads it. Worked out from
          fivemile-onefivemile-map.json; change it if that file is rebuilt. -->
-    <p class="ofm-sum-line">It makes sense to start with our coal towns. Brookside touches Graysville on one side
-      and Cardiff on the other, so the three already fit together. Adamsville touches Graysville and Brookside, and
-      Forestdale touches Adamsville, so those two could come next if they wanted to.</p>
-    <p class="ofm-sum-line">The eleven places on the map are Maytown, Mulga, Adamsville, Graysville, Edgewater, McDonald Chapel,
-      Minor, Cardiff, Brookside, Forestdale and Mount Olive. In the 2020 census they had 26,130 people and 11,494 homes on
-      71.3 square miles. As one town, they would be the fifth largest in Jefferson County, just behind Homewood.</p>
+    <div class="panel ofm-core">
+      <p>The town we have in mind is our coal towns, the <a href="fivemile-heritage.html#along-the-creek">sixteen places
+        along this creek</a> from Coalburg down to Chetopa. Only Graysville, Cardiff and Brookside ever became
+        towns by law. The rest have no line around them, so the census doesn't count them on their own.</p>
+      <p>Some are already in the number. Alden, Blossburg, Chetopa, Daisey City and Pinckney City are inside Graysville now,
+        so their people were counted there. Linn Crossing sits right at the edge of it. The others are outside the
+        line, which means the real count would be higher than the one above.</p>
+      <p>Land has to touch a town before it can join. Watson and Mineral Springs are almost up against Brookside. Republic,
+        Scarlet Town, New Town and Dogtown are less than a mile from it. Coalburg is the hard one. It's more than two
+        miles off, and most of it is inside Birmingham now.</p>
+      <p>It would be up to the people who live there, too. In 2011 Graysville asked the state for land around Republic
+        and Watson. People there spoke up against it, and the bill never came to a vote.</p>
+      <p>Adamsville touches both Graysville and Brookside, and Forestdale touches Adamsville. If those two wanted in, the town
+        would have at least 18,030 people. That would make it the ninth largest in Jefferson County.</p>
+      <p>Mulga, Maytown, Edgewater, McDonald Chapel, Minor and Mount Olive are on the map as well. With everybody
+        in, it comes to 26,130 people and 11,494 homes. Only four cities in the county would be bigger.</p>
+    </div>
     <div class="hz-src ofm-src">People, homes and land: <a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-main.html" target="_blank" rel="noopener">2020 Census &#8599;</a>.
       Who lives here, homeowners, age and income: <a href="https://censusreporter.org/" target="_blank" rel="noopener">American Community Survey 2020 to 2024 estimates, by way of Census Reporter &#8599;</a>.
       The creek: <a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS &#8599;</a>.
+      Where the coal towns are: <a href="https://www.usgs.gov/us-board-on-geographic-names/domestic-names" target="_blank" rel="noopener">USGS Geographic Names Information System &#8599;</a>.
+      Republic and Watson in 2011: <a href="https://www.bhamwiki.com/w/Graysville" target="_blank" rel="noopener">Bhamwiki &#8599;</a>.
       Interstates: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors &#8599;</a>.</div>
   </section>
 

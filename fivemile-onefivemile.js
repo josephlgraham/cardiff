@@ -22,11 +22,14 @@
   /* --- the map ----------------------------------------------------------- */
   var data = null;
   var on = {};
+  var all = [];
   var last = null;
+  var CREEK = ['Coalburg', 'Republic', 'New Town', 'Dogtown', 'Mineral Springs', 'Watson', 'Scarlet Town', 'Daisey City',
+    'Brookside', 'Pinckney City', 'Cardiff', 'Blossburg', 'Graysville', 'Alden', 'Linn Crossing', 'Chetopa'];
   var SETS = {
-    home: function (p) { return p.home; },
-    next: function (p) { return p.home || p.next; },
-    foreman: function (p) { return p.foreman; },
+    home: function (p) { return p.home || p.coal; },
+    next: function (p) { return p.home || p.coal || p.next; },
+    foreman: function (p) { return p.foreman || (p.coal && p.inside === 'Graysville'); },
     all: function () { return true; }
   };
 
@@ -43,6 +46,11 @@
         var x = Math.max(30, Math.min(w - 30, p.at[0])), y = Math.max(18, Math.min(h - 10, p.at[1]));
         return '<text class="ofm-lbl' + (p.home ? ' is-home' : '') + '" data-i="' + i + '" x="' + x + '" y="' + y + '">' + esc(p.name) + '</text>';
       }).join('') +
+      data.coal.map(function (c, k) {
+        var i = data.places.length + k;
+        return '<circle class="ofm-dot" data-i="' + i + '" cx="' + c.at[0] + '" cy="' + c.at[1] + '" r="9"><title>' + esc(c.name) + '</title></circle>' +
+          '<text class="ofm-lbl is-coal" data-i="' + i + '" x="' + (c.at[0] + c.label[1]) + '" y="' + (c.at[1] + c.label[2]) + '" style="text-anchor:' + c.label[0] + '">' + esc(c.name) + '</text>';
+      }).join('') +
       '<text class="ofm-credit" x="' + (w - 8) + '" y="' + (h - 8) + '">USGS, US Census Bureau, \u00a9 OpenStreetMap contributors</text>' +
       '</svg>';
     $('ofmMap').innerHTML = svg;
@@ -53,10 +61,15 @@
   }
 
   function drawChips() {
-    $('ofmPlaces').innerHTML = data.places.map(function (p, i) {
-      return '<button type="button" class="ofm-place" data-i="' + i + '" aria-pressed="false">' + esc(p.name) +
-        '<b>' + fmt(p.people) + '</b></button>';
-    }).join('');
+    var chip = function (p) {
+      return '<button type="button" class="ofm-place" data-i="' + all.indexOf(p) + '" aria-pressed="false">' + esc(p.name) +
+        (p.coal ? '' : '<b>' + fmt(p.people) + '</b>') + '</button>';
+    };
+    /* Creek order, Coalburg down to Chetopa, as on Heritage. */
+    var ours = CREEK.map(function (n) { return all.filter(function (p) { return p.name === n; })[0]; });
+    $('ofmPlaces').innerHTML = '<h3 class="ofm-mixhd">Our coal towns</h3><div class="ofm-chips is-core">' + ours.map(chip).join('') + '</div>' +
+      '<h3 class="ofm-mixhd">Neighbors who could join</h3><div class="ofm-chips">' +
+      data.places.filter(function (p) { return !p.home; }).map(chip).join('') + '</div>';
     $('ofmPlaces').addEventListener('click', function (e) {
       var b = e.target.closest('[data-i]');
       if (b) toggle(Number(b.getAttribute('data-i')));
@@ -72,14 +85,16 @@
 
   function useSet(name) {
     on = {};
-    data.places.forEach(function (p, i) { if (SETS[name](p)) on[i] = true; });
+    all.forEach(function (p, i) { if (SETS[name](p)) on[i] = true; });
     last = null;
     document.querySelectorAll('.ofm-set').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-set') === name); });
     paint();
   }
 
   function paint() {
+    /* picked has figures from the census. dots are the coal towns with none. */
     var picked = data.places.filter(function (p, i) { return on[i]; });
+    var dots = all.filter(function (p, i) { return on[i] && p.coal; });
     document.querySelectorAll('#ofmMap [data-i]').forEach(function (el) {
       el.classList.toggle('is-on', !!on[el.getAttribute('data-i')]);
       el.classList.toggle('is-last', Number(el.getAttribute('data-i')) === last);
@@ -89,9 +104,9 @@
       b.classList.toggle('is-on', yes);
       b.setAttribute('aria-pressed', yes ? 'true' : 'false');
     });
-    $('ofmHead').innerHTML = head(picked);
+    $('ofmHead').innerHTML = head(picked, dots);
     $('ofmTally').innerHTML = tally(picked);
-    paintLadder(picked);
+    paintLadder(picked, dots);
   }
 
   /* --- the ladder ---------------------------------------------------------
@@ -114,12 +129,12 @@
     $('ofmLadder').setAttribute('role', 'img');
   }
 
-  function paintLadder(picked) {
+  function paintLadder(picked, dots) {
     var joined = {};
     picked.forEach(function (p) { joined[p.name] = true; });
     var us = rungs[rungs.length - 1];
     us.people = picked.reduce(function (a, p) { return a + p.people; }, 0);
-    us.el.querySelector('b').textContent = picked.length === 1 ? picked[0].name : 'Our new town';
+    us.el.querySelector('b').textContent = picked.length === 1 && !dots.length ? picked[0].name : 'Our new town';
 
     var list = rungs.filter(function (r) { return r.us ? picked.length : !joined[r.name]; });
     list.sort(function (a, b) { return b.people - a.people || (a.us ? -1 : b.us ? 1 : 0); });
@@ -142,8 +157,11 @@
     }).join('; '));
   }
 
-  function head(picked) {
+  function head(picked, dots) {
     if (!picked.length) return '<p class="ofm-none">&mdash;</p>';
+    var many = picked.length + dots.length;
+    /* A coal town outside every town line has no census figure to add. */
+    var out = dots.filter(function (p) { return !p.inside; }).length;
     var people = picked.reduce(function (a, p) { return a + p.people; }, 0);
     /* The rank, among every city and town with land in Jefferson County,
        leaving out the ones that would be inside this new town. */
@@ -158,7 +176,9 @@
       ' cities and towns in Jefferson County' +
       (above && below ? ', between ' + esc(above[0]) + ' and ' + esc(below[0]) : above ? ', just after ' + esc(above[0]) : '') + '.</p>';
     return '<div class="ofm-total"><span class="ofm-num">' + fmt(people) + '</span><span class="ofm-unit">people in ' +
-      words(picked.length) + ' place' + (picked.length === 1 ? '' : 's') + '</span></div>' + rankLine;
+      words(many) + ' place' + (many === 1 ? '' : 's') + '</span></div>' + rankLine +
+      (out ? '<p class="ofm-out">' + (out === 1 ? 'One coal town isn\'t' : words(out).charAt(0).toUpperCase() + words(out).slice(1) + ' of the coal towns aren\'t') +
+        ' in that number. The census doesn\'t count ' + (out === 1 ? 'it' : 'them') + ' on ' + (out === 1 ? 'its' : 'their') + ' own.</p>' : '');
   }
 
   function tally(picked) {
@@ -181,7 +201,7 @@
       }).join('') + '</ul>';
 
     var range = function (a, f) { return a.length === 1 || a[0] === a[a.length - 1] ? f(a[0]) : f(a[0]) + ' to ' + f(a[a.length - 1]); };
-    var lastLink = last !== null ? '<p class="hz-src ofm-last">' + esc(data.places[last].name) + ' in the census: <a href="' +
+    var lastLink = last !== null && data.places[last] ? '<p class="hz-src ofm-last">' + esc(data.places[last].name) + ' in the census: <a href="' +
       esc(data.places[last].page) + '" target="_blank" rel="noopener">Census Reporter &#8599;</a></p>' : '';
 
     return '<div class="ofm-facts2"><div>' +
@@ -202,6 +222,8 @@
   if ($('ofmMap')) {
     fetch('fivemile-onefivemile-map.json').then(function (r) { return r.json(); }).then(function (d) {
       data = d;
+      d.coal.forEach(function (c) { c.coal = true; });
+      all = d.places.concat(d.coal);
       drawMap();
       drawChips();
       drawLadder();

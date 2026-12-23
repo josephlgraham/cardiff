@@ -58,7 +58,26 @@ const PLACES = [
   { name: 'Forestdale', foreman: true, next: true },
   { name: 'Mount Olive' },
 ];
-/* Drawn for bearings, not offered: Joe's list is the eleven above. */
+/* The coal towns on the creek that are not census places, in creek order like
+   Along the creek on Heritage. One point each, from the USGS Geographic Names
+   Information System, which spells it Pinkney City. No line and no count.
+   label is where the name sits beside the dot: anchor, dx, dy. */
+const COAL = [
+  { name: 'Coalburg', lat: 33.5937158, lon: -86.8572146, gnis: 116311, label: ['middle', 0, 34] },
+  { name: 'Republic', lat: 33.601216, lon: -86.8908266, gnis: 125569, label: ['end', -14, 22] },
+  { name: 'New Town', lat: 33.6023271, lon: -86.8869376, gnis: 151381, label: ['start', 14, 14] },
+  { name: 'Dogtown', lat: 33.6139936, lon: -86.8838822, gnis: 144135, label: ['start', 14, 8] },
+  { name: 'Mineral Springs', lat: 33.6262156, lon: -86.8786045, gnis: 122865, label: ['start', 14, 10] },
+  { name: 'Watson', lat: 33.6337155, lon: -86.8794379, gnis: 157222, label: ['start', 14, 4] },
+  { name: 'Scarlet Town', lat: 33.6045493, lon: -86.8916601, gnis: 151383, label: ['end', -14, 0] },
+  { name: 'Daisey City', lat: 33.6170494, lon: -86.921661, gnis: 117013, label: ['start', 14, 14] },
+  { name: 'Pinckney City', lat: 33.6273272, lon: -86.9347169, gnis: 124900, label: ['start', 14, 12] },
+  { name: 'Blossburg', lat: 33.6306607, lon: -86.9466618, gnis: 114503, label: ['end', -14, 14] },
+  { name: 'Alden', lat: 33.6389941, lon: -86.9652734, gnis: 112973, label: ['end', -14, 8] },
+  { name: 'Linn Crossing', lat: 33.677327, lon: -86.9663852, gnis: 152076, label: ['start', 14, 16] },
+  { name: 'Chetopa', lat: 33.6789937, lon: -86.9680519, gnis: 116028, label: ['end', -14, -4] },
+];
+/* Drawn for bearings, not offered: Joe's list is what is above. */
 const CONTEXT = ['Birmingham', 'Pleasant Grove', 'Gardendale', 'Fultondale', 'Sylvan Springs'];
 const BOX = { south: 33.505, north: 33.712, west: -87.072, east: -86.835 };
 const W = 1000;
@@ -127,6 +146,15 @@ function area(ring) {
   return a / 2;
 }
 
+function holds(rings, x, y) {
+  let inside = false;
+  for (const ring of rings) for (let i = 0; i < ring.length - 1; i++) {
+    const [ax, ay] = ring[i], [bx, by] = ring[i + 1];
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+  }
+  return inside;
+}
+
 async function build() {
   console.log('One Five Mile map:');
   const envelope = [BOX.west, BOX.south, BOX.east, BOX.north].join(',');
@@ -175,6 +203,10 @@ async function build() {
       at: centre(s.geometry.rings)
     };
   });
+  const coal = COAL.map((c) => {
+    const at = PLACES.find((p) => holds(shapes[p.name].geometry.rings, c.lon, c.lat));
+    return { name: c.name, gnis: c.gnis, inside: at ? at.name : null, at: [px(c.lon), py(c.lat)], label: c.label };
+  });
   const context = CONTEXT.map((name) => ({ name, d: shapes[name].geometry.rings.map(ringPath).join('') }));
 
   const water = await get(NHD + '?' + form({
@@ -206,11 +238,12 @@ async function build() {
     built: new Date().toISOString().slice(0, 10),
     acs: acs.release.name,
     size: [W, H],
-    places, context, creek, roads, rank,
+    places, coal, context, creek, roads, rank,
     sources: {
       census: 'https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-main.html',
       acs: 'https://censusreporter.org/',
       creek: 'https://www.usgs.gov/national-hydrography/national-hydrography-dataset',
+      names: 'https://www.usgs.gov/us-board-on-geographic-names/domestic-names',
       osm: 'https://www.openstreetmap.org/copyright'
     }
   };
