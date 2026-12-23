@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T04:54:39.706Z",
+  "updatedAt": "2026-12-23T12:30:39.091Z",
   "source": "US EPA ECHO, Clean Water Act facility search",
   "source_url": "https://echo.epa.gov/",
   "note": "Every figure here comes from EPA. Quarters in noncompliance are out of the last twelve. This file records what EPA published and links to it, and says nothing else about any facility.",
@@ -37,7 +37,7 @@
       "OtherUse": "Insufficient Information"
     },
     "epa_url": "https://mywaterway.epa.gov/waterbody-report/21AWIC/AL03160111-0407-102",
-    "read_from_permit": "ALG120453"
+    "read_from_permit": "ALG180917"
   },
   "counts": {
     "basin_rows_scanned": 1955,
@@ -45,42 +45,6 @@
     "in_watershed_terminated": 78
   },
   "facilities": [
-    {
-      "name": "JORDAN MACHINE COMPANY",
-      "permit": "ALG120453",
-      "city": "BIRMINGHAM",
-      "status": "Effective",
-      "receiving_water": "FIVEMILE CREEK",
-      "hydrologic_units": [
-        {
-          "code": "031601110406",
-          "name": "Upper Fivemile Creek"
-        }
-      ],
-      "design_flow_mgd": 0,
-      "quarters_in_noncompliance": 11,
-      "quarters_in_significant_noncompliance": 11,
-      "violation_status": "No",
-      "last_inspection": "02/03/2026",
-      "lat": 33.59826,
-      "lon": -86.77437,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG120453",
-      "main_violation": "Failure to Report DMR - Not Received",
-      "main_violation_quarters": 11,
-      "violation_kinds": [
-        {
-          "kind": "Failure to Report DMR - Not Received",
-          "quarters": 11
-        },
-        {
-          "kind": "Resolved",
-          "quarters": 1
-        }
-      ],
-      "inspections": 1,
-      "formal_enforcement_actions": 0,
-      "total_penalties": "$0"
-    },
     {
       "name": "TOMLIN EXCAVATING CO., INC.",
       "permit": "ALG180917",
@@ -96,7 +60,7 @@
       "design_flow_mgd": 0,
       "quarters_in_noncompliance": 11,
       "quarters_in_significant_noncompliance": 11,
-      "violation_status": "No",
+      "violation_status": "Yes",
       "last_inspection": "01/29/2026",
       "lat": 33.59313,
       "lon": -86.76998,
@@ -118,6 +82,42 @@
       "total_penalties": "$0"
     },
     {
+      "name": "JORDAN MACHINE COMPANY",
+      "permit": "ALG120453",
+      "city": "BIRMINGHAM",
+      "status": "Effective",
+      "receiving_water": "FIVEMILE CREEK",
+      "hydrologic_units": [
+        {
+          "code": "031601110406",
+          "name": "Upper Fivemile Creek"
+        }
+      ],
+      "design_flow_mgd": 0,
+      "quarters_in_noncompliance": 10,
+      "quarters_in_significant_noncompliance": 10,
+      "violation_status": "No",
+      "last_inspection": "02/03/2026",
+      "lat": 33.59826,
+      "lon": -86.77437,
+      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG120453",
+      "main_violation": "Failure to Report DMR - Not Received",
+      "main_violation_quarters": 10,
+      "violation_kinds": [
+        {
+          "kind": "Failure to Report DMR - Not Received",
+          "quarters": 10
+        },
+        {
+          "kind": "Resolved",
+          "quarters": 1
+        }
+      ],
+      "inspections": 1,
+      "formal_enforcement_actions": 0,
+      "total_penalties": "$0"
+    },
+    {
       "name": "BLUESTONE COKE, LLC - BIRMINGHAM",
       "permit": "AL0003247",
       "city": "BIRMINGHAM",
@@ -125,19 +125,19 @@
       "receiving_water": "FIVEMILE CREEK",
       "hydrologic_units": [],
       "design_flow_mgd": 0,
-      "quarters_in_noncompliance": 8,
+      "quarters_in_noncompliance": 7,
       "quarters_in_significant_noncompliance": 0,
-      "violation_status": "Yes",
+      "violation_status": "No",
       "last_inspection": "11/17/2026",
       "lat": 33.557464,
       "lon": -86.799671,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0003247",
       "main_violation": "Other Violation",
-      "main_violation_quarters": 7,
+      "main_violation_quarters": 6,
       "violation_kinds": [
         {
           "kind": "Other Violation",
-          "quarters": 7
+          "quarters": 6
         },
         {
           "kind": "Reportable Noncompliance",
@@ -161,18 +161,18 @@
       "hydrologic_units": [],
       "design_flow_mgd": 0,
       "quarters_in_noncompliance": 6,
-      "quarters_in_significant_noncompliance": 4,
+      "quarters_in_significant_noncompliance": 3,
       "violation_status": "Yes",
       "last_inspection": "10/15/2020",
       "lat": 33.570983,
       "lon": -86.813765,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG141045",
       "main_violation": "Effluent - Non-monthly Average Limit",
-      "main_violation_quarters": 4,
+      "main_violation_quarters": 3,
       "violation_kinds": [
         {
           "kind": "Effluent - Non-monthly Average Limit",
-          "quarters": 4
+          "quarters": 3
         },
         {
           "kind": "Other Violation",
@@ -181,9 +181,53 @@
         {
           "kind": "Resolved",
           "quarters": 1
+        },
+        {
+          "kind": "Reportable Noncompliance",
+          "quarters": 1
         }
       ],
       "inspections": 0,
+      "formal_enforcement_actions": 0,
+      "total_penalties": "$0"
+    },
+    {
+      "name": "ABC AUTO PARTS, INC.",
+      "permit": "ALG180021",
+      "city": "TARRANT",
+      "status": "Effective",
+      "receiving_water": "FIVEMILE CREEK",
+      "hydrologic_units": [
+        {
+          "code": "031601110406",
+          "name": "Upper Fivemile Creek"
+        }
+      ],
+      "design_flow_mgd": 0,
+      "quarters_in_noncompliance": 5,
+      "quarters_in_significant_noncompliance": 3,
+      "violation_status": "Yes",
+      "last_inspection": "11/07/2024",
+      "lat": 33.580241,
+      "lon": -86.777242,
+      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG180021",
+      "main_violation": "Failure to Report DMR - Not Received",
+      "main_violation_quarters": 3,
+      "violation_kinds": [
+        {
+          "kind": "Failure to Report DMR - Not Received",
+          "quarters": 3
+        },
+        {
+          "kind": "Resolved",
+          "quarters": 2
+        },
+        {
+          "kind": "Other Violation",
+          "quarters": 2
+        }
+      ],
+      "inspections": 1,
       "formal_enforcement_actions": 0,
       "total_penalties": "$0"
     },
@@ -228,46 +272,6 @@
       "total_penalties": "$0"
     },
     {
-      "name": "ABC AUTO PARTS, INC.",
-      "permit": "ALG180021",
-      "city": "TARRANT",
-      "status": "Effective",
-      "receiving_water": "FIVEMILE CREEK",
-      "hydrologic_units": [
-        {
-          "code": "031601110406",
-          "name": "Upper Fivemile Creek"
-        }
-      ],
-      "design_flow_mgd": 0,
-      "quarters_in_noncompliance": 4,
-      "quarters_in_significant_noncompliance": 2,
-      "violation_status": "Yes",
-      "last_inspection": "11/07/2024",
-      "lat": 33.580241,
-      "lon": -86.777242,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG180021",
-      "main_violation": "Failure to Report DMR - Not Received",
-      "main_violation_quarters": 2,
-      "violation_kinds": [
-        {
-          "kind": "Failure to Report DMR - Not Received",
-          "quarters": 2
-        },
-        {
-          "kind": "Resolved",
-          "quarters": 2
-        },
-        {
-          "kind": "Other Violation",
-          "quarters": 2
-        }
-      ],
-      "inspections": 1,
-      "formal_enforcement_actions": 0,
-      "total_penalties": "$0"
-    },
-    {
       "name": "RAINDROP CAR WASH ROEBUCK, AL",
       "permit": "ALG141147",
       "city": "BIRMINGHAM",
@@ -275,32 +279,13 @@
       "receiving_water": "FIVEMILE CREEK",
       "hydrologic_units": [],
       "design_flow_mgd": 0,
-      "quarters_in_noncompliance": 4,
-      "quarters_in_significant_noncompliance": 4,
+      "quarters_in_noncompliance": 3,
+      "quarters_in_significant_noncompliance": 3,
       "violation_status": "No",
       "last_inspection": "11/05/2025",
       "lat": 33.607095,
       "lon": -86.689445,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG141147",
-      "main_violation": "Failure to Report DMR - Not Received",
-      "main_violation_quarters": 4,
-      "violation_kinds": [
-        {
-          "kind": "Failure to Report DMR - Not Received",
-          "quarters": 4
-        },
-        {
-          "kind": "Resolved",
-          "quarters": 1
-        },
-        {
-          "kind": "Undetermined",
-          "quarters": 1
-        }
-      ],
-      "inspections": 1,
-      "formal_enforcement_actions": 0,
-      "total_penalties": "$0"
+      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG141147"
     },
     {
       "name": "ALLWORTH LLC",
@@ -315,7 +300,7 @@
         }
       ],
       "design_flow_mgd": 0,
-      "quarters_in_noncompliance": 3,
+      "quarters_in_noncompliance": 2,
       "quarters_in_significant_noncompliance": 0,
       "violation_status": "No",
       "last_inspection": "07/10/2024",
@@ -324,25 +309,20 @@
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0032298"
     },
     {
-      "name": "BOYLES YARD",
-      "permit": "ALG140084",
-      "city": "BIRMINGHAM",
+      "name": "BROOKSIDE SQUARE CWF",
+      "permit": "AL0084271",
+      "city": "BROOKSIDE",
       "status": "Effective",
-      "receiving_water": "FIVEMILE CREEK, VILLAGE CREEK",
-      "hydrologic_units": [
-        {
-          "code": "031601110406",
-          "name": "Upper Fivemile Creek"
-        }
-      ],
-      "design_flow_mgd": 0,
+      "receiving_water": "FIVEMILE CREEK",
+      "hydrologic_units": [],
+      "design_flow_mgd": 0.045,
       "quarters_in_noncompliance": 2,
-      "quarters_in_significant_noncompliance": 2,
-      "violation_status": "No",
-      "last_inspection": "06/01/2022",
-      "lat": 33.56309,
-      "lon": -86.7834,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG140084"
+      "quarters_in_significant_noncompliance": 0,
+      "violation_status": "Yes",
+      "last_inspection": "08/23/2024",
+      "lat": 33.625814,
+      "lon": -86.874208,
+      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0084271"
     },
     {
       "name": "NUTEC METAL FINISHING, LLC",
@@ -429,20 +409,25 @@
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG140474"
     },
     {
-      "name": "BROOKSIDE SQUARE CWF",
-      "permit": "AL0084271",
-      "city": "BROOKSIDE",
+      "name": "BOYLES YARD",
+      "permit": "ALG140084",
+      "city": "BIRMINGHAM",
       "status": "Effective",
-      "receiving_water": "FIVEMILE CREEK",
-      "hydrologic_units": [],
-      "design_flow_mgd": 0.045,
+      "receiving_water": "FIVEMILE CREEK, VILLAGE CREEK",
+      "hydrologic_units": [
+        {
+          "code": "031601110406",
+          "name": "Upper Fivemile Creek"
+        }
+      ],
+      "design_flow_mgd": 0,
       "quarters_in_noncompliance": 1,
-      "quarters_in_significant_noncompliance": 0,
-      "violation_status": "Yes",
-      "last_inspection": "08/23/2024",
-      "lat": 33.625814,
-      "lon": -86.874208,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0084271"
+      "quarters_in_significant_noncompliance": 1,
+      "violation_status": "No",
+      "last_inspection": "06/01/2022",
+      "lat": 33.56309,
+      "lon": -86.7834,
+      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG140084"
     },
     {
       "name": "FIVE MILE CREEK WRF",
@@ -487,6 +472,27 @@
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0027642"
     },
     {
+      "name": "FULTONDALE WASTE COMPLEX",
+      "permit": "ALG160156",
+      "city": "FULTONDALE",
+      "status": "Effective",
+      "receiving_water": "BLACK CREEK, FIVEMILE CREEK",
+      "hydrologic_units": [
+        {
+          "code": "031601110406",
+          "name": "Upper Fivemile Creek"
+        }
+      ],
+      "design_flow_mgd": 0,
+      "quarters_in_noncompliance": 1,
+      "quarters_in_significant_noncompliance": 0,
+      "violation_status": "Yes",
+      "last_inspection": "05/28/2025",
+      "lat": 33.599386,
+      "lon": -86.845624,
+      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG160156"
+    },
+    {
       "name": "PRUDES CREEK WRF",
       "permit": "AL0056120",
       "city": "GRAYSVILLE",
@@ -522,7 +528,7 @@
       "design_flow_mgd": 0,
       "quarters_in_noncompliance": 1,
       "quarters_in_significant_noncompliance": 0,
-      "violation_status": "Yes",
+      "violation_status": "No",
       "last_inspection": "01/12/2018",
       "lat": 33.59629,
       "lon": -86.77093,
@@ -648,27 +654,6 @@
       "lat": 33.58936,
       "lon": -86.76533,
       "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=AL0023892"
-    },
-    {
-      "name": "FULTONDALE WASTE COMPLEX",
-      "permit": "ALG160156",
-      "city": "FULTONDALE",
-      "status": "Effective",
-      "receiving_water": "BLACK CREEK, FIVEMILE CREEK",
-      "hydrologic_units": [
-        {
-          "code": "031601110406",
-          "name": "Upper Fivemile Creek"
-        }
-      ],
-      "design_flow_mgd": 0,
-      "quarters_in_noncompliance": 0,
-      "quarters_in_significant_noncompliance": 0,
-      "violation_status": "No",
-      "last_inspection": "05/28/2025",
-      "lat": 33.599386,
-      "lon": -86.845624,
-      "echo_url": "https://echo.epa.gov/detailed-facility-report?fid=ALG160156"
     },
     {
       "name": "HEIDELBERG MATERIALS SOUTHEAST AGG LLC - GARDENDALE PLANT",
