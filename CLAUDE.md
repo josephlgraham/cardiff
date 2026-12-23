@@ -217,6 +217,12 @@ a reader what to think. See DECISIONS.md 35.
 We do not run: sports, or hunting location content of any kind. Season dates
 only, never spots or maps.
 
+**Write it friendly and conversational.** Joe's rule for copy throughout the
+site, December 2026, and one he asks to be held to. Say it the way a neighbor
+would across a fence: doesn't, isn't, here's, we'd. Read it out loud, and if
+nobody would say it that way, rewrite it. Quotations, and wording Joe has
+given himself, stay exactly as they are. See DECISIONS.md 107.
+
 ## File naming
 
 Everything is `fivemile-*`. Pages, styles, scripts, data files.

@@ -6637,3 +6637,14 @@ wants an item for a month that is thin.
   a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
   County, and all twelve places on the map by name.
+
+---
+
+## 107. Copy is friendly and conversational
+**Decided:** December 2026, Joe's rule throughout the site.
+
+Contractions, plain words, and sentences a person would say out loud. "Maybe it
+works and maybe it doesn't", not "maybe it does not". One Five Mile was
+reworded to it first. Other pages move over as they are touched, and what a
+script writes is changed in the script, not in the page it writes. An edition
+already published stays as it was, since editions are frozen. See 74.
