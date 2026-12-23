@@ -1023,6 +1023,19 @@ function aheadSection(ed, sayings, E) {
 
 function pdfName(month) { return 'fivemile-edition-' + month + '.pdf'; }
 
+/* A published edition keeps its words and its figures. When one turns out to be
+   wrong, a `corrections` list is added to its JSON by hand and shown at the
+   top, and its PDF is deleted so the next run prints it with the note on. See
+   DECISIONS.md 114. */
+function correctionNotice(ed) {
+  return (ed.corrections || []).map((note) =>
+    '    <div class="card-notice" style="margin-top:12px">\n' +
+    '      <p class="n-kick">Correction &middot; ' + esc(onDay(note.date)) + ', ' + esc(note.date.slice(0, 4)) + '</p>\n' +
+    '      <h3>' + esc(note.title) + '</h3>\n' +
+    '      <p>' + esc(note.text) + '</p>\n' +
+    '    </div>\n').join('');
+}
+
 function editionMain(ed, sayings, E, hasPdf) {
   const built = new Date(ed.built + 'T12:00:00');
   const builtWords = MONTHS[built.getMonth()] + ' ' + built.getDate() + ', ' + built.getFullYear();
@@ -1037,6 +1050,7 @@ function editionMain(ed, sayings, E, hasPdf) {
     '      <p class="lede">' + esc(ed.lede) + '</p>\n' +
     '      <p>' + esc(made) + '</p>\n' +
     '    </div>\n' +
+    correctionNotice(ed) +
     '  </section>\n' +
     '  ' + wasSection(ed) + '\n' +
     '  ' + callsSection(ed, sayings) + '\n' +
@@ -1051,7 +1065,7 @@ function editionMain(ed, sayings, E, hasPdf) {
     '    read at the middle of our area. The stories are the ones the news page ran, the sightings are iNaturalist\'s\n' +
     '    research grade records, and the dates are the calendar\'s. FIVEMILE\'s call is a rule written down in advance: it looks at how the month just gone\n' +
     '    finished and at what followed every earlier year that started the same way. Every sentence here was written ahead of time and\n' +
-    '    filled in from those records, and no edition is changed after it runs.\n' +
+    '    filled in from those records. We don\'t change an edition after it runs. If we find a mistake, we put a correction at the top.\n' +
     '  </p>\n' +
     '</main><!-- /wrap -->';
 }
