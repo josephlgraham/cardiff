@@ -24,7 +24,7 @@
   var on = {};
   var all = [];
   var last = null;
-  var CREEK = ['Coalburg', 'Republic', 'New Town', 'Dogtown', 'Mineral Springs', 'Watson', 'Scarlet Town', 'Daisey City',
+  var CREEK = ['Republic', 'New Town', 'Dogtown', 'Mineral Springs', 'Watson', 'Scarlet Town', 'Daisey City',
     'Brookside', 'Pinckney City', 'Cardiff', 'Blossburg', 'Graysville', 'Alden', 'Linn Crossing', 'Chetopa'];
   var SETS = {
     home: function (p) { return p.home || p.coal; },
@@ -65,7 +65,7 @@
       return '<button type="button" class="ofm-place" data-i="' + all.indexOf(p) + '" aria-pressed="false">' + esc(p.name) +
         (p.coal ? '' : '<b>' + fmt(p.people) + '</b>') + '</button>';
     };
-    /* Creek order, Coalburg down to Chetopa, as on Heritage. */
+    /* Creek order, Republic down to Chetopa, as on Heritage. */
     var ours = CREEK.map(function (n) { return all.filter(function (p) { return p.name === n; })[0]; });
     $('ofmPlaces').innerHTML = '<h3 class="ofm-mixhd">Our coal towns</h3><div class="ofm-chips is-core">' + ours.map(chip).join('') + '</div>' +
       '<h3 class="ofm-mixhd">Neighbors who could join</h3><div class="ofm-chips">' +

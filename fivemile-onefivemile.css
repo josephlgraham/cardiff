@@ -152,13 +152,25 @@
 }
 
 /* The places in two groups, our coal towns and the neighbors, each a grid that
-   meets both edges: sixteen and eight, so four across or two. */
+   meets both edges. Fifteen go five across, three, or two with the last one
+   wide. Eight go four across or two. */
 .ofm-places{display:block}
 .ofm-places .ofm-mixhd{margin:6px 0 8px!important;font-weight:400}
 .ofm-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .ofm-place{justify-content:space-between;text-align:left}
 @media (max-width:599px){.ofm-place{padding:6px 9px;gap:4px}}
-@media (min-width:760px){.ofm-chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:599px){.ofm-chips.is-core .ofm-place:last-child{grid-column:1/-1}}
+@media (min-width:600px){.ofm-chips.is-core{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:760px){.ofm-chips:not(.is-core){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.ofm-chips.is-core{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* The snake, 1754. */
+.ofm-snake{display:grid;gap:14px;margin-bottom:18px}
+.ofm-snake figure{margin:0}
+.ofm-snake img{display:block;width:100%;height:auto;border-radius:8px}
+.ofm-snake figcaption{margin-top:8px;font-family:var(--mono);font-size:12px;color:#7a6650;text-align:center}
+.ofm-snake p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
+@media (min-width:760px){.ofm-snake{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}}
 
 /* The coal towns with no line of their own: a dot, and a name beside it where
    there is room. On a phone only the last one tapped is named. */

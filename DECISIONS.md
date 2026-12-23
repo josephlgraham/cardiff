@@ -6639,12 +6639,17 @@ wants an item for a month that is thin.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
   County, and every place on the map by name.
 - **Our coal towns are the core.** At Joe's word, December 2026, the town the
-  page starts with is the sixteen places on Along the creek in Heritage, in
-  the same order. The thirteen that are not census places are dots from USGS
-  GNIS, spelled as Heritage spells them. They have no count, and the page says
-  so instead of guessing. Which town a dot is inside comes from the 2020
-  census shapes. Adamsville and Forestdale are a second set. Sylvan Springs
-  can't be picked and is drawn for bearings only.
+  page starts with is the places on Along the creek in Heritage, in the same
+  order, less Coalburg, which is mostly inside Birmingham. That is fifteen.
+  The twelve that are not census places are dots from USGS GNIS, spelled as
+  Heritage spells them. They have no count, and the page says so instead of
+  guessing. Which town a dot is inside comes from the 2020 census shapes.
+  Republic and Watson stay in, with what happened there in 2011. Adamsville
+  and Forestdale are a second set. Sylvan Springs can't be picked and is
+  drawn for bearings only.
+- **Join, or Die.** Joe wanted the snake because it stirs people. It is the
+  Boston Gazette's copy of 21 May 1754, beside Foreman's column as an older
+  case of the same argument, and the words say it is stronger than we mean.
 
 ---
 

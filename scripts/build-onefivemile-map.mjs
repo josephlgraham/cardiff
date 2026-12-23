@@ -61,9 +61,9 @@ const PLACES = [
 /* The coal towns on the creek that are not census places, in creek order like
    Along the creek on Heritage. One point each, from the USGS Geographic Names
    Information System, which spells it Pinkney City. No line and no count.
+   Coalburg is left out: most of it is inside Birmingham.
    label is where the name sits beside the dot: anchor, dx, dy. */
 const COAL = [
-  { name: 'Coalburg', lat: 33.5937158, lon: -86.8572146, gnis: 116311, label: ['middle', 0, 34] },
   { name: 'Republic', lat: 33.601216, lon: -86.8908266, gnis: 125569, label: ['end', -14, 22] },
   { name: 'New Town', lat: 33.6023271, lon: -86.8869376, gnis: 151381, label: ['start', 14, 14] },
   { name: 'Dogtown', lat: 33.6139936, lon: -86.8838822, gnis: 144135, label: ['start', 14, 8] },
