@@ -6705,5 +6705,12 @@ history only.
   without a script. A link to one entry, a chapter page plus #its-id, opens it,
   and printing opens them all.
 
-The other chapters follow in
-later steps, and Joe reads each one before it goes live.
+- **All seven go live together.** Joe's call, 23 December 2026. Nothing changes
+  on the site until every chapter is rewritten and Joe has read them.
+- **Graysville's highest count is 3,182, in 1970.** The page said 2,870 in 1960.
+  The census table in the University of Alabama list and Wikipedia's both have
+  the higher 1970 figure.
+- **The Five Mile Creek District bought the CSX corridor**, on the Freshwater
+  Land Trust's own account. The page used to say six cities and the Trust did.
+- **The story now starts in 1814**, with the Creek giving up the land, because
+  farmers were not the first people here.

@@ -628,6 +628,8 @@ section.blk[id]{scroll-margin-top:18px}
 .is-mosaic .hz-open{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--red);background:none;border:none;text-align:left;cursor:pointer;min-height:32px;padding-left:0}
 .is-mosaic .hz-next .hz-when::after{content:" \00b7  next door"}
+/* Two tiles across on a phone leaves no room for both on one line. */
+@media (max-width:560px){.is-mosaic .hz-next .hz-when::after{content:"next door";display:block}}
 .is-mosaic .hz-row.is-open{grid-column:1 / -1;grid-row:auto;cursor:default;border-color:#3D2810}
 .is-mosaic .is-open .hz-tease{display:none}
 .is-mosaic .is-open .hz-more{display:block;max-height:70vh;overflow:auto;padding-right:6px;margin-top:6px;overscroll-behavior:contain}
