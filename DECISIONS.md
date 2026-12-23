@@ -6669,11 +6669,17 @@ stays as it was, since editions are frozen. See 74.
   as WBRC reported them. The page says what the law turns on and what we have
   not found. It does not say who is right, and it names no neighbor.
 - **On record only.** Nothing told in private goes on it.
-- **County Road 71.** The federal trestle survey uses that number at Linn
-  Crossing. The page does not say it is this road's number, because no source
-  has tied the two together yet.
+- **County Road 109.** Property descriptions, the federal bridge list and
+  Graysville's 2011 plan use it. The Census says 71, and the trestle survey puts
+  71 under the trestle, so the page gives both and says which source says what.
+- **The county votes.** Joe asked on 23 December 2026 for everything on record to
+  go up. The 2017 votes and Resolution 2024-24 are stated as far as the minutes
+  go. The 2024 road list has not been seen, and the page says so. That Brookside
+  took the land in recently is only word of mouth, so it is not on the page.
+- **The state maps are linked and not shown.** The 2005 sheet is marked
+  copyright State of Alabama.
 - **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
-  the Town Hall one in 106. It carries no date because we have not found one.
+  the Town Hall one in 106. The caption sheet dates it to spring 1993.
 
 **Revisit if:** the county and Brookside settle it, a record shows when the road
 came into Brookside, or the road is paved.
