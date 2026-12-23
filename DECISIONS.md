@@ -6683,3 +6683,42 @@ stays as it was, since editions are frozen. See 74.
 
 **Revisit if:** the county and Brookside settle it, a record shows when the road
 came into Brookside, or the road is paved.
+
+---
+
+## 109. Cardiff starts in 1890, and Heritage gets more town stories
+**Decided:** December 2026. Joe asked for a big Heritage update and chose town
+history only.
+
+- **1890, not 1880.** The first word of a Cardiff mine found in print is a pay
+  day in the Birmingham News of 17 May 1890. The post office opened that month,
+  the paper called Cardiff new in June, and in July it said a town was to be
+  built. The 1880 census of the township lists no coal miner. 1880 stays only
+  as the year of the land sale, with its source named, because that rests on
+  one local history. The town marker says the 1880s and we say so.
+- **What doesn't match is said out loud.** The marker says several hundred
+  families. The counts found so far are about 200 people in 1897 and 562 in
+  1900, and the page gives all three.
+- **What Joe's research can be used for.** Public records and old newspapers,
+  in our own words, with the paper, date and page. Private family stories stay off the site. No scans.
+- **A summary can have paragraphs.** A blank line in a chapter's `summary`
+  starts a new one, in `fivemile-heritage-chapter.js`.
+
+- **Timeline entries are folded.** Joe's ask. A chapter's timeline shows the
+  date, the badges and the headline, and an entry opens to its note and its
+  source. It is a plain `<details>`, so the words stay in the HTML and it works
+  without a script. A link to one entry, a chapter page plus #its-id, opens it,
+  and printing opens them all.
+
+- **All seven go live together.** Joe's call, 23 December 2026. Nothing changes
+  on the site until every chapter is rewritten and Joe has read them.
+- **Graysville's highest count is 3,182, in 1970.** The page said 2,870 in 1960.
+  The census table in the University of Alabama list and Wikipedia's both have
+  the higher 1970 figure.
+- **The Five Mile Creek District bought the CSX corridor**, on the Freshwater
+  Land Trust's own account. The page used to say six cities and the Trust did.
+- **Joe's family can be named where the public record names them.** Joe's word,
+  23 December 2026, about the 1962 water story and the house moved in 2009.
+  Newspapers and records only. Private family stories stay off the site.
+- **The story now starts in 1814**, with the Creek giving up the land, because
+  farmers were not the first people here.
