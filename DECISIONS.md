@@ -6656,3 +6656,17 @@ fifth by the Flesch-Kincaid formula. The places' names and Foreman's own words
 stayed. Other pages move over as they are touched, and what a script writes is
 changed in the script, not in the page it writes. An edition already published
 stays as it was, since editions are frozen. See 74.
+
+---
+
+## 108. Cardiff's council date stays, and it says to write first
+**Decided:** December 2026, at Joe's word.
+
+The second Tuesday stays on the calendar. A meeting isn't certain, so the entry
+has no hour on it and asks people to write to joe@fivemile.now before they come.
+The entry in `fivemile-season-data.js` feeds the calendar, the front page, the
+news page, the search, the strip, the edition and the letter. The front page
+and the news page print only the first sentence, so the ask is the first
+sentence. Editions already published keep the old wording. See 74.
+
+**Revisit if:** the council starts meeting on a regular night again.

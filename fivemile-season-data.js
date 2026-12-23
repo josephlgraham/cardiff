@@ -51,6 +51,10 @@
       summary: "Graysville's council meets twice a month, on the first and third Thursday, at 6:00 PM at Graysville City Hall."
     },
     {
+      /* The date stays, but nobody should just turn up, so there is no hour
+         on it and every place that prints it says to write first. The front
+         page and the news page print only the first sentence of the summary,
+         which is why the ask comes first. See DECISIONS.md 108. */
       id: "cardiff-city-council",
       title: "Cardiff City Council meeting",
       category: "Civic",
@@ -58,12 +62,12 @@
       kind: "recurring-weekday",
       nth: 2,
       weekday: 2,
-      hour: 18,
       exceptMonths: [{year: 2026, month: 4}],
-      windowLabel: "Second Tuesday of each month, 6:00 PM",
-      calendarLabel: "Second Tuesday, 6:00 PM",
-      ticker: { emoji: "🏛️", short: "6:00 PM" },
-      summary: "Cardiff City Council meets on the second Tuesday of each month at 6:00 PM."
+      windowLabel: "Second Tuesday of each month, write first",
+      calendarLabel: "Second Tuesday, write first",
+      ticker: { emoji: "🏛️", short: "Write to joe@fivemile.now before you come" },
+      tileNote: "Write to joe@fivemile.now before you come.",
+      summary: "Please write to joe@fivemile.now before you come, because a meeting isn't certain. Joe is open to meeting, and the second Tuesday of the month is the night set aside for it."
     },
     {
       id: "cardiff-town-council-april-2026",
