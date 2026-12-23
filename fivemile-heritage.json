@@ -232,6 +232,61 @@
       "name": "Encyclopedia of Alabama",
       "title": "United Mine Workers in Alabama",
       "url": "https://encyclopediaofalabama.org/article/united-mine-workers-in-alabama/"
+    },
+    "bn-1892-03-14": {
+      "name": "Birmingham News",
+      "title": "Sloss properties",
+      "cite": "14 March 1892, p. 9"
+    },
+    "bn-1900-06-20": {
+      "name": "Birmingham News",
+      "title": "District convention strength",
+      "cite": "20 June 1900, p. 7"
+    },
+    "ph-1900-06-21": {
+      "name": "Birmingham Post-Herald",
+      "title": "United Mine Workers district convention",
+      "cite": "21 June 1900, p. 5"
+    },
+    "bn-1903-04-21": {
+      "name": "Birmingham News",
+      "title": "They Make Good Laborers",
+      "cite": "21 April 1903, p. 11"
+    },
+    "bn-1904-03-23": {
+      "name": "Birmingham News",
+      "title": "Bob Stone Hangs On Friday Next",
+      "cite": "23 March 1904, p. 9"
+    },
+    "bn-1911-04-08": {
+      "name": "Birmingham News",
+      "title": "Explosion at Banner Mines",
+      "cite": "8 April 1911, p. 1"
+    },
+    "ah-1918-04-28": {
+      "name": "Birmingham Age-Herald",
+      "title": "Theft of $7200 at Cardiff Station Mystifies Sleuths",
+      "cite": "28 April 1918, p. 5"
+    },
+    "bn-1919-07-21": {
+      "name": "Birmingham News",
+      "title": "Charred Remains Mute Evidence of Blaze at Cardiff",
+      "cite": "21 July 1919, p. 1"
+    },
+    "ah-1919-07-21": {
+      "name": "Birmingham Age-Herald",
+      "title": "Disastrous Fire Sweeps Cardiff",
+      "cite": "21 July 1919, p. 5"
+    },
+    "as-1924-05-21": {
+      "name": "Anniston Star",
+      "title": "Southern Asks to Discontinue Cardiff Station",
+      "cite": "21 May 1924, p. 5"
+    },
+    "bhamwiki-coalburg": {
+      "name": "Bhamwiki",
+      "title": "Coalburg",
+      "url": "https://www.bhamwiki.com/w/Coalburg"
     }
   },
   "towns": [
@@ -563,6 +618,21 @@
       ]
     },
     {
+      "id": "coalburg-parke",
+      "town": "Coalburg",
+      "topic": "people",
+      "year": 1895,
+      "when": "1895",
+      "title": "A doctor counts the dead",
+      "note": "Sloss ran the Coalburg mine with prisoners from the county. Most had been found guilty of something small. A man who couldn't pay his fine and the court's costs had to work them off, and the costs could keep him there long after the fine was paid. More than 95 of every 100 county prisoners were Black. In 1895 a Birmingham doctor, Thomas Parke, wrote a report on the place. He put the deaths at 90 a year for every 1,000 prisoners. His report didn't change how the men were treated. We don't have one good count of how many were held there. One history says about 320 in 1889, and a newspaper said about a thousand in 1892.",
+      "home": false,
+      "source": [
+        "eoa-convict-lease",
+        "bhamwiki-coalburg",
+        "bn-1892-03-14"
+      ]
+    },
+    {
       "id": "cardiff-recruits",
       "town": "Cardiff",
       "topic": "people",
@@ -785,7 +855,7 @@
       "year": 1900,
       "when": "January 1900",
       "title": "Cardiff incorporates",
-      "note": "Cardiff became a town in January 1900, through the probate judge. It had more than 560 people, several stores, two blacksmith shops, and a saloon. That fall the legislature chartered it again with a special act, and the newspaper ran it under the headline Town of Cardiff to Move Up.",
+      "note": "Cardiff became a town in January 1900, through the probate judge. More than 560 people lived there. That fall the legislature gave it a new charter, and the Birmingham News ran the story as Town of Cardiff to Move Up. The paper said Cardiff had been losing business to Brookside's saloons and expected to have two of its own by January. The Knights of Pythias were putting up a hall that same winter, with the school on the ground floor.",
       "home": true,
       "source": [
         "eoa-cardiff",
@@ -799,10 +869,25 @@
       "year": 1900,
       "when": "1900",
       "title": "A depot, a drugstore, and saloons",
-      "note": "By 1900 Brookside had a railroad depot, dry goods stores, a drugstore, and more than one saloon. Its first school was built that year and replaced in 1923.",
+      "note": "By 1900 Brookside had a railroad depot and a drugstore. It had dry goods stores, which sold cloth and clothes, and more than one saloon. Its first school was built that year and replaced in 1923.",
       "home": true,
       "source": [
         "eoa-brookside"
+      ]
+    },
+    {
+      "id": "cardiff-union-1900",
+      "town": "Cardiff",
+      "topic": "people",
+      "year": 1900,
+      "when": "June 1900",
+      "title": "Who belonged to the union",
+      "note": "In June 1900 the miners' union counted 350 members at Cardiff. The whole town had 562 people that year, so some of those men probably lived nearby. The union took in Black and white miners. Nebo, a small camp past Blossburg, sent one white man and one Black man to the district meeting that month. That didn't make them equal anywhere else, and the law in Alabama was moving the other way.",
+      "home": false,
+      "source": [
+        "bn-1900-06-20",
+        "ph-1900-06-21",
+        "eoa-cardiff"
       ]
     },
     {
@@ -812,10 +897,23 @@
       "year": 1903,
       "when": "The early 1900s",
       "title": "Two hundred coke ovens",
-      "note": "Sloss ran two hundred beehive coke ovens at Brookside, in two rows of a hundred. The domed brick ovens were built side by side so they held each other's heat, and the coal went in through a hole in the top.",
+      "note": "Sloss ran two hundred beehive coke ovens at Brookside, in two rows of a hundred. An oven was a brick dome, and coal went in through a hole in the top. Baking it burned off the gas and left coke, which the furnaces in Birmingham needed to make iron. The ovens were built side by side so they held each other's heat.",
       "home": true,
       "source": [
         "loc-ovens"
+      ]
+    },
+    {
+      "id": "coalburg-escape",
+      "town": "Coalburg",
+      "topic": "people",
+      "year": 1902,
+      "when": "Fall 1902",
+      "title": "A break from the prison mine",
+      "note": "In the fall of 1902 a group of prisoners tried to shoot their way out of the Coalburg mine, and a guard named W. H. Thomas was killed. The Birmingham News said a free miner was thought to have given them a pistol. One prisoner, Robert Stone, was sentenced to hang for it in 1904. He said he was there, but that several men were shooting and nobody could tell whose shot killed Thomas. He didn't think one man should die for what a group did.",
+      "home": false,
+      "source": [
+        "bn-1904-03-23"
       ]
     },
     {
@@ -825,7 +923,7 @@
       "year": 1903,
       "when": "1903",
       "title": "The railroad the greenway runs on",
-      "note": "The L&N built the Cane Creek Branch in 1903 to serve the mines at Brookside and Coalburg. It left the main line at Black Creek Junction in Fultondale, ran through Gardendale, and ended near Brookside. Its biggest crossing was the Newfound Creek trestle, 650 feet long. A Jefferson County Historical Association newsletter says it was the highest wooden railroad trestle in the United States in 1904. CSX gave up the line in 2003 and the track came out. That old rail bed is the greenway now.",
+      "note": "The L&N Railroad built the Cane Creek Branch in 1903 to reach the mines at Brookside and Coalburg. It left the main line in Fultondale, ran through Gardendale and ended near Brookside. Its biggest crossing was the trestle over Newfound Creek, 650 feet long. A county history newsletter says that was the highest wooden railroad trestle in the country in 1904. CSX gave up the line in 2003 and the track came out. The old rail bed is the greenway now.",
       "home": true,
       "source": [
         "bhamwiki-cane-creek"
@@ -851,7 +949,7 @@
       "year": 1906,
       "when": "1906",
       "title": "The miners strike and win",
-      "note": "Brookside's miners belonged to the United Mine Workers. In 1906 they went on strike and won. It was a violent strike, and it was the last one here that went the miners' way.",
+      "note": "Brookside's miners belonged to the United Mine Workers. They struck in 1906 and won. It was a violent strike, and it was the last one here that went the miners' way.",
       "home": true,
       "source": [
         "bhamwiki-brookside-mine"
@@ -864,7 +962,7 @@
       "year": 1908,
       "when": "July 17, 1908",
       "title": "The Battle of Jefferson",
-      "note": "On July 17, 1908, thirty deputies went into the Jefferson Tunnel near Brookside. More than a thousand strikers pushed them back out. It was called the Battle of Jefferson, and hardly anyone remembers it now.",
+      "note": "On July 17, 1908, thirty deputies went into the Jefferson Tunnel near Brookside, and more than a thousand strikers pushed them back out. It was called the Battle of Jefferson. Hardly anyone remembers it now.",
       "home": true,
       "source": [
         "bhamwiki-brookside-mine",
@@ -878,7 +976,7 @@
       "year": 1908,
       "when": "August 26, 1908",
       "title": "How the 1908 strike was broken",
-      "note": "In the 1908 strike, Black and white miners walked out together under District 20, one of the few interracial unions in the South. The mine owners went after exactly that. They warned the union that organizing Black and white miners together would set off racial violence. Governor B. B. Comer told union leaders that lawmakers would not stand for what they saw as promoting equality between Black and white miners. On August 26 he sent the National Guard to cut down the tent camps where evicted strikers were living, calling them a public health nuisance. Four days later the union gave up. Before that, two mine deputies had taken William Millin, a Black union member, out of the jail at Brighton and lynched him.",
+      "note": "The 1908 strike started on July 8. Black and white miners walked out together, and there were few unions in the South where that could happen. The mine owners used it against them. They warned that putting Black and white miners in one union would bring on racial violence. Two mine deputies took William Millin, a Black union member, out of the jail at Brighton and lynched him. Governor B. B. Comer told union leaders that lawmakers wouldn't stand for treating the two races as equals. On August 26 he sent the National Guard to cut down the tents where strikers were living after they'd been put out of their houses. He called the camps a health problem. Four days later the union gave up.",
       "home": true,
       "source": [
         "eoa-strike-1908"
@@ -891,10 +989,11 @@
       "year": 1910,
       "when": "1910",
       "title": "More than a third of the town was Slovak",
-      "note": "In 1910 about 37 percent of the people in Brookside were Slovak.",
+      "note": "In 1910 about 37 of every 100 people in Brookside were Slovak. A newspaper had counted at least 200 Slavic families there in 1903, and said there were many more in Blossburg, Pinckney City and Cardiff.",
       "home": true,
       "source": [
-        "cgsi"
+        "cgsi",
+        "bn-1903-04-21"
       ]
     },
     {
@@ -911,13 +1010,28 @@
       ]
     },
     {
+      "id": "banner-mine",
+      "town": "Littleton",
+      "topic": "coal",
+      "year": 1911,
+      "when": "April 8, 1911",
+      "title": "The Banner mine blows up",
+      "note": "The Banner mine at Littleton, west of here, blew up on April 8, 1911, and killed 128 men. Nearly all of them were prisoners, and most of the prisoners were Black men held by the county. People called for the state to stop sending prisoners into the mines. It went on for seventeen more years.",
+      "home": false,
+      "source": [
+        "bn-1911-04-08",
+        "eoa-mining-labor",
+        "eoa-convict-lease"
+      ]
+    },
+    {
       "id": "brookside-social-club",
       "town": "Brookside",
       "topic": "townlife",
       "year": 1912,
       "when": "1912",
       "title": "Dances, movies, and a French bakery",
-      "note": "The Brookside Social Club opened in 1912 and held a dance every week. At its busiest, the town had two movie theaters, three or four doctors, two drug stores, a French bakery, and an icehouse.",
+      "note": "The Brookside Social Club opened in 1912 and held a dance every week. At its busiest the town had two movie theaters and three or four doctors. There was a French bakery too, and an icehouse.",
       "home": true,
       "source": [
         "bhamwiki-brookside"
@@ -930,7 +1044,7 @@
       "year": 1913,
       "when": "1913",
       "title": "Machines replace the pick",
-      "note": "In 1913 the Brookside mine switched from hand picks to mechanical cutters.",
+      "note": "Until 1913 the men at Brookside dug the coal with hand picks. That year the mine switched to machines that cut it.",
       "home": false,
       "source": [
         "wp-brookside"
@@ -942,8 +1056,8 @@
       "topic": "coal",
       "year": 1914,
       "when": "1914",
-      "title": "600 men underground",
-      "note": "In 1914 the Brookside mine had more than 600 men working for it, the most it ever had. Four years earlier it was down to 54.",
+      "title": "More than 600 men",
+      "note": "More than 600 men worked for the Brookside mine in 1914, the most it ever had. Four years earlier it had only 54.",
       "home": true,
       "source": [
         "wp-brookside"
@@ -964,15 +1078,30 @@
       ]
     },
     {
+      "id": "cardiff-payroll",
+      "town": "Cardiff",
+      "topic": "townlife",
+      "year": 1918,
+      "when": "April 27, 1918",
+      "title": "The payroll goes through the floor",
+      "note": "On payday the miners' money came out from Birmingham on the morning train, and it waited in the express office at the Cardiff station until the paymaster came for it. On April 27, 1918, he came at 1:30 and it was gone. Somebody had got under the depot and bored up through the floor and the bottom of the box. They took about $7,200. The agent had thought the box was in a safe spot. We haven't found any word that the money or the thief ever turned up.",
+      "home": true,
+      "source": [
+        "ah-1918-04-28"
+      ]
+    },
+    {
       "id": "cardiff-fire",
       "town": "Cardiff",
       "topic": "fireandstorm",
       "year": 1919,
       "when": "July 20, 1919",
       "title": "Downtown Cardiff burns",
-      "note": "Cardiff's downtown burned on July 20, 1919. Things went downhill for the town from there.",
+      "note": "Fire broke out in Cardiff's business district before daylight on Sunday, July 20, 1919. The town had no fire truck and no hydrants. Bucket lines couldn't hold it, so men led by the mine foreman blew up buildings with dynamite to make a gap the fire couldn't cross. That worked. People ran out in their night clothes, but nobody was hurt. Thirteen buildings burned by the Birmingham News count, with the post office and the Knights of Pythias hall among them, and there was little insurance. The papers don't agree on how it began. The News blamed carelessness in a Black man's pressing shop and gave no proof. The Age-Herald said the cause wasn't known. The town went downhill from there.",
       "home": true,
       "source": [
+        "bn-1919-07-21",
+        "ah-1919-07-21",
         "eoa-cardiff"
       ]
     },
@@ -983,7 +1112,7 @@
       "year": 1920,
       "when": "1920",
       "title": "The mine closes for good",
-      "note": "In 1920 a United Mine Workers strike and a worldwide drop in coal prices shut down the Brookside mine. The strike ended in 1921, but the mine never reopened.",
+      "note": "The Brookside mine shut down in 1920. The miners were on strike, and the price of coal was falling all over the world. The strike ended in 1921, but the mine never opened again.",
       "home": true,
       "source": [
         "eoa-brookside",
@@ -997,11 +1126,24 @@
       "year": 1921,
       "when": "1920",
       "title": "The ovens come down",
-      "note": "In 1920 Sloss opened a by-product coke plant in North Birmingham and took the Brookside ovens apart. The Library of Congress has photographs of what was left.",
+      "note": "In 1920 Sloss opened a new kind of coke plant in North Birmingham, one that saved the gas and tar the old ovens let go. Then it took the Brookside ovens apart. The Library of Congress has photographs of what was left.",
       "home": true,
       "source": [
         "bhamwiki-brookside",
         "loc-ovens"
+      ]
+    },
+    {
+      "id": "cardiff-station-1924",
+      "town": "Cardiff",
+      "topic": "townlife",
+      "year": 1924,
+      "when": "May 1924",
+      "title": "The railroad wants to leave the station",
+      "note": "In May 1924 the Southern Railway asked the state to let it take its agent out of the Cardiff station. Trains could still stop, but nobody would be there to sell a ticket or look after freight. The hearing was set for May 28. We don't know yet how it came out.",
+      "home": false,
+      "source": [
+        "as-1924-05-21"
       ]
     },
     {
@@ -1011,7 +1153,7 @@
       "year": 1924,
       "when": "December 9, 1924",
       "title": "Hollywood comes to Brookside",
-      "note": "Famous Players-Lasky filmed part of Coming Through at Brookside. The movie was based on Bed Rock, a mining novel by Jack Bethea. On December 9, 1924, the whole town stopped work to watch Thomas Meighan, Lila Lee, and Wallace Beery. School let out, Lila Lee gave twenty five dollars toward a community Christmas tree, and Beery played marbles with the boys.",
+      "note": "Famous Players-Lasky filmed part of a movie called Coming Through at Brookside. It came from Bed Rock, a mining novel by Jack Bethea of Birmingham. On December 9, 1924, the school let out and the miners put down their picks to watch Thomas Meighan, Lila Lee and Wallace Beery. The big mine had been shut for four years by then, but some men were still digging coal, and the paper said they made 75 cents a car. Mothers there were trying to raise money for a Christmas tree for the children. Lila Lee opened her bag and gave them $25. Beery got down on his knees and played marbles with the boys.",
       "home": true,
       "source": [
         "bp-1924-12-10",
@@ -1026,7 +1168,7 @@
       "year": 1927,
       "when": "1926 or 1927",
       "title": "Graysville loses its charter",
-      "note": "Alabama took away Graysville's charter for inactivity. Most histories say that was 1927. A 1945 newspaper says 1926, and the act itself has not been found yet. Either way, Graysville had no town government for almost twenty years.",
+      "note": "Alabama took away Graysville's charter because the town government had stopped doing anything. Most histories say that was 1927. A 1945 newspaper says 1926, and we haven't found the act itself. Either way, Graysville had no town government for almost twenty years.",
       "home": true,
       "source": [
         "eoa-graysville",
@@ -1045,6 +1187,20 @@
       "home": true,
       "source": [
         "eoa-brookside"
+      ]
+    },
+    {
+      "id": "convict-lease-ends",
+      "town": "Coalburg",
+      "topic": "people",
+      "year": 1928,
+      "when": "1928",
+      "title": "Alabama stops leasing prisoners",
+      "note": "Sloss kept using county prisoners in its mines until 1928, when Alabama stopped leasing people to companies. It was the last state to stop. Coalburg was still called a prison in 1904, but we haven't found the year the prison there closed.",
+      "home": false,
+      "source": [
+        "eoa-convict-lease",
+        "bn-1904-03-23"
       ]
     },
     {
@@ -1573,9 +1729,9 @@
         "figure": "600 men",
         "line": "The Brookside mine had more than six hundred men working for it in 1914, the most it ever had."
       },
-      "blurb": "For twenty years the mines ran full tilt. Then the miners organized, and the state broke their strike. Most of what our towns still measure themselves against was built or counted in these years.",
-      "summary": "By 1914 more than six hundred men went underground at Brookside every morning. Four years earlier the same mine had been down to fifty four. Sloss ran two hundred domed brick coke ovens there, built side by side so they held each other's heat. A town grew up to serve it all. By 1900 Brookside had a railroad depot, dry goods stores, a drugstore, and more than one saloon, and its first school was built that year. Cardiff took its charter in January 1900 with more than 560 people, several stores, two blacksmith shops, and a saloon. In 1911 it started a street tax of $2.50 a year that paid for road work until 1946. By 1910 about 37 percent of Brookside was Slovak, and in 1916 that community finished the St. Nicholas church building that still stands. Most of what our towns still measure themselves against was built or counted in these twenty years. Then, on July 20, 1919, downtown Cardiff burned, and things went downhill for the town from there.",
-      "note": "Depots, schools, and saloons, six hundred men underground, and two hundred ovens burning. Then a strike the state broke because Black and white miners stood together. Most of what our towns measure themselves against happened in these twenty years.",
+      "blurb": "These were the busiest years the mines ever had. They were also the years when Black and white miners struck together and the state broke the strike. In 1919 downtown Cardiff burned.",
+      "summary": "By 1914 more than six hundred men worked for the Brookside mine. Sloss had two hundred coke ovens burning there, and a town had grown up to serve it all. You could see a movie in Brookside, or go dancing every week at the Social Club.\n\nCardiff was a town by law in January 1900, with more than 560 people. It has never had that many since.\n\nThe good years for coal weren't always good years for miners. In 1908 Black and white miners struck together, and there were very few places in the South where they could. The mine owners turned that against them and the governor sent in the National Guard. The strike was over by the end of August. Up the creek, prisoners were still being sent into the mine at Coalburg, and most of them were Black men who owed the county money.\n\nCardiff's downtown burned in the summer of 1919. There was no water to fight it with, so the men used dynamite.",
+      "note": "The mines have their biggest years. The state breaks a strike by Black and white miners. Cardiff loses a payroll through the floor of its depot, and then it loses its downtown.",
       "images": [
         "tipple",
         "crew"
@@ -1593,9 +1749,9 @@
         "figure": "1920",
         "line": "A strike and a worldwide drop in coal prices shut the Brookside mine, and it never reopened."
       },
-      "blurb": "It ended fast. The mine that built Brookside closed in 1920 and never reopened, the ovens came down, and by 1927 the state had taken away Graysville's charter.",
-      "summary": "Thirty four years of mining stopped within a year. A United Mine Workers strike and a worldwide drop in coal prices shut the Brookside mine in 1920. The strike was settled in 1921, but the mine never reopened. Sloss had already moved on. That same year it opened a by-product coke plant in North Birmingham and took the Brookside ovens apart, and the photographs the Library of Congress holds are most of what is left to see. Graysville lost something else. In 1926 or 1927 Alabama took away its charter for inactivity, and for almost twenty years there was no town government there. One thing did arrive in this decade, and it came late. Alabama Power brought electricity to Brookside in 1927, seven years after the mine closed.",
-      "note": "A strike and falling coal prices end it within a year. Brookside loses its mine and gets electricity seven years later. Graysville loses its charter.",
+      "blurb": "Brookside's mine shut in 1920 and never opened again, and the ovens came down. Hollywood came for a day in 1924. By 1927 Graysville had lost its charter.",
+      "summary": "The Brookside mine had run for thirty-four years when it shut in 1920. The miners were on strike and the price of coal was falling. The strike was settled the next year, but Sloss had already built a new coke plant in North Birmingham, and it took the Brookside ovens apart.\n\nPeople didn't all leave, and the digging didn't all stop. When a film crew came to Brookside in December 1924, the paper found about two hundred families there and men still mining coal for 75 cents a car.\n\nCardiff's railroad station was in trouble by then too. The Southern Railway asked the state to let it take the agent away in 1924.\n\nGraysville lost its charter in 1926 or 1927, and it went almost twenty years without a town government. Brookside got electric lights in 1927, seven years after the mine closed.",
+      "note": "Brookside loses its mine, and movie stars come to town. Graysville loses its charter. In 1928 Alabama finally stops leasing prisoners.",
       "images": [
         "ovens-working"
       ]
