@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRM4E0C4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WVRM4E0C4X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiff, Alabama · FIVEMILE</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="An obituary for Cardiff, Alabama, a coal town on Five Mile Creek, chartered in 1900.">
+<link rel="canonical" href="https://fivemile.now/fivemile-cardiff.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIVEMILE">
+<meta property="og:title" content="Cardiff, Alabama · FIVEMILE">
+<meta property="og:description" content="An obituary for Cardiff, Alabama, a coal town on Five Mile Creek, chartered in 1900.">
+<meta property="og:url" content="https://fivemile.now/fivemile-cardiff.html">
+<meta property="og:image" content="https://fivemile.now/photos/town-hall-full.jpg">
+<meta name="theme-color" content="#3d2810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair is the wordmark face and nothing else. Every page loads it,
+     because without it the nameplate falls back to Georgia and the arc in
+     fivemile-common.css is measured against cap heights Georgia does not have.
+     See DECISIONS.md 14. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="fivemile-brand.js"></script>
+<!-- Masthead intro gate. Runs before the first paint. Same as every page.
+     The stored value is a date, so the intro plays once a day. See index.html
+     for the full note and DECISIONS.md 16 for why. -->
+<script>(function(){var d=document.documentElement;try{var t=new Date();var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();var seen=localStorage.getItem('fivemile-intro-seen')===k;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'pending');}catch(e){d.setAttribute('data-intro','done');}setTimeout(function(){if(d.getAttribute('data-intro')==='pending'){d.setAttribute('data-intro','done');}},2600);})();</script>
+<!-- No inline style block on this page any more. The shell, the cards, and the
+     page's own furniture are four stylesheets in the load order every rebuilt
+     page uses: common, cards, shell, then the page. See DECISIONS.md 40 and 41. -->
+<link rel="stylesheet" href="fivemile-common.css">
+<link rel="stylesheet" href="fivemile-cards.css">
+<link rel="stylesheet" href="fivemile-shell.css">
+<link rel="stylesheet" href="fivemile-heritage.css">
+<link rel="stylesheet" href="fivemile-onefivemile.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="topo-canvas"></canvas>
+<div class="page">
+<header class="cardiff-masthead">
+  <div class="mh-identity">
+    <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
+    <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
+    <div class="mh-mobile-pills">
+      <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
+    </div>
+  </div>
+  <nav class="mh-tabs">
+    <a href="index.html" id="tab-home">Home</a>
+    <a href="fivemile-news.html" id="tab-news">News</a>
+    <a href="fivemile-calendar.html" id="tab-calendar">Calendar</a>
+    <a href="fivemile-almanac.html" id="tab-almanac">Almanac</a>
+    <a href="fivemile-guide.html" id="tab-guide">Field Guide</a>
+    <a href="fivemile-heritage.html" id="tab-heritage">Heritage</a>
+    <a href="fivemile-onefivemile.html" id="tab-onefivemile" class="active">One Five Mile</a>
+    <a href="fivemile-archive.html" id="tab-archive">Archive</a>
+  </nav>
+  <div class="announce-strip">
+    <div class="announce-strip-scroll"><span class="announce-strip-text"></span></div>
+  </div>
+</header>
+<!-- Loaded here, synchronously, so the wordmark is split before the first
+     paint. Do not move this to the end of the body and do not add defer. -->
+<script src="fivemile-intro.js"></script>
+
+
+<main id="main" tabindex="-1" class="wrap ofm">
+
+  <!-- Unlisted at Joe's word: noindex, not in the nav or the sitemap, reached
+       from the word Cardiff on One Five Mile. See DECISIONS.md 106. -->
+  <section class="top">
+    <div class="hd"><h1>An obituary for Cardiff</h1><span class="hd-note">Chartered 1900</span></div>
+    <figure class="ch-fig ofm-hall">
+      <img src="photos/town-hall-full.jpg" width="1908" height="1387" alt="A small block building with a stepped front and a painted sign reading Town Hall, a striped awning over dark double doors, and bare trees behind it. The black edge of the negative shows, with HABS No. AL-972-1 written down the right side by hand." decoding="async">
+      <figcaption>Cardiff Town Hall.<span class="fig-credit"><a href="https://www.loc.gov/item/al1082/" target="_blank" rel="noopener">Historic American Buildings Survey, Library of Congress &#8599;</a></span></figcaption>
+    </figure>
+    <div class="panel ofm-obit-bd">
+      <p>The Town of Cardiff, Alabama, has gone quiet. It has no mayor, no council and no clerk. It is still a
+        town on paper, but nobody is left in office to run it.</p>
+      <p>Cardiff was born to coal. Isaac Price, a Welshman, and James Williamson, a Scot, bought the land in
+        1880, and the place was named for Cardiff in Wales. Families came from Wales, Scotland, France and
+        Italy to work. They had a flute band, a brass band, and a football club called the Primrose that won
+        a state cup in 1898. That December nearly 700 people marched in the Cardiff carnival, with bagpipes.</p>
+      <p>It became a town in January 1900, with more than 560 people. Fire took 13 buildings on July 20, 1919,
+        and most of the businesses never built back. By 1930 there were 146 people. The creek took the bridge
+        into town in 1970 and came through again in 2003. The 2020 census counted 52.</p>
+      <p>A town needs a mayor, a council and a clerk. Out of 52 people, children included, that is a lot to
+        ask.</p>
+      <p>Cardiff is survived by the people who still live there, a cemetery, a marker on the roadside, the
+        Burrell-Country House, which moved to Brookside to be a museum, and its neighbors, Graysville and
+        Brookside. In lieu of flowers, fix the road.</p>
+      <p>One more thing. A newspaper called Cardiff dead once before, in April 1896. Four years later it was a
+        town. There may be one last hoorah in it yet.</p>
+      <div class="hz-src"><a href="https://encyclopediaofalabama.org/?p=17418" target="_blank" rel="noopener">Encyclopedia of Alabama &#8599;</a>,
+        <a href="https://www.bhamwiki.com/w/Cardiff" target="_blank" rel="noopener">Bhamwiki &#8599;</a>,
+        <a href="https://en.wikipedia.org/wiki/Cardiff,_Alabama" target="_blank" rel="noopener">census counts, by way of Wikipedia &#8599;</a>,
+        <span>Birmingham Post-Herald, 5 June 1892, p. 9; Birmingham News, 22 June 1893, p. 5; 25 April 1896, p. 8; 2 December 1898, p. 8; 21 July 1919, p. 1; Birmingham Post-Herald, 21 March 1970, p. 5; Birmingham News, 20 May 2009, p. W1</span></div>
+      <p class="ofm-more"><a href="fivemile-heritage.html">The history of Graysville, Cardiff and Brookside &rarr;</a></p>
+    </div>
+    <p class="ofm-more"><a href="fivemile-onefivemile.html">&larr; One Five Mile</a></p>
+  </section>
+
+</main>
+</div>
+
+<script defer src="fivemile-common.js"></script>
+<script defer src="/fivemile-pwa.js"></script>
+</body>
+</html>

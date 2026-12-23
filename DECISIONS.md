@@ -6606,3 +6606,34 @@ the day of the year, none of them sourced and none of them seasonal.
 
 **Revisit if:** an item's source page moves or changes what it says, or Joe
 wants an item for a month that is thin.
+
+---
+
+## 106. One Five Mile talks it over, and Cardiff gets its own page
+**Decided:** December 2026, from Joe's own words. Amends 92, 95 and 98.
+
+- **The tone.** Joe does not want the page to be pushy. It opens on the pride
+  people here take in a small town and puts the merger as an idea to talk
+  over, not a demand. The title stays One Five Mile.
+- **The idea changed.** It is Graysville and Brookside merging, maybe, with
+  Cardiff and the hollers able to come in with them. The page is not about
+  Cardiff: how a dormant town restarts or unincorporates is not on it, and
+  neither is Cardiff-Lynns Crossing Road. Both were drafted and taken out at
+  Joe's word.
+- **The ladder.** Every city and town with land in Jefferson
+  County by 2020 population, with the new town sliding up or down as places
+  are tapped. On a wide screen the count and nine rungs sit beside the map.
+  On a phone it is three rungs that hold to the foot of the screen, so the
+  list moves in view of the map and the places. It reads the `rank` list the tally already used,
+  and a town that joins drops off the list.
+- **The obituary** is `fivemile-cardiff.html`, unlisted: noindex, not in the
+  nav or the sitemap, reached from the word Cardiff in the opening. It says
+  plainly that Cardiff is still a town on paper. The photograph is the
+  Historic American Buildings Survey's, from the Library of Congress. It is
+  shown whole, negative edge and handwritten survey number included, because
+  Joe likes the notes in the margin: `photos/town-hall-full.jpg`. The caption
+  carries no date because the published ones do not agree.
+- **The civic page is down.** Joe believed it already was. Its address sends
+  a reader home, and the old page is in git before this change.
+- **Words people search for** are in the text: merge, Interstate 422, Jefferson
+  County, and all twelve places on the map by name.
