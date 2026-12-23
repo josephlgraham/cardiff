@@ -65,7 +65,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const SMALL = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const THIRD_WORD = { above: 'warmer than normal', normal: 'near normal', below: 'cooler than normal' };
+const THIRD_WORD = { above: 'warmer than normal', normal: 'normal', below: 'cooler than normal' };
 const TURNING_NAMES = {
   'spring-equinox': 'spring equinox', 'summer-solstice': 'summer solstice',
   'fall-equinox': 'fall equinox', 'autumn-equinox': 'fall equinox', 'winter-solstice': 'winter solstice'
@@ -155,7 +155,7 @@ function tiles(ed) {
   if (s && s.avg != null) out.push({ big: String(s.avg), unit: '\u00b0', label: 'Average temperature' });
   if (s && s.rain != null) out.push({ big: s.rain.toFixed(2), unit: ' in', label: 'Rain at our station' });
   if (c && c.peak) out.push({ big: c.peak.value.toFixed(2), unit: ' ft', label: 'Creek high, ' + onDay(c.peak.date) });
-  if (si && si.count) out.push({ big: String(si.count), label: 'New species on file' });
+  if (si && si.count) out.push({ big: String(si.count), label: 'New to our list' });
   if (ed.ahead.dates && ed.ahead.dates.length) out.push({ big: String(ed.ahead.dates.length), label: 'Dates in ' + monthName(ed.ahead.month) });
   const pick = out.slice(0, 3);
   if (!pick.length) return '';
@@ -179,37 +179,34 @@ function monthSection(ed, stories) {
     const say = [];
     if (s.tempDiff != null) {
       say.push(Math.abs(s.tempDiff) < 0.5
-        ? 'The average of the highs and lows came to ' + s.avg + ' degrees, right at normal for ' + name + '.'
-        : 'The average of the highs and lows came to ' + s.avg + ' degrees, ' + Math.abs(s.tempDiff).toFixed(1) + ' degrees ' +
+        ? 'It averaged ' + s.avg + ' degrees, day and night together. That\'s about normal for ' + name + '.'
+        : 'It averaged ' + s.avg + ' degrees, day and night together. That\'s ' + Math.abs(s.tempDiff).toFixed(1) + ' degrees ' +
           (s.tempDiff > 0 ? 'warmer' : 'cooler') + ' than normal for ' + name + '.');
     }
     say.push('The hottest day was ' + onDay(s.hot.date) + ' at ' + s.hot.value + ' degrees, and the coldest night was ' +
       onDay(s.cold.date) + ' at ' + s.cold.value + '.');
-    say.push('Our station measured ' + s.rain.toFixed(2) + ' inches of rain, against a normal of ' + s.rainNormal.toFixed(2) +
-      ' at the Birmingham airport.' + (s.wettest ? ' The wettest day was ' + onDay(s.wettest.date) + ', with ' + s.wettest.value.toFixed(2) + ' inches.' : ''));
+    say.push('Our station measured ' + s.rain.toFixed(2) + ' inches of rain. The Birmingham airport usually gets ' + s.rainNormal.toFixed(2) + ' in ' + name + '.' + (s.wettest ? ' The wettest day was ' + onDay(s.wettest.date) + ', with ' + s.wettest.value.toFixed(2) + ' inches.' : ''));
     out.push(h3('Weather'), p(esc(say.join(' '))), door('fivemile-weather-archive.html', 'Weather log'));
   }
 
   const c = ed.was.creek;
   if (c) {
     const say = [c.daysHigh
-      ? 'Five Mile Creek reached the high water line, ' + c.line + ' feet at Republic, on ' + counted(c.daysHigh, 'day', 'days') + ', in ' +
-        counted(c.rises, 'separate rise', 'separate rises') + '.'
-      : 'Five Mile Creek never reached the high water line, ' + c.line + ' feet at Republic.'];
+      ? 'Five Mile Creek went over the high water line on ' + counted(c.daysHigh, 'day', 'days') + '. That line is ' + c.line + ' feet at Republic.'
+      : 'Five Mile Creek stayed under the high water line all month. That line is ' + c.line + ' feet at Republic.'];
     if (c.typicalPeak != null) {
       const ratio = c.peak.value / c.typicalPeak;
       const how = ratio >= 1.05 ? 'higher than' : ratio <= 0.95 ? 'lower than' : 'about the same as';
-      say.push('Its highest reading, ' + c.peak.value.toFixed(2) + ' feet on ' + onDay(c.peak.date) + ', was ' + how +
-        ' the ' + c.typicalPeak.toFixed(2) + ' feet it reaches in a typical ' + name + '.');
+      say.push('The highest it got was ' + c.peak.value.toFixed(2) + ' feet, on ' + onDay(c.peak.date) + '. That\'s ' + how +
+        ' usual. It usually tops out around ' + c.typicalPeak.toFixed(2) + ' feet in ' + name + '.');
     }
     out.push(h3('The creek'), p(esc(say.join(' '))), door('fivemile-creek-archive.html', 'Creek log'));
   }
 
   const si = ed.was.sightings;
   if (si && si.count) {
-    out.push(h3('Sightings'), p(esc(cap(counted(si.count, 'species was', 'species were')) +
-      ' seen in our neighborhood for the first time on file' +
-      (si.names.length ? ', among them ' + listWords(si.names) : '') + '.')), door('fivemile-nature.html', 'Nature Watch'));
+    out.push(h3('Sightings'), p(esc(cap(counted(si.count, 'plant or animal', 'plants and animals')) + ' went on our list for the first time.' +
+      (si.names.length ? (si.names.length < si.count ? ' They include ' : si.count === 1 ? ' It was the ' : ' They were the ') + listWords(si.names) + '.' : ''))), door('fivemile-nature.html', 'Nature Watch'));
   }
 
   out.push(h3('In the news'));
@@ -238,32 +235,34 @@ function aheadSection(ed) {
   if (a.noaa) {
     const piece = (call, kind) => {
       const noun = kind === 'temp' ? 'temperature' : 'rain';
-      if (call.cat === 'equal') return 'no lean either way on ' + noun;
+      if (call.cat === 'equal') return 'even odds on ' + noun;
       const warm = kind === 'temp';
       const word = call.cat === 'above' ? (warm ? 'warmer' : 'wetter') : call.cat === 'below' ? (warm ? 'cooler' : 'drier') : 'near normal';
-      return call.prob != null && call.prob <= 33 ? 'a slight lean toward a ' + word + ' than normal month'
-        : 'a ' + call.prob + ' percent chance of a ' + word + ' than normal month';
+      const what = word === 'near normal' ? 'a normal month' : 'a ' + word + ' than normal month';
+      return call.prob != null && call.prob <= 33 ? 'slightly better odds of ' + what : 'a ' + call.prob + ' percent chance of ' + what;
     };
-    say.push('NOAA\'s Climate Prediction Center gives our area ' + piece(a.noaa.temp, 'temp') + ', and on rain ' + piece(a.noaa.rain, 'rain') + '.');
+    say.push(a.noaa.temp.cat === 'equal' && a.noaa.rain.cat === 'equal'
+      ? 'NOAA, the government\'s weather agency, doesn\'t pick a side for ' + name + ', on temperature or on rain.'
+      : 'NOAA, the government\'s weather agency, gives us ' + piece(a.noaa.temp, 'temp') + ', and ' + piece(a.noaa.rain, 'rain') + '.');
   }
   if (a.fivemile) {
     say.push(a.fivemile.cat === 'none'
-      ? 'FIVEMILE has no call for ' + name + ', because the record has no clear lean.'
-      : 'FIVEMILE\'s call is a ' + THIRD_WORD[a.fivemile.cat] + ' ' + name + '. After a month like this one, ' + name +
-        ' has come in that way in ' + a.fivemile.hits + ' of ' + a.fivemile.n + ' years at the airport.');
+      ? 'FIVEMILE isn\'t making a guess for ' + name + '. It could go either way.'
+      : 'FIVEMILE\'s guess is a ' + THIRD_WORD[a.fivemile.cat] + ' ' + name + '. After a month like this one, ' + name +
+        ' has turned out that way in ' + a.fivemile.hits + ' of ' + a.fivemile.n + ' years at the airport.');
   }
   const n = a.normals;
   if (n) {
     const move = (from, to) => (to > from ? 'rise from ' : to < from ? 'fall from ' : 'hold at ') + from + (to !== from ? ' to ' + to : '');
-    say.push('Normal highs ' + move(n.highFrom, n.highTo) + ' degrees over the month, and normal rain is ' + n.rain.toFixed(2) + ' inches.');
+    say.push('Normal highs ' + move(n.highFrom, n.highTo) + ' degrees by the end of the month. The airport usually gets ' + n.rain.toFixed(2) + ' inches of rain.');
   }
   if (say.length) out.push(h3('The outlook'), p(esc(say.join(' '))));
 
   const sky = a.sky;
   if (sky) {
     const change = sky.last - sky.first;
-    const t = ['The days ' + (change < 0 ? 'lose ' : 'gain ') + hoursMinutesWords(Math.abs(change)) + ' of daylight over ' + name + '.'];
-    if (sky.turning && TURNING_NAMES[sky.turning.name]) t.push('The ' + TURNING_NAMES[sky.turning.name] + ' comes on ' + onDay(sky.turning.date) + '.');
+    const t = ['We ' + (change < 0 ? 'lose ' : 'gain ') + hoursMinutesWords(Math.abs(change)) + ' of daylight in ' + name + '.'];
+    if (sky.turning && TURNING_NAMES[sky.turning.name]) t.push('The ' + TURNING_NAMES[sky.turning.name] + ' is ' + onDay(sky.turning.date) + '.');
     out.push(h3('The sun'), p(esc(t.join(' '))));
   }
 
@@ -375,7 +374,7 @@ function letterHtml(ed, stories, birthdays, permits, notes) {
     '</td></tr>') + gap(16);
 
   const close = card(h2('The whole edition') +
-    p(esc('Everything above and more, with how NOAA\'s outlook and FIVEMILE\'s call for ' + monthName(ed.month) + ' did.')) +
+    p(esc('It has more about the month, and it shows if NOAA and FIVEMILE got their ' + monthName(ed.month) + ' forecasts right.')) +
     '<div style="margin:4px 0 10px;">' + button(SITE + editionPage, 'Read the ' + monthName(ed.month) + ' edition') + '</div>' +
     p(esc('Did we miss something? Reply to this letter and tell us.')));
 

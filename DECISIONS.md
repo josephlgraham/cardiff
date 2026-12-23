@@ -6890,3 +6890,20 @@ can come back when it has a source, the same rule 74 has for the edition.
 
 Photograph captions also name the town or the park now and never a street. A few
 had come in from iNaturalist with a house number on them.
+
+---
+
+## 117. The edition and the letter in plain words, from December 2026 on
+**Decided:** December 2026. Part of the plain wording pass, 107.
+
+The sentences the monthly edition and the letter are filled from were written
+over in plain words: guess for call, wrong for missed, even odds for no lean.
+The rules behind them, the thirds and the scoring are the same.
+
+The edition script draws every edition on every run, so new sentences would have
+reached back and changed eleven editions already out. `OLD_WORDS_THROUGH` stops
+that. Pages through November 2026 are carried over as they stand, and only a
+correction or the PDF button is drawn fresh. This is what 74 and 114 promise.
+
+**Revisit if:** the sentences are written over again. Move the date forward to
+the last edition in the old words, or its page will change.
