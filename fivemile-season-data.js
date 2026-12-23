@@ -65,9 +65,9 @@
       exceptMonths: [{year: 2026, month: 4}],
       windowLabel: "Second Tuesday of each month, only as needed",
       calendarLabel: "Second Tuesday, only as needed",
-      ticker: { emoji: "🏛️", short: "Only held as needed, write to hello@fivemile.now first" },
+      ticker: { emoji: "🏛️", short: "Only held as needed, write to joe@fivemile.now first" },
       tilePhrase: "is only held as needed",
-      summary: "Cardiff is still a town, but its government is dormant, so meetings are only held as needed. If you need one, write to hello@fivemile.now. The second Tuesday of the month is the night set aside."
+      summary: "Cardiff is still a town, but its government is dormant, so meetings are only held as needed. If you need one, write to joe@fivemile.now. The second Tuesday of the month is the night set aside."
     },
     {
       id: "cardiff-town-council-april-2026",

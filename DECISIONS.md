@@ -6749,8 +6749,8 @@ history only.
 
 The second Tuesday stays on the calendar. The town's government is dormant and
 meetings are only held as needed, so the entry says that. It has no hour on it,
-and it gives hello@fivemile.now for anyone who needs a meeting. Joe's name and
-the joe@ address stay off it, at Joe's word.
+and it gives joe@fivemile.now for anyone who needs a meeting. Joe is fine with
+the address but doesn't want the sentence to be about Joe.
 
 The entry in `fivemile-season-data.js` feeds the calendar, the front page, the
 news page, the search, the strip, the edition and the letter. The front page and
