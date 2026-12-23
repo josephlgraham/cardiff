@@ -803,110 +803,110 @@
   const NATURE_GUIDE = {
     0: {
       tag: "Bare woods",
-      lead: "The quietest month, and the easiest one for seeing into the woods.",
+      lead: "The woods are quiet in January. The leaves are down, so it's the easiest time to see into them.",
       items: [
-        { icon: "🦆", title: "Winter birds on the move", note: "Creek edges and open fields stay busy with mixed flocks while the hardwood canopy is bare." },
-        { icon: "🌤", title: "Clear-sky tracking", note: "Low leaves and soft ground make it easier to read prints and crossings after a cold night." },
-        { icon: "🌿", title: "Moss brightens first", note: "Even in the quietest month, wet banks glow green before almost anything else does." }
+        { icon: "🦆", title: "Winter birds", note: "Small birds travel in mixed bunches this time of year. Look along the creek and at the edges of fields." },
+        { icon: "🌤", title: "Tracks in the mud", note: "The ground is soft and there isn't much growing on it. Go out after a cold night and see what's been through." },
+        { icon: "🌿", title: "Moss turns green", note: "The wet banks are green in January, before almost anything else is." }
       ]
     },
     1: {
-      tag: "First stirrings",
-      lead: "The first signs that the year has turned, and most of them are heard before they are seen.",
+      tag: "First signs of spring",
+      lead: "You'll hear spring in February before you see it.",
       items: [
-        { icon: "🐸", title: "First frog talk", note: "Warm evenings can wake up the earliest calls from wet ground near the creek." },
-        { icon: "🌼", title: "Edges start greening", note: "Sunny fence lines and ditch banks begin the spring show before the woods do." },
-        { icon: "🪶", title: "Swelling buds", note: "Maples and elms show color in the twigs well before anything opens." }
+        { icon: "🐸", title: "The first frogs", note: "A warm evening can get them started. Listen near the creek, where the ground is wet." },
+        { icon: "🌼", title: "Green along the edges", note: "The sunny side of a fence or a ditch turns green first. The woods come later." },
+        { icon: "🪶", title: "Buds getting fat", note: "Look at the maples and elms. You can see color in the twigs before anything opens." }
       ]
     },
     2: {
       tag: "Green-up",
-      lead: "The month everything happens at once.",
+      lead: "Everything seems to happen at once in March.",
       items: [
-        { icon: "🌸", title: "Understory blooms", note: "Redbud and dogwood mark the woods edges before the canopy closes over them." },
-        { icon: "🐦", title: "Migrants arriving", note: "The dawn chorus gets noticeably longer and more crowded through the month." },
-        { icon: "🐝", title: "First pollinators", note: "Early bees work whatever is open, which in March is mostly maples and fruit trees." }
+        { icon: "🌸", title: "Redbud and dogwood", note: "They bloom at the edge of the woods before the big trees leaf out and shade them." },
+        { icon: "🐦", title: "Birds coming back", note: "The birds start singing before sunrise, and there are more of them every week." },
+        { icon: "🐝", title: "The first bees", note: "They go to whatever is open. In March that's mostly maples and fruit trees." }
       ]
     },
     3: {
       tag: "Full spring",
-      lead: "Peak birdsong, peak green, and the creek at its most alive.",
+      lead: "The birds are the loudest they'll be all year in April, and the woods are green again.",
       items: [
-        { icon: "🐦", title: "Peak dawn chorus", note: "The half hour before sunrise is the loudest it will be all year." },
-        { icon: "🦋", title: "Butterflies working", note: "Warm still afternoons bring them to damp ground along the creek edges." },
-        { icon: "🌿", title: "Canopy closes", note: "Once the leaves are out the woods floor goes dark and the spring flowers finish." }
+        { icon: "🐦", title: "Birds at daybreak", note: "Get up half an hour before sunrise and go outside. You won't hear it louder than this." },
+        { icon: "🦋", title: "Butterflies", note: "On a warm, still afternoon, look for them on the damp ground by the creek." },
+        { icon: "🌿", title: "The woods get dark", note: "Once the leaves are out, not much sun gets to the ground. That's the end of the spring flowers." }
       ]
     },
     4: {
       tag: "Nesting",
-      lead: "Loud, busy, and the month to leave young animals exactly where you find them.",
+      lead: "There are young animals everywhere in May. If you find one, leave it where it is.",
       items: [
-        { icon: "🪺", title: "Nests everywhere", note: "If you find young alone, leave them. The adult is almost always nearby and waiting on you to go." },
-        { icon: "🐢", title: "Turtles crossing", note: "They move to lay eggs this time of year, which is why they turn up on roads." },
-        { icon: "🌾", title: "Grass heads up", note: "Field edges set seed, and that is what the seed-eating birds spend June on." }
+        { icon: "🪺", title: "Nests and young ones", note: "A young animal by itself usually isn't lost. Its mother is most likely close by, waiting on you to leave." },
+        { icon: "🐢", title: "Turtles in the road", note: "They're on the move this time of year, and a lot of them are going to lay eggs. Watch for them when you're driving." },
+        { icon: "🌾", title: "Grass going to seed", note: "The field edges are full of seed now, and a lot of birds live on it." }
       ]
     },
     5: {
       tag: "Early summer",
-      lead: "The noise moves from birds to insects.",
+      lead: "The birds quiet down in June and the bugs take over.",
       items: [
-        { icon: "🪲", title: "Fireflies", note: "Damp low ground along the creek holds them longest after dark." },
-        { icon: "🦗", title: "Night insects take over", note: "The evening soundscape shifts from birdsong to a steady insect wall." },
-        { icon: "🌻", title: "Roadside bloom", note: "Unmowed edges carry more flower than anywhere else this month." }
+        { icon: "🪲", title: "Fireflies", note: "Look over the low, damp ground by the creek after dark. They hang on longest there." },
+        { icon: "🦗", title: "Bugs at night", note: "The birds stop and the crickets start. By the end of the month they go all night." },
+        { icon: "🌻", title: "Flowers by the road", note: "Look where nobody has mowed. That's where most of the flowers are this month." }
       ]
     },
     6: {
       tag: "High summer",
-      lead: "Everything moves early or late and hides in the middle of the day.",
+      lead: "It's too hot for much to move in the middle of a July day. Go out early or late.",
       items: [
-        { icon: "🦎", title: "Midday shutdown", note: "Look at first light and last light. The middle of a July day is empty on purpose." },
-        { icon: "💧", title: "Water draws everything", note: "A shrinking creek concentrates tracks and birds at the few reliable spots." },
-        { icon: "🌿", title: "Second growth", note: "Anything cut or browsed in spring is putting on soft new leaf now." }
+        { icon: "🦎", title: "Quiet at midday", note: "The animals are lying up in the shade. Try the first hour of light, or the last." },
+        { icon: "💧", title: "Everything needs water", note: "When the creek gets low, look at the pools that are left. That's where the birds and the tracks will be." },
+        { icon: "🌿", title: "New leaves", note: "Anything that was cut or eaten back in spring is putting out soft new leaves." }
       ]
     },
     7: {
       tag: "Late summer",
-      lead: "The soundscape peaks and the first hints of fall show up in the light.",
+      lead: "August is the loudest month for bugs. You can see the light start to change, too.",
       items: [
-        { icon: "🦗", title: "Cicadas and katydids", note: "The loudest weeks of the year, and the easiest ones for learning calls by ear." },
-        { icon: "🦋", title: "Late butterflies", note: "Goldenrod and ironweed start pulling the late-season insects into the open." },
-        { icon: "🌾", title: "Seed set", note: "Grasses and weeds finish seeding, which sets up the whole autumn food supply." }
+        { icon: "🦗", title: "Cicadas and katydids", note: "You'll mostly hear cicadas in the day and katydids at night. Katydids sound like they're saying their own name." },
+        { icon: "🦋", title: "Late butterflies", note: "Goldenrod and ironweed are starting to bloom, and the butterflies come out in the open for them." },
+        { icon: "🌾", title: "Seeds everywhere", note: "The grass and weeds are done growing and full of seed. Birds and mice will eat on it all fall." }
       ]
     },
     8: {
-      tag: "The turn",
-      lead: "Migration starts, and the heat finally breaks.",
+      tag: "Fall begins",
+      lead: "The birds start moving south in September, and the heat finally lets up.",
       items: [
-        { icon: "🐦", title: "Southbound migration", note: "Small birds move through in waves, mostly overnight and mostly unnoticed." },
-        { icon: "🌼", title: "Goldenrod peak", note: "The single most important late-season nectar source in these fields." },
-        { icon: "🌰", title: "Mast starts dropping", note: "Acorns and hickory nuts begin coming down, which moves every animal that eats them." }
+        { icon: "🐦", title: "Birds going south", note: "Small birds go through in waves, and most of them fly at night. You may see a tree full of them one morning and none the next." },
+        { icon: "🌼", title: "Goldenrod", note: "The fields are yellow with it. Bees and butterflies need it, because not much else is blooming this late." },
+        { icon: "🌰", title: "Acorns start to fall", note: "Hickory nuts do too. The animals that eat them go where the nuts are." }
       ]
     },
     9: {
-      tag: "Color and mast",
-      lead: "The woods change color and the ground fills up with food.",
+      tag: "Leaves and acorns",
+      lead: "The leaves turn in October, and there's food all over the ground.",
       items: [
-        { icon: "🍂", title: "Leaf color", note: "The creek bottoms usually turn later than the ridges, and hold color longer." },
-        { icon: "🐿", title: "Caching season", note: "Squirrels are burying more than they will ever find, which is how oaks travel." },
-        { icon: "🕷", title: "Orb weavers", note: "The big webs across a path in October have been there all year, just smaller." }
+        { icon: "🍂", title: "Leaf color", note: "The trees down by the creek usually turn later than the ones on the ridges, and they keep their color longer." },
+        { icon: "🐿", title: "Squirrels burying nuts", note: "They bury more than they'll ever find again. Some of those come up as trees." },
+        { icon: "🕷", title: "Big spider webs", note: "The spider with the web across your path has been here since spring. It was just too small to notice." }
       ]
     },
     10: {
       tag: "First frost",
-      lead: "The frost date lands mid-month and the year closes down fast after it.",
+      lead: "The first frost usually comes around the middle of November. Not much grows after that.",
       items: [
-        { icon: "❄️", title: "Frost changes the menu", note: "Persimmons stop puckering and greens sweeten. Both happen the same week." },
-        { icon: "🦅", title: "Bare-canopy birding", note: "Once the leaves drop the same birds that were invisible in July are obvious." },
-        { icon: "🍃", title: "Leaf fall finishes", note: "The creek fills with leaf litter, which is what feeds the whole aquatic system." }
+        { icon: "❄️", title: "Ripe persimmons", note: "A persimmon will turn your mouth inside out until it's soft. People say it takes a frost. It mostly takes time, and the two come around together. Collards and turnip greens really do get sweeter after a frost." },
+        { icon: "🦅", title: "Birds are easier to see", note: "Once the leaves are down, you can see the birds you could only hear in July." },
+        { icon: "🍃", title: "Leaves in the creek", note: "The creek fills up with them. Bugs in the water eat the leaves, and the fish eat the bugs." }
       ]
     },
     11: {
       tag: "Winter woods",
-      lead: "Cold, open, and the best month of the year for actually seeing things.",
+      lead: "It's cold in December, but with the leaves down you can see a long way into the woods.",
       items: [
-        { icon: "🦉", title: "Owls calling", note: "Great horned owls start their nesting season in the middle of winter, not spring." },
-        { icon: "🐾", title: "Tracks hold", note: "Frost and mud both take a print well, and there is nothing growing to cover it." },
-        { icon: "🌲", title: "Evergreens stand out", note: "Cedar, pine, and holly are the only green left, which makes them easy to map." }
+        { icon: "🦉", title: "Owls calling", note: "Great horned owls start pairing up in the middle of winter. Listen for them after dark." },
+        { icon: "🐾", title: "Tracks last longer", note: "Mud and frost both hold a track well, and nothing is growing over it." },
+        { icon: "🌲", title: "What's still green", note: "Cedar, pine and holly stand out now, because most everything else is bare." }
       ]
     }
   };
@@ -919,13 +919,13 @@
      line reads around.
      ------------------------------------------------------------------------- */
   const METEOR_SHOWERS = [
-    { name: "Quadrantids", month: 0, day: 3, note: "A short, sharp peak that rewards a cold pre-dawn watch." },
-    { name: "Lyrids", month: 3, day: 22, note: "One of spring's dependable meteor checks when the sky stays dark enough." },
-    { name: "Eta Aquariids", month: 4, day: 5, note: "Best before dawn, with fast meteors and a low radiant from our latitude." },
-    { name: "Perseids", month: 7, day: 12, note: "The annual crowd favorite, best after midnight and before the first hint of dawn." },
-    { name: "Orionids", month: 9, day: 21, note: "A strong fall shower tied to Halley's Comet, often best in the late-night hours." },
-    { name: "Leonids", month: 10, day: 17, note: "Usually modest now, but still one of the named fall events worth a look." },
-    { name: "Geminids", month: 11, day: 13, note: "Often the steadiest rich shower of the whole year if the moon cooperates." }
+    { name: "Quadrantids", month: 0, day: 3, note: "It only lasts a few hours, so it's easy to miss. Go out before daylight and dress warm." },
+    { name: "Lyrids", month: 3, day: 22, note: "It's a small one, but it comes every spring. You need a dark sky for it." },
+    { name: "Eta Aquariids", month: 4, day: 5, note: "Go out before daylight. These come from low in the sky here, so we don't get as many as people farther south do." },
+    { name: "Perseids", month: 7, day: 12, note: "This is the one most people know. It's best after midnight, and it's warm out." },
+    { name: "Orionids", month: 9, day: 21, note: "These are bits of dust from Halley's Comet. Late at night is best." },
+    { name: "Leonids", month: 10, day: 17, note: "You may only see a few an hour most years." },
+    { name: "Geminids", month: 11, day: 13, note: "This is often the best one of the year, if the moon isn't too bright. You don't have to stay up as late for it either." }
   ];
 
   function nextMeteorShower(date) {

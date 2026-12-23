@@ -66,8 +66,8 @@
     if (mag <= -3.5) return "far brighter than any star";
     if (mag <= -1.5) return "brighter than any star";
     if (mag <= 0) return "as bright as the brightest stars";
-    if (mag <= 1.5) return "an ordinary bright star";
-    return "faint enough to need a dark night";
+    if (mag <= 1.5) return "about as bright as most of the bright stars";
+    return "so faint you need a dark night to see it";
   }
 
   /* The mark says which end of the night, because the label already says which
@@ -95,37 +95,36 @@
      label and a time. "Sets 8:59 PM" is a table entry; "and it goes down about
      nine in the west" is what somebody would tell you. */
   function spokenLine(planet) {
-    if (planet.alwaysUp) return "it is up the whole night";
+    if (planet.alwaysUp) return "it's up all night";
     if (planet.when === "night") {
-      return planet.rise ? "it comes up around " + clock(planet.rise) + " and stays up most of the night" : "it is up for most of the night";
+      return planet.rise ? "it comes up around " + clock(planet.rise) + " and stays up most of the night" : "it's up most of the night";
     }
     if (planet.when === "evening") {
       return planet.set
         ? "it goes down at " + clock(planet.set) + (planet.setsIn ? " in the " + planet.setsIn : "")
-        : "it is in the evening sky";
+        : "it's out in the evening";
     }
     return planet.rise
       ? "it comes up at " + clock(planet.rise) + (planet.risesIn ? " in the " + planet.risesIn : "")
-      : "it is in the morning sky";
+      : "it's out in the morning";
   }
 
   function planetLede(planets) {
     if (!planets.length) {
-      return "Nothing bright is far enough from the sun to be worth going out for tonight, which happens for a few weeks most years.";
+      return "There aren't any bright planets you can see tonight. They're all too close to the sun.";
     }
     const lead = planets[0];
-    const parts = ["The one to look for is " + lead.name + ", " + brightness(lead.magnitude) +
-      ", and " + spokenLine(lead) + "."];
+    const parts = ["Look for " + lead.name + ". It's " + brightness(lead.magnitude) + ", and " + spokenLine(lead) + "."];
     parts.push(lead.marginal
-      ? "It is close in to the sun this month, so it wants a flat horizon and about twenty minutes of patience."
+      ? "It's close to the sun right now, so it will be low. You'll need a clear view with no trees or hills in the way, and you won't have long to find it."
       : lead.note);
 
     const others = planets.slice(1).filter(function (planet) { return !planet.marginal; });
     if (others.length === 1) {
-      parts.push(others[0].name + " is up as well, and " + spokenLine(others[0]) + ".");
+      parts.push(others[0].name + " is up too, and " + spokenLine(others[0]) + ".");
     } else if (others.length > 1) {
       const names = others.map(function (planet) { return planet.name; });
-      parts.push(names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + " are up as well.");
+      parts.push(names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + " are up too.");
     }
     return parts.join(" ");
   }

@@ -401,28 +401,28 @@
       N: [48.3313, 3.24587e-5], i: [7.0047, 5.00e-8], w: [29.1241, 1.01444e-5],
       a: 0.387098, e: [0.205635, 5.59e-10], M: [168.6562, 4.0923344368],
       mag: function (r, R, FV) { return -0.36 + 5 * Math.log10(r * R) + 0.027 * FV + 2.2e-13 * Math.pow(FV, 6); },
-      note: "Never far from the sun and never up for long, so it is the one most people here have never knowingly seen."
+      note: "It stays close to the sun and it's never up for long. A lot of people have never seen it."
     },
     {
       key: "venus", name: "Venus", mark: "♀",
       N: [76.6799, 2.46590e-5], i: [3.3946, 2.75e-8], w: [54.8910, 1.38374e-5],
       a: 0.723330, e: [0.006773, -1.302e-9], M: [48.0052, 1.6021302244],
       mag: function (r, R, FV) { return -4.34 + 5 * Math.log10(r * R) + 0.013 * FV + 4.2e-7 * Math.pow(FV, 3); },
-      note: "The bright one. If something in the dusk or the dawn is far brighter than anything near it, this is what it is."
+      note: "If you've ever seen something bright in the sky at dusk or daybreak and thought it was a plane, it may have been Venus."
     },
     {
       key: "mars", name: "Mars", mark: "♂",
       N: [49.5574, 2.11081e-5], i: [1.8497, -1.78e-8], w: [286.5016, 2.92961e-5],
       a: 1.523688, e: [0.093405, 2.516e-9], M: [18.6021, 0.5240207766],
       mag: function (r, R, FV) { return -1.51 + 5 * Math.log10(r * R) + 0.016 * FV; },
-      note: "Orange, and steady rather than twinkling. It swings from unmistakable to unremarkable over about two years."
+      note: "It looks orange, and it doesn't twinkle. Some years it's very bright, and some years you could take it for any other star."
     },
     {
       key: "jupiter", name: "Jupiter", mark: "♃",
       N: [100.4542, 2.76854e-5], i: [1.3030, -1.557e-7], w: [273.8777, 1.64505e-5],
       a: 5.20256, e: [0.048498, 4.469e-9], M: [19.8950, 0.0830853001],
       mag: function (r, R, FV) { return -9.25 + 5 * Math.log10(r * R) + 0.014 * FV; },
-      note: "Second only to Venus most years, and unlike Venus it is up in the middle of the night as well as at the ends of it."
+      note: "Only Venus is brighter most of the time. Venus never stays up all night, but Jupiter can."
     },
     {
       key: "saturn", name: "Saturn", mark: "♄",
@@ -430,7 +430,7 @@
       a: 9.55475, e: [0.055546, -9.499e-9], M: [316.9670, 0.0334442282],
       mag: function (r, R, FV) { return -9.0 + 5 * Math.log10(r * R) + 0.044 * FV; },
       rings: true,
-      note: "Yellowish and calm. Bright enough to pick out but never showy, and the rings need something to look through."
+      note: "It's a little yellow, and it doesn't twinkle. You can see it fine without any help, but you need a telescope to see the rings."
     }
   ];
 
@@ -787,26 +787,26 @@
     {
       id: "dog-days", name: "The dog days", mark: "☀️",
       from: [6, 3], to: [7, 11],
-      line: "The hottest and stillest stretch of the year, and the only one named after a star.",
-      why: "Sirius is the Dog Star and the brightest one in the sky, and for the Greeks and Romans this was the run of weeks when it rose and set with the sun. They blamed it for the heat. The dates the almanacs still print, July 3 to August 11, are that old reckoning rather than a weather forecast, and Sirius has drifted since."
+      line: "The hottest part of the summer, and it's named after a star.",
+      why: "The dog is Sirius, the Dog Star. It's the brightest star in the night sky. Long ago, the Greeks and Romans saw it come up near the sun at this time of year, and they blamed it for the heat. It doesn't really make us any hotter. Almanacs still print the old dates, July 3 to August 11, but the star comes up later in the year now than it did back then."
     },
     {
       id: "blackberry-winter", name: "Blackberry winter", mark: "❄️",
       from: [3, 25], to: [4, 15],
-      line: "The cold snap that lands after everything has already leafed out.",
-      why: "An old Southern name for a late cold spell, said to arrive while the blackberries are in bloom. It is a name for a thing that happens rather than a date on a calendar, so some years it does not turn up at all."
+      line: "A cold snap that comes after the trees have leafed out.",
+      why: "That's the old Southern name for a cold spell that comes late, while the blackberries are in bloom. It doesn't have a set date, and some years it doesn't come at all."
     },
     {
       id: "indian-summer", name: "The second summer", mark: "🍂",
       from: [9, 15], to: [10, 15],
-      line: "The warm quiet spell that comes back after the first frost has already been.",
-      why: "A run of still, hazy, warm days in late autumn, after the first frost rather than before it. That order is the whole definition: warm weather in October that has not been preceded by a frost is just October."
+      line: "Warm days that come back after the first frost.",
+      why: "This is a run of warm, hazy, still days late in the fall. It only counts if we've already had a frost. If we haven't, it's just a warm October."
     },
     {
       id: "long-nights", name: "The long nights", mark: "🌑",
       from: [11, 1], to: [0, 20],
-      line: "Six weeks either side of the solstice, when there is more dark than anything else.",
-      why: "The earliest sunset comes about two weeks before the solstice and the latest sunrise about two weeks after it, because the solar day is not exactly twenty four hours in December. The shortest day sits between the two rather than on top of either."
+      line: "The weeks around the winter solstice, when the nights are longest.",
+      why: "The shortest day is around December 21, but the sun doesn't set the earliest that day. That happens about two weeks before. The latest sunrise comes about two weeks after. So by Christmas the evenings are already getting a little longer, even while the mornings are still getting darker."
     }
   ];
 
