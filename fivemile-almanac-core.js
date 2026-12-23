@@ -363,11 +363,11 @@
   }
 
   function groundCondition(precipTotal, humidity) {
-    if (precipTotal >= 0.3) return { title: "Soft and muddy", note: "The ground is taking on water right now.", icon: "🫧" };
-    if (precipTotal >= 0.05) return { title: "Freshly damp", note: "Good scent, soft tracks, and slick creek banks.", icon: "🥾" };
-    if (humidity >= 80) return { title: "Holding moisture", note: "Shade and bottoms will stay damp longer than open ground.", icon: "🌿" };
-    if (humidity >= 60) return { title: "Normal footing", note: "Neither baked out nor soupy in most spots.", icon: "🪵" };
-    return { title: "Dry on top", note: "Open ground will crust faster than shaded creek edges.", icon: "☀️" };
+    if (precipTotal >= 0.3) return { title: "Soft and muddy", note: "The ground is soaking up rain right now.", icon: "🫧" };
+    if (precipTotal >= 0.05) return { title: "Freshly damp", note: "The ground is soft, and the creek banks will be slick.", icon: "🥾" };
+    if (humidity >= 80) return { title: "Holding moisture", note: "The shade and the low spots will stay damp longer than open ground.", icon: "🌿" };
+    if (humidity >= 60) return { title: "Normal footing", note: "The ground isn't too dry or too wet in most spots.", icon: "🪵" };
+    return { title: "Dry on top", note: "Open ground will dry out faster than the shade along the creek.", icon: "☀️" };
   }
 
   /* Normalized station reading, or null when the file is not answering. Every
@@ -615,123 +615,123 @@
   const PLANTING_GUIDE = {
     0: {
       tag: "Steady winter work",
-      lead: "A planning month. Almost nothing goes in the ground, and that is the point.",
-      note: "Order seed, admit what did not work last year, and keep the winter greens picked.",
+      lead: "Not much goes in the ground this month. It's a good time to plan.",
+      note: "Order your seed and keep the winter greens picked. Think about what didn't work last year.",
       items: [
-        { icon: "🥬", name: "Collards and mustard", action: "Harvest", note: "Keep cutting outer leaves. Cold snaps sweeten the flavor." },
-        { icon: "🧅", name: "Onion starts", action: "Plan", note: "Order starts now so beds are ready before the late-winter warm spell." },
-        { icon: "🌱", name: "Seed order", action: "Plan", note: "Anything started indoors has to be ordered this month to be ready on time." }
+        { icon: "🥬", name: "Collards and mustard", action: "Harvest", note: "Keep cutting the outside leaves. Cold weather makes them sweeter." },
+        { icon: "🧅", name: "Onion starts", action: "Plan", note: "Order little onion plants now, so you have them when it warms up late in the winter." },
+        { icon: "🌱", name: "Seed order", action: "Plan", note: "If you'll start plants inside, order the seed this month so they're ready on time." }
       ]
     },
     1: {
       tag: "The first opening",
-      lead: "The ground starts working again, and the earliest cool-season crops go in.",
-      note: "Potatoes and English peas are the traditional February planting here.",
+      lead: "You can start digging again, and the first crops that like cool weather go in.",
+      note: "People here have always put in potatoes and English peas in February.",
       items: [
-        { icon: "🥔", name: "Irish potatoes", action: "Plant", note: "Mid-February, once the soil is workable and not soaked through." },
-        { icon: "🫘", name: "English peas", action: "Plant", note: "They want the cold end of spring, so early beats late every year." },
-        { icon: "🌱", name: "Tomato and pepper seed", action: "Start", note: "Start indoors now to have transplants ready after the frost date." }
+        { icon: "🥔", name: "Irish potatoes", action: "Plant", note: "Plant in the middle of February, once the ground is dry enough to dig." },
+        { icon: "🫘", name: "English peas", action: "Plant", note: "They like it cool, so it's better to be early than late." },
+        { icon: "🌱", name: "Tomato and pepper seed", action: "Start", note: "Start them inside now, and they'll be ready to go out after the last frost." }
       ]
     },
     2: {
       tag: "Cool season opens",
-      lead: "The busiest cool-season month. Everything that tolerates a light frost goes in.",
-      note: "Last spring frost lands around March 20, so the tender crops still wait.",
+      lead: "It's a busy month. Plants that can take a light frost go in now.",
+      note: "The last frost is around March 20, so tomatoes and other tender plants have to wait.",
       items: [
-        { icon: "🥕", name: "Carrots and radishes", action: "Plant", note: "Direct sow into loose soil. Bottomland beds want the drainage checked first." },
-        { icon: "🥬", name: "Lettuce and spinach", action: "Plant", note: "Small successive sowings beat one big one, because they bolt when it warms." },
-        { icon: "🥦", name: "Broccoli and cabbage", action: "Set out", note: "Transplants take a light frost. Seed started this late usually will not finish." }
+        { icon: "🥕", name: "Carrots and radishes", action: "Plant", note: "Plant the seed right in loose dirt. If your garden is low, make sure water doesn't stand in it first." },
+        { icon: "🥬", name: "Lettuce and spinach", action: "Plant", note: "Plant a little every week or two, not all at once. When it gets warm they go to seed and turn bitter." },
+        { icon: "🥦", name: "Broccoli and cabbage", action: "Set out", note: "Set out young plants. They can take a light frost. If you start from seed now, it's usually too late." }
       ]
     },
     3: {
       tag: "The main planting",
-      lead: "The frost date is behind you and the warm-season garden goes in.",
-      note: "The single biggest planting month of the year for this part of Alabama.",
+      lead: "The last frost is likely over, and the summer garden goes in.",
+      note: "This is the biggest planting month of the year around here.",
       items: [
-        { icon: "🍅", name: "Tomatoes", action: "Set out", note: "Transplants go out after the frost date. Stake them the day you plant them." },
-        { icon: "🫑", name: "Peppers", action: "Set out", note: "They want warmer soil than tomatoes, so the back half of April is safer." },
-        { icon: "🫘", name: "Beans", action: "Plant", note: "Snap beans go in through April. Pole beans want the first three weeks." },
-        { icon: "🌽", name: "Corn", action: "Plant", note: "Plant in short blocks rather than one long row so it pollinates properly." }
+        { icon: "🍅", name: "Tomatoes", action: "Set out", note: "Put your plants out after the last frost. Stake them the same day." },
+        { icon: "🫑", name: "Peppers", action: "Set out", note: "They like the dirt warmer than tomatoes do, so wait for the second half of April." },
+        { icon: "🫘", name: "Beans", action: "Plant", note: "You can plant snap beans all through April. Get pole beans in during the first three weeks." },
+        { icon: "🌽", name: "Corn", action: "Plant", note: "Plant a few short rows side by side, not one long one. The wind has to blow pollen from plant to plant to make full ears." }
       ]
     },
     4: {
       tag: "Heat crops in",
-      lead: "The last of the warm-season planting, and the first real harvests.",
-      note: "Okra, southern peas, and sweet potatoes are the May crops that carry the summer.",
+      lead: "The last of the summer garden goes in, and you start picking.",
+      note: "Okra, southern peas and sweet potatoes go in now and keep going all summer.",
       items: [
-        { icon: "🌿", name: "Okra", action: "Plant", note: "It wants hot soil. Planted too early it sits and sulks." },
-        { icon: "🫘", name: "Southern peas", action: "Plant", note: "Field peas and crowders handle the heat that stops everything else." },
-        { icon: "🍠", name: "Sweet potato slips", action: "Set out", note: "Slips go out once nights stay warm. They will run all summer." }
+        { icon: "🌿", name: "Okra", action: "Plant", note: "It likes hot dirt. If you plant it too early, it just sits there." },
+        { icon: "🫘", name: "Southern peas", action: "Plant", note: "Field peas and crowders can take heat that stops most other plants." },
+        { icon: "🍠", name: "Sweet potato slips", action: "Set out", note: "Slips are the little sprouts you plant. Put them out once the nights stay warm, and the vines will grow all summer." }
       ]
     },
     5: {
       tag: "Tending and picking",
-      lead: "Little new goes in. The work moves to water, mulch, and picking daily.",
-      note: "A creek-bottom garden dries unevenly. Check the low corner before watering the whole thing.",
+      lead: "You won't plant much now. Keep things watered and pick every day.",
+      note: "A garden by the creek dries out in some spots before others. Check the low corner before you water all of it.",
       items: [
-        { icon: "🍅", name: "Tomatoes", action: "Harvest", note: "Pick at first blush and finish them inside, ahead of the birds and the splits." },
-        { icon: "🥒", name: "Cucumbers and squash", action: "Harvest", note: "Pick small and pick often. One missed squash stops the plant setting more." },
-        { icon: "🌿", name: "Mulch", action: "Tend", note: "Mulch laid now holds the moisture through the worst of July." }
+        { icon: "🍅", name: "Tomatoes", action: "Harvest", note: "Pick them when they first start to turn and let them ripen inside. That way the birds don't get them and they don't split." },
+        { icon: "🥒", name: "Cucumbers and squash", action: "Harvest", note: "Pick them small and pick often. If you leave a big one on, the plant slows down and makes less." },
+        { icon: "🌿", name: "Mulch", action: "Tend", note: "Put down straw or leaves now, and the ground will stay damp longer in July." }
       ]
     },
     6: {
       tag: "The hard middle",
-      lead: "Hot, and the month the spring garden gives out. The fall garden starts here.",
-      note: "Late July is when fall tomatoes and the first fall brassica seed go in.",
+      lead: "It's hot, and what you planted in spring is about done. Now you start on the fall garden.",
+      note: "Late July is the time for fall tomatoes, and for starting broccoli and cabbage from seed.",
       items: [
-        { icon: "🌽", name: "Okra and southern peas", action: "Harvest", note: "These two keep producing through heat that finishes everything else." },
-        { icon: "🍅", name: "Fall tomatoes", action: "Set out", note: "A second set of transplants in late July can carry you to frost." },
-        { icon: "🥦", name: "Fall brassica seed", action: "Start", note: "Start broccoli, cabbage, and collards now for setting out in September." }
+        { icon: "🌽", name: "Okra and southern peas", action: "Harvest", note: "These two keep going in heat that finishes off most other plants." },
+        { icon: "🍅", name: "Fall tomatoes", action: "Set out", note: "Put out new plants in late July, and you can have tomatoes until frost." },
+        { icon: "🥦", name: "Broccoli and cabbage seed", action: "Start", note: "Start broccoli, cabbage and collards now, and put the plants out in September." }
       ]
     },
     7: {
       tag: "Turning to fall",
-      lead: "The fall planting window opens properly, and the spring beds come out.",
-      note: "The greens go in through August and carry the bed into winter.",
+      lead: "It's time to plant for fall and pull up what's left from spring.",
+      note: "You can plant greens all through August, and they'll last into winter.",
       items: [
-        { icon: "🥬", name: "Collards", action: "Plant", note: "Sown straight into the bed now, and cut from the outside leaf by leaf right through the winter." },
-        { icon: "🌱", name: "Turnips and mustard", action: "Plant", note: "Sown now they pick well into winter, and the roots sweeten after the first frost." },
-        { icon: "🌱", name: "Clear spring beds", action: "Tend", note: "Pull the spent spring crops rather than letting them stand and harbor pests." }
+        { icon: "🥬", name: "Collards", action: "Plant", note: "Plant the seed right in the garden. Cut the outside leaves as you need them, all winter long." },
+        { icon: "🌱", name: "Turnips and mustard", action: "Plant", note: "Plant now and you can pick well into winter. The turnips get sweeter after the first frost." },
+        { icon: "🌱", name: "Clear spring beds", action: "Tend", note: "Pull up the old plants. Bugs live in them if you leave them standing." }
       ]
     },
     8: {
       tag: "The fall garden",
-      lead: "Cool-season crops go in, and the weather finally cooperates again.",
-      note: "September planting is the most reliable of the year and the least crowded.",
+      lead: "Plants that like cool weather go in, and it's nicer to be outside again.",
+      note: "September is a good, steady month to plant.",
       items: [
-        { icon: "🥦", name: "Broccoli and cabbage", action: "Set out", note: "Transplants started in July go out now for a late fall cutting." },
-        { icon: "🥬", name: "Collards and turnips", action: "Plant", note: "The classic fall planting here, and they improve after the first frost." },
-        { icon: "🧄", name: "Garlic", action: "Plan", note: "Order now for planting once the ground cools in late October." }
+        { icon: "🥦", name: "Broccoli and cabbage", action: "Set out", note: "The plants you started in July go out now, and you'll cut them late in the fall." },
+        { icon: "🥬", name: "Collards and turnips", action: "Plant", note: "This is what people here have always planted in fall. They taste better after the first frost." },
+        { icon: "🧄", name: "Garlic", action: "Plan", note: "Order it now. You'll plant it late in October when the ground cools off." }
       ]
     },
     9: {
       tag: "Last plantings",
-      lead: "The final window. What goes in now is what overwinters.",
-      note: "Garlic and cover crops are the October jobs that pay off next year.",
+      lead: "This is your last chance to plant. What goes in now will stay in all winter.",
+      note: "Garlic and a cover crop won't do much for you now, but you'll be glad next year.",
       items: [
-        { icon: "🧄", name: "Garlic", action: "Plant", note: "Set cloves once the soil cools. It sits all winter and finishes in June." },
-        { icon: "🥬", name: "Spinach and lettuce", action: "Plant", note: "A cold frame or a sheltered bed carries them through most winters here." },
-        { icon: "🌱", name: "Cover crop", action: "Plant", note: "Anything sown on a bare bed now beats the erosion a winter of rain causes." }
+        { icon: "🧄", name: "Garlic", action: "Plant", note: "Break it into cloves and plant them once the ground cools. It'll be ready in June." },
+        { icon: "🥬", name: "Spinach and lettuce", action: "Plant", note: "They'll make it through most winters here if you cover them or plant them out of the wind." },
+        { icon: "🌱", name: "Cover crop", action: "Plant", note: "That's something like clover or rye that you plant to hold the dirt. Without it, winter rain washes the dirt away." }
       ]
     },
     10: {
       tag: "Frost arrives",
-      lead: "The first frost lands around the middle of the month and closes the season.",
-      note: "The ridges feel it first. The creek bottoms often hold on a week longer.",
+      lead: "The first frost comes around the middle of the month, and that's the end of the summer garden.",
+      note: "On clear, still nights the low ground by the creek can get frost before the ridges do.",
       items: [
-        { icon: "🥬", name: "Greens", action: "Harvest", note: "Collards, kale, and turnip greens all get better after a frost hits them." },
-        { icon: "🍂", name: "Beds", action: "Tend", note: "Mulch or cover anything bare before the winter rain starts moving soil." },
-        { icon: "🧄", name: "Garlic", action: "Watch", note: "Green tips through the mulch are normal. Leave it alone." }
+        { icon: "🥬", name: "Greens", action: "Harvest", note: "Collards, kale and turnip greens all taste better after a frost." },
+        { icon: "🍂", name: "Beds", action: "Tend", note: "Cover any bare dirt with leaves or straw before the winter rain washes it away." },
+        { icon: "🧄", name: "Garlic", action: "Watch", note: "If you see green tips coming up, that's fine. Leave it alone." }
       ]
     },
     11: {
       tag: "Rest and repair",
-      lead: "Nothing to plant. Everything to fix.",
-      note: "Tools, fences, and the notes you meant to write down in July.",
+      lead: "There's nothing to plant, so it's a good time to fix things.",
+      note: "Work on your tools and your fences. Write down what you want to do different next year.",
       items: [
-        { icon: "🥬", name: "Winter greens", action: "Harvest", note: "Keep cutting. Cold makes collards and kale sweeter, not worse." },
-        { icon: "🧄", name: "Garlic", action: "Watch", note: "Leave it be under mulch and let the roots build over winter." },
-        { icon: "🌱", name: "Cover beds", action: "Rest", note: "A little protection now pays you back in spring texture and fertility." }
+        { icon: "🥬", name: "Winter greens", action: "Harvest", note: "Keep cutting. The cold makes collards and kale sweeter." },
+        { icon: "🧄", name: "Garlic", action: "Watch", note: "Leave it covered and let the roots grow over the winter." },
+        { icon: "🌱", name: "Cover beds", action: "Rest", note: "Cover the dirt with leaves now, and it'll be better to work with in spring." }
       ]
     }
   };

@@ -563,7 +563,7 @@
       day: 15,
       windowLabel: "Around Nov 15",
       calendarLabel: "Around Nov 15",
-      summary: "The ridges feel it first. The bottoms often hold on a little longer before the first real nip."
+      summary: "On clear, still nights the low ground by the creek can get frost before the ridges do."
     },
     {
       id: "persimmons",

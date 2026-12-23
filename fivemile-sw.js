@@ -274,7 +274,9 @@
 // paragraphs, puts the coal towns on its map, adds the 1754 snake, and
 // credits the Town Hall photograph. See DECISIONS.md 106 and 107.
 // v131 rewords the fishing page in plainer words. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v131';
+// v132 rewords the garden page and the planting guide the almanac shares, and
+// fixes which ground frosts first. See DECISIONS.md 107.
+const CACHE_NAME = 'fivemile-v132';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

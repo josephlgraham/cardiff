@@ -135,13 +135,13 @@
     const next = nextSpring < nextFall ? { when: nextSpring, kind: "last spring frost" } : { when: nextFall, kind: "first fall frost" };
     const days = daysBetween(today, next.when);
     const parts = [];
-    parts.push("The " + next.kind + " is about " + days + " day" + (days === 1 ? "" : "s") + " out, around " +
+    parts.push("The " + next.kind + " is about " + days + " day" + (days === 1 ? "" : "s") + " away, around " +
       FA.MONTHS_SHORT[next.when.getMonth()] + " " + next.when.getDate() + ".");
     if (wx) {
       const ground = FA.groundCondition(wx.precipTotal, wx.humidity);
-      parts.push(ground.title + ". " + ground.note);
+      parts.push(ground.note);
     }
-    parts.push("Bottomland beds drain unevenly, so the low corner of a plot is a different garden from the high end of it.");
+    parts.push("If your garden is on a slope, the low end stays wetter than the high end.");
     return parts.join(" ");
   }
 
@@ -163,7 +163,7 @@
 
     const next = FA.nextFrost(now);
     paintTile("gardenFrost", next.days + " days",
-      next.kind + ", around " + next.label + ". An average, not a deadline.");
+      next.kind + ", around " + next.label + ". That's an average, so it could be earlier or later.");
 
     /* Growing season length, worked out from the two dates rather than stated
        as a number somebody would have to remember to update. */
@@ -178,16 +178,16 @@
       paintTile("gardenGround", ground.title, ground.note);
       FA.setTileMark("gardenGround", ground.icon, ground.title);
     } else {
-      paintTile("gardenGround", null, "The station file is not answering, so walk the beds and judge it yourself.");
+      paintTile("gardenGround", null, "We don't have a reading right now, so go feel the dirt yourself.");
     }
 
     const creek = await FA.readCreek();
     if (creek && creek.rain && Number.isFinite(Number(creek.rain.monthToDate))) {
       const total = Number(creek.rain.monthToDate);
       paintTile("gardenRain", total.toFixed(2) + '"',
-        "Rain measured at our own station so far in " + (creek.rain.monthLabel || "this month") + ".");
+        "Rain at our station so far in " + (creek.rain.monthLabel || "this month") + ".");
     } else {
-      paintTile("gardenRain", null, "Waiting on the station file.");
+      paintTile("gardenRain", null, "We don't have a rain total right now.");
     }
   }
 
