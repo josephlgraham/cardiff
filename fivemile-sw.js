@@ -258,7 +258,9 @@
 // and fivemile-almanac-core.js changed. See DECISIONS.md 105.
 // v120 rewords the heritage chapters in plainer, more neighborly language.
 // fivemile-heritage.json and the heritage pages changed.
-const CACHE_NAME = 'fivemile-v120';
+// v121 rewords One Five Mile and adds Cardiff's obituary and the road.
+// fivemile-onefivemile.html and its styles changed. See DECISIONS.md 106.
+const CACHE_NAME = 'fivemile-v121';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

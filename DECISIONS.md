@@ -6606,3 +6606,23 @@ the day of the year, none of them sourced and none of them seasonal.
 
 **Revisit if:** an item's source page moves or changes what it says, or Joe
 wants an item for a month that is thin.
+
+---
+
+## 106. One Five Mile talks it over, and carries Cardiff's obituary
+**Decided:** December 2026, from Joe's own words. Amends 92, 95 and 98.
+
+- **The tone.** Joe does not want the page to be pushy. It opens on the pride
+  people here take in a small town and puts the merger as an idea to talk
+  over, not a demand. The title stays One Five Mile.
+- **The idea changed.** It is Graysville and Brookside merging, maybe, with
+  Cardiff and the hollers able to come in with them. Cardiff may be better off
+  unincorporating than staying dormant. The page says both ways open to
+  Cardiff, each linked to the Code of Alabama, and that its residents decide.
+- **The obituary is for the town government.** It says plainly that Cardiff is
+  still a town on paper. Every date in it is on the heritage pages or in
+  `fivemile-newspapers.json`.
+- **Cardiff-Lynns Crossing Road** has its own section. The county and Brookside
+  each say the road is the other's, and the page reports both.
+- **Words people search for** are in the text: merge, Interstate 422, Jefferson
+  County, and all twelve places on the map by name.
