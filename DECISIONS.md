@@ -6631,8 +6631,9 @@ wants an item for a month that is thin.
   plainly that Cardiff is still a town on paper. The photograph is the
   Historic American Buildings Survey's, from the Library of Congress. It is
   shown whole, negative edge and handwritten survey number included, because
-  Joe likes the notes in the margin: `photos/town-hall-full.jpg`. The caption
-  carries no date because the published ones do not agree.
+  Joe likes the notes in the margin: `photos/town-hall-full.jpg`. Published
+  dates do not agree, so the caption follows the survey's own caption sheet
+  (al1082cap.pdf): Jet Lowe, spring 1993.
 - **The civic page is down.** Joe believed it already was. Its address sends
   a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
@@ -6662,3 +6663,24 @@ fifth by the Flesch-Kincaid formula. The places' names and Foreman's own words
 stayed. Other pages move over as they are touched, and what a script writes is
 changed in the script, not in the page it writes. An edition already published
 stays as it was, since editions are frozen. See 74.
+
+---
+
+## 108. Cardiff-Lynns Crossing Road has its own page, off the top menu
+**Decided:** December 2026. Joe's biggest concern, kept off One Five Mile by 106.
+
+- **Where it is.** `fivemile-lynns-crossing.html`, in the sitemap and so in the
+  search. The top menu is full, so it is reached from a short panel on the front
+  page, from Linn Crossing on Heritage, and from the obituary on Cardiff's page.
+- **Both sides, and no verdict.** The county's position and Brookside's are given
+  as WBRC reported them. The page says what the law turns on and what we have
+  not found. It does not say who is right, and it names no neighbor.
+- **On record only.** Nothing told in private goes on it.
+- **County Road 71.** The federal trestle survey uses that number at Linn
+  Crossing. The page does not say it is this road's number, because no source
+  has tied the two together yet.
+- **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
+  the Town Hall one in 106. It carries no date because we have not found one.
+
+**Revisit if:** the county and Brookside settle it, a record shows when the road
+came into Brookside, or the road is paved.
