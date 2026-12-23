@@ -24,12 +24,11 @@
   var on = {};
   var all = [];
   var last = null;
-  var CREEK = ['Republic', 'New Town', 'Dogtown', 'Mineral Springs', 'Watson', 'Scarlet Town', 'Daisey City',
-    'Brookside', 'Pinckney City', 'Cardiff', 'Blossburg', 'Graysville', 'Alden', 'Linn Crossing', 'Chetopa'];
+  var OURS = ['Graysville', 'Cardiff', 'Brookside', 'Republic', 'Watson'];
   var SETS = {
     home: function (p) { return p.home || p.coal; },
     next: function (p) { return p.home || p.coal || p.next; },
-    foreman: function (p) { return p.foreman || (p.coal && p.inside === 'Graysville'); },
+    foreman: function (p) { return p.foreman; },
     all: function () { return true; }
   };
 
@@ -65,8 +64,7 @@
       return '<button type="button" class="ofm-place" data-i="' + all.indexOf(p) + '" aria-pressed="false">' + esc(p.name) +
         (p.coal ? '' : '<b>' + fmt(p.people) + '</b>') + '</button>';
     };
-    /* Creek order, Republic down to Chetopa, as on Heritage. */
-    var ours = CREEK.map(function (n) { return all.filter(function (p) { return p.name === n; })[0]; });
+    var ours = OURS.map(function (n) { return all.filter(function (p) { return p.name === n; })[0]; });
     $('ofmPlaces').innerHTML = '<h3 class="ofm-mixhd">Our coal towns</h3><div class="ofm-chips is-core">' + ours.map(chip).join('') + '</div>' +
       '<h3 class="ofm-mixhd">Neighbors who could join</h3><div class="ofm-chips">' +
       data.places.filter(function (p) { return !p.home; }).map(chip).join('') + '</div>';
@@ -112,7 +110,7 @@
   /* --- the ladder ---------------------------------------------------------
      Every city and town with land in Jefferson County, largest first, and the
      new town among them. A town that joins leaves the list, as it does in the
-     rank line. Nine rungs beside the map, three on a phone, and the rest are a
+     rank line. Seven rungs beside the map, three on a phone, and the rest are a
      scroll away. A tap brings the new town back to the middle. Bars are
      measured against the largest rung on show. */
   var RUNG = 42;
@@ -157,7 +155,7 @@
     list.sort(function (a, b) { return b.people - a.people || (a.us ? -1 : b.us ? 1 : 0); });
     var first = !order.length;
     order = list;
-    var SHOW = narrow.matches ? 3 : 9;
+    var SHOW = narrow.matches ? 3 : 7;
     var at = picked.length ? list.indexOf(us) : list.length - 1;
     var top = Math.max(0, Math.min(list.length - SHOW, at - Math.floor(SHOW / 2)));
 
@@ -182,8 +180,8 @@
   function head(picked, dots) {
     if (!picked.length) return '<p class="ofm-none">&mdash;</p>';
     var many = picked.length + dots.length;
-    /* A coal town outside every town line has no census figure to add. */
-    var out = dots.filter(function (p) { return !p.inside; }).length;
+    /* Republic and Watson have no census figure to add. */
+    var out = dots.map(function (p) { return p.name; });
     var people = picked.reduce(function (a, p) { return a + p.people; }, 0);
     /* The rank, among every city and town with land in Jefferson County,
        leaving out the ones that would be inside this new town. */
@@ -199,8 +197,8 @@
       (above && below ? ', between ' + esc(above[0]) + ' and ' + esc(below[0]) : above ? ', just after ' + esc(above[0]) : '') + '.</p>';
     return '<div class="ofm-total"><span class="ofm-num">' + fmt(people) + '</span><span class="ofm-unit">people in ' +
       words(many) + ' place' + (many === 1 ? '' : 's') + '</span></div>' + rankLine +
-      (out ? '<p class="ofm-out">' + (out === 1 ? 'One coal town isn\'t' : words(out).charAt(0).toUpperCase() + words(out).slice(1) + ' of the coal towns aren\'t') +
-        ' in that number. The census doesn\'t count ' + (out === 1 ? 'it' : 'them') + ' on ' + (out === 1 ? 'its' : 'their') + ' own.</p>' : '');
+      (out.length ? '<p class="ofm-out">' + esc(out.join(' and ')) + (out.length === 1 ? ' isn\'t' : ' aren\'t') +
+        ' in that number. The census doesn\'t count ' + (out.length === 1 ? 'it on its' : 'them on their') + ' own.</p>' : '');
   }
 
   function tally(picked) {
