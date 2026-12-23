@@ -620,13 +620,13 @@ function readTip(day, night){
   var low = night ? num(night.temperature) : NaN;
   var sky = day ? String(day.shortForecast || '').toLowerCase() : '';
 
-  if(Number.isFinite(pop) && pop >= 50) return 'Rain is better than even at ' + pop + ' percent, so take something for it.';
-  if(Number.isFinite(high) && high >= 95) return 'It reaches ' + high + ', which is the kind of heat to carry water for and let the afternoon go by.';
-  if(Number.isFinite(high) && high <= 45) return 'It only reaches ' + high + ', so a coat rather than a jacket.';
-  if(Number.isFinite(pop) && pop >= 30) return 'Rain is a ' + pop + ' percent chance, which is worth leaving an umbrella in the truck.';
-  if(Number.isFinite(high) && high >= 88) return 'It reaches ' + high + ', hot enough to want water along.';
-  if(Number.isFinite(low) && low <= 42) return 'It drops to ' + low + ' after dark, so a coat if you are out late.';
-  if(Number.isFinite(low) && low <= 54) return 'It drops to ' + low + ' after dark, so a jacket if you are out late.';
+  if(Number.isFinite(pop) && pop >= 50) return 'There\'s a ' + pop + ' percent chance of rain, so take an umbrella.';
+  if(Number.isFinite(high) && high >= 95) return 'It reaches ' + high + ', so carry water and take it easy in the afternoon.';
+  if(Number.isFinite(high) && high <= 45) return 'It only reaches ' + high + ', so wear a coat and not just a jacket.';
+  if(Number.isFinite(pop) && pop >= 30) return 'There\'s a ' + pop + ' percent chance of rain, so keep an umbrella in the truck.';
+  if(Number.isFinite(high) && high >= 88) return 'It reaches ' + high + ', so take some water with you.';
+  if(Number.isFinite(low) && low <= 42) return 'It drops to ' + low + ' after dark, so take a coat if you\'ll be out late.';
+  if(Number.isFinite(low) && low <= 54) return 'It drops to ' + low + ' after dark, so take a jacket if you\'ll be out late.';
   if(/sunny|clear/.test(sky) && Number.isFinite(high) && high >= 72) return 'Clear and ' + high + ', which is sunglasses weather.';
   return '';
 }
