@@ -43,11 +43,24 @@
 .ofm-sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .ofm-set{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer}
 .ofm-set.is-on{background:#3D2810;border-color:#3D2810;color:#F2E8D5}
-.ofm-atlas{display:grid;gap:12px}
-/* Side by side, the map and the tally are one height: the taller sets it and
-   the map sits centered in its card. */
-@media (min-width:900px){.ofm-atlas{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
-  .ofm-map{display:flex;align-items:center}}
+.ofm-builder{display:flex;flex-direction:column;gap:12px}
+/* On a phone the side column dissolves, so the ladder can hold to the foot of
+   the screen under the map and the places, then settle above the figures. */
+@media (max-width:899px){
+  .ofm-side{display:contents}
+  .ofm-map{order:1}.ofm-places{order:2}.ofm-ladder{order:3}.ofm-head{order:4}.ofm-tally{order:5}
+  .ofm-ladder{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:9px 10px 8px;background:#FAF6EE;border:1px solid #DDCFB8;border-width:1px 0}
+  .ofm-head{background:#FAF6EE;border:1px solid #DDCFB8;border-radius:14px;padding:18px}
+}
+/* Beside the map: the count, the rank, and the ladder, one height with it. */
+@media (min-width:900px){
+  .ofm-builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:stretch}
+  .ofm-map{display:flex;align-items:center}
+  .ofm-side{background:#FAF6EE;border:1px solid #DDCFB8;border-radius:14px;padding:18px 16px}
+  .ofm-places,.ofm-tally{grid-column:1/-1}
+}
+.ofm-facts2{display:grid;gap:0 32px}
+@media (min-width:760px){.ofm-facts2{grid-template-columns:1fr 1fr}.ofm-facts2 .ofm-mixhd{margin-top:9px!important}}
 .ofm-map{padding:8px}
 .ofm-map svg{display:block;width:100%;height:auto}
 .ofm-ctx{fill:#f7f1e6;stroke:none}
@@ -60,7 +73,7 @@
 .ofm-lbl.is-home,.ofm-lbl.is-on{opacity:1}
 .ofm-lbl.is-on{fill:#fff;stroke:#7d0a1d}
 .ofm-credit{font:400 16px var(--mono);fill:#7a6650;text-anchor:end;pointer-events:none}
-.ofm-tally .ofm-total{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:4px solid #C8102E;margin-bottom:12px}
+.ofm-total{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:4px solid #C8102E;margin-bottom:10px}
 .ofm-num{font-weight:800;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1;letter-spacing:-0.03em;color:#1C1208}
 .ofm-unit{font-size:16px;color:#4a3418}
 .ofm-rank{font-size:16.5px!important;color:#1C1208!important;font-weight:600;line-height:1.45;margin:0 0 12px!important}
@@ -78,7 +91,7 @@
 .ofm-key b{margin-left:auto;color:#1C1208}
 .ofm-last{margin-top:14px!important}
 .ofm-none{font-size:2rem;color:#7a6650;margin:0}
-.ofm-places{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ofm-places{display:flex;flex-wrap:wrap;gap:8px}
 .ofm-place{min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer;display:flex;align-items:center;gap:8px}
 .ofm-place b{font:400 12px var(--mono);color:#7a6650}
 .ofm-place.is-on{background:#C8102E;border-color:#C8102E;color:#fff}
@@ -109,10 +122,11 @@
 .ofm-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#C8102E}
 
 /* The ladder. Every rung is placed by transform, so a tap slides the new town
-   past its neighbors. The window shows nine rungs and follows the new town. */
-.ofm-ladder{margin-top:12px}
-.ofm-ladder .ofm-mixhd{margin:0 0 10px!important;font-weight:400}
+   past its neighbors. The window shows nine rungs, or three on a phone, and
+   follows the new town. */
+.ofm-ladder .ofm-mixhd{margin:0 0 8px!important;font-weight:400;font-size:11.5px;letter-spacing:0;text-transform:none}
 .ofm-rungs{position:relative;height:378px;overflow:hidden}
+@media (max-width:899px){.ofm-rungs{height:126px}.ofm-ladder .ofm-mixhd{margin-bottom:4px!important}}
 .ofm-rung{position:absolute;left:0;right:0;top:0;height:42px;display:grid;grid-template-columns:26px 124px minmax(0,1fr) 66px;gap:8px;align-items:center;padding:0 8px;border-radius:10px;font-size:16px;color:#4a3418;transition:transform .6s cubic-bezier(.3,.9,.3,1),opacity .4s}
 .ofm-rung i{font:400 12px var(--mono);color:#7a6650;text-align:right}
 .ofm-rung b{font-weight:600;white-space:nowrap}
@@ -128,3 +142,14 @@
 /* Cardiff's page. */
 .ofm-hall{margin:0 0 14px}
 .ofm-obit-bd p{font-size:16.5px;color:#4a3418;line-height:1.6;margin:0 0 14px}
+
+/* The whole map fits between the masthead and the ladder on a phone. At that
+   size there is room to name our neighborhood and the last place tapped, set
+   larger, and the rest are named on the buttons under it. */
+@media (max-width:599px){
+  .ofm-map.panel{padding:4px}
+  .ofm-map svg{height:max(270px,calc(100svh - 398px));max-height:96vw}
+  .ofm-lbl{font-size:44px;stroke-width:8px}
+  .ofm-lbl.is-on:not(.is-home):not(.is-last){opacity:0}
+  .ofm-credit{font-size:24px}
+}

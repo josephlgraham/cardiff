@@ -6620,15 +6620,19 @@ wants an item for a month that is thin.
   Cardiff: how a dormant town restarts or unincorporates is not on it, and
   neither is Cardiff-Lynns Crossing Road. Both were drafted and taken out at
   Joe's word.
-- **The ladder.** Under the map, every city and town with land in Jefferson
-  County by 2020 population, nine at a time, with the new town sliding up or
-  down as places are tapped. It reads the `rank` list the tally already used,
+- **The ladder.** Every city and town with land in Jefferson
+  County by 2020 population, with the new town sliding up or down as places
+  are tapped. On a wide screen the count and nine rungs sit beside the map.
+  On a phone it is three rungs that hold to the foot of the screen, so the
+  list moves in view of the map and the places. It reads the `rank` list the tally already used,
   and a town that joins drops off the list.
 - **The obituary** is `fivemile-cardiff.html`, unlisted: noindex, not in the
   nav or the sitemap, reached from the word Cardiff in the opening. It says
   plainly that Cardiff is still a town on paper. The photograph is the
-  Historic American Buildings Survey's, from the Library of Congress. The
-  caption carries no date because the published ones do not agree.
+  Historic American Buildings Survey's, from the Library of Congress. It is
+  shown whole, negative edge and handwritten survey number included, because
+  Joe likes the notes in the margin: `photos/town-hall-full.jpg`. The caption
+  carries no date because the published ones do not agree.
 - **The civic page is down.** Joe believed it already was. Its address sends
   a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson

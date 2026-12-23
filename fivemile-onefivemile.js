@@ -81,12 +81,14 @@
     var picked = data.places.filter(function (p, i) { return on[i]; });
     document.querySelectorAll('#ofmMap [data-i]').forEach(function (el) {
       el.classList.toggle('is-on', !!on[el.getAttribute('data-i')]);
+      el.classList.toggle('is-last', Number(el.getAttribute('data-i')) === last);
     });
     document.querySelectorAll('.ofm-place').forEach(function (b) {
       var yes = !!on[b.getAttribute('data-i')];
       b.classList.toggle('is-on', yes);
       b.setAttribute('aria-pressed', yes ? 'true' : 'false');
     });
+    $('ofmHead').innerHTML = head(picked);
     $('ofmTally').innerHTML = tally(picked);
     paintLadder(picked);
   }
@@ -94,8 +96,10 @@
   /* --- the ladder ---------------------------------------------------------
      Every city and town with land in Jefferson County, largest first, and the
      new town among them. A town that joins leaves the list, as it does in the
-     tally's rank. Bars are measured against the largest rung on show. */
-  var RUNG = 42, SHOW = 9;
+     rank line. Nine rungs beside the map, three on a phone. Bars are measured
+     against the largest rung on show. */
+  var RUNG = 42;
+  var narrow = window.matchMedia('(max-width: 899px)');
   var rungs = null;
 
   function drawLadder() {
@@ -118,6 +122,7 @@
 
     var list = rungs.filter(function (r) { return r.us ? picked.length : !joined[r.name]; });
     list.sort(function (a, b) { return b.people - a.people || (a.us ? -1 : b.us ? 1 : 0); });
+    var SHOW = narrow.matches ? 3 : 9;
     var at = picked.length ? list.indexOf(us) : list.length - 1;
     var top = Math.max(0, Math.min(list.length - SHOW, at - Math.floor(SHOW / 2)));
     var most = list[top].people;
@@ -136,18 +141,9 @@
     }).join('; '));
   }
 
-  function tally(picked) {
+  function head(picked) {
     if (!picked.length) return '<p class="ofm-none">&mdash;</p>';
-    var sum = function (k) { return picked.reduce(function (a, p) { return a + k(p); }, 0); };
-    var people = sum(function (p) { return p.people; });
-    var homes = sum(function (p) { return p.homes; });
-    var land = sum(function (p) { return p.land; });
-    var mix = ['white', 'black', 'hispanic', 'other'].map(function (k) { return sum(function (p) { return p.mix[k]; }); });
-    var total = sum(function (p) { return p.mix.total; });
-    var owned = sum(function (p) { return p.owned; }), occ = sum(function (p) { return p.occupied; });
-    var incomes = picked.filter(function (p) { return p.income; }).map(function (p) { return p.income; }).sort(function (a, b) { return a - b; });
-    var ages = picked.map(function (p) { return p.age; }).sort(function (a, b) { return a - b; });
-
+    var people = picked.reduce(function (a, p) { return a + p.people; }, 0);
     /* The rank, among every city and town with land in Jefferson County,
        leaving out the ones that would be inside this new town. */
     var names = {};
@@ -160,6 +156,20 @@
       '<p class="ofm-rank">As one town, it would be the ' + ordinal(place) + ' largest of ' + (others.length + 1) +
       ' cities and towns in Jefferson County' +
       (above && below ? ', between ' + esc(above[0]) + ' and ' + esc(below[0]) : above ? ', just after ' + esc(above[0]) : '') + '.</p>';
+    return '<div class="ofm-total"><span class="ofm-num">' + fmt(people) + '</span><span class="ofm-unit">people in ' +
+      words(picked.length) + ' place' + (picked.length === 1 ? '' : 's') + '</span></div>' + rankLine;
+  }
+
+  function tally(picked) {
+    if (!picked.length) return '<p class="ofm-none">&mdash;</p>';
+    var sum = function (k) { return picked.reduce(function (a, p) { return a + k(p); }, 0); };
+    var homes = sum(function (p) { return p.homes; });
+    var land = sum(function (p) { return p.land; });
+    var mix = ['white', 'black', 'hispanic', 'other'].map(function (k) { return sum(function (p) { return p.mix[k]; }); });
+    var total = sum(function (p) { return p.mix.total; });
+    var owned = sum(function (p) { return p.owned; }), occ = sum(function (p) { return p.occupied; });
+    var incomes = picked.filter(function (p) { return p.income; }).map(function (p) { return p.income; }).sort(function (a, b) { return a - b; });
+    var ages = picked.map(function (p) { return p.age; }).sort(function (a, b) { return a - b; });
 
     var LABEL = ['White', 'Black', 'Hispanic or Latino', 'Another race or more than one'];
     var bar = '<div class="ofm-mix" aria-hidden="true">' + mix.map(function (m, k) {
@@ -173,17 +183,15 @@
     var lastLink = last !== null ? '<p class="hz-src ofm-last">' + esc(data.places[last].name) + ' in the census: <a href="' +
       esc(data.places[last].page) + '" target="_blank" rel="noopener">Census Reporter &#8599;</a></p>' : '';
 
-    return '<div class="ofm-total"><span class="ofm-num">' + fmt(people) + '</span><span class="ofm-unit">people in ' +
-      words(picked.length) + ' place' + (picked.length === 1 ? '' : 's') + '</span></div>' +
-      rankLine +
+    return '<div class="ofm-facts2"><div>' +
       '<dl class="ofm-dl">' +
       '<div><dt>Homes</dt><dd>' + fmt(homes) + '</dd></div>' +
       '<div><dt>Land</dt><dd>' + (Math.round(land * 10) / 10) + ' sq mi</dd></div>' +
       '<div><dt>Own their home</dt><dd>' + pct(owned, occ) + '%</dd></div>' +
       '<div><dt>Median age</dt><dd>' + range(ages, function (a) { return String(a); }) + '</dd></div>' +
       (incomes.length ? '<div><dt>Household income</dt><dd>' + range(incomes, money) + '</dd></div>' : '') +
-      '</dl>' +
-      '<p class="ofm-mixhd">Who lives here</p>' + bar + lastLink;
+      '</dl></div>' +
+      '<div><p class="ofm-mixhd">Who lives here</p>' + bar + lastLink + '</div></div>';
   }
 
   document.querySelectorAll('.ofm-set').forEach(function (b) {
@@ -197,6 +205,7 @@
       drawChips();
       drawLadder();
       useSet('home');
+      narrow.addEventListener('change', paint);
     }).catch(function () { /* the dash stays */ });
   }
 

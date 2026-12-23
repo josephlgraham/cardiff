@@ -136,16 +136,20 @@
       <button type="button" class="ofm-set" data-set="foreman">Foreman's 1998 city</button>
       <button type="button" class="ofm-set" data-set="all">All twelve</button>
     </div>
-    <div class="ofm-atlas">
+    <!-- On a wide screen the count and the ladder sit beside the map. On a
+         phone the ladder is three rungs that hold to the foot of the screen
+         while the map and the places are in view. See DECISIONS.md 106. -->
+    <div class="ofm-builder">
       <div class="ofm-map panel" id="ofmMap"><p class="empty">&mdash;</p></div>
-      <div class="ofm-tally panel" id="ofmTally" aria-live="polite"><p class="empty">&mdash;</p></div>
-    </div>
-    <div class="ofm-places" id="ofmPlaces" role="group" aria-label="Places"></div>
-    <!-- The ladder: every city and town in the county by people, with the new
-         town climbing or dropping as places are tapped. See DECISIONS.md 106. -->
-    <div class="ofm-ladder panel">
-      <h3 class="ofm-mixhd">Cities and towns in Jefferson County, by people</h3>
-      <div class="ofm-rungs" id="ofmLadder"><p class="empty">&mdash;</p></div>
+      <div class="ofm-side">
+        <div class="ofm-head" id="ofmHead" aria-live="polite"><p class="empty">&mdash;</p></div>
+        <div class="ofm-ladder">
+          <h3 class="ofm-mixhd">Cities and towns in Jefferson County, by people</h3>
+          <div class="ofm-rungs" id="ofmLadder"><p class="empty">&mdash;</p></div>
+        </div>
+      </div>
+      <div class="ofm-places" id="ofmPlaces" role="group" aria-label="Places"></div>
+      <div class="ofm-tally panel" id="ofmTally"><p class="empty">&mdash;</p></div>
     </div>
     <!-- Written into the page, not drawn by the script, so a search engine
          reads the sum of all twelve. Worked out from
