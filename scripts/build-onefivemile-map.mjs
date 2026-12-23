@@ -43,23 +43,23 @@ const OVERPASS = [
 ];
 
 /* West to east, so the list under the map reads the way the land lies.
-   creek: the creek runs through it. foreman: named in the 1998 column. */
+   creek: the creek runs through it. foreman: named in the 1998 column.
+   next: the two that could come in after ours. See DECISIONS.md 106. */
 const PLACES = [
   { name: 'Maytown' },
-  { name: 'Sylvan Springs' },
   { name: 'Mulga' },
-  { name: 'Adamsville', creek: true, foreman: true },
+  { name: 'Adamsville', creek: true, foreman: true, next: true },
   { name: 'Graysville', creek: true, foreman: true, home: true },
   { name: 'Edgewater' },
   { name: 'McDonald Chapel' },
   { name: 'Minor', foreman: true },
   { name: 'Cardiff', creek: true, home: true },
   { name: 'Brookside', creek: true, foreman: true, home: true },
-  { name: 'Forestdale', foreman: true },
+  { name: 'Forestdale', foreman: true, next: true },
   { name: 'Mount Olive' },
 ];
-/* Drawn for bearings, not offered: Joe's list is the twelve above. */
-const CONTEXT = ['Birmingham', 'Pleasant Grove', 'Gardendale', 'Fultondale'];
+/* Drawn for bearings, not offered: Joe's list is the eleven above. */
+const CONTEXT = ['Birmingham', 'Pleasant Grove', 'Gardendale', 'Fultondale', 'Sylvan Springs'];
 const BOX = { south: 33.505, north: 33.712, west: -87.072, east: -86.835 };
 const W = 1000;
 
@@ -157,7 +157,7 @@ async function build() {
       name: p.name,
       kind: s.kind,
       lsad: a.NAME.slice(p.name.length + 1),
-      creek: !!p.creek, foreman: !!p.foreman, home: !!p.home,
+      creek: !!p.creek, foreman: !!p.foreman, home: !!p.home, next: !!p.next,
       people: a.POP100, homes: a.HU100,
       land: Math.round(a.AREALAND / 2589988.11 * 100) / 100,
       mix: {

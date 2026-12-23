@@ -6637,7 +6637,13 @@ wants an item for a month that is thin.
 - **The civic page is down.** Joe believed it already was. Its address sends
   a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
-  County, and all twelve places on the map by name.
+  County, and all eleven places on the map by name.
+- **Coal towns first.** Joe took Sylvan Springs off the list of places a
+  reader can pick, December 2026. It is still drawn for bearings. The page
+  starts with Graysville, Cardiff and Brookside, and a second set adds
+  Adamsville and Forestdale. Which places touch was measured from the 2020
+  census shapes in the map file: Forestdale touches Adamsville but not ours,
+  so it can't come in without it. Eleven places now, not the twelve in 95.
 
 ---
 
@@ -6676,11 +6682,56 @@ stays as it was, since editions are frozen. See 74.
   as WBRC reported them. The page says what the law turns on and what we have
   not found. It does not say who is right, and it names no neighbor.
 - **On record only.** Nothing told in private goes on it.
-- **County Road 71.** The federal trestle survey uses that number at Linn
-  Crossing. The page does not say it is this road's number, because no source
-  has tied the two together yet.
+- **County Road 109.** Property descriptions, the federal bridge list and
+  Graysville's 2011 plan use it. The Census says 71, and the trestle survey puts
+  71 under the trestle, so the page gives both and says which source says what.
+- **The county votes.** Joe asked on 23 December 2026 for everything on record to
+  go up. The 2017 votes and Resolution 2024-24 are stated as far as the minutes
+  go. The 2024 road list has not been seen, and the page says so. That Brookside
+  took the land in recently is only word of mouth, so it is not on the page.
+- **The state maps are linked and not shown.** The 2005 sheet is marked
+  copyright State of Alabama.
 - **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
-  the Town Hall one in 106. It carries no date because we have not found one.
+  the Town Hall one in 106. The caption sheet dates it to spring 1993.
 
 **Revisit if:** the county and Brookside settle it, a record shows when the road
 came into Brookside, or the road is paved.
+
+---
+
+## 109. Cardiff starts in 1890, and Heritage gets more town stories
+**Decided:** December 2026. Joe asked for a big Heritage update and chose town
+history only.
+
+- **1890, not 1880.** The first word of a Cardiff mine found in print is a pay
+  day in the Birmingham News of 17 May 1890. The post office opened that month,
+  the paper called Cardiff new in June, and in July it said a town was to be
+  built. The 1880 census of the township lists no coal miner. 1880 stays only
+  as the year of the land sale, with its source named, because that rests on
+  one local history. The town marker says the 1880s and we say so.
+- **What doesn't match is said out loud.** The marker says several hundred
+  families. The counts found so far are about 200 people in 1897 and 562 in
+  1900, and the page gives all three.
+- **What Joe's research can be used for.** Public records and old newspapers,
+  in our own words, with the paper, date and page. Private family stories stay off the site. No scans.
+- **A summary can have paragraphs.** A blank line in a chapter's `summary`
+  starts a new one, in `fivemile-heritage-chapter.js`.
+
+- **Timeline entries are folded.** Joe's ask. A chapter's timeline shows the
+  date, the badges and the headline, and an entry opens to its note and its
+  source. It is a plain `<details>`, so the words stay in the HTML and it works
+  without a script. A link to one entry, a chapter page plus #its-id, opens it,
+  and printing opens them all.
+
+- **All seven go live together.** Joe's call, 23 December 2026. Nothing changes
+  on the site until every chapter is rewritten and Joe has read them.
+- **Graysville's highest count is 3,182, in 1970.** The page said 2,870 in 1960.
+  The census table in the University of Alabama list and Wikipedia's both have
+  the higher 1970 figure.
+- **The Five Mile Creek District bought the CSX corridor**, on the Freshwater
+  Land Trust's own account. The page used to say six cities and the Trust did.
+- **Joe's family can be named where the public record names them.** Joe's word,
+  23 December 2026, about the 1962 water story and the house moved in 2009.
+  Newspapers and records only. Private family stories stay off the site.
+- **The story now starts in 1814**, with the Creek giving up the land, because
+  farmers were not the first people here.

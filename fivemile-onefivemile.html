@@ -123,7 +123,7 @@
   </section>
 
   <!-- THE MAP -----------------------------------------------------------------
-       The twelve towns and census places to start with, drawn from
+       The eleven towns and census places to start with, drawn from
        fivemile-onefivemile-map.json, which scripts/build-onefivemile-map.mjs
        writes from the 2020 Census, the ACS, USGS and OpenStreetMap. Tap a
        place and the figures beside it count it in. See DECISIONS.md 95.
@@ -131,9 +131,10 @@
   <section class="blk" id="together">
     <div class="hd"><h2>Put it together</h2><span class="hd-note">2020 census</span></div>
     <div class="ofm-sets" role="group" aria-label="Ready made towns">
-      <button type="button" class="ofm-set is-on" data-set="home">Our neighborhood</button>
+      <button type="button" class="ofm-set is-on" data-set="home">Our coal towns</button>
+      <button type="button" class="ofm-set" data-set="next">Add Adamsville and Forestdale</button>
       <button type="button" class="ofm-set" data-set="foreman">Foreman's 1998 city</button>
-      <button type="button" class="ofm-set" data-set="all">All twelve</button>
+      <button type="button" class="ofm-set" data-set="all">All eleven</button>
     </div>
     <!-- On a wide screen the count and the ladder sit beside the map. On a
          phone the ladder is three rungs that hold to the foot of the screen
@@ -151,11 +152,14 @@
       <div class="ofm-tally panel" id="ofmTally"><p class="empty">&mdash;</p></div>
     </div>
     <!-- Written into the page, not drawn by the script, so a search engine
-         reads the sum of all twelve. Worked out from
+         reads the sum of all eleven. Worked out from
          fivemile-onefivemile-map.json; change it if that file is rebuilt. -->
-    <p class="ofm-sum-line">The twelve places on the map are Maytown, Sylvan Springs, Mulga, Adamsville,
-      Graysville, Edgewater, McDonald Chapel, Minor, Cardiff, Brookside, Forestdale and Mount Olive. In the 2020 census they had 27,783 people and 12,191 homes on 80.6 square miles. As one town, they would
-      be the fourth largest in Jefferson County. Only Birmingham, Hoover and Vestavia Hills would be bigger.</p>
+    <p class="ofm-sum-line">It makes sense to start with our coal towns. Brookside touches Graysville on one side
+      and Cardiff on the other, so the three already fit together. Adamsville touches Graysville and Brookside, and
+      Forestdale touches Adamsville, so those two could come next if they wanted to.</p>
+    <p class="ofm-sum-line">The eleven places on the map are Maytown, Mulga, Adamsville, Graysville, Edgewater, McDonald Chapel,
+      Minor, Cardiff, Brookside, Forestdale and Mount Olive. In the 2020 census they had 26,130 people and 11,494 homes on
+      71.3 square miles. As one town, they would be the fifth largest in Jefferson County, just behind Homewood.</p>
     <div class="hz-src ofm-src">People, homes and land: <a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-main.html" target="_blank" rel="noopener">2020 Census &#8599;</a>.
       Who lives here, homeowners, age and income: <a href="https://censusreporter.org/" target="_blank" rel="noopener">American Community Survey 2020 to 2024 estimates, by way of Census Reporter &#8599;</a>.
       The creek: <a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS &#8599;</a>.
@@ -227,11 +231,12 @@
     <div class="panel ofm-after">
       <p>You might wonder what happens to what a town already has. What it owns, what it owes and the deals it has
         made all go to the new town. Any case already in court goes on as before.</p>
-      <p>A town doesn't have to be right next door to come in. When two towns touch, a third one can join them
-        as long as it's within a mile. People who live in between get a place to vote too. And some places
-        were never towns at all. Once the new town is up and running, they can ask to join it.</p>
+      <p>Do the towns have to touch? Mostly, yes. The law on merging is written for towns that touch. It does leave
+        some room. When two towns touch, a third one can join them as long as it's within a mile of one of them.</p>
+      <p>Some places, like Forestdale, were never towns at all, so they can't merge the way a town can. They could ask to
+        join once the new town is up and running. By then their land has to touch the town, so who comes in first matters.</p>
     </div>
-    <div class="hz-src ofm-src"><a href="https://getpocketlaw.com/law/state_alabama/section-11-42-101-mode-of-consolidation-when-municipalities-to-form-new-corporate-organization_dd54df660c93" target="_blank" rel="noopener">Code of Alabama 11-42-101 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657527745" target="_blank" rel="noopener">11-42-103 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657527785" target="_blank" rel="noopener">11-42-106 &#8599;</a>, <a href="https://law.justia.com/codes/alabama/2013/title-11/title-2/section-11-42-150/" target="_blank" rel="noopener">11-42-150 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657528025" target="_blank" rel="noopener">11-42-152 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657528061" target="_blank" rel="noopener">11-42-155 &#8599;</a></div>
+    <div class="hz-src ofm-src"><a href="https://getpocketlaw.com/law/state_alabama/section-11-42-101-mode-of-consolidation-when-municipalities-to-form-new-corporate-organization_dd54df660c93" target="_blank" rel="noopener">Code of Alabama 11-42-101 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657527745" target="_blank" rel="noopener">11-42-103 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657527785" target="_blank" rel="noopener">11-42-106 &#8599;</a>, <a href="https://law.justia.com/codes/alabama/2013/title-11/title-2/section-11-42-150/" target="_blank" rel="noopener">11-42-150 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657528025" target="_blank" rel="noopener">11-42-152 &#8599;</a>, <a href="https://us.vlex.com/vid/ala-code--11-657528061" target="_blank" rel="noopener">11-42-155 &#8599;</a>, <a href="https://law.counselstack.com/statute/al/11-42-21" target="_blank" rel="noopener">11-42-21 &#8599;</a></div>
   </section>
 
 

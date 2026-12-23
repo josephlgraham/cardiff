@@ -154,7 +154,8 @@
 /* The places run edge to edge with the cards above and below: two full rows on
    a wide screen, three even columns on a tablet, two on a phone. */
 .ofm-place{flex:1 1 auto;justify-content:space-between}
-@media (max-width:1023px){.ofm-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:599px){.ofm-places{grid-template-columns:repeat(2,minmax(0,1fr))}.ofm-place{padding:6px 9px;gap:4px;text-align:left}}
+/* Eleven places: the last row is widened so it still meets both edges. */
+@media (min-width:600px) and (max-width:1023px){.ofm-places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.ofm-place{grid-column:span 2}.ofm-place:nth-last-child(-n+2){grid-column:span 3}}
+@media (max-width:599px){.ofm-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ofm-place{padding:6px 9px;gap:4px;text-align:left}.ofm-place:last-child{grid-column:1/-1}}
 @media (min-width:640px){.ofm-steps li:last-child:nth-child(odd){grid-column:1/-1}}
 .ofm-after{margin-top:12px}

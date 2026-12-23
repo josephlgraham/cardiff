@@ -25,6 +25,7 @@
   var last = null;
   var SETS = {
     home: function (p) { return p.home; },
+    next: function (p) { return p.home || p.next; },
     foreman: function (p) { return p.foreman; },
     all: function () { return true; }
   };
