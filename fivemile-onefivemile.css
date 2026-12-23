@@ -4,10 +4,11 @@
    =========================================================================== */
 
 
+/* Every gap between two cards on this page is 18px, across and down. */
 .ofm-clip{display:grid;gap:18px}
-@media (min-width:760px){.ofm-clip{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
-.ofm-paper{margin:0;background:#fbfaf6;border:1px solid #DDCFB8;border-radius:14px;padding:16px;max-width:340px;justify-self:center;width:100%}
-.ofm-paper img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+@media (min-width:760px){.ofm-clip{grid-template-columns:280px minmax(0,1fr);align-items:stretch}}
+.ofm-paper{margin:0;background:#fbfaf6;border:1px solid #DDCFB8;border-radius:14px;padding:16px}
+.ofm-paper img{display:block;width:100%;max-width:306px;height:auto;margin:0 auto;mix-blend-mode:multiply}
 .ofm-paper figcaption{margin-top:10px;font-family:var(--mono);font-size:11px;color:#7a6650;text-align:center}
 .ofm-clip-bd p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
 .ofm-quote{font-weight:800;font-size:1.6rem!important;line-height:1.15!important;color:#1C1208!important;letter-spacing:-0.02em;margin:0 0 12px}
@@ -24,7 +25,7 @@
 .ofm-time.is-armed li{opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .5s}
 .ofm-time.is-armed li.is-seen{opacity:1;transform:none}
 
-.ofm-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+.ofm-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:18px}
 @media (min-width:640px){.ofm-steps{grid-template-columns:1fr 1fr}}
 .ofm-steps li{counter-increment:s;background:#FAF6EE;border:1px solid #DDCFB8;border-radius:14px;padding:16px 16px 16px 62px;position:relative}
 .ofm-steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#C8102E;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -40,10 +41,10 @@
 .ofm-big{font-weight:800!important;font-size:clamp(2rem,9vw,3.4rem)!important;line-height:1.02!important;letter-spacing:-0.02em;color:#1C1208!important;margin:2px 0 16px!important;padding-bottom:14px;border-bottom:4px solid #C8102E}
 
 /* The map you build a town on. See DECISIONS.md 95. */
-.ofm-sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ofm-sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .ofm-set{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer}
 .ofm-set.is-on{background:#3D2810;border-color:#3D2810;color:#F2E8D5}
-.ofm-builder{display:flex;flex-direction:column;gap:12px}
+.ofm-builder{display:flex;flex-direction:column;gap:18px}
 /* On a phone the side column dissolves, so the ladder can hold to the foot of
    the screen under the map and the places, then settle above the figures. */
 @media (max-width:899px){
@@ -114,7 +115,7 @@
 .ofm-sum-line{font-size:16.5px;color:#1C1208;font-weight:600;line-height:1.5;margin:16px 0 0}
 
 /* The line above the steps, and a door set under a card. */
-.ofm-law{margin-bottom:12px}
+.ofm-law{margin-bottom:18px}
 .ofm-more{margin:10px 0 0!important}
 .ofm-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#C8102E}
 
@@ -172,7 +173,8 @@
 .ofm-snake img{display:block;width:100%;max-width:260px;height:auto;margin:0 auto;border-radius:8px}
 .ofm-snake figcaption{margin-top:8px;font-family:var(--mono);font-size:12px;color:#7a6650;text-align:center}
 .ofm-snake p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
-@media (min-width:760px){.ofm-snake{grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}}
+/* The gap sets the snake's words on the same left edge as Foreman's below. */
+@media (min-width:760px){.ofm-snake{grid-template-columns:260px minmax(0,1fr);gap:38px;align-items:start}}
 
 /* The coal towns with no line of their own: a dot, and a name beside it where
    there is room. On a phone only the last one tapped is named. */
@@ -187,6 +189,6 @@
   .ofm-lbl.is-coal.is-last{opacity:1}
 }
 .ofm-out{font-size:16px;color:#4a3418;line-height:1.45;margin:0 0 12px}
-.ofm-core{margin-top:12px}
+.ofm-core{margin-top:18px}
 @media (min-width:640px){.ofm-steps li:last-child:nth-child(odd){grid-column:1/-1}}
-.ofm-after{margin-top:12px}
+.ofm-after{margin-top:18px}
