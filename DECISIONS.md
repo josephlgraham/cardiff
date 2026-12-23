@@ -6640,11 +6640,19 @@ wants an item for a month that is thin.
 
 ---
 
-## 107. Copy is friendly and conversational
-**Decided:** December 2026, Joe's rule throughout the site.
+## 107. Copy is plain first, and conversational where it counts
+**Decided:** December 2026, Joe's rule throughout the site. Refined the same day.
 
-Contractions, plain words, and sentences a person would say out loud. "Maybe it
-works and maybe it doesn't", not "maybe it does not". One Five Mile was
-reworded to it first. Other pages move over as they are touched, and what a
-script writes is changed in the script, not in the page it writes. An edition
-already published stays as it was, since editions are frozen. See 74.
+- **Sixth grade reading level or below.** Short sentences, everyday words, one
+  idea at a time, and a hard word explained where it first appears.
+- **Conversational for the points that matter.** "Maybe it works and maybe it
+  doesn't", not "maybe it does not". It is for getting a message across, not
+  for every line.
+- **A little formal is fine** around serious things. The heritage chapters and
+  the law do not need to sound like talk. They do need to be plain.
+
+One Five Mile was reworded to it first, from about seventh grade to about
+fifth by the Flesch-Kincaid formula. The places' names and Foreman's own words
+stayed. Other pages move over as they are touched, and what a script writes is
+changed in the script, not in the page it writes. An edition already published
+stays as it was, since editions are frozen. See 74.

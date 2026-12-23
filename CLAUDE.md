@@ -217,11 +217,14 @@ a reader what to think. See DECISIONS.md 35.
 We do not run: sports, or hunting location content of any kind. Season dates
 only, never spots or maps.
 
-**Write it friendly and conversational.** Joe's rule for copy throughout the
-site, December 2026, and one he asks to be held to. Say it the way a neighbor
-would across a fence: doesn't, isn't, here's, we'd. Read it out loud, and if
-nobody would say it that way, rewrite it. Quotations, and wording Joe has
-given himself, stay exactly as they are. See DECISIONS.md 107.
+**Write it plain, at a sixth grade reading level or below.** Joe's rule for
+copy throughout the site, December 2026, and one he asks to be held to. Short
+sentences, everyday words, one idea at a time. A hard word that has to be there
+gets explained the first time. The conversational voice, doesn't, here's, we'd,
+is for the important points and for getting a message across. A little formal
+is fine around serious things: a death, a flood, the law, the mines.
+Quotations, and wording Joe has given himself, stay exactly as they are. See
+DECISIONS.md 107.
 
 ## File naming
 
