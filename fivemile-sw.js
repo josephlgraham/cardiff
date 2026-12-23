@@ -276,7 +276,9 @@
 // v131 rewords the fishing page in plainer words. See DECISIONS.md 107.
 // v132 rewords the garden page and the planting guide the almanac shares, and
 // fixes which ground frosts first. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v132';
+// v133 shrinks the 1754 snake. The files saved at install now come from the
+// server, not from the browser's own copy, which can be ten minutes old.
+const CACHE_NAME = 'fivemile-v133';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -393,7 +395,7 @@ self.addEventListener('install', (event) => {
       // don't block install
       return Promise.allSettled(
         PRECACHE_URLS.map((url) =>
-          cache.add(url).catch(() => { /* ignore missing optional assets */ })
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => { /* ignore missing optional assets */ })
         )
       );
     }).then(() => self.skipWaiting())
