@@ -1,64 +1,85 @@
 {
-  "updatedAt": "2026-12-22T17:56:59.733Z",
+  "updatedAt": "2026-12-23T03:17:31.165Z",
   "counts": {
     "nearby": 3,
-    "county": 4
+    "county": 3,
+    "obituaries": 1
   },
   "sections": {
     "towns": [],
     "nearby": [
-      "news-1-al-com-hegseth-scorned-after-west-point-disses-hollywood-icon-supre",
+      "news-1-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju",
       "news-2-bham-now-birminghenge-5-spots-to-see-birmingham-s-solstice-sunset",
-      "news-4-abc-33-40-birmingham-mother-and-daughters-get-a-new-home-for-christmas"
+      "news-5-abc-33-40-birmingham-mother-and-daughters-get-a-new-home-for-christmas"
     ],
     "creek": [],
     "county": [
       "news-3-wbrc-93-year-old-man-dies-days-after-crash-in-dora",
-      "news-5-bham-now-holiday-travel-aldot-now-suspending-temporary-lane-closures",
-      "news-6-jefferson-county-2026-contract-resurfacing-projects",
-      "news-7-trussville-tribune-alabama-under-risk-of-storms-on-wednesday"
+      "news-4-jefferson-county-fy27-paca-assessment-budgets-are-due",
+      "news-6-bham-now-holiday-travel-aldot-now-suspending-temporary-lane-closures"
     ],
-    "obituaries": []
+    "obituaries": [
+      "news-7-legacy-obituary-ashley-teren-barnes-obituary-2026-adamsville-al-crestview-me"
+    ]
   },
   "stories": [
     {
-      "id": "news-1-al-com-hegseth-scorned-after-west-point-disses-hollywood-icon-supre",
+      "id": "news-1-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju",
       "section": "nearby",
-      "why": "names warrior",
-      "town": "Warrior",
-      "tags": [],
-      "outlet": "AL.com",
-      "paywall": true,
+      "why": "names fultondale",
+      "town": "Fultondale",
+      "tags": [
+        "Roads",
+        "Public safety"
+      ],
+      "outlet": "CBS 42",
+      "paywall": false,
       "image": {
-        "url": "https://www.al.com/resizer/v2/JLGK7PH6U5AYDJH2ZF2U4Y2FLA.jpg?auth=9c9f832be00d944e9cd4728c5843c83b6f935380010ae2a176e966985b8f8b53&smart=true&height=1200",
+        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/1000014565.jpg?w=900",
         "from": "feed",
-        "width": 3936,
-        "credit": "AL.com"
+        "width": null,
+        "credit": "CBS 42"
       },
       "obit": null,
-      "score": 31,
+      "score": 38,
       "source_type": "media_feed",
-      "source_name": "AL.com",
-      "source": "AL.com",
-      "title": "Hegseth scorned after West Point disses Hollywood icon, Supreme Court jurist",
-      "summary": "Focus on \"warrior ethos” being blamed for snubs.",
-      "description": "Focus on \"warrior ethos” being blamed for snubs.",
-      "url": "https://www.al.com/politics/2026/12/hegseth-scorned-after-west-point-disses-hollywood-icon-supreme-court-jurist.html",
-      "link": "https://www.al.com/politics/2026/12/hegseth-scorned-after-west-point-disses-hollywood-icon-supreme-court-jurist.html",
-      "published_at": "2026-12-22T17:34:31.000Z",
-      "date": "2026-12-22T17:34:31.000Z",
+      "source_name": "CBS 42",
+      "source": "CBS 42",
+      "title": "Box truck strikes Fultondale hotel, driver suffers minor injuries",
+      "summary": "FULTONDALE, Ala. (WIAT) -- Fultondale Fire and Rescue transported a driver to the hospital Tuesday after a box truck struck a hotel. Authorities arrived at the Econo Lodge in the 600 block of Decatur Highway around 1:04 p.m. after receiving a report of a vehicle striking the building. Crews found that the box truck had",
+      "description": "FULTONDALE, Ala. (WIAT) -- Fultondale Fire and Rescue transported a driver to the hospital Tuesday after a box truck struck a hotel. Authorities arrived at the Econo Lodge in the 600 block of Decatur Highway around 1:04 p.m. after receiving a report of a vehicle striking the building. Crews found that the box truck had",
+      "url": "https://www.alabamas42.com/news/local/box-truck-strikes-fultondale-hotel-driver-suffers-minor-injuries/",
+      "link": "https://www.alabamas42.com/news/local/box-truck-strikes-fultondale-hotel-driver-suffers-minor-injuries/",
+      "published_at": "2026-12-22T21:08:33.000Z",
+      "date": "2026-12-22T21:08:33.000Z",
       "location_tags": [
-        "warrior"
+        "fultondale"
       ],
-      "topic_tags": [],
-      "priority_level": 4,
-      "priority": 4,
+      "topic_tags": [
+        "roads",
+        "public-safety"
+      ],
+      "priority_level": 5,
+      "priority": 5,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://www.al.com/resizer/v2/JLGK7PH6U5AYDJH2ZF2U4Y2FLA.jpg?auth=9c9f832be00d944e9cd4728c5843c83b6f935380010ae2a176e966985b8f8b53&smart=true&height=1200",
-      "also": []
+      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/1000014565.jpg?w=900",
+      "also": [
+        {
+          "outlet": "WBRC",
+          "url": "https://www.wbrc.com/2026/12/22/driver-injured-after-box-truck-crashes-into-fultondale-hotel/",
+          "title": "Driver injured after box truck crashes into Fultondale hotel",
+          "published_at": "2026-12-22T23:46:27.000Z"
+        },
+        {
+          "outlet": "Trussville Tribune",
+          "url": "https://www.trussvilletribune.com/2026/12/22/driver-hurt-after-box-truck-leaves-parking-lot-crashes-into-fultondale-hotel-room/",
+          "title": "Driver hurt after box truck leaves parking lot, crashes into Fultondale hotel room",
+          "published_at": "2026-12-22T21:25:09.000Z"
+        }
+      ]
     },
     {
       "id": "news-2-bham-now-birminghenge-5-spots-to-see-birmingham-s-solstice-sunset",
@@ -116,7 +137,7 @@
         "credit": "WBRC"
       },
       "obit": null,
-      "score": 26,
+      "score": 27,
       "source_type": "media_feed",
       "source_name": "WBRC",
       "source": "WBRC",
@@ -125,8 +146,8 @@
       "description": "According to the Jefferson County Coroner’s Office, Miles Raymond McAnnally, was one driver involved in a two-vehicle crash along Hollis Goodwin Road in Dora on Dec. 7. The crash happened around 5:30 p.m.",
       "url": "https://www.wbrc.com/2026/12/22/93-year-old-man-dies-days-after-crash-dora/",
       "link": "https://www.wbrc.com/2026/12/22/93-year-old-man-dies-days-after-crash-dora/",
-      "published_at": "2026-12-22T01:42:22.000Z",
-      "date": "2026-12-22T01:42:22.000Z",
+      "published_at": "2026-12-22T21:50:28.000Z",
+      "date": "2026-12-22T21:50:28.000Z",
       "location_tags": [
         "jefferson-county"
       ],
@@ -150,7 +171,45 @@
       ]
     },
     {
-      "id": "news-4-abc-33-40-birmingham-mother-and-daughters-get-a-new-home-for-christmas",
+      "id": "news-4-jefferson-county-fy27-paca-assessment-budgets-are-due",
+      "section": "county",
+      "why": "jefferson county, government",
+      "town": "Jefferson County",
+      "tags": [
+        "Government"
+      ],
+      "outlet": "Jefferson County",
+      "paywall": false,
+      "image": null,
+      "obit": null,
+      "score": 27,
+      "source_type": "media_feed",
+      "source_name": "Jefferson County",
+      "source": "Jefferson County",
+      "title": "FY27 PACA ASSESSMENT      BUDGETS ARE DUE",
+      "summary": "DEADLINE EXTENDED: PLEASE SUBMIT BUDGETS BY JANUARY 4, 2027",
+      "description": "DEADLINE EXTENDED: PLEASE SUBMIT BUDGETS BY JANUARY 4, 2027",
+      "url": "https://www.jccal.org/CivicAlerts.aspx?aid=194",
+      "link": "https://www.jccal.org/CivicAlerts.aspx?aid=194",
+      "published_at": "2026-12-22T23:39:15.000Z",
+      "date": "2026-12-22T23:39:15.000Z",
+      "location_tags": [
+        "jefferson-county"
+      ],
+      "topic_tags": [
+        "government"
+      ],
+      "priority_level": 3,
+      "priority": 3,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "",
+      "also": []
+    },
+    {
+      "id": "news-5-abc-33-40-birmingham-mother-and-daughters-get-a-new-home-for-christmas",
       "section": "nearby",
       "why": "names pleasant grove",
       "town": "Pleasant Grove",
@@ -164,7 +223,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 26,
+      "score": 25,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -189,7 +248,7 @@
       "also": []
     },
     {
-      "id": "news-5-bham-now-holiday-travel-aldot-now-suspending-temporary-lane-closures",
+      "id": "news-6-bham-now-holiday-travel-aldot-now-suspending-temporary-lane-closures",
       "section": "county",
       "why": "aldot, roads",
       "town": "Regional",
@@ -205,7 +264,7 @@
         "credit": "Bham Now"
       },
       "obit": null,
-      "score": 25,
+      "score": 24,
       "source_type": "media_feed",
       "source_name": "Bham Now",
       "source": "Bham Now",
@@ -232,84 +291,48 @@
       "also": []
     },
     {
-      "id": "news-6-jefferson-county-2026-contract-resurfacing-projects",
-      "section": "county",
-      "why": "jefferson county, roads",
-      "town": "Jefferson County",
+      "id": "news-7-legacy-obituary-ashley-teren-barnes-obituary-2026-adamsville-al-crestview-me",
+      "section": "obituaries",
+      "why": "obituary wording",
+      "town": "Adamsville",
       "tags": [
-        "Roads"
+        "Obituary"
       ],
-      "outlet": "Jefferson County",
+      "outlet": "Legacy | Obituary",
       "paywall": false,
       "image": null,
-      "obit": null,
-      "score": 21,
+      "obit": {
+        "name": "Ashley Teren Barnes Obituary (2026) - Adamsville, AL - Crestview Memorial Gardens & Funeral Home",
+        "age": null,
+        "town": "Adamsville",
+        "home": "Legacy | Obituary",
+        "service": "",
+        "serviceLabel": ""
+      },
+      "score": 14,
       "source_type": "media_feed",
-      "source_name": "Jefferson County",
-      "source": "Jefferson County",
-      "title": "2026 Contract Resurfacing Projects",
-      "summary": "As part of its 2026 Contract Resurfacing, Jefferson County is preparing several roadways for paving. Citizens should be prepared for intermittent lane closures, traffic delays, and changes in traffic patterns in these areas.",
-      "description": "As part of its 2026 Contract Resurfacing, Jefferson County is preparing several roadways for paving. Citizens should be prepared for intermittent lane closures, traffic delays, and changes in traffic patterns in these areas.",
-      "url": "https://www.jccal.org/CivicAlerts.aspx?aid=148",
-      "link": "https://www.jccal.org/CivicAlerts.aspx?aid=148",
-      "published_at": "2026-12-18T20:18:00.000Z",
-      "date": "2026-12-18T20:18:00.000Z",
+      "source_name": "Legacy | Obituary",
+      "source": "Legacy | Obituary",
+      "title": "Ashley Teren Barnes Obituary (2026) - Adamsville, AL - Crestview Memorial Gardens & Funeral Home",
+      "summary": "",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPMXBEaW5JS21WRktwVHFack1EMEx3LTRJWURYWktocTdIeGhDNUJjbDh3dGVUZEQ5eGxrTEpuaHBFRUNtUm9GbndoOUQ3WkR4ckhVcVZoNXh4RVI4anphZ0VRSjI1TkhfRHBBYjBKMFI4UjNkN1E3ZzF0X0hTTHlZRVlR?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPMXBEaW5JS21WRktwVHFack1EMEx3LTRJWURYWktocTdIeGhDNUJjbDh3dGVUZEQ5eGxrTEpuaHBFRUNtUm9GbndoOUQ3WkR4ckhVcVZoNXh4RVI4anphZ0VRSjI1TkhfRHBBYjBKMFI4UjNkN1E3ZzF0X0hTTHlZRVlR?oc=5",
+      "published_at": "2026-12-19T00:31:27.000Z",
+      "date": "2026-12-19T00:31:27.000Z",
       "location_tags": [
-        "jefferson-county"
+        "adamsville"
       ],
       "topic_tags": [
-        "roads"
+        "obituary"
       ],
-      "priority_level": 3,
-      "priority": 3,
+      "priority_level": 2,
+      "priority": 2,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
       "image_url": "",
-      "also": []
-    },
-    {
-      "id": "news-7-trussville-tribune-alabama-under-risk-of-storms-on-wednesday",
-      "section": "county",
-      "why": "birmingham, weather",
-      "town": "Birmingham",
-      "tags": [
-        "Weather"
-      ],
-      "outlet": "Trussville Tribune",
-      "paywall": false,
-      "image": {
-        "url": "https://www.trussvilletribune.com/wp-content/uploads/2020/01/981a12e0-49ad-4889-afc6-4fd5cc2c6800-large16x9_stormgeneric.jpg",
-        "from": "page",
-        "width": 986,
-        "credit": "Trussville Tribune"
-      },
-      "obit": null,
-      "score": 20,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Alabama under risk of storms on Wednesday",
-      "summary": "Most of Alabama is under a risk of possibly severe storms on Wednesday morning through the early afternoon, say weather reports. According to the National Weather Service Birmingham… The post Alabama under risk of storms on Wednesday appeared first on The Trussville Tribune .",
-      "description": "Most of Alabama is under a risk of possibly severe storms on Wednesday morning through the early afternoon, say weather reports. According to the National Weather Service Birmingham… The post Alabama under risk of storms on Wednesday appeared first on The Trussville Tribune .",
-      "url": "https://www.trussvilletribune.com/2026/12/21/alabama-under-risk-of-storms-on-wednesday/",
-      "link": "https://www.trussvilletribune.com/2026/12/21/alabama-under-risk-of-storms-on-wednesday/",
-      "published_at": "2026-12-21T23:30:47.000Z",
-      "date": "2026-12-21T23:30:47.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "weather"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.trussvilletribune.com/wp-content/uploads/2020/01/981a12e0-49ad-4889-afc6-4fd5cc2c6800-large16x9_stormgeneric.jpg",
       "also": []
     }
   ]
