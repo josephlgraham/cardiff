@@ -6741,3 +6741,20 @@ history only.
   Newspapers and records only. Private family stories stay off the site.
 - **The story now starts in 1814**, with the Creek giving up the land, because
   farmers were not the first people here.
+
+---
+
+## 110. Cardiff's council date stays, and it says only as needed
+**Decided:** December 2026, at Joe's word.
+
+The second Tuesday stays on the calendar. The town's government is dormant and
+meetings are only held as needed, so the entry says that. It has no hour on it,
+and it gives joe@fivemile.now for anyone who needs a meeting. Joe is fine with
+the address but doesn't want the sentence to be about Joe.
+
+The entry in `fivemile-season-data.js` feeds the calendar, the front page, the
+news page, the search, the strip, the edition and the letter. The front page and
+the news page print only the first sentence, so "only held as needed" is in the
+first sentence. Editions already published keep the old wording. See 74.
+
+**Revisit if:** the council starts meeting on a regular night again.

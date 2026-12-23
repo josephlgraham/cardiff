@@ -51,6 +51,10 @@
       summary: "Graysville's council meets twice a month, on the first and third Thursday, at 6:00 PM at Graysville City Hall."
     },
     {
+      /* The date stays, but nobody should just turn up, so there is no hour
+         on it and every place that prints it says meetings are only held as
+         needed. The front page and the news page print only the first
+         sentence of the summary, which is why that comes first. See DECISIONS.md 110. */
       id: "cardiff-city-council",
       title: "Cardiff City Council meeting",
       category: "Civic",
@@ -58,12 +62,12 @@
       kind: "recurring-weekday",
       nth: 2,
       weekday: 2,
-      hour: 18,
       exceptMonths: [{year: 2026, month: 4}],
-      windowLabel: "Second Tuesday of each month, 6:00 PM",
-      calendarLabel: "Second Tuesday, 6:00 PM",
-      ticker: { emoji: "🏛️", short: "6:00 PM" },
-      summary: "Cardiff City Council meets on the second Tuesday of each month at 6:00 PM."
+      windowLabel: "Second Tuesday of each month, only as needed",
+      calendarLabel: "Second Tuesday, only as needed",
+      ticker: { emoji: "🏛️", short: "Only held as needed, write to joe@fivemile.now first" },
+      tilePhrase: "is only held as needed",
+      summary: "Cardiff is still a town, but its government is dormant, so meetings are only held as needed. If you need one, write to joe@fivemile.now. The second Tuesday of the month is the night set aside."
     },
     {
       id: "cardiff-town-council-april-2026",
