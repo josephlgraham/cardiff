@@ -6694,8 +6694,7 @@ history only.
   families. The counts found so far are about 200 people in 1897 and 562 in
   1900, and the page gives all three.
 - **What Joe's research can be used for.** Public records and old newspapers,
-  in our own words, with the paper, date and page. Family stories stay in the
-  books. No scans.
+  in our own words, with the paper, date and page. Private family stories stay off the site. No scans.
 - **A summary can have paragraphs.** A blank line in a chapter's `summary`
   starts a new one, in `fivemile-heritage-chapter.js`.
 
@@ -6714,6 +6713,6 @@ history only.
   Land Trust's own account. The page used to say six cities and the Trust did.
 - **Joe's family can be named where the public record names them.** Joe's word,
   23 December 2026, about the 1962 water story and the house moved in 2009.
-  Newspapers and records only. Family stories still stay in the books.
+  Newspapers and records only. Private family stories stay off the site.
 - **The story now starts in 1814**, with the Creek giving up the land, because
   farmers were not the first people here.
