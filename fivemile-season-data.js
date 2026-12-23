@@ -52,9 +52,9 @@
     },
     {
       /* The date stays, but nobody should just turn up, so there is no hour
-         on it and every place that prints it says to write first. The front
-         page and the news page print only the first sentence of the summary,
-         which is why the ask comes first. See DECISIONS.md 108. */
+         on it and every place that prints it says meetings are only held as
+         needed. The front page and the news page print only the first
+         sentence of the summary, which is why that comes first. See DECISIONS.md 110. */
       id: "cardiff-city-council",
       title: "Cardiff City Council meeting",
       category: "Civic",
@@ -63,11 +63,11 @@
       nth: 2,
       weekday: 2,
       exceptMonths: [{year: 2026, month: 4}],
-      windowLabel: "Second Tuesday of each month, write first",
-      calendarLabel: "Second Tuesday, write first",
-      ticker: { emoji: "🏛️", short: "Write to joe@fivemile.now before you come" },
-      tileNote: "Write to joe@fivemile.now before you come.",
-      summary: "Please write to joe@fivemile.now before you come, because a meeting isn't certain. Joe is open to meeting, and the second Tuesday of the month is the night set aside for it."
+      windowLabel: "Second Tuesday of each month, only as needed",
+      calendarLabel: "Second Tuesday, only as needed",
+      ticker: { emoji: "🏛️", short: "Only held as needed, write to hello@fivemile.now first" },
+      tileNote: "Meetings are only held as needed.",
+      summary: "Cardiff is still a town, but its government is dormant, so meetings are only held as needed. If you need one, write to hello@fivemile.now. The second Tuesday of the month is the night set aside."
     },
     {
       id: "cardiff-town-council-april-2026",

@@ -26,6 +26,28 @@
   if (!host) return;
   var key = host.getAttribute('data-chapter');
 
+  /* A link to one entry opens that entry. */
+  function openFromHash() {
+    var id = window.location.hash.slice(1);
+    if (!id) return;
+    try { id = decodeURIComponent(id); } catch (e) { return; }
+    var row = H.byId(id);
+    var fold = row && row.querySelector('details');
+    if (!fold) return;
+    fold.open = true;
+    /* Straight there. A smooth scroll gets cut short while the page settles,
+       so it is placed again once the photographs have their size. */
+    function place() { row.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    place();
+    if (document.readyState !== 'complete') window.addEventListener('load', place, { once: true });
+  }
+  if (window.addEventListener) window.addEventListener('hashchange', openFromHash);
+
+  /* On paper there is nothing to tap, so everything is open. */
+  if (window.addEventListener) window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('.hz-fold > details').forEach(function (d) { d.open = true; });
+  });
+
   H.load(function (data) {
     var chapters = data.chapters || [];
     var index = -1;
@@ -57,7 +79,9 @@
        The pulled out figure that used to sit above the opening came off the
        hub, so it came off here too rather than being left on seven pages the
        front of the section no longer sets up. Every figure it carried is in
-       the summary underneath in prose. */
+       the summary underneath in prose.
+
+       A blank line in the summary starts a new paragraph. */
     var open = H.byId('chapterOpen');
     if (open) {
       var plates = H.platesFor(chapter, images, true);
@@ -65,7 +89,9 @@
       open.innerHTML =
         (plates ? '<div class="ch-plates">' + plates + '</div>' : '') +
         '<div class="ch-lede">' +
-          '<p class="ch-note">' + H.esc(chapter.summary || chapter.note || '') + '</p>' +
+          (chapter.summary || chapter.note || '').split('\n\n').map(function (part) {
+            return '<p class="ch-note">' + H.esc(part) + '</p>';
+          }).join('') +
         '</div>';
     }
 
@@ -86,5 +112,9 @@
     if (foot) foot.innerHTML = H.chapterNav(chapters, index, 'foot');
 
     H.renderSources(data, chapter);
+
+    /* Last, and only in a browser. The build runs this file too, with no
+       address bar and nothing to print. */
+    if (window.location) openFromHash();
   });
 })();

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRM4E0C4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WVRM4E0C4X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiff-Lynns Crossing Road · FIVEMILE</title>
+<meta name="description" content="Cardiff-Lynns Crossing Road near Brookside, Alabama: its history, why it hasn't been paved, what Jefferson County and Brookside each say, and who to call.">
+<link rel="canonical" href="https://fivemile.now/fivemile-lynns-crossing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIVEMILE">
+<meta property="og:title" content="Cardiff-Lynns Crossing Road · FIVEMILE">
+<meta property="og:description" content="Cardiff-Lynns Crossing Road near Brookside, Alabama: its history, why it hasn't been paved, what Jefferson County and Brookside each say, and who to call.">
+<meta property="og:url" content="https://fivemile.now/fivemile-lynns-crossing.html">
+<meta property="og:image" content="https://fivemile.now/fivemile-card.jpg">
+<meta name="theme-color" content="#3d2810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair is the wordmark face and nothing else. Every page loads it,
+     because without it the nameplate falls back to Georgia and the arc in
+     fivemile-common.css is measured against cap heights Georgia does not have.
+     See DECISIONS.md 14. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="fivemile-brand.js"></script>
+<!-- Masthead intro gate. Runs before the first paint. Same as every page.
+     The stored value is a date, so the intro plays once a day. See index.html
+     for the full note and DECISIONS.md 16 for why. -->
+<script>(function(){var d=document.documentElement;try{var t=new Date();var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();var seen=localStorage.getItem('fivemile-intro-seen')===k;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'pending');}catch(e){d.setAttribute('data-intro','done');}setTimeout(function(){if(d.getAttribute('data-intro')==='pending'){d.setAttribute('data-intro','done');}},2600);})();</script>
+<!-- No inline style block on this page any more. The shell, the cards, and the
+     page's own furniture are four stylesheets in the load order every rebuilt
+     page uses: common, cards, shell, then the page. See DECISIONS.md 40 and 41. -->
+<link rel="stylesheet" href="fivemile-common.css">
+<link rel="stylesheet" href="fivemile-cards.css">
+<link rel="stylesheet" href="fivemile-shell.css">
+<link rel="stylesheet" href="fivemile-heritage.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="topo-canvas"></canvas>
+<div class="page">
+<header class="cardiff-masthead">
+  <div class="mh-identity">
+    <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
+    <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
+    <div class="mh-mobile-pills">
+      <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
+    </div>
+  </div>
+  <nav class="mh-tabs">
+    <a href="index.html" id="tab-home">Home</a>
+    <a href="fivemile-news.html" id="tab-news">News</a>
+    <a href="fivemile-calendar.html" id="tab-calendar">Calendar</a>
+    <a href="fivemile-almanac.html" id="tab-almanac">Almanac</a>
+    <a href="fivemile-guide.html" id="tab-guide">Field Guide</a>
+    <a href="fivemile-heritage.html" id="tab-heritage" class="active">Heritage</a>
+    <a href="fivemile-onefivemile.html" id="tab-onefivemile">One Five Mile</a>
+    <a href="fivemile-archive.html" id="tab-archive">Archive</a>
+  </nav>
+  <div class="announce-strip">
+    <div class="announce-strip-scroll"><span class="announce-strip-text"></span></div>
+  </div>
+</header>
+<!-- Loaded here, synchronously, so the wordmark is split before the first
+     paint. Do not move this to the end of the body and do not add defer. -->
+<script src="fivemile-intro.js"></script>
+
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <!-- Off the top menu on purpose. Reached from the front page, Linn Crossing
+       on Heritage, and Cardiff's page. See DECISIONS.md 108. -->
+  <section class="top">
+    <div class="hd"><h1>Cardiff-Lynns Crossing Road</h1></div>
+    <div class="panel" data-share-in>
+      <p>If you live in Cardiff, you know this road. It's one of the few ways to get from town to Highway 78
+        and Interstate 22. There's a railroad crossing at one end, and neighbors say that when a train stops
+        on it, this road is the only way in or out.</p>
+      <p>It's also in bad shape. In July 2026 WBRC found big potholes and brush growing in on a narrow,
+        winding road. A neighbor who lives on it showed them places with almost no asphalt left. She said she
+        had been asking for repairs for more than two years.</p>
+      <p>The question is whose job it is to fix it.</p>
+      <div class="hz-src"><a href="https://www.wbrc.com/2026/07/24/we-just-want-job-done-cardiff-neighbors-say-deteriorating-road-poses-safety-risk-amid-dispute-over-who-should-fix-it/" target="_blank" rel="noopener">WBRC, July 2026 &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="whose-road">
+    <div class="hd"><h2>Whose road is it?</h2></div>
+    <div class="panel">
+      <p>Jefferson County says the road is inside Brookside's town limits. So the county says Brookside should
+        fix it, or pay the county to do the work.</p>
+      <p>Brookside's attorney says the road is marked as a county road, so the county should fix it. He told
+        WBRC he would keep talking with the county about it.</p>
+      <p>Both of those things can be true at once. A road can sit inside a town and still be the county's to
+        take care of. Alabama has a law about this, and a lot of it comes down to one date: July 7, 1995.</p>
+      <p>If the road was already inside Brookside by that day, the job stays with whoever had it then. If
+        Brookside took the road in after that day, and the county had been keeping it up for at least a year,
+        the job went to Brookside. The town and the county can also sign a deal that does it another way.</p>
+      <p>So two facts would go a long way. When did this road come into Brookside? And who was taking care of
+        it at the time? We've found part of the answer, and it's just below. If you have a record that helps,
+        please send it to <a href="mailto:news@fivemile.now">news@fivemile.now</a>. This is our plain reading of the
+        law, and a lawyer may read it another way.</p>
+      <div class="hz-src"><a href="https://www.wbrc.com/2026/07/24/we-just-want-job-done-cardiff-neighbors-say-deteriorating-road-poses-safety-risk-amid-dispute-over-who-should-fix-it/" target="_blank" rel="noopener">WBRC, July 2026 &#8599;</a>,
+        <a href="https://law.counselstack.com/statute/al/11-49-80" target="_blank" rel="noopener">Code of Alabama 11-49-80 &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="the-records">
+    <div class="hd"><h2>What the records show</h2></div>
+    <div class="panel">
+      <p>The answer changes as you drive. The road runs through Cardiff first, and then into Brookside, so we
+        looked up those two parts.</p>
+      <p><b>In Cardiff, the county said yes.</b> On June 22, 2017, the Jefferson County Commission voted to
+        take care of this road inside Cardiff's town limits. That covers the roadbed, the drainage, the
+        surface, and the brush along the sides. The county had first agreed to it in 2002 and stopped in
+        2009, when money was short. We looked through the commission's posted minutes up to October 2026 and
+        found no vote that takes it back.</p>
+      <p><b>In Brookside, it isn't settled.</b> The county's street map puts about nine tenths of a mile, just
+        north of Cardiff, inside Brookside. At that same 2017 meeting the county listed the Brookside roads it
+        would take care of. This one isn't on the list, and the county said no to any others there.</p>
+      <p>But the county also keeps a list called County Maintained Roads, and this road is on it from end to
+        end. That includes the part in Brookside. One column names Brookside for that part, and we don't know
+        what the county means by it. The list was last updated in July 2026.</p>
+      <p><b>There's a newer deal.</b> On January 11, 2024, the county approved a new road agreement with
+        Brookside, and it took the place of the 2017 one. The vote is online. The agreement and its list of
+        roads aren't. If this road is on that list, the county agreed to take care of the Brookside part. If
+        it isn't, that helps the county's side.</p>
+      <div class="hz-src"><a href="https://jeffersoncountyal.iqm2.com/Citizens/FileOpen.aspx?Type=12&amp;ID=1158&amp;Inline=True" target="_blank" rel="noopener">County Commission minutes, 22 June 2017, pp. 26 and 27 &#8599;</a>,
+        <a href="https://jeffersoncountyal.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&amp;MeetingID=1549&amp;MediaPosition=&amp;ID=11703&amp;CssClass=" target="_blank" rel="noopener">County Resolution 2024-24 &#8599;</a>,
+        <a href="https://jccgis.jccal.org/server/rest/services/DDS/AccelaProd/MapServer/7/query?where=FullName+LIKE+%27Linns%25%27&amp;outFields=FullName,MaintOwner,MaintEntity,CM_Reason,Agreement&amp;returnGeometry=false&amp;f=html" target="_blank" rel="noopener">County Maintained Roads list &#8599;</a>,
+        <a href="https://birminghamwatch.org/citing-improved-finances-jeffco-commission-debates-reinstating-road-maintenance/" target="_blank" rel="noopener">BirminghamWatch, June 2017 &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="when-brookside">
+    <div class="hd"><h2>When did it come into Brookside?</h2></div>
+    <div class="panel">
+      <p>We don't know yet. We haven't found the vote that brought it in, or the date.</p>
+      <p>The state's 1995 county map shows almost all of the road outside every town, except the bit in
+        Cardiff. The 2005 map shows town land along much of it, but doesn't say which town. The county's
+        street records had the stretch north of Cardiff in Brookside by February 2020. Census maps still
+        don't show most of that stretch in any town.</p>
+      <p>Be careful with maps like these. The state prints a warning that its town lines may be off. A signed
+        and dated vote would beat any of them.</p>
+      <div class="hz-src"><a href="https://alabamamaps.ua.edu/historicalmaps/counties/jefferson/jefferson.html" target="_blank" rel="noopener">State county maps, University of Alabama &#8599;</a>,
+        <a href="https://jccgis.jccal.org/server/rest/services/Basemap/Transportation/MapServer/2" target="_blank" rel="noopener">Jefferson County street records &#8599;</a>,
+        <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Current/MapServer" target="_blank" rel="noopener">Census Bureau maps &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="the-number">
+    <div class="hd"><h2>County Road 109</h2></div>
+    <div class="panel">
+      <p>This road has a number, and it helps to use it when you ask for records. Property records in Cardiff
+        call it County Road 109. So does the federal list of bridges, and so does Graysville's 2011 city plan.
+        Census maps call it County Road 71 instead. Graysville's plan says 71 is Linndale Road. Ask about both
+        to be safe.</p>
+      <p>The bridge over Five Mile Creek on this road went up in 1980. The federal list says the county owns it.
+        That's only the bridge, though, and not the whole road.</p>
+      <div class="hz-src"><a href="https://bridgelookup.com/bridge/8380" target="_blank" rel="noopener">Federal bridge record &#8599;</a>,
+        <a href="https://cityofirondaleal.gov/wp-content/uploads/RPCGB-Graysville-Master-Plan-2011.pdf" target="_blank" rel="noopener">Graysville Master Plan, 2011 &#8599;</a>,
+        <a href="https://jccgis.jccal.org/server/rest/services/Basemap/Parcels/MapServer/0" target="_blank" rel="noopener">Jefferson County property records &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="the-train">
+    <div class="hd"><h2>When the train stops</h2></div>
+    <div class="panel">
+      <p>In May 2023 a Norfolk Southern train sat across the main way into Cardiff for five days. The railroad
+        said it was waiting on repairs. Neighbors said the mail didn't come, and
+        that children had to crawl under the train to get to the school bus.</p>
+      <p>There was one other way out. Neighbors said it added about 30 minutes and was too rough for a bus.
+        They worried about what would happen if somebody needed an ambulance.</p>
+      <div class="hz-src"><a href="https://www.wbrc.com/2023/05/08/update-train-blocking-neighborhood-jefferson-co-5-days-has-been-moved/" target="_blank" rel="noopener">WBRC, May 2023 &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="who-to-call">
+    <div class="hd"><h2>Who to call</h2></div>
+    <div class="panel">
+      <p>A call from you helps, even if somebody else already called. Give the name of the road and the
+        closest house number or landmark. Then ask, &ldquo;Is this road on your list to take care of? If it
+        isn't, whose is it, and what record shows that?&rdquo; Write down the day you called and who you
+        talked to.</p>
+      <p>You can also ask for the papers. The big one is the road agreement between the county and Brookside
+        from January 11, 2024, Resolution 2024-24, with its list of roads. The county also approved a road
+        agreement with Graysville on June 22, 2017, numbered JUN-22-2017-449. Then ask Brookside for the vote
+        that brought Cardiff-Lynns Crossing Road, County Road 109, into town. We haven't seen any of the
+        three.</p>
+      <p><b>Jefferson County Roads and Transportation</b><br>
+        <a class="btn" href="tel:+12053255141">205-325-5141</a></p>
+      <p>You can also report a road in the county's MyJeffCo app.</p>
+      <p><b>Brookside Town Hall</b><br>
+        <a class="btn" href="tel:+12056749275">205-674-9275</a></p>
+      <p>You can speak up in person too. Brookside's council dates are on
+        <a href="fivemile-calendar.html">the calendar</a>.</p>
+      <p>If a train is blocking the road, call the number on the blue sign at the crossing. You can also
+        <a href="https://www.fra.dot.gov/blockedcrossings" target="_blank" rel="noopener">tell the Federal Railroad Administration &#8599;</a>. That
+        won't move the train, but it puts the problem on record. If somebody is hurt or in danger, call 911.</p>
+      <div class="hz-src"><a href="https://www.jccal.org/589/Roads-Transportation" target="_blank" rel="noopener">Jefferson County &#8599;</a>,
+        <a href="https://townofbrookside.com/" target="_blank" rel="noopener">Town of Brookside &#8599;</a>,
+        <a href="https://railroads.dot.gov/newsroom/press-releases/federal-railroad-administration-launches-web-portal-public-report-blocked-0" target="_blank" rel="noopener">Federal Railroad Administration &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="the-history">
+    <div class="hd"><h2>What was out here</h2></div>
+    <div class="panel">
+      <p>The road is named for a place. People have spelled it Linn's Crossing, Lynns Crossing and Linn
+        Crossing. The Linn family set a cemetery on a high knoll there in 1880. By 1887 the railroad ran
+        through the Linn farmland, and people came from miles around to catch a train to Birmingham or
+        Atlanta. The place got its own post office that same year.</p>
+      <p>A second railroad came through in 1903 and opened up more ground for mining. When a federal survey
+        wrote the place up in the 1990s, it counted 15 or 20 houses, along with Antioch Baptist Church and a wooden trestle over County Road 71 that still carried coal
+        trains.</p>
+      <figure class="ch-fig">
+        <img src="photos/linn-crossing-trestle.jpg" width="1382" height="1008" alt="A paved road curves past a white frame house and under a wooden railroad trestle with stone piers. A truck is coming under the trestle, and a railroad crossing sign stands behind it. HAER No. AL-62-1 is written by hand down the right edge of the negative." loading="lazy" decoding="async">
+        <figcaption>The trestle at Linn Crossing, over County Road 71.<span class="fig-credit">Jet Lowe, spring 1993. <a href="https://www.loc.gov/item/al1072/" target="_blank" rel="noopener">Historic American Engineering Record, Library of Congress &#8599;</a></span></figcaption>
+      </figure>
+      <p>It was a lively place once. In June 1906 nearly 1,000 people came to a lodge gathering at Linn's
+        Crossing, and they took up a collection for the cemetery. There was a dance hall too, until it burned
+        in February 1922.</p>
+      <p>The creek crossing has been a worry for a long time. In May 1977 the county planned a four ton limit
+        for the bridge over Five Mile Creek at Lynns Crossing.</p>
+      <p><a href="fivemile-heritage.html#linn-crossing">Linn Crossing and the other places along the creek &rarr;</a></p>
+      <div class="hz-src"><a href="https://www.loc.gov/item/al1072/" target="_blank" rel="noopener">Historic American Engineering Record AL-62, Library of Congress &#8599;</a>,
+        <a href="https://alabamamaps.ua.edu/historicalplaces/text/JeffersonText.pdf" target="_blank" rel="noopener">University of Alabama Libraries &#8599;</a>,
+        <span>Birmingham News, 5 June 1906, p. 9; Birmingham Post, 25 February 1922, p. 7; Birmingham Post-Herald, 25 May 1977, p. 11</span></div>
+    </div>
+  </section>
+
+  <div class="send">
+    <h2>Do you have a picture of this road?</h2>
+    <p>We'd like to see it, old or new. Tell us about when it was taken. If you know a story about Lynns
+      Crossing, or who the Linns were, send that too.</p>
+    <a class="btn" href="mailto:photos@fivemile.now">photos@fivemile.now</a>
+  </div>
+
+</main>
+</div>
+
+<script defer src="fivemile-common.js"></script>
+<script defer src="/fivemile-pwa.js"></script>
+</body>
+</html>
