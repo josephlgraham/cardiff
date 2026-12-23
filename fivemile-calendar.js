@@ -195,7 +195,11 @@
   function stubWithAdd(item) {
     var i = shown.indexOf(item);
     var add = item.word ? "" :
-      '<button type="button" class="cal-add" data-add="' + i + '">Add to my calendar</button>';
+      '<details class="cal-add"><summary>Add to my calendar</summary><div class="cal-to">' +
+        '<a href="' + C.esc(googleUrl(item)) + '" target="_blank" rel="noopener">Google Calendar</a>' +
+        '<button type="button" data-add="' + i + '">iPhone or Apple Calendar</button>' +
+        '<button type="button" data-add="' + i + '">Outlook</button>' +
+      "</div></details>";
     return '<div class="cal-item">' + C.stubHtml(item) + add + "</div>";
   }
 
@@ -250,9 +254,12 @@
   /* ------------------------------------------------------------------------
      ADD TO MY CALENDAR
 
-     A file the reader's own calendar opens: one all day event, built in the
-     browser from the row on screen. Nothing is sent anywhere. Phones and
-     desktop calendars all read .ics. See DECISIONS.md 93.
+     Google Calendar opens on a link with the event already filled in, which is
+     the one thing that works the same on Android, an iPhone and a computer.
+     Everything else takes a file, built in the browser from the row on screen.
+     Nothing goes to Google unless somebody taps it. A date with an hour on file
+     goes in at that hour, in Central time, with no end, because the end isn't
+     known. See DECISIONS.md 93.
      ------------------------------------------------------------------------ */
   function icsDate(d) {
     return d.getFullYear() + C.pad2(d.getMonth() + 1) + C.pad2(d.getDate());
@@ -260,20 +267,42 @@
   function icsText(s) {
     return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
   }
+  /* The hour as it reads on a clock here, turned into UTC, so a reader's
+     calendar has it right wherever the phone thinks it is. */
+  function utcStamp(item) {
+    var guess = Date.UTC(item.date.getFullYear(), item.date.getMonth(), item.date.getDate(), item.hour, item.minute || 0);
+    var here = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", hourCycle: "h23" }).format(new Date(guess)));
+    var behind = (new Date(guess).getUTCHours() - here + 24) % 24;
+    return new Date(guess + behind * 3600000).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  }
+  function hasHour(item) { return typeof item.hour === "number"; }
+  function details(item) {
+    return [item.blurb, item.shiftNote, item.url, "https://fivemile.now/fivemile-calendar.html"].filter(Boolean).join("\n");
+  }
+  function googleUrl(item) {
+    var when = hasHour(item)
+      ? utcStamp(item) + "/" + utcStamp(item)
+      : icsDate(item.date) + "/" + icsDate(C.addDays(item.date, 1));
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(item.title) +
+      "&dates=" + when +
+      "&details=" + encodeURIComponent(details(item)) +
+      (hasHour(item) ? "&ctz=America/Chicago" : "") +
+      (item.place ? "&location=" + encodeURIComponent(item.place) : "");
+  }
   function addToCalendar(item) {
-    var next = C.addDays(item.date, 1);
-    var desc = item.blurb + (item.url ? "\n" + item.url : "") + "\nfivemile.now/fivemile-calendar.html";
     var ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FIVEMILE//Calendar//EN", "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
       "UID:" + icsDate(item.date) + "-" + item.title.replace(/[^A-Za-z0-9]+/g, "-").toLowerCase() + "@fivemile.now",
-      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""),
-      "DTSTART;VALUE=DATE:" + icsDate(item.date),
-      "DTEND;VALUE=DATE:" + icsDate(next),
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "")
+    ].concat(hasHour(item)
+      ? ["DTSTART:" + utcStamp(item)]
+      : ["DTSTART;VALUE=DATE:" + icsDate(item.date), "DTEND;VALUE=DATE:" + icsDate(C.addDays(item.date, 1))]
+    ).concat([
       "SUMMARY:" + icsText(item.title),
-      "DESCRIPTION:" + icsText(desc),
-      "END:VEVENT", "END:VCALENDAR"
-    ].join("\r\n");
+      "DESCRIPTION:" + icsText(details(item))
+    ], item.place ? ["LOCATION:" + icsText(item.place)] : [], ["END:VEVENT", "END:VCALENDAR"]).join("\r\n");
     var blob = new Blob([ics], { type: "text/calendar" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -284,7 +313,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".cal-add");
+    var b = e.target.closest && e.target.closest("button[data-add]");
     if (!b) return;
     var item = shown[Number(b.getAttribute("data-add"))];
     if (item) addToCalendar(item);

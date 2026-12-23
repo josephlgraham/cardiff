@@ -6304,9 +6304,13 @@ committed. Styles and script are `fivemile-onefivemile.css` and `.js`.
   `fivemile-almanac-core.js`, which the calendar now loads. In the month you
   are in, today always gets its dateline, and days already gone fold into one
   closed Earlier in row. A month stepped back to is shown whole.
-- **Add to my calendar.** Each dated row has a button that builds an all day
-  .ics file in the browser. Nothing is sent anywhere, so it fits the static
-  rule. Whole month rows do not get one.
+- **Add to my calendar.** Each dated row opens onto three choices: Google
+  Calendar, iPhone or Apple Calendar, and Outlook. Joe could not get a date
+  into Google Calendar from the file alone. Google is a plain link with the
+  event filled in, and nothing goes to Google unless a reader taps it. The
+  other two take an .ics file built in the browser. A date with an hour on file
+  goes in at that hour, Central time, with no end time, because we don't know
+  when a meeting lets out. Whole month rows do not get one.
 - **The almanac's date** is a link to the calendar.
 - **News.** The News heading stood alone over The lead once the prose moved
   to the foot. It is visually hidden now, kept for screen readers.
@@ -6783,3 +6787,19 @@ have to raise the right one on every page, every time. One Five Mile carries
 one because readers still had the old worker when it was fixed.
 
 **Revisit if:** pages get noticeably slower on a weak signal.
+
+---
+
+## 112. The share row is pills, and a phone gets its own share sheet
+**Decided:** December 2026. Joe said the share buttons were kind of ugly.
+Amends the look in 54, not the place.
+
+The row was up to five boxed tiles with small capitals under each icon. On a
+phone it is now one dark button, Share this page, which opens the phone's own
+sheet, and a Copy link beside it. The sheet already has texting, email,
+Facebook and whatever else the reader uses. A computer, or a phone with no
+sheet, gets Copy link, Facebook and Email as plain pills. The words are 15px in
+the page's own type. A monthly edition keeps its Download PDF.
+
+**Revisit if:** people stop passing pages on to Facebook. The button there is
+one tap further away on a phone.

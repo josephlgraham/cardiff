@@ -400,6 +400,9 @@
           url: entry.link || "",
           subject: subjectFor(entry.title, lane),
           town: townFor(entry.title, entry.town),
+          hour: entry.timeTBD || !Number.isFinite(entry.hour) ? null : entry.hour,
+          minute: entry.minute || 0,
+          place: entry.place || "",
           shiftNote: row.shiftNote || "",
           sort: standing ? monthStart.getTime() - 1 : row.start.getTime()
         });
