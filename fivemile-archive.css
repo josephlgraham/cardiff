@@ -126,6 +126,10 @@ p.arc-count{margin:0 0 16px}
 .arc-table tbody tr{border-bottom:1px solid var(--fm-rule)}
 .arc-table tbody tr:last-child{border-bottom:none}
 .arc-table .zero{color:var(--fm-muted)}
+/* A day our station missed, carried from the airport. */
+.arc-table .away td{color:var(--fm-muted)}
+.arc-table tbody th em{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;margin-left:8px;
+  padding:2px 7px;border:1px solid var(--fm-rule);border-radius:999px;color:var(--ink2)}
 /* A table whose row label is a place or a reading rather than a month. Every
    other table in here labels a row with a date and can hold every cell on one
    line. "Fivemile Ck upstream of Sloss Discharge and above Railroad Yard" has

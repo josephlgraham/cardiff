@@ -24,6 +24,7 @@ import { updateWaterSamples } from './fetch/wqp-samples.mjs';
 import { updateAirportArchive, updateAirportNormalsFile } from './fetch/acis-airport.mjs';
 import { updateOutlooks } from './fetch/cpc-outlook.mjs';
 import { parseCsvRows } from './lib/csv.mjs';
+import { summarizeStationDay } from './lib/station-day.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -65,10 +66,18 @@ const AW_HISTORY_BASE = 'https://rt.ambientweather.net/v1/devices';
 /* How far back the twice daily run will walk to rebuild a missing day from the
    station's own five minute record. The loop skips any day already owned by
    awn-csv or awn-history, so in steady state this costs one fetch, not ten. It
-   is ten rather than three so that a power cut at the house heals itself over
-   the following week instead of needing import-awn-csv.mjs by hand. Gaps older
-   than this window are still a CSV import. See DECISIONS.md 30. */
+   is ten rather than three so that a few days of our missing the station heal
+   themselves over the following week instead of needing import-awn-csv.mjs by
+   hand. It can only fetch what the station sent. A day it was down is not there
+   to fetch, and the weather log shows the airport's day in its place. See
+   DECISIONS.md 30 and 113. */
 const ARCHIVE_HISTORY_DAYS = 10;
+/* Days when the airport had much less rain than we did, most of them right after
+   a day of about the same rain, so the counter may not have gone back to zero. Each is
+   pulled once more and added up the new way, and carries a readings count
+   afterward, which is what stops it being asked for again. DECISIONS.md 113. */
+const RAIN_RECHECK_DAYS = ['2026-01-26', '2026-03-10', '2026-05-25', '2026-11-25', '2026-11-26'];
+const HISTORY_CALL_GAP_MS = 2500;
 const DATE_PARTS_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeZone: LOCAL_TIME_ZONE,
   year: 'numeric',
@@ -1142,44 +1151,26 @@ function localMidnightUtcMs(dateKey) {
   return Date.UTC(year, month - 1, day, 0, 0, 0) - offset;
 }
 
-function aggregateStationRecords(records) {
-  const byDate = new Map();
-  for (const rec of records) {
-    const when = rec.date || (rec.dateutc ? new Date(rec.dateutc).toISOString() : null);
-    if (!when) continue;
-    const key = localDateKey(when);
-    let day = byDate.get(key);
-    if (!day) {
-      day = { high: -Infinity, low: Infinity, rain: 0, gust: 0, humSum: 0, humCount: 0 };
-      byDate.set(key, day);
-    }
-    const temp = Number(rec.tempf);
-    const gust = Number(rec.windgustmph);
-    const rain = Number(rec.dailyrainin);
-    const humidity = Number(rec.humidity);
-    // A reading of exactly 0 for temp/humidity is a sensor dropout, not real.
-    if (Number.isFinite(temp) && temp !== 0) {
-      day.high = Math.max(day.high, temp);
-      day.low = Math.min(day.low, temp);
-    }
-    if (Number.isFinite(rain)) day.rain = Math.max(day.rain, rain);
-    if (Number.isFinite(gust)) day.gust = Math.max(day.gust, gust);
-    if (Number.isFinite(humidity) && humidity !== 0) { day.humSum += humidity; day.humCount += 1; }
-  }
-  return byDate;
+function minuteOfDay(date) {
+  const local = new Date(date.getTime() + tzOffsetMs(date));
+  return local.getUTCHours() * 60 + local.getUTCMinutes();
 }
 
-function dayEntryFromAgg(date, agg) {
-  const hasTemp = Number.isFinite(agg.high) && agg.high > -Infinity;
-  return {
-    date,
-    high: hasTemp ? Math.round(agg.high) : null,
-    low: hasTemp ? Math.round(agg.low) : null,
-    rain: Number(agg.rain.toFixed(2)),
-    maxGust: Math.round(agg.gust),
-    avgHumidity: agg.humCount ? Math.round(agg.humSum / agg.humCount) : null,
-    source: 'awn-history'
-  };
+function stationDayEntry(dateKey, records) {
+  const readings = [];
+  for (const rec of records) {
+    const when = new Date(rec.date || rec.dateutc || NaN);
+    if (Number.isNaN(when.getTime()) || localDateKey(when) !== dateKey) continue;
+    readings.push({
+      minute: minuteOfDay(when),
+      temp: Number(rec.tempf),
+      gust: Number(rec.windgustmph),
+      rain: Number(rec.dailyrainin),
+      humidity: Number(rec.humidity)
+    });
+  }
+  const day = summarizeStationDay(readings);
+  return { entry: day ? { date: dateKey, ...day, source: 'awn-history' } : null, count: readings.length };
 }
 
 async function fetchStationDayRecords(mac, endUtcMs) {
@@ -1205,24 +1196,42 @@ async function updateWeatherArchiveFromHistory(obsDate) {
   const days = new Map((archive.days || []).map((d) => [d.date, d]));
   const todayKey = localDateKey(obsDate);
 
-  let written = 0;
+  const wanted = [];
   for (let i = 1; i <= ARCHIVE_HISTORY_DAYS; i += 1) {
     const dateKey = shiftDayKey(todayKey, -i);
     const existing = days.get(dateKey);
     if (existing && (existing.source === 'awn-csv' || existing.source === 'awn-history')) continue;
+    wanted.push(dateKey);
+  }
+  for (const dateKey of RAIN_RECHECK_DAYS) {
+    const existing = days.get(dateKey);
+    if (existing && !existing.readings && !wanted.includes(dateKey)) wanted.push(dateKey);
+  }
+
+  /* Ambient allows one call a second and the current reading has just used one.
+     The wait comes before every call, whatever became of the last one. It used
+     to come only after a success, so one refusal set off a refusal for every
+     day behind it, which is how a gap could go a week without being asked
+     about. */
+  let written = 0;
+  for (const dateKey of wanted) {
+    await sleep(HISTORY_CALL_GAP_MS);
     try {
       const endMs = localMidnightUtcMs(shiftDayKey(dateKey, 1));
-      const records = await fetchStationDayRecords(stationMac, endMs);
-      const agg = aggregateStationRecords(records).get(dateKey);
-      if (!agg) {
-        console.warn(`No station records returned for ${dateKey}.`);
+      const { entry, count } = stationDayEntry(dateKey, await fetchStationDayRecords(stationMac, endMs));
+      if (!entry) {
+        console.warn(count
+          ? `The station was down for too much of ${dateKey} to count it (${count} readings).`
+          : `No station records returned for ${dateKey}.`);
         continue;
       }
-      days.set(dateKey, dayEntryFromAgg(dateKey, agg));
+      const before = days.get(dateKey);
+      if (before && before.rain !== entry.rain) console.log(`Rain for ${dateKey}: ${before.rain}" -> ${entry.rain}"`);
+      days.set(dateKey, entry);
       written += 1;
-      await sleep(1200);
     } catch (error) {
-      console.warn(`Archive history pull failed for ${dateKey}: ${error.message}`);
+      /* The address carries the station's own id, so only the status is logged. */
+      console.warn(`Archive history pull failed for ${dateKey}: ${String(error.message).split(' for http')[0]}`);
     }
   }
 
@@ -1288,7 +1297,9 @@ async function patchYesterdayFromArchive(weather, archivePayload) {
 
    Each earlier day comes from the station archive. The archive is filled on the
    twice daily run, so shortly after midnight it may not hold yesterday yet, and
-   for that the rain log's highest daily total stands in.
+   for that the rain log's highest daily total stands in. Only for that: a log
+   from an older day the archive turned down is part of a day, or a counter that
+   never went back to zero.
 
    A day neither one has is handled differently in the two rows. The week goes
    blank, because a week short a day reads drier than it was and the gap clears
@@ -1311,7 +1322,9 @@ async function patchRainTotals(weather, archivePayload) {
       if (!sample.localDate || !Number.isFinite(total)) continue;
       logRain.set(sample.localDate, Math.max(logRain.get(sample.localDate) ?? 0, total));
     }
-    const rainOn = (dateKey) => (archiveRain.has(dateKey) ? archiveRain.get(dateKey) : logRain.get(dateKey));
+    const logFrom = shiftDayKey(todayKey, -2);
+    const rainOn = (dateKey) => (archiveRain.has(dateKey) ? archiveRain.get(dateKey)
+      : dateKey >= logFrom ? logRain.get(dateKey) : undefined);
     const round = (value) => Math.round(value * 100) / 100;
     const today = Number.isFinite(weather.dailyRain) ? weather.dailyRain : null;
 
@@ -1340,6 +1353,8 @@ async function patchRainTotals(weather, archivePayload) {
     }
     if (year !== null && yearMissing.length) console.warn(`This year rain counts no record for ${yearMissing.join(', ')}.`);
     const nextYear = year === null ? null : round(year);
+    /* How many days the year's figure leaves out, so the page can say so. */
+    const nextYearMissing = year === null ? 0 : yearMissing.length;
 
     /* The month, off the same days as the year. The rain log is one sample an
        hour and can miss the last rain of an evening, so its own month ran a
@@ -1353,10 +1368,12 @@ async function patchRainTotals(weather, archivePayload) {
     const nextMonth = month === null || !weather.rain ? null : round(month);
     const monthChanged = nextMonth !== null && nextMonth !== weather.rain.monthToDate;
 
-    if (nextWeek !== weather.weeklyRain || nextYear !== weather.yearlyRain || monthChanged) {
+    if (nextWeek !== weather.weeklyRain || nextYear !== weather.yearlyRain ||
+      nextYearMissing !== weather.yearlyRainMissingDays || monthChanged) {
       if (monthChanged) weather.rain.monthToDate = nextMonth;
       weather.weeklyRain = nextWeek;
       weather.yearlyRain = nextYear;
+      weather.yearlyRainMissingDays = nextYearMissing;
       await writeJson(WEATHER_FILE, weather);
       console.log(`Rain totals: past week ${nextWeek === null ? 'unknown' : nextWeek + '"'}, this year ${nextYear === null ? 'unknown' : nextYear + '"'}`);
     }

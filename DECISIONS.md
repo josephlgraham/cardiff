@@ -6803,3 +6803,36 @@ the page's own type. A monthly edition keeps its Download PDF.
 
 **Revisit if:** people stop passing pages on to Facebook. The button there is
 one tap further away on a phone.
+
+---
+
+## 113. When our station is down, the airport's day is shown and never counted
+**Decided:** December 2026, at Joe's word. Builds on 30 and 72.
+
+The station sent nothing from the afternoon of November 4, 2026 to the evening
+of November 23. The ten day catch up in 30 could not help, because it asks
+Ambient for readings the station had sent, and there weren't any.
+
+- **The weather log shows the airport's reading for a missing day**, marked
+  Airport, and says when the station was down. Those days are left out of every
+  figure of ours, because 72 says the two records never mix in one number. Any
+  gap after this one is handled the same way with nobody doing anything.
+- **The search hands a question to the airport** when more than one day in ten of
+  it is missing from our log. Under that, our station answers and says how many
+  days it is missing.
+- **The year's rain on the Almanac says how many days it leaves out.**
+- **A day needs eighteen hours of readings to count as a day.** November 23 went
+  into the log off one evening, with November 4's 0.66 inches still on the
+  counter. It has been taken out.
+- **Rain is added up from the rises in the counter**, not read off its highest
+  value. On January 26, March 10 and November 26 our rain about matched the day
+  before while the airport had little or none, so the counter may not have gone
+  back to zero. Those, and two more worth checking, are pulled again, once. A
+  pulled day carries a `readings` count.
+- **The catch up waits before every call.** It used to wait only after a call
+  that worked, so one refusal from Ambient set off the rest.
+
+Still open: gusts from August 18 to September 4, 2026 never passed 1 mph, while
+the airport had some over 30. Those are left as recorded until somebody knows why.
+
+**Revisit if:** the station is down often enough that the log is mostly airport.

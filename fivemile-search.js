@@ -341,7 +341,21 @@
 
   /* The weather. Our station when the whole question falls inside its log,
      the Birmingham airport when it reaches back past it. Never a mix of the
-     two in one figure. See DECISIONS.md 72. */
+     two in one figure. See DECISIONS.md 72.
+
+     A stretch the station missed goes the same way. If more than one day in ten
+     of what was asked about is not in its log, the airport answers the whole
+     question. Fewer than that and the station answers, and the note says how
+     many days it is missing. Wind is always ours, since the airport's record has
+     none. See DECISIONS.md 113. */
+  var MOST_MISSING = 0.1;
+  function missingDays(station, from, to, days) {
+    var start = later(from, station.first);
+    var end = sooner(to, station.last);
+    if (start > end) return 0;
+    var have = days.filter(function (day) { return day.date >= start && day.date <= end; }).length;
+    return daysApart(start, end) + 1 - have;
+  }
   function stationSoFar(wx) {
     var report = wx && wx.rain && wx.rain.morningReport;
     if (!report || report.coverageStart !== today()) return null;
@@ -350,7 +364,7 @@
       rain: num(wx.rain.today), maxGust: num(report.windGust), partial: true
     };
   }
-  function weatherRows(win, airportOnly) {
+  function weatherRows(win, airportOnly, stationOnly) {
     var now = today();
     return shelf(STATION_DIR).then(function (station) {
       var ours = !airportOnly && !!station.first && win.from >= station.first;
@@ -360,6 +374,9 @@
         ours && win.to >= now ? fetchJson(WEATHER_FILE).catch(function () { return null; }) : null
       ]).then(function (parts) {
         var days = parts[0].days;
+        var missing = ours ? missingDays(station, win.from, win.to, days) : 0;
+        if (!stationOnly && missing > MOST_MISSING * (days.length + missing)) return weatherRows(win, true);
+        if (missing) station = { first: station.first, last: station.last, missing: missing };
         var soFar = stationSoFar(parts[1]);
         if (soFar && soFar.date >= win.from && !days.some(function (d) { return d.date === soFar.date; })) {
           days = days.concat([soFar]);
@@ -374,7 +391,8 @@
   };
   function sourceNote(source, station) {
     if (source === 'station') {
-      return 'From the FIVEMILE weather station' + (station && station.first ? ', whose log starts on ' + onDate(station.first) + '.' : '.');
+      return 'From the FIVEMILE weather station' + (station && station.first ? ', whose log starts on ' + onDate(station.first) + '.' : '.') +
+        (station && station.missing ? ' It was down for ' + counted(station.missing, 'day', 'days') + ' of that time, and those days aren\u2019t in this answer.' : '');
     }
     return 'From the official National Weather Service record kept at the Birmingham airport, southeast of here. ' +
       'It is the long record and the right one for knowing what normal is, and it is not a reading from here.';
@@ -1826,7 +1844,7 @@
       if (!station.first || win.from < station.first) {
         return card({ kicker: 'Wind', say: ['Our station\'s wind log starts on ' + onDate(station.first) + ', and the airport record carries no wind.'], door: WEATHER_DOOR });
       }
-      return weatherRows(win).then(function (got) {
+      return weatherRows(win, false, true).then(function (got) {
         var pick = function (d) { return num(d.maxGust); };
         var days = got.days.filter(function (d) { return pick(d) != null; });
         if (!days.length) return nothingOnFile('Wind', win, WEATHER_DOOR);

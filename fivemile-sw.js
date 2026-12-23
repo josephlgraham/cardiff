@@ -288,7 +288,9 @@
 // v141 adds Google Calendar to the calendar and redraws the share row. See
 // DECISIONS.md 93 and 112.
 // v142 rewords Night Sky and Nature Watch. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v142';
+// v143 shows the airport's readings for days our station was down. See
+// DECISIONS.md 113.
+const CACHE_NAME = 'fivemile-v143';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

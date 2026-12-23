@@ -11,6 +11,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readYearArchive, writeYearArchive } from './lib/year-archive.mjs';
+import { summarizeStationDay } from './lib/station-day.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,30 +24,19 @@ function findColumn(headers, predicate) {
   return index;
 }
 
-function aggregateRows(rows, cols) {
+function readingsByDate(rows, cols) {
   const byDate = new Map();
   for (const row of rows) {
-    const localDate = (row[cols.simpleDate] || '').slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(localDate)) continue;
-    const temp = Number(row[cols.temp]);
-    const gust = Number(row[cols.gust]);
-    const rain = Number(row[cols.dailyRain]);
-    const humidity = Number(row[cols.humidity]);
-
-    let day = byDate.get(localDate);
-    if (!day) {
-      day = { high: -Infinity, low: Infinity, rain: 0, gust: 0, humSum: 0, humCount: 0 };
-      byDate.set(localDate, day);
-    }
-    // The station occasionally drops a reading to exactly 0; treat 0 temp/humidity
-    // as a sensor dropout rather than a real value (rain and gust of 0 are valid).
-    if (Number.isFinite(temp) && temp !== 0) {
-      day.high = Math.max(day.high, temp);
-      day.low = Math.min(day.low, temp);
-    }
-    if (Number.isFinite(rain)) day.rain = Math.max(day.rain, rain);
-    if (Number.isFinite(gust)) day.gust = Math.max(day.gust, gust);
-    if (Number.isFinite(humidity) && humidity !== 0) { day.humSum += humidity; day.humCount += 1; }
+    const stamp = /^"?(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/.exec(row[cols.simpleDate] || '');
+    if (!stamp) continue;
+    if (!byDate.has(stamp[1])) byDate.set(stamp[1], []);
+    byDate.get(stamp[1]).push({
+      minute: Number(stamp[2]) * 60 + Number(stamp[3]),
+      temp: Number(row[cols.temp]),
+      gust: Number(row[cols.gust]),
+      rain: Number(row[cols.dailyRain]),
+      humidity: Number(row[cols.humidity])
+    });
   }
   return byDate;
 }
@@ -73,7 +63,8 @@ async function main() {
   };
 
   const rows = lines.slice(1).map((line) => line.split(','));
-  const byDate = aggregateRows(rows, cols);
+  const byDate = readingsByDate(rows, cols);
+  if (!byDate.size) throw new Error('No row in the CSV carries a date and a time in its Simple Date column.');
 
   const sortedDates = [...byDate.keys()].sort();
   const partialDay = sortedDates[sortedDates.length - 1];
@@ -90,17 +81,12 @@ async function main() {
   let written = 0;
   for (const date of sortedDates) {
     if (date === partialDay) continue;
-    const day = byDate.get(date);
-    const hasTemp = Number.isFinite(day.high) && Number.isFinite(day.low) && day.high > -Infinity;
-    days.set(date, {
-      date,
-      high: hasTemp ? Math.round(day.high) : null,
-      low: hasTemp ? Math.round(day.low) : null,
-      rain: Number(day.rain.toFixed(2)),
-      maxGust: Math.round(day.gust),
-      avgHumidity: day.humCount ? Math.round(day.humSum / day.humCount) : null,
-      source: 'awn-csv'
-    });
+    const day = summarizeStationDay(byDate.get(date));
+    if (!day) {
+      console.warn(`The station was down for too much of ${date} to count it.`);
+      continue;
+    }
+    days.set(date, { date, ...day, source: 'awn-csv' });
     written += 1;
   }
 

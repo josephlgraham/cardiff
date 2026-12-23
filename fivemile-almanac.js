@@ -559,7 +559,20 @@
     }
   }
 
+  /* The year adds up the days our station recorded. See DECISIONS.md 113. */
+  function noteYearGap(rawData) {
+    const note = document.getElementById("rainYearlyNote");
+    if (!note) return;
+    const missing = rawData ? Number(rawData.yearlyRainMissingDays) || 0 : 0;
+    note.hidden = !missing;
+    note.innerHTML = missing
+      ? "Our station was down for " + missing + (missing === 1 ? " day" : " days") +
+        " this year, so the real total for the year may be higher. The <a href=\"fivemile-weather-archive.html\">weather log</a> shows which days."
+      : "";
+  }
+
   function refreshRainEmojiLayer(yesterdayRain, rawData) {
+    noteYearGap(rawData);
     const yest = Number.isFinite(yesterdayRain) ? yesterdayRain : null;
     const weekly = rawData && Number.isFinite(rawData.weeklyRain) ? rawData.weeklyRain : null;
     const monthly = rawData && Number.isFinite(rawData.monthlyRain) ? rawData.monthlyRain : null;
