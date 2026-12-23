@@ -101,6 +101,8 @@ section.blk[id]{scroll-margin-top:18px}
    ladder rungs make. */
 .panel .ch-fig{background:none;border:none;border-radius:0}
 .panel .ch-fig img{border-radius:6px}
+/* A plate between two paragraphs, on the road page. */
+.panel > .ch-fig + p{margin-top:18px}
 .panel .ch-fig figcaption{padding:10px 0 0;border-top:1px solid var(--fm-rule);margin-top:11px}
 
 /* ---------------------------------------------------------------------------

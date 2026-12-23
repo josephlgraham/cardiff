@@ -6672,6 +6672,8 @@ stays as it was, since editions are frozen. See 74.
 - **County Road 71.** The federal trestle survey uses that number at Linn
   Crossing. The page does not say it is this road's number, because no source
   has tied the two together yet.
+- **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
+  the Town Hall one in 106. It carries no date because we have not found one.
 
 **Revisit if:** the county and Brookside settle it, a record shows when the road
 came into Brookside, or the road is paved.
