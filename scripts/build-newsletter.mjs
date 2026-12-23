@@ -15,6 +15,12 @@
    written below and filled by rule, the same way the edition is. Nothing is
    generated. See DECISIONS.md 74 and 102.
 
+   KEEPING UP. The card between the two months: what the EPA's list of permits
+   on the creek did since the last letter, the road, and anything new or put
+   right on the site. The permit counts come from fivemile-echo.json, compared
+   with the ones saved with the last issue. The road and the site come from
+   fivemile-letter-notes.json, which is written by hand. See DECISIONS.md 115.
+
    BIRTHDAYS. The footer form asks for a first name, a place, and a birthday's
    month and day, never the year, and only when the reader ticks "Give me a
    shoutout". A shoutout prints the first name and the place and nothing else.
@@ -40,6 +46,11 @@ const at = (...p) => path.join(ROOT, ...p);
 const SITE = 'https://fivemile.now/';
 const API = 'https://api.buttondown.com/v1';
 const STATE_FILE = 'fivemile-newsletter.json';
+const NOTES_FILE = 'fivemile-letter-notes.json';
+/* Missing reports for this many quarters or more is what puts a business in
+   the lead on What goes in. Keep in step with renderLead in
+   fivemile-discharges.js, or the letter and the page count differently. */
+const LATE_QUARTERS = 4;
 const PREVIEW_FILE = path.join('_src', 'newsletter-preview.html');
 /* The newest letter as a page on the site, so a reader who signs up between
    letters can read the one they just missed. The welcome page links to it.
@@ -278,6 +289,68 @@ function aheadSection(ed) {
   return card(out.join(''));
 }
 
+/* Permit numbers and never names, on file or in the letter. A name in an
+   email is there for good, and the EPA's record changes. See DECISIONS.md 63. */
+function permitSnapshot(echo) {
+  const rows = (echo && echo.facilities) || [];
+  if (!rows.length) return null;
+  const ids = (list) => list.map((f) => f.permit).filter(Boolean).sort();
+  return {
+    active: ids(rows),
+    late: ids(rows.filter((f) => /failure to report/i.test(String(f.main_violation || '')) &&
+      Number(f.main_violation_quarters) >= LATE_QUARTERS))
+  };
+}
+
+function permitWords(now, before) {
+  const say = [];
+  const n = now.late.length;
+  say.push(n
+    ? 'The EPA says it is missing a year or more of reports from ' + counted(n, 'business', 'businesses') +
+      ' that can put something into Five Mile Creek.'
+    : 'The EPA doesn\'t show any business on Five Mile Creek missing a year or more of reports right now.');
+  if (before) {
+    const was = before.late.length;
+    const left = before.late.filter((id) => !now.late.includes(id)).length;
+    const joined = now.late.filter((id) => !before.late.includes(id)).length;
+    if (!left && !joined) {
+      if (n) say.push('That\'s the same as last time.');
+    } else {
+      if (was !== n) say.push('Last time it was ' + words(was) + '.');
+      if (joined) say.push(cap(counted(joined, 'business is', 'businesses are')) + ' new to that list.');
+      if (left) {
+        say.push(cap(counted(left, 'business', 'businesses')) + ' came off the list. That can mean the reports came in. ' +
+          'It can also mean the old ones are too far back for the EPA to count.');
+      }
+    }
+    const added = now.active.filter((id) => !before.active.includes(id)).length;
+    const ended = before.active.filter((id) => !now.active.includes(id)).length;
+    if (added) say.push(cap(counted(added, 'new permit', 'new permits')) + ' showed up on the creek.');
+    if (ended) say.push(cap(counted(ended, 'permit', 'permits')) + ' ended.');
+  }
+  if (n) say.push('A missing report doesn\'t mean something bad went in. It means nobody can say.');
+  return say.join(' ');
+}
+
+function keepingUpSection(ed, permits, notes) {
+  const of = (about) => notes.filter((x) => x.about === about && x.text && String(x.date || '').slice(0, 7) === ed.month);
+  const line = (x) => p(esc(x.text) + (x.page ? ' ' + link(SITE + x.page, x.link || 'Have a look') : ''));
+  const out = [h2('What we\'re keeping up with')];
+  if (permits.now) {
+    out.push(h3('What goes in the creek'), p(esc(permitWords(permits.now, permits.before))), door('fivemile-discharges.html', 'What goes in'));
+  }
+  const road = of('road');
+  out.push(h3('Cardiff-Lynns Crossing Road'),
+    road.length ? road.map(line).join('')
+      : p(esc('We didn\'t find anything new on record about the road in ' + monthName(ed.month) + '.')),
+    door('fivemile-lynns-crossing.html', 'What we know, and who to call'));
+  const site = of('site');
+  if (site.length) out.push(h3('New on the site'), site.map(line).join(''));
+  const fixed = of('fixed');
+  if (fixed.length) out.push(h3('What we got wrong'), fixed.map(line).join(''));
+  return card(out.join(''));
+}
+
 function birthdaySection(monthKey, people) {
   if (!people.length) return '';
   const name = monthName(monthKey);
@@ -287,7 +360,7 @@ function birthdaySection(monthKey, people) {
     p(esc('Happy birthday from all of us along the creek.')));
 }
 
-function letterHtml(ed, stories, birthdays) {
+function letterHtml(ed, stories, birthdays, permits, notes) {
   const editionPage = 'fivemile-edition-' + ed.month + '.html';
   const issue = monthName(ed.ahead.month) + ' ' + ed.ahead.month.slice(0, 4);
   const masthead = table(
@@ -303,13 +376,14 @@ function letterHtml(ed, stories, birthdays) {
 
   const close = card(h2('The whole edition') +
     p(esc('Everything above and more, with how NOAA\'s outlook and FIVEMILE\'s call for ' + monthName(ed.month) + ' did.')) +
-    '<div style="margin:4px 0 10px;">' + button(SITE + editionPage, 'Read the ' + monthName(ed.month) + ' edition') + '</div>');
+    '<div style="margin:4px 0 10px;">' + button(SITE + editionPage, 'Read the ' + monthName(ed.month) + ' edition') + '</div>' +
+    p(esc('Did we miss something? Reply to this letter and tell us.')));
 
   const foot = '<p style="' + S.small + 'text-align:center;line-height:1.7;margin:4px 0 0;">FIVEMILE. One creek. One community.<br>' +
     '<a href="' + SITE + '" style="color:' + C.soft + ';">fivemile.now</a> \u00b7 ' +
     '<a href="mailto:letter@fivemile.now" style="color:' + C.soft + ';">letter@fivemile.now</a></p>';
 
-  const body = masthead + tiles(ed) + monthSection(ed, stories) + aheadSection(ed) + birthdaySection(ed.ahead.month, birthdays) + close + foot;
+  const body = masthead + tiles(ed) + monthSection(ed, stories) + keepingUpSection(ed, permits, notes) + aheadSection(ed) + birthdaySection(ed.ahead.month, birthdays) + close + foot;
   return table('<tr><td align="center" style="padding:20px 12px 28px;">' +
     '<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->' +
     '<div style="max-width:600px;margin:0 auto;text-align:left;">' + body + '</div>' +
@@ -487,10 +561,20 @@ async function main() {
     birthdays = [{ name: 'Jordan', town: 'Graysville', day: 4 }, { name: 'Sam', town: 'Brookside', day: 19 }];
   }
   const stories = await townStories(ed.month);
-  const html = letterHtml(ed, stories, birthdays);
+  /* A letter already on record keeps the counts it went out with, so its page
+     on the site can be written again later and still say the same thing. */
+  const issues = state.issues || [];
+  const onRecord = issues.find((x) => x.edition === month && x.status === 'sent' && x.permits);
+  const earlier = issues.filter((x) => x.edition < month && x.permits).sort((a, b) => a.edition.localeCompare(b.edition)).pop();
+  const permits = {
+    now: onRecord ? onRecord.permits : permitSnapshot(await readJson('fivemile-echo.json', null)),
+    before: earlier ? earlier.permits : null
+  };
+  const notes = (await readJson(NOTES_FILE, { notes: [] })).notes || [];
+  const html = letterHtml(ed, stories, birthdays, permits, notes);
   console.log(subject + ': ' + stories.length + ' stories, ' + (ed.ahead.dates || []).length + ' dates, ' + birthdays.length + ' birthdays.');
 
-  const webHtml = birthdays.length ? letterHtml(ed, stories, []) : html;
+  const webHtml = birthdays.length ? letterHtml(ed, stories, [], permits, notes) : html;
   const writeWeb = async () => {
     const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<meta name="robots" content="noindex"><title>' + esc(subject) + '</title>' +
@@ -517,7 +601,7 @@ async function main() {
   if (drafted && email) console.log('Updated the draft already in Buttondown.');
   if (!email) email = await createEmail(key, subject, body, mode === 'send');
   state.issues = (state.issues || []).filter((x) => !(x.edition === month && x.status === 'draft'));
-  state.issues.push({ edition: month, status: mode === 'send' ? 'sent' : 'draft', email: email.id || null, at: new Date().toISOString() });
+  state.issues.push({ edition: month, status: mode === 'send' ? 'sent' : 'draft', email: email.id || null, at: new Date().toISOString(), permits: permits.now });
   await fs.writeFile(at(STATE_FILE), JSON.stringify(state, null, 2) + '\n');
   if (mode === 'send') await writeWeb();
   console.log((mode === 'send' ? 'Sent' : 'Drafted') + ' in Buttondown: ' + (email.id || '(no id returned)'));

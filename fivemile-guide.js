@@ -240,7 +240,7 @@
         + '<span class="r gd-bcount">' + n + ' species</span></div>'
         + '<div class="d-body">'
         + '<p>' + esc(b.desc) + '</p>'
-        + '<div class="gd-gear"><em>What it asks for</em>' + esc(b.gear) + '</div>'
+        + '<div class="gd-gear"><em>What to wear</em>' + esc(b.gear) + '</div>'
         + '</div></div>';
     }).join('');
   }
@@ -319,7 +319,7 @@
       }).join('') + '</div>';
 
     if (sp.otw) {
-      html += '<div class="gd-otw"><em>What the old people said</em><p>' + esc(sp.otw) + '</p></div>';
+      html += '<div class="gd-otw"><em>Worth knowing</em><p>' + esc(sp.otw) + '</p></div>';
     }
 
     html += '<div class="gd-out">';
