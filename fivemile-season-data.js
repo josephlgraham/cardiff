@@ -16,7 +16,7 @@
       windowLabel: "January 1900",
       calendarLabel: "Jan 1",
       ticker: false,
-      summary: "An annual marker for the town itself. Incorporated January 1900."
+      summary: "The town's birthday. It was incorporated in January 1900."
     },
     {
       id: "tornado-siren-test",
@@ -30,7 +30,7 @@
       windowLabel: "First Wednesday of each month, 10:00 AM",
       calendarLabel: "First Wednesday, 10:00 AM",
       ticker: { emoji: "🚨", short: "Sirens test at 10:00 AM, no action needed" },
-      summary: "Jefferson County tests its outdoor warning sirens on the first Wednesday of each month at 10:00 AM. No action needed, it is a scheduled test."
+      summary: "Jefferson County tests its outdoor warning sirens on the first Wednesday of each month at 10:00 AM. It's only a test, so you don't need to do anything."
     },
     {
       /* Twice a month, which is why nth is a list. The recurrence code takes
@@ -168,7 +168,7 @@
       place: "Bill Noble Park, 5895 Bill Noble Drive, Gardendale",
       windowLabel: "Thursdays, 9:00 AM to 1:00 PM",
       calendarLabel: "Thursdays",
-      summary: "Growers set up on Thursday mornings at Bill Noble Park in Gardendale, which is close enough to be an ordinary errand from anywhere in the neighborhood. It runs from nine until one, May through September."
+      summary: "Growers set up on Thursday mornings at Bill Noble Park in Gardendale, which isn't a long drive from here. It runs from nine until one, May through September."
     },
     {
       id: "great-horned-owls",
@@ -182,7 +182,7 @@
       endDay: 15,
       windowLabel: "Jan - mid Feb",
       calendarLabel: "Jan - mid Feb",
-      summary: "The earliest nesters in the woods. On cold still nights in January the pairs call back and forth across the bottoms, already setting up to raise young while everything else is still waiting out the winter."
+      summary: "These owls nest before anything else in the woods. On cold, still nights in January you can hear the pairs call back and forth across the bottoms. They're getting ready to raise their young while it's still winter."
     },
     {
       id: "quadrantids",
@@ -196,7 +196,7 @@
       endDay: 4,
       windowLabel: "Around Jan 3 - 4",
       calendarLabel: "Around Jan 3 - 4",
-      summary: "The year's first major shower, short and sharp. The peak runs only a few hours, so a clear cold night around the third or fourth is the whole window. Worth bundling up for from a dark creek bottom."
+      summary: "The first big meteor shower of the year, and a short one. The best of it lasts only a few hours, so look on a clear night around the third or fourth. Bundle up and find a dark spot by the creek."
     },
     {
       id: "winter-wild-greens",
@@ -210,7 +210,7 @@
       endDay: 15,
       windowLabel: "Mid Jan - mid Mar",
       calendarLabel: "Mid Jan - mid Mar",
-      summary: "Chickweed, henbit, and bittercress green up in the cool months when little else will, along fence lines, garden edges, and disturbed ground. They are mild and tender now, before the heat turns them bitter."
+      summary: "Chickweed, henbit, and bittercress come up green in the cool months, when not much else will. Look along fence lines and garden edges. They're mild and tender now, and they turn bitter once it gets hot."
     },
     {
       id: "red-maple-bloom",
@@ -224,7 +224,7 @@
       endDay: 1,
       windowLabel: "Late Jan - Feb",
       calendarLabel: "Late Jan - Feb",
-      summary: "Among the first trees to flower, well ahead of any leaves. On a warm late-winter day the tops of the red maples flush a dull red across the bottoms, the earliest real hint that the year is turning back over."
+      summary: "Red maples bloom before they have any leaves. On a warm day late in winter, the treetops turn a dull red across the bottoms. It's one of the first signs that spring is coming."
     },
     {
       id: "candlemas-imbolc",
@@ -238,7 +238,7 @@
       endDay: 2,
       windowLabel: "Feb 1 - 2",
       calendarLabel: "Feb 1 - 2",
-      summary: "The cross-quarter point halfway between the winter solstice and the spring equinox. Older calendars marked it as the first stirring of spring, with candles, weather signs, and the watching-for-the-turn that later became Groundhog Day."
+      summary: "This is the halfway point between the first day of winter and the first day of spring. People used to light candles and watch the weather for a sign that winter was ending. That's where Groundhog Day comes from."
     },
     {
       id: "spring-peepers",
@@ -252,7 +252,7 @@
       endDay: 20,
       windowLabel: "Feb - Mar",
       calendarLabel: "Feb - Mar",
-      summary: "The first real sound of the turn. On warm wet evenings the peepers and upland chorus frogs start up in the wet bottoms and roadside ditches, loud enough to carry, well before anything has leafed out."
+      summary: "On warm, wet evenings the peepers and chorus frogs start up in the low ground and the ditches. You can hear them a long way off, well before the trees leaf out. It's the first real sound of spring."
     },
     {
       id: "ramps",
@@ -266,7 +266,7 @@
       endDay: 1,
       windowLabel: "Feb 15 - Apr 1",
       calendarLabel: "Feb 15 - Apr 1",
-      summary: "Earliest green on the creek bottoms. Look for the broad flat leaves before anything else leafs out. Smell confirms it."
+      summary: "The first green on the creek bottoms. Look for broad, flat leaves before anything else has leafed out. If you aren't sure, the smell will tell you."
     },
     {
       id: "morels",
@@ -280,7 +280,7 @@
       endDay: 30,
       windowLabel: "Mar - Apr",
       calendarLabel: "Mar - Apr",
-      summary: "Warm wet days, tulip poplar slopes, old orchards, and the sort of ground people keep half-secret for a reason."
+      summary: "Look on warm, wet days, under tulip poplars and in old orchards. Most people who find a good spot keep it to themselves."
     },
     {
       id: "spring-equinox",
@@ -293,7 +293,7 @@
       day: 20,
       windowLabel: "Around Mar 20",
       calendarLabel: "Around Mar 20",
-      summary: "Day and night in balance. Older planting calendars treated this as a real turning, not just a date on paper."
+      summary: "Day and night are about the same length. In older planting calendars, this was when the new season really began."
     },
     {
       id: "may-day-echoes",
@@ -305,7 +305,7 @@
       day: 1,
       windowLabel: "May 1",
       calendarLabel: "May 1",
-      summary: "Flowering, ribbons, bonfires, and spring-fire customs in older European calendars lived near this turning. Not a local legal holiday, just part of the longer seasonal inheritance."
+      summary: "People in Europe used to mark the start of May with flowers, ribbons, and bonfires. It isn't a legal holiday here, but it's one of the old turns of the year."
     },
     {
       id: "easter-season",
@@ -319,7 +319,7 @@
       endDay: 12,
       windowLabel: "Late Mar - early Apr",
       calendarLabel: "Moves each spring",
-      summary: "Christian spring observance gathered around older rebirth-season symbols, dawn worship, flowers, and egg imagery that long predate modern church calendars. The exact date moves year to year."
+      summary: "Christians celebrate the resurrection of Jesus. Many churches hold a service at sunrise. The date moves from year to year."
     },
     {
       id: "last-spring-frost",
@@ -331,7 +331,7 @@
       day: 20,
       windowLabel: "Around Mar 20",
       calendarLabel: "Around Mar 20",
-      summary: "Creek-bottom gardens can run a little later, but this is the frost date people still plan around."
+      summary: "Most people around here plan their gardens by this date. Low ground by the creek can still get a frost after it."
     },
     {
       id: "turkey-season",
@@ -345,7 +345,7 @@
       endDay: 8,
       windowLabel: "Spring (Mar - May)",
       calendarLabel: "Approx. Mar - May",
-      summary: "Gobblers, green-up, and early starts. Confirm Alabama dates each year before treating it as a legal calendar."
+      summary: "Turkey season starts early in the morning, about when the woods turn green. The state sets the dates each year, so check them before you go."
     },
     {
       id: "fireflies",
@@ -359,7 +359,7 @@
       endDay: 15,
       windowLabel: "Late May - Jun",
       calendarLabel: "Late May - Jun",
-      summary: "Usually two weeks in late May into early June in the creek bottoms. One of the better reasons to be out after dark."
+      summary: "They usually show for about two weeks, from late May into early June, in the creek bottoms. It's a good reason to be out after dark."
     },
     {
       id: "catfish-noodling",
@@ -373,7 +373,7 @@
       endDay: 31,
       windowLabel: "May 1 - Aug 31",
       calendarLabel: "May 1 - Aug 31",
-      summary: "Legal in Alabama May 1 through August 31. Half joke, half tradition. It earns its place."
+      summary: "It's legal in Alabama from May 1 through August 31. It's half joke and half tradition, and it belongs on the list."
     },
     {
       id: "summer-solstice",
@@ -386,7 +386,7 @@
       day: 21,
       windowLabel: "Around Jun 21",
       calendarLabel: "Around Jun 21",
-      summary: "The longest day of the year. Peoples across the Southeast watched solar turnings long before they lived on printed calendars, and later midsummer customs gathered around the same light."
+      summary: "The longest day of the year. Native people across the Southeast watched the sun for days like this one long before anybody here had a printed calendar."
     },
     {
       id: "midsummer-customs",
@@ -400,7 +400,7 @@
       endDay: 24,
       windowLabel: "Around Jun 21 - 24",
       calendarLabel: "Around Jun 21 - 24",
-      summary: "Bonfires, flower customs, and long-light celebrations sit near this point in older midsummer traditions. The shape of the season came first, the names came later."
+      summary: "In much of Europe, people kept the longest days of the year with bonfires and flowers. The customs are older than the names we have for them."
     },
     {
       id: "blackberries",
@@ -414,7 +414,7 @@
       endDay: 31,
       windowLabel: "Late Jun - Jul",
       calendarLabel: "Late Jun - Jul",
-      summary: "Late June into July along field edges and old clearings. The canes that were a nuisance all spring earn their keep now."
+      summary: "They ripen from late June into July, along field edges and old clearings. The canes were a nuisance all spring, and now they pay you back."
     },
     {
       id: "perseids",
@@ -428,7 +428,7 @@
       endDay: 13,
       windowLabel: "Around Aug 11 - 13",
       calendarLabel: "Around Aug 11 - 13",
-      summary: "Most reliable shower of the year. Summer heat, clear skies, and the creek bottom is a fine spot."
+      summary: "The meteor shower you can count on most. It comes in warm weather, and a dark spot by the creek is a fine place to watch."
     },
     {
       id: "muscadines",
@@ -442,7 +442,7 @@
       endDay: 30,
       windowLabel: "Aug - Sep",
       calendarLabel: "Aug - Sep",
-      summary: "August into September in the creek edge tangles and old fence lines. Native and wild and as local as it gets."
+      summary: "They ripen from August into September, along the creek and on old fence lines. They grow wild, and they've always been from here."
     },
     {
       id: "green-corn-time",
@@ -456,7 +456,7 @@
       endDay: 31,
       windowLabel: "Aug",
       calendarLabel: "August",
-      summary: "Across the Southeast, many Native communities tied ceremony to the corn cycle rather than one fixed printed date. Timing varied by people and place, which is part of the point."
+      summary: "Many Native people across the Southeast held a ceremony when the corn came ripe. It didn't have one set date. It depended on the people, the place, and the corn."
     },
     {
       id: "dove-season",
@@ -470,7 +470,7 @@
       endDay: 31,
       windowLabel: "Sep 1 - Oct",
       calendarLabel: "Approx. Sep - Oct",
-      summary: "Opens September 1 in Alabama. A big deal in rural communities and worth keeping on the fall list."
+      summary: "Opens September 1 in Alabama. It's a big deal out in the country."
     },
     {
       id: "fall-equinox",
@@ -483,7 +483,7 @@
       day: 22,
       windowLabel: "Around Sep 22",
       calendarLabel: "Around Sep 22",
-      summary: "The second balance point of the year, when old harvest calendars and the land itself both start leaning harder into fall."
+      summary: "Day and night are about the same length again. From here on the nights get longer, and it starts to feel like fall."
     },
     {
       id: "all-hallows-turn",
@@ -497,7 +497,7 @@
       endDay: 1,
       windowLabel: "Oct 31 - Nov 1",
       calendarLabel: "Oct 31 - Nov 1",
-      summary: "Old end-of-harvest and turning-to-winter customs gathered around this edge of the year long before modern porch decorations got there first."
+      summary: "People marked the end of the harvest and the start of winter around this time, long before anybody set a pumpkin on a porch."
     },
     {
       id: "christmas-tide",
@@ -511,7 +511,7 @@
       endDay: 6,
       windowLabel: "Dec 24 - Jan 6",
       calendarLabel: "Dec 24 - Jan 6",
-      summary: "Christian Christmas observance landed on a season already full of fire, evergreen, feast, and return-of-light customs. The church calendar came later than the winter turning it settled onto."
+      summary: "Christians celebrate the birth of Jesus. It comes at the darkest time of the year, when people already had old customs of fires, feasts, and evergreens."
     },
     {
       id: "squirrel-season",
@@ -525,7 +525,7 @@
       endDay: 28,
       windowLabel: "Oct - Feb",
       calendarLabel: "Approx. Oct - Feb",
-      summary: "One of the friendlier seasons to learn because the sign is obvious and the rhythm is simple."
+      summary: "This is a good one to learn on, because it isn't hard to tell where they've been."
     },
     {
       id: "orionids",
@@ -537,7 +537,7 @@
       day: 21,
       windowLabel: "Around Oct 21",
       calendarLabel: "Around Oct 21",
-      summary: "Peaks around October 21. Debris from Halley's Comet. Good from a dark creek bottom with no moon interference."
+      summary: "It's at its best around October 21. The streaks are dust left behind by Halley's Comet. Look from a dark spot by the creek on a night without much moon."
     },
     {
       id: "deer-season",
@@ -551,7 +551,7 @@
       endDay: 31,
       windowLabel: "Nov - Jan",
       calendarLabel: "Approx. Nov - Jan",
-      summary: "Still the big woods conversation once the leaves turn and the mornings sharpen up."
+      summary: "It's still what people talk about once the leaves turn and the mornings get cold."
     },
     {
       id: "first-fall-frost",
@@ -577,7 +577,7 @@
       endDay: 15,
       windowLabel: "After first frost",
       calendarLabel: "After first frost (around mid-November)",
-      summary: "Post-first-frost only. Before the frost they will pucker you. After it, they are worth the walk. The ridges hold them longest."
+      summary: "Wait for the first frost. Before it, they'll pucker your mouth. After it, they're worth the walk. They last longest on the ridges."
     },
     {
       id: "leonids",
@@ -589,7 +589,7 @@
       day: 17,
       windowLabel: "Around Nov 17",
       calendarLabel: "Around Nov 17",
-      summary: "Peaks around November 17. Can produce bursts in active years. Worth stepping outside even in a quiet year."
+      summary: "It's at its best around November 17. Some years it puts on a real show. It's worth stepping outside even in a quiet year."
     },
     {
       id: "geminids",
@@ -603,7 +603,7 @@
       endDay: 14,
       windowLabel: "Around Dec 13 - 14",
       calendarLabel: "Around Dec 13 - 14",
-      summary: "Cold but worth it. Often the most active shower of the year, which is unusual because it does not come from a comet."
+      summary: "It's cold out, but it's worth it. This is often the busiest meteor shower of the year. Most showers come from a comet, and this one doesn't."
     },
     {
       id: "winter-solstice",
@@ -616,7 +616,7 @@
       day: 21,
       windowLabel: "Around Dec 21",
       calendarLabel: "Around Dec 21",
-      summary: "The shortest day of the year. Long before modern Christmas calendars, people marked this dark turn with sky watching, fire, evergreens, and return-of-light traditions."
+      summary: "The shortest day of the year. Long before Christmas was on a calendar, people marked this day with fires and evergreens, because the light was about to come back."
     },
     {
       id: "hhw-collection-spring-2026",
@@ -631,7 +631,7 @@
       calendarLabel: "Apr 25, 2026",
       ticker: { emoji: "♻️", title: "Household Hazardous Waste Drop-Off", short: "First Baptist Gardendale · 8 AM to 11:30 AM" },
       link: "https://www.jccal.org/Default.asp?ID=2294&pg=Electronics+Hazardous+Materials",
-      summary: "Jefferson County HHW drop-off. The nearest site to these towns is First Baptist Church, Gardendale (940 Main St.). Accepts chemicals, paint, batteries, and other household hazardous materials. 8:00 AM to 11:30 AM."
+      summary: "The county will take your old paint, batteries, and household chemicals. The closest site to us is First Baptist Church, Gardendale (940 Main St.). 8:00 AM to 11:30 AM."
     },
     {
       id: "electronics-dropoff-may-2026",
@@ -646,7 +646,7 @@
       calendarLabel: "May 9, 2026",
       ticker: { emoji: "♻️", short: "Center Point Satellite Courthouse · 9 AM to 11:30 AM" },
       link: "https://www.jccal.org/Default.asp?ID=2294&pg=Electronics+Hazardous+Materials",
-      summary: "Jefferson County electronics and paper shredding event at Center Point Satellite Courthouse, 2651 Center Point Parkway. Accepts computers, TVs, phones, printers, cables, and more. 9:00 AM to 11:30 AM."
+      summary: "The county will take old electronics and shred your papers at Center Point Satellite Courthouse, 2651 Center Point Parkway. Bring old computers, TVs, phones, printers, and cables. 9:00 AM to 11:30 AM."
     },
     {
       id: "electronics-dropoff-june-2026",
@@ -661,7 +661,7 @@
       calendarLabel: "Jun 13, 2026",
       ticker: { emoji: "♻️", short: "Valley Reclamation Facility, Bessemer · 9 AM to 11:30 AM" },
       link: "https://www.jccal.org/Default.asp?ID=2294&pg=Electronics+Hazardous+Materials",
-      summary: "Jefferson County electronics and paper shredding event at Valley Reclamation Facility, 3923 Clear Water Drive, Bessemer. Accepts computers, TVs, phones, printers, cables, and more. 9:00 AM to 11:30 AM."
+      summary: "The county will take old electronics and shred your papers at Valley Reclamation Facility, 3923 Clear Water Drive, Bessemer. Bring old computers, TVs, phones, printers, and cables. 9:00 AM to 11:30 AM."
     },
     {
       id: "hhw-collection-fall-2026",
@@ -676,7 +676,7 @@
       calendarLabel: "Oct 17, 2026",
       ticker: { emoji: "♻️", title: "Household Hazardous Waste Drop-Off", short: "Camp Ketona · 8 AM to 11:30 AM" },
       link: "https://www.jccal.org/Default.asp?ID=2294&pg=Electronics+Hazardous+Materials",
-      summary: "Jefferson County HHW drop-off. The nearest site to these towns is Camp Ketona (121 County Shop Road). Accepts chemicals, paint, batteries, and other household hazardous materials. 8:00 AM to 11:30 AM."
+      summary: "The county will take your old paint, batteries, and household chemicals. The closest site to us is Camp Ketona (121 County Shop Road). 8:00 AM to 11:30 AM."
     },
     {
       id: "electronics-dropoff-sep-2026",
@@ -691,7 +691,7 @@
       calendarLabel: "Sep 12, 2026",
       ticker: { emoji: "♻️", short: "Birmingham City Hall/Lynn Henley Park · 9 AM to 11:30 AM" },
       link: "https://www.jccal.org/Default.asp?ID=2294&pg=Electronics+Hazardous+Materials",
-      summary: "Jefferson County electronics and paper shredding event at Birmingham City Hall/Lynn Henley Park, 710 20th Street North. Accepts computers, TVs, phones, printers, cables, and more. 9:00 AM to 11:30 AM."
+      summary: "The county will take old electronics and shred your papers at Birmingham City Hall/Lynn Henley Park, 710 20th Street North. Bring old computers, TVs, phones, printers, and cables. 9:00 AM to 11:30 AM."
     }
   ];
 
@@ -1020,22 +1020,22 @@
     const title = String(entry.title || "");
 
     if (edge === "start") {
-      if (title === "Easter season") return "This year's movable Easter window starts here, carrying older rebirth-season symbols into the Christian spring calendar.";
-      if (title === "Christmas tide") return "This Christmas window opens here, landing on a season that was already full of fire, evergreen, and return-of-light customs.";
-      if (lane === "hunting") return "This is the opening edge of the season window. Check current Alabama rules before treating it like a legal green light.";
-      if (lane === "nature") return "This is the opening edge of the window, when the signs usually start showing up in the bottoms, edges, or woods.";
-      if (lane === "tradition" || category === "christian calendar" || category === "tradition") return "This observance starts here on this year's calendar, even if the deeper seasonal roots run older than the printed dates.";
-      if (lane === "celestial") return "This sky window starts here, which is your cue to begin watching before it slips past.";
-      return "This is the opening edge of the window, when the season begins to show itself in a more readable way.";
+      if (title === "Easter season") return "Easter season starts here this year. The date moves from year to year.";
+      if (title === "Christmas tide") return "Christmas season starts here.";
+      if (lane === "hunting") return "The season opens here. Check this year's Alabama rules before you go.";
+      if (lane === "nature") return "This is about when you'll start to see the first signs of it.";
+      if (lane === "tradition" || category === "christian calendar" || category === "tradition") return "This starts here on this year's calendar.";
+      if (lane === "celestial") return "This is when to start watching the sky for it.";
+      return "This is about when it starts.";
     }
 
-    if (title === "Easter season") return "This year's movable Easter window trails off here, but the older spring symbols and the season itself keep running past the printed date.";
-    if (title === "Christmas tide") return "This Christmas window closes here, even though the winter turning and its older customs always run deeper than the church calendar.";
-    if (lane === "hunting") return "This is the closing edge of the season window. After this point, it drops off the legal calendar even if the woods still feel the same.";
-    if (lane === "nature") return "This is usually the trailing edge of the window, when the season starts handing off to whatever comes next.";
-    if (lane === "tradition" || category === "christian calendar" || category === "tradition") return "This observance closes here on the printed calendar, but the seasonal meaning around it usually lingers longer.";
-    if (lane === "celestial") return "This sky window is tapering out here, so it is the last clean stretch to catch it without waiting another year.";
-    return "This is the trailing edge of the window, when the season starts letting go and giving way to the next marker.";
+    if (title === "Easter season") return "Easter season ends here this year.";
+    if (title === "Christmas tide") return "Christmas season ends here.";
+    if (lane === "hunting") return "The season closes here. After this it isn't legal until it opens again.";
+    if (lane === "nature") return "This is about when it ends for the year.";
+    if (lane === "tradition" || category === "christian calendar" || category === "tradition") return "This ends here on this year's calendar.";
+    if (lane === "celestial") return "This is about your last good chance to see it this year.";
+    return "This is about when it ends.";
   }
 
   function getCalendarMonths(referenceDate, monthCount) {

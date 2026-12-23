@@ -282,7 +282,8 @@
 // v135 lets the list of cities on One Five Mile scroll. See DECISIONS.md 106.
 // v136 evens the spacing on One Five Mile. See DECISIONS.md 106.
 // v137 rewords the News page in plain words. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v137';
+// v138 rewords the calendar and its entries. See DECISIONS.md 107.
+const CACHE_NAME = 'fivemile-v138';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
