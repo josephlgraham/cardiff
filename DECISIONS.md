@@ -6712,5 +6712,8 @@ history only.
   the higher 1970 figure.
 - **The Five Mile Creek District bought the CSX corridor**, on the Freshwater
   Land Trust's own account. The page used to say six cities and the Trust did.
+- **Joe's family can be named where the public record names them.** Joe's word,
+  23 December 2026, about the 1962 water story and the house moved in 2009.
+  Newspapers and records only. Family stories still stay in the books.
 - **The story now starts in 1814**, with the Creek giving up the land, because
   farmers were not the first people here.
