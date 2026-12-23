@@ -156,17 +156,27 @@
        row is about, and a heading is what a crawler reads as one. The class
        does all the styling either way, and the global reset zeroes the
        heading's margins, so nothing about it looks different. */
-    return '<li class="hz-row"' +
+    /* Folded to the date, the badges and the headline. The note and the source
+       are inside, one tap away. It is the browser's own details element, so
+       every word is still in the HTML and find on page still reaches it. See
+       DECISIONS.md 109. */
+    return '<li class="hz-row hz-fold"' +
       (fact.id ? ' id="' + esc(fact.id) + '"' : '') +
       (fact.topic ? ' data-topic="' + esc(fact.topic) + '"' : '') + '>' +
-      '<div class="hz-top">' +
-        '<span class="hz-when">' + esc(fact.when) + '</span>' +
-        '<span class="town-badge">' + esc(fact.town) + '</span>' +
-        tag +
-      '</div>' +
-      '<h3 class="hz-title">' + esc(fact.title) + '</h3>' +
-      '<p class="hz-note">' + esc(fact.note) + '</p>' +
-      src +
+      '<details>' +
+        '<summary>' +
+          '<div class="hz-top">' +
+            '<span class="hz-when">' + esc(fact.when) + '</span>' +
+            '<span class="town-badge">' + esc(fact.town) + '</span>' +
+            tag +
+          '</div>' +
+          '<h3 class="hz-title">' + esc(fact.title) + '</h3>' +
+        '</summary>' +
+        '<div class="hz-in">' +
+          '<p class="hz-note">' + esc(fact.note) + '</p>' +
+          src +
+        '</div>' +
+      '</details>' +
     '</li>';
   }
 

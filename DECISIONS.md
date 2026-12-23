@@ -6659,6 +6659,27 @@ stays as it was, since editions are frozen. See 74.
 
 ---
 
+## 108. Cardiff-Lynns Crossing Road has its own page, off the top menu
+**Decided:** December 2026. Joe's biggest concern, kept off One Five Mile by 106.
+
+- **Where it is.** `fivemile-lynns-crossing.html`, in the sitemap and so in the
+  search. The top menu is full, so it is reached from a short panel on the front
+  page, from Linn Crossing on Heritage, and from the obituary on Cardiff's page.
+- **Both sides, and no verdict.** The county's position and Brookside's are given
+  as WBRC reported them. The page says what the law turns on and what we have
+  not found. It does not say who is right, and it names no neighbor.
+- **On record only.** Nothing told in private goes on it.
+- **County Road 71.** The federal trestle survey uses that number at Linn
+  Crossing. The page does not say it is this road's number, because no source
+  has tied the two together yet.
+- **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
+  the Town Hall one in 106. It carries no date because we have not found one.
+
+**Revisit if:** the county and Brookside settle it, a record shows when the road
+came into Brookside, or the road is paved.
+
+---
+
 ## 109. Cardiff starts in 1890, and Heritage gets more town stories
 **Decided:** December 2026. Joe asked for a big Heritage update and chose town
 history only.
@@ -6678,5 +6699,11 @@ history only.
 - **A summary can have paragraphs.** A blank line in a chapter's `summary`
   starts a new one, in `fivemile-heritage-chapter.js`.
 
-108 is taken by another change on its way in. The other chapters follow in
+- **Timeline entries are folded.** Joe's ask. A chapter's timeline shows the
+  date, the badges and the headline, and an entry opens to its note and its
+  source. It is a plain `<details>`, so the words stay in the HTML and it works
+  without a script. A link to one entry, a chapter page plus #its-id, opens it,
+  and printing opens them all.
+
+The other chapters follow in
 later steps, and Joe reads each one before it goes live.

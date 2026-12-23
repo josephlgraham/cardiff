@@ -101,6 +101,8 @@ section.blk[id]{scroll-margin-top:18px}
    ladder rungs make. */
 .panel .ch-fig{background:none;border:none;border-radius:0}
 .panel .ch-fig img{border-radius:6px}
+/* A plate between two paragraphs, on the road page. */
+.panel > .ch-fig + p{margin-top:18px}
 .panel .ch-fig figcaption{padding:10px 0 0;border-top:1px solid var(--fm-rule);margin-top:11px}
 
 /* ---------------------------------------------------------------------------
@@ -368,6 +370,22 @@ section.blk[id]{scroll-margin-top:18px}
 /* Card prose size, the same as .ch-note over it. It was 16, half a pixel off
    the panel prose on the same page for no reason. See DECISIONS.md 80. */
 .hz-note{font-size:16.5px;line-height:1.55;color:var(--ink2);margin:0;max-width:68ch}
+/* A folded row in a chapter's timeline. The padding is on the summary, so the
+   whole strip is the tap target. */
+/* The margin clears the masthead and the strip when a link lands here. */
+.hz-row.hz-fold{padding:0;scroll-margin-top:236px}
+.hz-fold summary{position:relative;list-style:none;cursor:pointer;padding:18px 58px 18px 30px}
+.hz-fold summary::-webkit-details-marker{display:none}
+.hz-fold summary .hz-title{margin-bottom:0}
+.hz-fold summary::after{content:"";position:absolute;right:26px;top:50%;width:9px;height:9px;
+  margin-top:-7px;border:solid var(--fm-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hz-fold details[open] > summary::after{transform:rotate(225deg);margin-top:-2px}
+.hz-fold summary:hover .hz-title{color:var(--red)}
+.hz-fold summary:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
+.hz-fold details[open] > summary{padding-bottom:8px}
+.hz-in{padding:0 24px 18px 30px}
+.hz-in .hz-src a{display:inline-block;padding:6px 0}
+
 /* Coalburg and Republic on the hub run longer than a dated row, so a row can
    hold more than one paragraph. */
 .hz-note + .hz-note{margin-top:10px}
@@ -569,6 +587,9 @@ section.blk[id]{scroll-margin-top:18px}
      tag already wrap onto a second line by themselves. */
   .hz-row{padding:16px 16px 16px 24px}
   .hz-row::before{left:10px;top:16px;bottom:16px}
+  .hz-fold summary{padding:16px 46px 16px 24px}
+  .hz-fold summary::after{right:20px}
+  .hz-in{padding:0 16px 16px 24px}
   .hz-gap{padding:15px 16px}
   .hz-panel > .empty{padding:18px 16px}
   .src-note{padding:18px 16px}
