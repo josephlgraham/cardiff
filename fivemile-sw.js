@@ -285,7 +285,9 @@
 // v138 rewords the calendar and its entries. See DECISIONS.md 107.
 // v139 has five towns at the core of One Five Mile. See DECISIONS.md 106.
 // v140 rewords the Almanac. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v140';
+// v141 adds Google Calendar to the calendar and redraws the share row. See
+// DECISIONS.md 93 and 112.
+const CACHE_NAME = 'fivemile-v141';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

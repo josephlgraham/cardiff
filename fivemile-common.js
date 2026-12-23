@@ -1138,9 +1138,7 @@ window.FivemileCreekLines = Object.freeze({
       'stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
   }
 
-  /* `text` is what a screen reader gets. `short` is what fits in a tile at
-     375px without wrapping onto a second line and making one tile taller than
-     the rest. */
+  /* `text` is what a screen reader gets. `short` is the word on the button. */
   function control(kind, text, iconName, short) {
     var el = document.createElement(kind);
     el.className = 'fm-share-btn';
@@ -1159,15 +1157,19 @@ window.FivemileCreekLines = Object.freeze({
 
     var url = canonicalUrl();
     var title = shareTitle();
-    var canSheet = typeof navigator.share === 'function';
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    /* A phone's own share sheet already holds texting, email, Facebook and
+       whatever else is on it, so a phone gets that and a way to copy the link.
+       A computer gets the three written out. See DECISIONS.md 112. */
+    var canSheet = coarse && typeof navigator.share === 'function';
 
     var row = document.createElement('div');
     row.className = 'fm-share';
 
     var kick = document.createElement('span');
     kick.className = 'fm-share-kick';
-    kick.textContent = 'Share';
-    row.appendChild(kick);
+    kick.textContent = 'Share this page';
+    if (!canSheet) row.appendChild(kick);
 
     var status = document.createElement('span');
     status.className = 'fm-share-said';
@@ -1176,7 +1178,8 @@ window.FivemileCreekLines = Object.freeze({
 
     /* The label says what will actually happen. On a phone this opens the
        system sheet; on a laptop there usually is none, so it copies. */
-    var first = control('button', canSheet ? 'Share' : 'Copy link', canSheet ? 'share' : 'link', canSheet ? 'Share' : 'Copy');
+    var first = control('button', canSheet ? 'Share this page' : 'Copy link', canSheet ? 'share' : 'link');
+    if (canSheet) first.className += ' is-main';
     first.addEventListener('click', function () {
       if (canSheet) {
         navigator.share({ title: title, url: url }).catch(function (error) {
@@ -1193,7 +1196,7 @@ window.FivemileCreekLines = Object.freeze({
     row.appendChild(first);
 
     if (canSheet) {
-      var copy = control('button', 'Copy link', 'link', 'Copy');
+      var copy = control('button', 'Copy link', 'link');
       copy.addEventListener('click', function () {
         copyLink(url).then(function () { say(status, 'Link copied.'); })
           .catch(function () { say(status, 'Could not copy. The link is in the address bar.'); });
@@ -1201,29 +1204,30 @@ window.FivemileCreekLines = Object.freeze({
       row.appendChild(copy);
     }
 
-    var fb = control('a', 'Facebook', 'facebook');
-    fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
-    fb.target = '_blank';
-    fb.rel = 'noopener';
-    row.appendChild(fb);
+    if (!canSheet) {
+      var fb = control('a', 'Facebook', 'facebook');
+      fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+      fb.target = '_blank';
+      fb.rel = 'noopener';
+      row.appendChild(fb);
 
-    /* Text and email are plain links to whatever the reader already has open.
-       No script, no account, nothing watching. Plenty of people here will pass
-       a page on by texting it to one person rather than posting it to
-       everybody, and that is worth a button of its own. */
-    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (coarse) {
-      var sms = control('a', 'Text', 'text');
-      /* iOS wants sms:& and Android wants sms:?. sms:?& is read correctly by
-         both, which is the only reason it is written that way. */
-      sms.href = 'sms:?&body=' + encodeURIComponent(title + ' ' + url);
-      row.appendChild(sms);
+      /* Text and email are plain links to whatever the reader already has open.
+         No script, no account, nothing watching. Plenty of people here will pass
+         a page on by texting it to one person rather than posting it to
+         everybody, and that is worth a button of its own. */
+      if (coarse) {
+        var sms = control('a', 'Text', 'text');
+        /* iOS wants sms:& and Android wants sms:?. sms:?& is read correctly by
+           both, which is the only reason it is written that way. */
+        sms.href = 'sms:?&body=' + encodeURIComponent(title + ' ' + url);
+        row.appendChild(sms);
+      }
+
+      var mail = control('a', 'Email', 'mail');
+      mail.href = 'mailto:?subject=' + encodeURIComponent(title) +
+        '&body=' + encodeURIComponent(title) + '%0A%0A' + encodeURIComponent(url);
+      row.appendChild(mail);
     }
-
-    var mail = control('a', 'Email', 'mail');
-    mail.href = 'mailto:?subject=' + encodeURIComponent(title) +
-      '&body=' + encodeURIComponent(title) + '%0A%0A' + encodeURIComponent(url);
-    row.appendChild(mail);
 
     /* A copy to keep. Only a page whose opening carries data-share-download
        gets this, and today that is the monthly edition, whose PDF is printed
@@ -1234,7 +1238,7 @@ window.FivemileCreekLines = Object.freeze({
     var keep = main.querySelector('[data-share-download]');
     if (keep) {
       var file = keep.getAttribute('data-share-download');
-      var dl = control('a', 'Download a copy as a PDF', 'download', 'Download');
+      var dl = control('a', 'Download a copy as a PDF', 'download', 'Download PDF');
       dl.className += ' fm-share-dl';
       dl.href = file;
       dl.setAttribute('download', file);
