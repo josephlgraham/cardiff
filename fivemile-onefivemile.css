@@ -55,7 +55,7 @@
 }
 /* Beside the map: the count, the rank, and the ladder, one height with it. */
 @media (min-width:900px){
-  .ofm-builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:stretch}
+  .ofm-builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,364px);align-items:stretch}
   .ofm-map{display:flex;align-items:center}
   .ofm-side{background:#FAF6EE;border:1px solid #DDCFB8;border-radius:14px;padding:18px 16px}
   .ofm-places,.ofm-tally{grid-column:1/-1}
@@ -120,10 +120,10 @@
 .ofm-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#C8102E}
 
 /* The ladder. Every rung is placed by transform, so a tap slides the new town
-   past its neighbors. The window shows nine rungs, or three on a phone. It
+   past its neighbors. The window shows seven rungs, or three on a phone. It
    follows the new town, and it scrolls to every other one. */
 .ofm-ladder .ofm-mixhd{margin:0 0 8px!important;font-weight:400;font-size:11.5px;letter-spacing:0;text-transform:none}
-.ofm-rungs{position:relative;height:378px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b39b74 transparent;scrollbar-gutter:stable}
+.ofm-rungs{position:relative;height:294px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b39b74 transparent;scrollbar-gutter:stable}
 .ofm-rungs:focus-visible{outline:2px solid #C8102E;outline-offset:2px;border-radius:10px}
 .ofm-run{position:relative;overflow:hidden}
 @media (max-width:899px){.ofm-rungs{height:126px}.ofm-ladder .ofm-mixhd{margin-bottom:4px!important}}
@@ -150,22 +150,22 @@
   .ofm-map.panel{padding:4px}
   .ofm-map svg{height:max(270px,calc(100svh - 398px));max-height:96vw}
   .ofm-lbl{font-size:44px;stroke-width:8px}
-  .ofm-lbl.is-on:not(.is-home):not(.is-last){opacity:0}
+  .ofm-lbl.is-on:not(.is-home):not(.is-coal):not(.is-last){opacity:0}
   .ofm-credit{font-size:24px}
 }
 
 /* The places in two groups, our coal towns and the neighbors, each a grid that
-   meets both edges. Fifteen go five across, three, or two with the last one
-   wide. Eight go four across or two. */
+   meets both edges. Five go five across, three over two, or two with the last
+   one wide. Eight go four across or two. */
 .ofm-places{display:block}
 .ofm-places .ofm-mixhd{margin:6px 0 8px!important;font-weight:400}
 .ofm-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .ofm-place{justify-content:space-between;text-align:left}
 @media (max-width:599px){.ofm-place{padding:6px 9px;gap:4px}}
 @media (max-width:599px){.ofm-chips.is-core .ofm-place:last-child{grid-column:1/-1}}
-@media (min-width:600px){.ofm-chips.is-core{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:760px){.ofm-chips:not(.is-core){grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:1000px){.ofm-chips.is-core{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:600px){.ofm-chips.is-core{grid-template-columns:repeat(6,minmax(0,1fr))}.ofm-chips.is-core .ofm-place{grid-column:span 2}.ofm-chips.is-core .ofm-place:nth-child(n+4){grid-column:span 3}}
+@media (min-width:900px){.ofm-chips.is-core{grid-template-columns:repeat(5,minmax(0,1fr))}.ofm-chips.is-core .ofm-place:nth-child(n){grid-column:auto}}
 
 /* The snake, 1754. */
 .ofm-snake{display:grid;gap:14px;margin-bottom:18px}
@@ -180,13 +180,12 @@
    there is room. On a phone only the last one tapped is named. */
 .ofm-dot{fill:#FAF6EE;stroke:#1C1208;stroke-width:4;cursor:pointer}
 .ofm-dot.is-on{fill:#C8102E;stroke:#fff}
-.ofm-lbl.is-coal{font-size:22px;stroke-width:5px}
+.ofm-lbl.is-coal{font-size:26px;stroke-width:6px}
 .ofm-lbl.is-coal,.ofm-lbl.is-coal.is-on{opacity:1}
 .ofm-lbl.is-coal.is-on{fill:#1C1208;stroke:#FAF6EE}
 @media (max-width:599px){
   .ofm-dot{r:13px;stroke-width:5}
-  .ofm-lbl.is-coal,.ofm-lbl.is-coal.is-on{opacity:0;font-size:44px;stroke-width:9px}
-  .ofm-lbl.is-coal.is-last{opacity:1}
+  .ofm-lbl.is-coal{font-size:40px;stroke-width:9px}
 }
 .ofm-out{font-size:16px;color:#4a3418;line-height:1.45;margin:0 0 12px}
 .ofm-core{margin-top:18px}

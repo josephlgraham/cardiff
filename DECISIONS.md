@@ -6622,7 +6622,8 @@ wants an item for a month that is thin.
   Joe's word.
 - **The ladder.** Every city and town with land in Jefferson
   County by 2020 population, with the new town sliding up or down as places
-  are tapped. On a wide screen the count and nine rungs sit beside the map.
+  are tapped. On a wide screen the count and seven rungs sit beside the map,
+  so the map fills its card with the same edge all around.
   On a phone it is three rungs that hold to the foot of the screen, so the
   list moves in view of the map and the places. It reads the `rank` list the tally already used,
   and a town that joins drops off the list. The list scrolls to every other
@@ -6641,15 +6642,15 @@ wants an item for a month that is thin.
   a reader home, and the old page is in git before this change.
 - **Words people search for** are in the text: merge, Interstate 422, Jefferson
   County, and every place on the map by name.
-- **Our coal towns are the core.** At Joe's word, December 2026, the town the
-  page starts with is the places on Along the creek in Heritage, in the same
-  order, less Coalburg, which is mostly inside Birmingham. That is fifteen.
-  The twelve that are not census places are dots from USGS GNIS, spelled as
-  Heritage spells them. They have no count, and the page says so instead of
-  guessing. Which town a dot is inside comes from the 2020 census shapes.
-  Republic and Watson stay in, with what happened there in 2011. Adamsville
-  and Forestdale are a second set. Sylvan Springs can't be picked and is
-  drawn for bearings only.
+- **Five towns are the core.** Graysville, Cardiff, Brookside, Republic and
+  Watson. For a day it was all fifteen places on Along the creek in Heritage,
+  and Joe said the points muddied the message. Five of those are inside
+  Graysville already. The small ones outside the line sit beside Republic,
+  Watson or Graysville, so the page's words name them and the map doesn't.
+  Republic and Watson are dots from USGS GNIS. They have no count, and the page
+  says so instead of guessing. They stay in, with what happened there in 2011.
+  Adamsville and Forestdale are a second set. Sylvan Springs can't be picked
+  and is drawn for bearings only.
 - **Join, or Die.** Joe wanted the snake because it stirs people. It is the
   Boston Gazette's copy of 21 May 1754, beside Foreman's column as an older
   case of the same argument, and the words say it is stronger than we mean.
