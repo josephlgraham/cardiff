@@ -6836,3 +6836,20 @@ Still open: gusts from August 18 to September 4, 2026 never passed 1 mph, while
 the airport had some over 30. Those are left as recorded until somebody knows why.
 
 **Revisit if:** the station is down often enough that the log is mostly airport.
+
+---
+
+## 114. An edition that was wrong gets a correction, not a rewrite
+**Decided:** December 2026, at Joe's word. Amends 74.
+
+The recheck in 113 found that our station had counted some rain twice. The
+January edition printed 10.62 inches and the right figure is 8.72. March printed
+6.82 and it is 5.62, which also makes March about normal and not wet.
+
+74 freezes an edition because its call is what the next one scores. That still
+holds, so the words and figures stay as printed. A `corrections` list in the
+edition's JSON, added by hand, is shown at the top of the page, and the PDF is
+printed again with it on.
+
+**Revisit if:** a mistake turns up in a forecast's score, which a note at the
+top would not put right.

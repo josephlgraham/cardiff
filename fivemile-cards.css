@@ -792,6 +792,8 @@ a.card-post:hover .p-lf h3{color:var(--red)}
   color:var(--red);margin:0 0 4px}
 .card-notice h3{margin:0 0 5px;font-size:17px;font-weight:700;line-height:1.3}
 .card-notice p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink2)}
+/* The rule above is stronger than .n-kick alone and was setting the label as big as the words. */
+.card-notice .n-kick{font-size:11px;color:var(--red);margin:0 0 4px}
 .n-src{font-family:var(--mono);font-size:11px;color:var(--fm-muted);margin-top:9px}
 .n-src a{color:inherit}
 .card-notice.info{border-left-color:var(--masthead)}
