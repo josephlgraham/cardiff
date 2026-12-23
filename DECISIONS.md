@@ -2343,7 +2343,7 @@ extension:
 
 - `.json` is **network-first**. Data changes, and a reader should get the
   current copy.
-- `.css` and `.js` are **cache-first**. Code and styles change on a deploy, and
+- `.css` and `.js` are **cache-first** (until 111). Code and styles change on a deploy, and
   a bumped `CACHE_NAME` is what evicts them.
 
 The calendar reads two files. `turnings.json` is data and is called data, so it
@@ -6625,7 +6625,8 @@ wants an item for a month that is thin.
   are tapped. On a wide screen the count and nine rungs sit beside the map.
   On a phone it is three rungs that hold to the foot of the screen, so the
   list moves in view of the map and the places. It reads the `rank` list the tally already used,
-  and a town that joins drops off the list.
+  and a town that joins drops off the list. The list scrolls to every other
+  city and town, and a tap on a place brings the new town back into view.
 - **The obituary** is `fivemile-cardiff.html`, unlisted: noindex, not in the
   nav or the sitemap, reached from the word Cardiff in the opening. It says
   plainly that Cardiff is still a town on paper. The photograph is the
@@ -6758,3 +6759,24 @@ the news page print only the first sentence, so "only held as needed" is in the
 first sentence. Editions already published keep the old wording. See 74.
 
 **Revisit if:** the council starts meeting on a regular night again.
+
+---
+
+## 111. Styles and scripts come from the network first
+**Decided:** December 2026, after Joe saw the 1754 snake at full size. Extends 43.
+
+The service worker took pages from the network and styles and scripts from its
+cache. So on the first visit after a change, a reader who had been here before
+got the new page with the old styles, and it looked broken. That is the split
+43 warns about, two halves of one page that did not travel together.
+
+Styles and scripts now ask the server first. A file that has not changed comes
+back as a short "same as before", so the cost is one quick question per file.
+If there is no answer in four seconds the saved copy is used, and it is used
+with no connection at all. Photographs and icons still come from the cache.
+
+Version numbers on every link would save that question, but somebody would
+have to raise the right one on every page, every time. One Five Mile carries
+one because readers still had the old worker when it was fixed.
+
+**Revisit if:** pages get noticeably slower on a weak signal.

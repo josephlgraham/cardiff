@@ -112,21 +112,38 @@
   /* --- the ladder ---------------------------------------------------------
      Every city and town with land in Jefferson County, largest first, and the
      new town among them. A town that joins leaves the list, as it does in the
-     rank line. Nine rungs beside the map, three on a phone. Bars are measured
-     against the largest rung on show. */
+     rank line. Nine rungs beside the map, three on a phone, and the rest are a
+     scroll away. A tap brings the new town back to the middle. Bars are
+     measured against the largest rung on show. */
   var RUNG = 42;
   var narrow = window.matchMedia('(max-width: 899px)');
   var rungs = null;
+  var order = [];
 
   function drawLadder() {
     var row = function (cls, name) {
       return '<div class="ofm-rung' + cls + '"><i></i><b>' + esc(name) + '</b><span><u></u></span><em></em></div>';
     };
-    $('ofmLadder').innerHTML = data.rank.map(function (r) { return row('', r[0]); }).join('') + row(' is-us', 'Our new town');
+    $('ofmLadder').innerHTML = '<div class="ofm-run">' + data.rank.map(function (r) { return row('', r[0]); }).join('') + row(' is-us', 'Our new town') + '</div>';
     var els = $('ofmLadder').querySelectorAll('.ofm-rung');
     rungs = data.rank.map(function (r, i) { return { name: r[0], people: r[1], el: els[i] }; });
     rungs.push({ us: true, people: 0, el: els[els.length - 1] });
-    $('ofmLadder').setAttribute('role', 'img');
+    $('ofmLadder').setAttribute('role', 'group');
+    $('ofmLadder').setAttribute('tabindex', '0');
+    var waiting = false;
+    $('ofmLadder').addEventListener('scroll', function () {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(function () { waiting = false; paintBars($('ofmLadder').scrollTop); });
+    }, { passive: true });
+  }
+
+  /* The bars for the rungs in view when the list is scrolled this far. */
+  function paintBars(y) {
+    if (!order.length) return;
+    var top = Math.max(0, Math.min(order.length - 1, Math.floor(y / RUNG + 0.5)));
+    var most = order[top].people;
+    order.forEach(function (r) { r.el.querySelector('u').style.width = Math.min(100, 100 * r.people / most) + '%'; });
   }
 
   function paintLadder(picked, dots) {
@@ -138,21 +155,26 @@
 
     var list = rungs.filter(function (r) { return r.us ? picked.length : !joined[r.name]; });
     list.sort(function (a, b) { return b.people - a.people || (a.us ? -1 : b.us ? 1 : 0); });
+    var first = !order.length;
+    order = list;
     var SHOW = narrow.matches ? 3 : 9;
     var at = picked.length ? list.indexOf(us) : list.length - 1;
     var top = Math.max(0, Math.min(list.length - SHOW, at - Math.floor(SHOW / 2)));
-    var most = list[top].people;
 
     rungs.forEach(function (r) {
       var i = list.indexOf(r);
       r.el.classList.toggle('is-gone', i < 0);
       if (i < 0) return;
-      r.el.style.transform = 'translateY(' + (i - top) * RUNG + 'px)';
+      r.el.style.transform = 'translateY(' + i * RUNG + 'px)';
       r.el.querySelector('i').textContent = i + 1;
       r.el.querySelector('em').textContent = fmt(r.people);
-      r.el.querySelector('u').style.width = Math.min(100, 100 * r.people / most) + '%';
     });
-    $('ofmLadder').setAttribute('aria-label', list.slice(top, top + SHOW).map(function (r, i) {
+    var box = $('ofmLadder');
+    box.firstChild.style.height = list.length * RUNG + 'px';
+    var still = first || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollTo({ top: top * RUNG, behavior: still ? 'instant' : 'smooth' });
+    paintBars(top * RUNG);
+    box.setAttribute('aria-label', 'Cities and towns by people. ' + list.slice(top, top + SHOW).map(function (r, i) {
       return (top + i + 1) + ', ' + r.el.querySelector('b').textContent + ', ' + fmt(r.people);
     }).join('; '));
   }
