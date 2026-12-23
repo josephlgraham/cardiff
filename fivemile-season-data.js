@@ -66,7 +66,7 @@
       windowLabel: "Second Tuesday of each month, only as needed",
       calendarLabel: "Second Tuesday, only as needed",
       ticker: { emoji: "🏛️", short: "Only held as needed, write to hello@fivemile.now first" },
-      tileNote: "Meetings are only held as needed.",
+      tilePhrase: "is only held as needed",
       summary: "Cardiff is still a town, but its government is dormant, so meetings are only held as needed. If you need one, write to hello@fivemile.now. The second Tuesday of the month is the night set aside."
     },
     {

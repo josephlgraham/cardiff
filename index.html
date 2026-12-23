@@ -565,8 +565,7 @@ function paintNextUp(){
     value = String(entry.start.getDate());
     unit = ' ' + MONTHS[entry.start.getMonth()];
   }
-  paintTile(3, value, unit, '<b>' + esc(entry.title) + '</b> ' + whenPhrase(entry) + '.' +
-    (entry.tileNote ? ' ' + esc(entry.tileNote) : ''));
+  paintTile(3, value, unit, '<b>' + esc(entry.title) + '</b> ' + (entry.tilePhrase ? esc(entry.tilePhrase) : whenPhrase(entry)) + '.');
 }
 
 /* --- the notice ---------------------------------------------------------- */
