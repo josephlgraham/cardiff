@@ -6656,3 +6656,27 @@ fifth by the Flesch-Kincaid formula. The places' names and Foreman's own words
 stayed. Other pages move over as they are touched, and what a script writes is
 changed in the script, not in the page it writes. An edition already published
 stays as it was, since editions are frozen. See 74.
+
+---
+
+## 109. Cardiff starts in 1890, and Heritage gets more town stories
+**Decided:** December 2026. Joe asked for a big Heritage update and chose town
+history only.
+
+- **1890, not 1880.** The first word of a Cardiff mine found in print is a pay
+  day in the Birmingham News of 17 May 1890. The post office opened that month,
+  the paper called Cardiff new in June, and in July it said a town was to be
+  built. The 1880 census of the township lists no coal miner. 1880 stays only
+  as the year of the land sale, with its source named, because that rests on
+  one local history. The town marker says the 1880s and we say so.
+- **What doesn't match is said out loud.** The marker says several hundred
+  families. The counts found so far are about 200 people in 1897 and 562 in
+  1900, and the page gives all three.
+- **What Joe's research can be used for.** Public records and old newspapers,
+  in our own words, with the paper, date and page. Family stories stay in the
+  books. No scans.
+- **A summary can have paragraphs.** A blank line in a chapter's `summary`
+  starts a new one, in `fivemile-heritage-chapter.js`.
+
+108 is taken by another change on its way in. The other chapters follow in
+later steps, and Joe reads each one before it goes live.

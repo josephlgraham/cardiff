@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "published": "2026-08-22",
   "about": "Every fact in here names the source it came from. Nothing is written from memory and nothing is here without a place to go check it. Add a fact by adding a row to facts, and if it needs one, a row to sources. The published dates are the day each page first went up, taken from the repo history, and they are what the structured data says. Do not move one to make a page look newer.",
   "sources": {
@@ -132,6 +132,106 @@
       "name": "Birmingham News",
       "title": "Tugwell To See Projects Here",
       "cite": "10 July 1936, p. 1"
+    },
+    "census-1880": {
+      "name": "United States census",
+      "title": "Jefferson County, Alabama, enumeration district 69",
+      "cite": "Jefferson County, Alabama, June 1880, enumeration district 69"
+    },
+    "po-goodman": {
+      "name": "National Archives",
+      "title": "Record of Appointment of Postmasters, Cardiff, Alabama",
+      "cite": "Record of Appointment of Postmasters (M841), Cardiff, 12 May 1890"
+    },
+    "bn-1890-05-17": {
+      "name": "Birmingham News",
+      "title": "Pay Day's All Around",
+      "cite": "17 May 1890, p. 4"
+    },
+    "ma-1890-11-28": {
+      "name": "Montgomery Advertiser",
+      "title": "The Sloss strike",
+      "cite": "28 November 1890, p. 1"
+    },
+    "ph-1890-12-03": {
+      "name": "Birmingham Post-Herald",
+      "title": "Among the Miners",
+      "cite": "3 December 1890, p. 2"
+    },
+    "ma-1891-01-16": {
+      "name": "Montgomery Advertiser",
+      "title": "The miners go back",
+      "cite": "16 January 1891, p. 2"
+    },
+    "ph-1891-08-15": {
+      "name": "Birmingham Post-Herald",
+      "title": "He Stopped the Game",
+      "cite": "15 August 1891, p. 4"
+    },
+    "ph-1892-06-05": {
+      "name": "Birmingham Post-Herald",
+      "title": "Cardiff en Fete",
+      "cite": "5 June 1892, p. 9"
+    },
+    "ph-1893-03-19": {
+      "name": "Birmingham Post-Herald",
+      "title": "Cardiff Chat",
+      "cite": "19 and 27 March 1893"
+    },
+    "ma-1894-04-24": {
+      "name": "Montgomery Advertiser",
+      "title": "Demonstration of Miners",
+      "cite": "24 April 1894, p. 1"
+    },
+    "bn-1895-06-27": {
+      "name": "Birmingham News",
+      "title": "Cardiff's Fourth",
+      "cite": "27 June 1895, p. 2"
+    },
+    "bn-1895-08-06": {
+      "name": "Birmingham News",
+      "title": "Three Hundred Men Out",
+      "cite": "6 August 1895, p. 4"
+    },
+    "bn-1895-08-09": {
+      "name": "Birmingham News",
+      "title": "Miners Speak",
+      "cite": "9 August 1895, p. 2"
+    },
+    "bn-1895-08-12": {
+      "name": "Birmingham News",
+      "title": "Went to Work",
+      "cite": "12 August 1895, p. 6"
+    },
+    "ph-1897-05-15": {
+      "name": "Birmingham Post-Herald",
+      "title": "Cardiff",
+      "cite": "15 May 1897, p. 7"
+    },
+    "ph-1898-08-27": {
+      "name": "Birmingham Post-Herald",
+      "title": "Field Day at Cardiff",
+      "cite": "27 August 1898, p. 3"
+    },
+    "bn-1898-12-02": {
+      "name": "Birmingham News",
+      "title": "Cardiff's Carnival",
+      "cite": "2 December 1898, p. 8"
+    },
+    "eoa-convict-lease": {
+      "name": "Encyclopedia of Alabama",
+      "title": "Convict-Lease System",
+      "url": "https://encyclopediaofalabama.org/article/convict-lease-system/"
+    },
+    "eoa-mining-labor": {
+      "name": "Encyclopedia of Alabama",
+      "title": "Mining Labor",
+      "url": "https://encyclopediaofalabama.org/article/mining-labor/"
+    },
+    "eoa-umw": {
+      "name": "Encyclopedia of Alabama",
+      "title": "United Mine Workers in Alabama",
+      "url": "https://encyclopediaofalabama.org/article/united-mine-workers-in-alabama/"
     }
   },
   "towns": [
@@ -177,7 +277,7 @@
         ],
         [
           "Mine opened",
-          "1880"
+          "1890"
         ],
         [
           "Most people ever",
@@ -301,20 +401,50 @@
       "year": 1880,
       "when": "1880",
       "title": "The Crockers sell",
-      "note": "In 1880 the Crockers sold the land to Isaac Price and James Williamson, who opened the Cardiff mine. Price was from Wales and Williamson was from Scotland, and they hired men from back home.",
+      "note": "The Crockers had lived here since the 1830s. In 1880, by one local history, they sold the land to Isaac Price and James Williamson, who were after the coal under it. Price came from Wales and Williamson from Scotland. The marker in town only says the 1880s, and we haven't seen the deed.",
       "home": true,
       "source": [
-        "bhamwiki-cardiff"
+        "bhamwiki-cardiff",
+        "marker-cardiff"
+      ]
+    },
+    {
+      "id": "cardiff-census-1880",
+      "town": "Cardiff",
+      "topic": "people",
+      "year": 1880,
+      "when": "June 1880",
+      "title": "Farmers, and no miners yet",
+      "note": "The census taker came through this township in June 1880 and wrote down 387 people. Sixty-four of them were farmers. There were two millers, a blacksmith and one schoolteacher, and nobody was listed as a coal miner. Part of the township may be on another list, so this isn't the last word. But it does fit what the newspapers say, which is that the mine at Cardiff came about ten years later.",
+      "home": false,
+      "source": [
+        "census-1880"
+      ]
+    },
+    {
+      "id": "cardiff-opens-1890",
+      "town": "Cardiff",
+      "topic": "coal",
+      "year": 1890,
+      "when": "1890",
+      "title": "A new town at Fishtrap tunnel",
+      "note": "The first word of a mine at Cardiff that we've found in a newspaper is from May 1890, when the men were paid. The post office opened that same month. In June the Birmingham News called Cardiff a new mining town, and in July it said Sloss was opening two mines there and a town was to be built. Some histories say the mine opened in 1880. That's the year they give for the land sale, and we haven't found any sign of a mine before 1890.",
+      "home": true,
+      "source": [
+        "bn-1890-05-17",
+        "po-goodman",
+        "bn-1890-06-17",
+        "bn-1890-07-15"
       ]
     },
     {
       "id": "cardiff-named",
       "town": "Cardiff",
       "topic": "settlement",
-      "year": 1881,
-      "when": "1880",
+      "year": 1890,
+      "when": "Around 1890",
       "title": "Named for Cardiff, Wales",
-      "note": "Price named the mine after Cardiff in Wales, and the town took the mine's name. Four places in Jefferson County are named for places in Britain, and this is one of them.",
+      "note": "Price is the one who named it, after Cardiff in Wales, where he came from. The mine had the name first and the town took it from there.",
       "home": true,
       "source": [
         "wp-cardiff",
@@ -325,26 +455,126 @@
       "id": "cardiff-letters-home",
       "town": "Cardiff",
       "topic": "people",
-      "year": 1884,
-      "when": "The 1880s",
+      "year": 1890,
+      "when": "Around 1890",
       "title": "Jobs offered by letter",
-      "note": "Price and Williamson wrote to friends and family in Wales and offered them work. That is how Cardiff filled up.",
-      "home": true,
+      "note": "Price and Williamson wrote to friends and family in Wales and offered them work. The marker in town tells it that way, and it puts the letters in the 1880s.",
+      "home": false,
       "source": [
         "marker-cardiff"
+      ]
+    },
+    {
+      "id": "cardiff-strike-1890",
+      "town": "Cardiff",
+      "topic": "coal",
+      "year": 1890,
+      "when": "December 1890",
+      "title": "Five cents more a ton",
+      "note": "Cardiff's miners were on strike before the town was a year old. Miners at Coalburg, Brookside, Cardiff and Blossburg quit on December 1 and asked Sloss for five cents more on each ton. Sloss also had prisoners digging coal at Coalburg, and they couldn't strike, so coal kept coming up. The men went back in January at the old pay.",
+      "home": false,
+      "source": [
+        "ma-1890-11-28",
+        "ph-1890-12-03",
+        "ma-1891-01-16"
+      ]
+    },
+    {
+      "id": "cardiff-ballgame-1891",
+      "town": "Cardiff",
+      "topic": "townlife",
+      "year": 1891,
+      "when": "August 1891",
+      "title": "A rifle at a ball game",
+      "note": "Brookside's Black baseball team came to Cardiff in 1891 to play Cardiff's white team. A white man walked up with a Winchester rifle and stopped the game. He was held for court on a $1,000 bond, which was a lot of money then. The story ran because of the rifle. It also tells us that Black and white teams here were playing each other, at a time when much of the South was working to keep them apart.",
+      "home": false,
+      "source": [
+        "ph-1891-08-15"
+      ]
+    },
+    {
+      "id": "cardiff-wales-supper",
+      "town": "Cardiff",
+      "topic": "townlife",
+      "year": 1892,
+      "when": "June 1892",
+      "title": "A supper for three men going home",
+      "note": "Not everybody who came from Wales stayed. In June 1892 the Knights of Pythias, a lodge, gave a supper and a dance for three men who were leaving for Wales. The Cardiff flute band played at the depot.",
+      "home": false,
+      "source": [
+        "ph-1892-06-05"
+      ]
+    },
+    {
+      "id": "cardiff-chat-1893",
+      "town": "Cardiff",
+      "topic": "townlife",
+      "year": 1893,
+      "when": "March 1893",
+      "title": "Cardiff Chat",
+      "note": "A Birmingham paper ran a column of town news called Cardiff Chat. In March 1893 the drama club was putting on a show to raise money for the public school, and somebody had the lumber ready to build an ice cream parlor. The column also said William Bibby was the first man in Alabama to use an ox to pull coal inside a mine.",
+      "home": false,
+      "source": [
+        "ph-1893-03-19"
+      ]
+    },
+    {
+      "id": "cardiff-banners-1894",
+      "town": "Cardiff",
+      "topic": "coal",
+      "year": 1894,
+      "when": "April 1894",
+      "title": "What the banners said",
+      "note": "Miners across the district went on strike in April 1894 and marched through Birmingham. Cardiff's banners asked for fifty cents a ton and for pay for \"dead work\", which meant jobs like clearing rock. One said \"Equal Rights to All.\" The next words in the paper's list are \"The Convicts Must Go.\" Sloss was using prisoners as miners at Coalburg, and most of them were Black men arrested on small charges. Free miners had been against that for years, because a company with prisoners to work could keep a mine going through a strike. Some may also have thought it was wrong. The banner doesn't tell us which. The strike failed that summer, and the state kept leasing prisoners to mines until 1928.",
+      "home": true,
+      "source": [
+        "ma-1894-04-24",
+        "eoa-convict-lease",
+        "eoa-mining-labor",
+        "eoa-umw"
+      ]
+    },
+    {
+      "id": "cardiff-fourth-1895",
+      "town": "Cardiff",
+      "topic": "townlife",
+      "year": 1895,
+      "when": "July 4, 1895",
+      "title": "Cardiff's Fourth",
+      "note": "Cardiff planned a big Fourth of July in 1895 and asked the other mining camps over. The paper printed the program ahead of time. It had a greasy pole to climb, a greased pig to catch and a greased goose after that. Blossburg was coming to play football. There were foot races for the children, the old men and the old women, and dancing to a string band. We haven't found a story on how the day went.",
+      "home": true,
+      "source": [
+        "bn-1895-06-27"
+      ]
+    },
+    {
+      "id": "cardiff-strike-1895",
+      "town": "Cardiff",
+      "topic": "coal",
+      "year": 1895,
+      "when": "August 1895",
+      "title": "A man at the scale",
+      "note": "Miners were paid by the ton, so it mattered who read the scale. In August 1895 miners at the Sloss mines struck for the right to have their own man check the weight. They also wanted the company to take back committee members it had fired. Sloss said 273 men were out and that 246 of them were from Cardiff. It also said Cardiff had always had a man at the scale. The miners went back a week later, and by then they had picked their weight checkers.",
+      "home": false,
+      "source": [
+        "bn-1895-08-06",
+        "bn-1895-08-09",
+        "bn-1895-08-12"
       ]
     },
     {
       "id": "cardiff-recruits",
       "town": "Cardiff",
       "topic": "people",
-      "year": 1885,
-      "when": "The 1880s",
-      "title": "Miners from four countries",
-      "note": "Price and Williamson hired in Wales and Scotland first, then in France and Italy. Within a few years several hundred families from across Europe lived in Cardiff.",
+      "year": 1897,
+      "when": "1897",
+      "title": "Who lived in Cardiff",
+      "note": "A letter from Cardiff to the paper in 1897 said about 200 people lived there, and that they were Irish, Scotch, Italian, German, English and American. The coal company's men were working at Brookside and Brazil by then, about a mile off. The marker in town says there were several hundred families, but that's more than any count we've found. The 1900 census found 562 people.",
       "home": true,
       "source": [
-        "bhamwiki-cardiff"
+        "ph-1897-05-15",
+        "marker-cardiff",
+        "eoa-cardiff"
       ]
     },
     {
@@ -367,7 +597,7 @@
       "year": 1886,
       "when": "1886",
       "title": "The Brookside mine opens",
-      "note": "Coalburg Coal and Coke opened the Brookside mine in 1886. It ran for thirty four years, and the town grew up around it.",
+      "note": "The Coalburg Coal and Coke Company opened the Brookside mine in 1886. It ran for thirty-four years, and the town grew up around it.",
       "home": true,
       "source": [
         "eoa-brookside"
@@ -380,24 +610,10 @@
       "year": 1887,
       "when": "1887",
       "title": "Sloss buys the mine",
-      "note": "In 1887, a year after it opened, Sloss Iron and Steel bought the Brookside mine. Its coal fed the Sloss furnaces in Birmingham.",
+      "note": "Sloss Iron and Steel bought the Brookside mine a year after it opened. The coal went to the Sloss furnaces in Birmingham, where it was used to make iron.",
       "home": false,
       "source": [
         "eoa-brookside"
-      ]
-    },
-    {
-      "id": "cardiff-opens-1890",
-      "town": "Cardiff",
-      "topic": "coal",
-      "year": 1890,
-      "when": "1890",
-      "title": "Mines open near Fishtrap tunnel",
-      "note": "The land changed hands in 1880, but newspapers in 1890 wrote about Cardiff as a brand new town. Sloss was opening mines near Fishtrap tunnel and laying out a town around them. The post office opened that same year.",
-      "home": false,
-      "source": [
-        "bn-1890-06-17",
-        "bn-1890-07-15"
       ]
     },
     {
@@ -407,7 +623,7 @@
       "year": 1890,
       "when": "The 1890s",
       "title": "Sloss recruits in Europe",
-      "note": "Sloss could not find enough skilled miners around here, so it sent recruiters to the Austro Hungarian Empire. Slovak and Carpatho Rusyn families came to Brookside all through the 1890s.",
+      "note": "Sloss couldn't find enough skilled miners around here, so it sent people to Europe to hire them. They went to Austria-Hungary, a large empire that broke up after the First World War. Slovak and Carpatho-Rusyn families came to Brookside from there all through the 1890s.",
       "home": true,
       "source": [
         "eoa-brookside",
@@ -434,7 +650,7 @@
       "year": 1894,
       "when": "1894",
       "title": "St. Nicholas parish is founded",
-      "note": "St. Nicholas was founded in 1894. It was one of the first Russian Orthodox congregations south of the Mason and Dixon line. The church building there now came later.",
+      "note": "St. Nicholas was founded in 1894. It was one of the first Russian Orthodox parishes in the South. The church building there now came later.",
       "home": true,
       "source": [
         "cgsi",
@@ -448,7 +664,7 @@
       "year": 1895,
       "when": "1895",
       "title": "A Catholic parish, too",
-      "note": "SS. Cyril and Methodius, a Catholic parish, was founded in 1895. That gave Brookside two churches before the town was ten years old.",
+      "note": "SS. Cyril and Methodius, a Catholic parish, was founded a year after St. Nicholas. Brookside's mine wasn't ten years old yet.",
       "home": true,
       "source": [
         "cgsi"
@@ -488,7 +704,7 @@
       "year": 1897,
       "when": "1897",
       "title": "A coal washer",
-      "note": "A Robinson Ramsey coal washer was put in at the Brookside mine in 1897. Most mines around it did not have one yet.",
+      "note": "Coal comes out of the ground mixed with rock and dirt, and a washer cleans it. Brookside got a Robinson-Ramsay washer in 1897, when most mines around it didn't have one.",
       "home": false,
       "source": [
         "wp-brookside"
@@ -501,10 +717,24 @@
       "year": 1898,
       "when": "1898",
       "title": "The Primrose wins a state cup",
-      "note": "Welsh and Scottish miners in Cardiff started a football club called the Primrose. In 1898 it won the Alabama Foot Ball Association Cup.",
+      "note": "Welsh and Scottish miners in Cardiff started a football club called the Primrose. Their football was what we call soccer. In 1898 they won the Alabama Foot Ball Association Cup, and that August the town held a field day to celebrate.",
       "home": true,
       "source": [
-        "eoa-cardiff"
+        "eoa-cardiff",
+        "ph-1898-08-27"
+      ]
+    },
+    {
+      "id": "cardiff-carnival-1898",
+      "town": "Cardiff",
+      "topic": "townlife",
+      "year": 1898,
+      "when": "November 1898",
+      "title": "A carnival with bagpipes",
+      "note": "Cardiff held its own Mardi Gras in November 1898, and nearly 700 people came to see it. The Blossburg brass band led the parade. Bagpipers and Scottish Highlanders came next, and then eighteen wagons of people in costume. John Williamson was king.",
+      "home": false,
+      "source": [
+        "bn-1898-12-02"
       ]
     },
     {
@@ -514,7 +744,7 @@
       "year": 1898,
       "when": "1898",
       "title": "Brookside incorporates",
-      "note": "Brookside incorporated in 1898, twelve years after the mine opened. A few sources say 1896, and the census cannot settle which is right.",
+      "note": "Brookside became a town by law in 1898, twelve years after the mine opened. A few sources say 1896, and the census can't settle which is right.",
       "home": true,
       "source": [
         "eoa-brookside",
@@ -1301,12 +1531,12 @@
       "page": "fivemile-heritage-camps.html",
       "published": "2026-08-25",
       "big": {
-        "figure": "Six years apart",
-        "line": "Cardiff opened its mine in 1880 and Brookside opened its mine in 1886. Almost everything about both towns grew out of that."
+        "figure": "Brookside first",
+        "line": "Brookside's mine opened in 1886. Cardiff's came about four years later, and both towns grew up around them."
       },
-      "blurb": "Cardiff went first. In 1880 two men bought the land, opened a mine, named it for Cardiff in Wales, and wrote home for workers. Six years later Brookside opened a bigger mine, and within a year Sloss owned it.",
-      "summary": "It starts with a sale. In 1880 the Crockers sold their land to Isaac Price and James Williamson, who were after the coal underneath it. Price was Welsh and Williamson was Scottish. They opened the Cardiff mine, and Price named it for Cardiff in Wales. Then they wrote home. Their letters offered jobs to friends and family in Wales, and after that they hired in Scotland, France, and Italy. Within a few years several hundred families from across Europe lived in Cardiff. Brookside's mine opened in 1886 under Coalburg Coal and Coke and ran for thirty four years. Sloss Iron and Steel bought it in 1887 and sent its coal to the Birmingham furnaces. Graysville had none of this. It had a cotton gin, no company behind it, and a nickname, Gin Town.",
-      "note": "Cardiff goes first. Two men buy the land, open a mine, name it for home, and write to Wales for workers. Six years later Brookside opens a bigger mine, and Sloss buys it.",
+      "blurb": "Brookside went first. Its mine opened in 1886 and Sloss owned it within a year. At Cardiff the land had been sold for its coal, but it was still farms.",
+      "summary": "In 1880 most people here farmed. The census taker went through the township around Cardiff that June and didn't write down a single coal miner.\n\nPeople did know the coal was there. One local history says the Crockers sold their land at Cardiff that same year to Isaac Price and James Williamson, who wanted it for the coal. For a long time the story has been that they opened a mine right away. But the newspapers don't show one until 1890, and they call Cardiff new when they do.\n\nBrookside's mine came first. The Coalburg Coal and Coke Company opened it in 1886. A year later Sloss Iron and Steel bought it, because it made iron in Birmingham and its furnaces ran on coke, which is coal that has been baked. The mine ran for thirty-four years.\n\nGraysville didn't have a mine or a company. It had a cotton gin, and people called the place Gin Town.",
+      "note": "Brookside opens a mine and Sloss buys it. Cardiff's land is sold for its coal, but nobody is digging there yet.",
       "images": [
         "brookside-siteplan"
       ]
@@ -1323,9 +1553,9 @@
         "figure": "Two churches, two years",
         "line": "Brookside founded St. Nicholas in 1894 and SS. Cyril and Methodius in 1895, before the town was ten years old."
       },
-      "blurb": "This is when the mining camps became towns. By January 1900 all three had a charter, and families had come to Brookside from the far side of the Austro Hungarian Empire.",
-      "summary": "This is when the camps became towns. Sloss could not find enough skilled miners around here, so it sent recruiters to the Austro Hungarian Empire, and Slovak and Carpatho Rusyn families moved to Brookside through the 1890s. Cardiff's families came from farther west. The Stewarts came from Scotland, the Woodfords from Wales, the Negrons from France, and the Tombrellos from Sicily, and their names are on the marker in town today. In Brookside the new families built churches. St. Nicholas was founded in 1894, one of the first Russian Orthodox congregations south of the Mason and Dixon line, and SS. Cyril and Methodius, a Catholic parish, followed in 1895. The paperwork came along too. Brookside incorporated in 1898, twelve years after its mine opened, and Graysville followed in 1899. The mine kept up as well: in 1897 a Robinson Ramsey coal washer went in at Brookside, when most mines around it did not have one.",
-      "note": "Every town gets a charter, Brookside builds two churches, and Cardiff wins a state cup. The camps become towns.",
+      "blurb": "Cardiff starts up in 1890 as a brand new mining town. Families come to Brookside from eastern Europe and build two churches. By January 1900 all our towns have a charter.",
+      "summary": "Cardiff was new in 1890. Sloss was opening mines by Fishtrap tunnel, and the Birmingham News said a town was to be built. Within a few years it had a brass band and a drama club, and a Birmingham paper was running a column of its news.\n\nThe work was hard, and the miners and the company fought over pay again and again. The men struck in 1890, and they struck again in 1893, 1894 and 1895. Part of the trouble was close by at Coalburg, where Sloss put prisoners to work in the mine. Prisoners couldn't walk out, so in a strike the company still had somebody digging.\n\nBrookside was filling up too. Sloss sent people to Europe to hire miners, and Slovak and Carpatho-Rusyn families moved here through the 1890s. They founded St. Nicholas, a Russian Orthodox parish, in 1894, and SS. Cyril and Methodius, which is Catholic, the year after.\n\nA charter is the paper that makes a place a town by law, so it can have a mayor and a council. Brookside got one in 1898 and Graysville in 1899. Cardiff's came in January 1900.",
+      "note": "Cardiff is built, Brookside gets two churches, and every town gets a charter. Cardiff wins a state cup in soccer.",
       "images": [
         "cardiff-marker",
         "brookside-street-1937"

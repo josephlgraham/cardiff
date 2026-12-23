@@ -57,7 +57,9 @@
        The pulled out figure that used to sit above the opening came off the
        hub, so it came off here too rather than being left on seven pages the
        front of the section no longer sets up. Every figure it carried is in
-       the summary underneath in prose. */
+       the summary underneath in prose.
+
+       A blank line in the summary starts a new paragraph. */
     var open = H.byId('chapterOpen');
     if (open) {
       var plates = H.platesFor(chapter, images, true);
@@ -65,7 +67,9 @@
       open.innerHTML =
         (plates ? '<div class="ch-plates">' + plates + '</div>' : '') +
         '<div class="ch-lede">' +
-          '<p class="ch-note">' + H.esc(chapter.summary || chapter.note || '') + '</p>' +
+          (chapter.summary || chapter.note || '').split('\n\n').map(function (part) {
+            return '<p class="ch-note">' + H.esc(part) + '</p>';
+          }).join('') +
         '</div>';
     }
 

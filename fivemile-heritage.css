@@ -273,6 +273,7 @@ section.blk[id]{scroll-margin-top:18px}
    panel prose size in fivemile-shell.css changes, change it here too. */
 .ch-note{font-size:16.5px;line-height:1.62;color:var(--ink2);
   max-width:58ch;margin:0}
+.ch-note + .ch-note{margin-top:14px}
 .ch-open.noplate .ch-note{max-width:none}
 
 /* A plate. Paper mount, hairline, caption and credit under the picture as
