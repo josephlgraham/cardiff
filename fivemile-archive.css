@@ -134,6 +134,7 @@ p.arc-count{margin:0 0 16px}
    other table in here labels a row with a date and can hold every cell on one
    line. "Fivemile Ck upstream of Sloss Discharge and above Railroad Yard" has
    to be allowed to wrap or the table is three screens wide. */
+.arc-table thead th:first-child{text-align:left}
 .arc-table.arc-named th{white-space:normal}
 .arc-table.arc-named tbody th{min-width:9em;padding-right:12px;line-height:1.35}
 .arc-table.arc-named thead th{vertical-align:bottom;line-height:1.3}
