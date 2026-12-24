@@ -138,6 +138,6 @@
 .numbers-top{margin-top:26px}
 .fix-number{margin-top:34px}
 .fix-number p{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink2)}
-.stand-grid li a.tel{display:inline-flex;color:var(--red);white-space:nowrap}
+.stand-grid li a.tel{display:inline-flex;min-width:44px;color:var(--red);white-space:nowrap}
 @media(max-width:820px){.stand-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.stand-grid{grid-template-columns:1fr;gap:18px}}
