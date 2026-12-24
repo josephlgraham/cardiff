@@ -6703,6 +6703,10 @@ stays as it was, since editions are frozen. See 74.
   go up. The 2017 votes and Resolution 2024-24 are stated as far as the minutes
   go. The 2024 road list has not been seen, and the page says so. That Brookside
   took the land in recently is only word of mouth, so it is not on the page.
+- **The news video is linked, not hosted or embedded.** Joe asked for it on 23
+  December 2026. The footage is WBRC's, the station shows no embed code, and a
+  player from another site would break the rule that pages load nothing from
+  outside. The buttons open WBRC's own video pages.
 - **The state maps are linked and not shown.** The 2005 sheet is marked
   copyright State of Alabama.
 - **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
