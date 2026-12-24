@@ -295,8 +295,9 @@
 // v145 rewords the creek log and what goes in. See DECISIONS.md 107.
 // v146 rewords the field guide's creek entries and its opening. See
 // DECISIONS.md 107 and 116.
-// v147 rewords the rest of the field guide. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v147';
+// v147 links the WBRC videos on the road page. See DECISIONS.md 108.
+// v148 rewords the rest of the field guide. See DECISIONS.md 107.
+const CACHE_NAME = 'fivemile-v148';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
