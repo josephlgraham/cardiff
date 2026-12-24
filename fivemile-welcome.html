@@ -105,8 +105,8 @@
    be carved out by hand: .abt a outweighs .support-btn-primary, so without the
    :not() the Venmo button is red type on a red fill and reads as an empty
    block. */
-.abt a:not(.support-btn){color:var(--red);font-weight:700;text-decoration:none}
-.abt a:not(.support-btn):hover,.abt a:not(.support-btn):focus-visible{text-decoration:underline}
+.abt a:not(.support-btn):not(.fm-share-btn){color:var(--red);font-weight:700;text-decoration:none}
+.abt a:not(.support-btn):not(.fm-share-btn):hover,.abt a:not(.support-btn):not(.fm-share-btn):focus-visible{text-decoration:underline}
 
 /* Support. The one panel on the page with buttons in it. The buttons do not
    grow to a third of a thousand pixels each: they take their content and sit
