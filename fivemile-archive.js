@@ -2135,9 +2135,9 @@
       }
     });
     if (shared < 30) return;
-    host.textContent = 'Over the ' + shared.toLocaleString('en-US') + ' days both have on file, the airport’s highs ran ' +
-      warmerCooler(average(highs), 'ours') + ' on average and its lows ' +
-      warmerCooler(average(lows), 'ours') + ', and it measured ' + theirs.toFixed(2) + ' inches of rain to our ' +
+    host.textContent = 'We compared the ' + shared.toLocaleString('en-US') + ' days that both places have on file. On average, the airport’s highs were ' +
+      warmerCooler(average(highs), 'ours') + ' and its lows were ' +
+      warmerCooler(average(lows), 'ours') + '. The airport got ' + theirs.toFixed(2) + ' inches of rain on those days, and we got ' +
       ours.toFixed(2) + '.';
   }
 
@@ -2166,21 +2166,21 @@
   function yearWeatherSentence(stats) {
     var first = stats.rows[0];
     var lastRow = stats.rows[stats.rows.length - 1];
-    var rainPart = stats.rain.toFixed(2) + ' inches of rain against a normal ' + stats.normalRain.toFixed(2);
+    var rainPart = 'It got ' + stats.rain.toFixed(2) + ' inches of rain, and normal is ' + stats.normalRain.toFixed(2);
     var heatPart = warmerCooler(stats.mean != null && stats.normalMean != null ? stats.mean - stats.normalMean : null, 'normal');
     if (stats.full) {
-      var line = 'In ' + stats.year + ' the airport ran ' + heatPart + ' and measured ' + rainPart + '.';
+      var line = 'In ' + stats.year + ' the airport was ' + heatPart + '. ' + rainPart + '.';
       var ranks = [];
       if (stats.heatRank) ranks.push('the ' + rankWords(stats.heatRank, wx.fullCount, 'warmest', 'coolest'));
       if (stats.rainRank) ranks.push('the ' + rankWords(stats.rainRank, wx.fullCount, 'wettest', 'driest'));
       return line + (ranks.length ? ' It was ' + ranks.join(' and ') + ' of the ' + wx.fullCount + ' full years on file.' : '');
     }
     if (stats.year === wx.lastYear) {
-      return 'So far in ' + stats.year + ' the airport has run ' + heatPart + ', and it has measured ' +
-        stats.rain.toFixed(2) + ' inches of rain against the ' + stats.normalRain.toFixed(2) + ' a normal year brings by ' +
-        shortDate(lastRow.date) + '.';
+      return 'So far in ' + stats.year + ' the airport has been ' + heatPart + '. It has had ' +
+        stats.rain.toFixed(2) + ' inches of rain, and normal by ' + shortDate(lastRow.date) + ' is ' +
+        stats.normalRain.toFixed(2) + '.';
     }
-    return 'From ' + shortDate(first.date) + ' on, ' + stats.year + ' ran ' + heatPart + ' at the airport and measured ' + rainPart + '.';
+    return 'The record for ' + stats.year + ' starts on ' + shortDate(first.date) + '. From then on, the airport was ' + heatPart + '. ' + rainPart + ' for those days.';
   }
 
   function renderAirportYear(year) {
@@ -4058,8 +4058,8 @@
       setText('hubPhotoOldest', dated.length ? takenLabel(dated[dated.length - 1]) : '');
       var newest = dated[0] || items[0];
       var credit = creditOf(newest);
-      setText('hubPhotoNote', 'The most recent one in is ' + String(newest.title || '').toLowerCase() +
-        (credit ? ', by ' + credit : '') + '.');
+      setText('hubPhotoNote', 'The newest one is called “' + String(newest.title || '') + '.”' +
+        (credit ? ' ' + credit + ' took it.' : ''));
     }).catch(function () { /* the panel keeps its em dashes */ });
   }
 
@@ -4087,27 +4087,27 @@
       setText('hubWeatherDays', String(days.length));
       setText('hubWeatherSince', monthLabel(days[0].date));
       setText('hubWeatherHot', num(sum.warm.high) + '°');
-      setText('hubWeatherNote', 'The wettest month on the books is ' + monthProse(wettest.month) +
-        ', which brought ' + wettest.total.toFixed(2) + ' inches.');
+      setText('hubWeatherNote', 'Our wettest month so far is ' + monthProse(wettest.month) +
+        ', with ' + wettest.total.toFixed(2) + ' inches of rain.');
       /* The room also holds the airport's record, and the hub says so off the
          shelf label alone rather than reading ninety seven year files. */
       loadJson(AIRPORT_DIR + '/index.json').then(function (index) {
         var years = index && Array.isArray(index.years) ? index.years : [];
         if (!years.length) return;
-        setText('hubWeatherNote', 'The wettest month on the books is ' + monthProse(wettest.month) +
-          ', and behind it sits the official Birmingham record, every day since ' + years[0].year + '.');
+        setText('hubWeatherNote', 'Our wettest month so far is ' + monthProse(wettest.month) + ', with ' + wettest.total.toFixed(2) +
+          ' inches of rain. The Birmingham airport’s record is here too, back to ' + years[0].year + '.');
         var records = (index && index.records) || {};
         if (records.wettestDay) {
           setTile('Rain', num(records.wettestDay.value).toFixed(2), ' in',
-            longDate(records.wettestDay.date) + ', the most rain the airport has measured in a day.');
+            longDate(records.wettestDay.date) + ', the most rain the airport has had in one day.');
         }
         if (records.hottest) {
           setTile('Heat', String(num(records.hottest.value)), '°F',
-            longDate(records.hottest.date) + ', and nothing since has matched it.');
+            longDate(records.hottest.date) + '. It hasn’t been that hot there since.');
         }
         if (records.deepestSnow) {
           setTile('Snow', String(num(records.deepestSnow.value)), ' in',
-            longDate(records.deepestSnow.date) + ', the deepest snow on the books here.');
+            longDate(records.deepestSnow.date) + ', the deepest snow the airport has on record.');
         }
       }).catch(function () { /* the station line stands */ });
     }).catch(function () { /* the panel keeps its em dashes */ });
@@ -4131,8 +4131,8 @@
       if (!crest || reading(crest.stage_ft) == null) return;
       setText('hubCreekHigh', num(crest.stage_ft).toFixed(2) + ' ft');
       setTile('Creek', num(crest.stage_ft).toFixed(2), ' ft',
-        longDate(crest.date) + ', the highest Five Mile Creek has come at Republic.');
-      setText('hubCreekNote', 'Since ' + years[0].year + ' the highest it has come is ' +
+        longDate(crest.date) + ', the highest the creek has been at Republic.');
+      setText('hubCreekNote', 'The highest it’s been since ' + years[0].year + ' is ' +
         num(crest.stage_ft).toFixed(2) + ' feet, on ' + longDate(crest.date) + '.');
     }).catch(function () { /* the panel keeps its em dashes */ });
   }
@@ -4150,10 +4150,9 @@
       /* Naming the busiest of one month is a joke at the reader's expense.
          Until there are two, the note says what the shelf actually holds. */
       setText('hubNewsNote', months.length > 1
-        ? 'The busiest month so far is ' + monthProse(busiest.month) + ', with ' +
-          plural(busiest.count, 'story', 'stories') + ' in it.'
-        : 'Everything from ' + monthProse(oldest.month) +
-          ' forward, and a new month opens the first time a story runs in it.');
+        ? monthProse(busiest.month) + ' has been the busiest month so far, with ' +
+          plural(busiest.count, 'story', 'stories') + '.'
+        : 'We have every story since ' + monthProse(oldest.month) + '.');
     }).catch(function () { /* the panel keeps its em dashes */ });
   }
 
@@ -4191,15 +4190,16 @@
       setText('hubEditionNewest', monthLabel(newest.month));
       setText('hubEditionSince', monthLabel(list[list.length - 1].month));
       var month = monthProse(newest.month);
-      var one = function (who, verdict) {
-        return who + (verdict === 'right' ? ' was right' : verdict === 'wrong' ? ' missed' : ' made no call');
-      };
-      var note = newest.noaa === newest.fivemile
-        ? (newest.fivemile === 'right' ? 'Both calls for ' + month + ' were right.'
-          : newest.fivemile === 'wrong' ? 'Both calls for ' + month + ' missed.'
-          : 'Neither NOAA nor FIVEMILE made a call for ' + month + '.')
-        : 'For ' + month + ', ' + one(newest.noaa ? 'NOAA' : 'NOAA, with no outlook on file,', newest.noaa) +
-          ' and ' + one('FIVEMILE', newest.fivemile) + '.';
+      var said = { right: ' was right', wrong: ' was wrong' };
+      var note;
+      if (newest.noaa === newest.fivemile) {
+        note = said[newest.noaa]
+          ? 'NOAA’s forecast for ' + month + said[newest.noaa] + ', and so was our guess.'
+          : 'There was no forecast or guess for ' + month + '.';
+      } else {
+        note = (said[newest.noaa] ? 'NOAA’s forecast for ' + month + said[newest.noaa] : 'NOAA didn’t say which way ' + month + ' would go') +
+          (said[newest.fivemile] ? ', and our guess' + said[newest.fivemile] : ', and we didn’t make a guess') + '.';
+      }
       setText('hubEditionNote', note);
     }).catch(function () { /* the panel keeps its em dashes */ });
   }
@@ -4218,8 +4218,8 @@
       setText('hubSpeciesCount', String(roll.length));
       setText('hubSpeciesRecords', String(records));
       setText('hubSpeciesSince', monthLabel(earliest));
-      setText('hubSpeciesNote', 'The most recent species to go on the list is the ' + newest.name +
-        ', from a record on ' + MONTHS_FULL[Number(newest.first.slice(5, 7)) - 1] + ' ' +
+      setText('hubSpeciesNote', 'The newest one on the list is the ' + newest.name +
+        ', recorded on ' + MONTHS_FULL[Number(newest.first.slice(5, 7)) - 1] + ' ' +
         dayNumber(newest.first) + ', ' + newest.first.slice(0, 4) + '.');
     }).catch(function () { /* the panel keeps its em dashes */ });
   }

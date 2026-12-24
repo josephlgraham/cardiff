@@ -297,7 +297,9 @@
 // DECISIONS.md 107 and 116.
 // v147 links the WBRC videos on the road page. See DECISIONS.md 108.
 // v148 rewords the rest of the field guide. See DECISIONS.md 107.
-const CACHE_NAME = 'fivemile-v148';
+// v149: About, the archive and its rooms, and the small pages are in plainer
+// words, along with the notes under the search answers.
+const CACHE_NAME = 'fivemile-v149';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
