@@ -845,6 +845,24 @@ a.card-quiz:hover{text-decoration:none}
 /* A feature panel that is a door, the news page's edition card. Tappable over
    its whole face, with the destination named at the foot the way .d-go names
    it on a department panel. */
+/* The search desk's box, on the Archive hub and on the front page. The rest
+   of the desk is in fivemile-archive.css. See DECISIONS.md 73 and 119. */
+.find-desk{margin:0 0 18px}
+
+.find{margin:18px 0 0}
+.find-desk .arc-find{position:relative;display:flex;align-items:center;gap:8px;margin:0}
+.find-desk .arc-find input{flex:1;min-width:0;font-family:var(--sans);color:var(--ink);min-height:54px;padding:12px 12px 12px 44px;font-size:17px;
+  background:var(--card);border:2px solid var(--card);border-radius:var(--r)}
+.find-desk .arc-find input::placeholder{color:var(--fm-muted)}
+.find-desk .arc-find input:focus{outline:none;border-color:#D9C9A8}
+.fd-glass{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;
+  fill:none;stroke:var(--fm-muted);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.find-go{flex:none;min-width:78px;min-height:54px;padding:6px 16px;background:var(--red);
+  border:0;border-radius:var(--r);font-family:var(--mono);font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:#fff;cursor:pointer;transition:background var(--ease)}
+.find-go:hover{background:#9a0c22}
+.find-go:focus-visible{outline:2px solid #D9C9A8;outline-offset:2px}
+
 a.card-feature{display:block;text-decoration:none;color:var(--paper)}
 a.card-feature:hover{text-decoration:none}
 a.card-feature:hover .cf-go{text-decoration:underline}

@@ -6923,3 +6923,36 @@ in the field guide. The buttons, the recipe reader in the search, and the
 sitemap line went with it. `fivemile-kitchen.html` stays as a short page that
 sends an old link to the front page, the same as `fivemile-civic.html`, and
 `cardiff-kitchen.html` still points at it. The recipes are in git.
+
+---
+
+## 119. The search forgives a misspelling, and the front page has its box
+**Decided:** December 2026, Joe's ask. Builds on 73, 101 and 104.
+
+From December 20 to 24 any search whose words turned up in a news story came
+back blank. Decision 104 changed the story row to take a folded story and the
+search was still handing it a single report. The search now folds its stories
+with `fivemile-stories-core.js` like every other list, so the hub loads that
+file, and a count of stories is a count of stories and not of reports.
+
+**The yearly crest stands on its own day.** The daily record has no height for
+May 7, 2003, the day of the 25.41 foot crest, so "flood of 2003" said the creek
+had topped out at 6.63. `withCrests()` puts each crest from
+`fivemile-creek-peaks.json` on its day when it is the higher figure, for every
+answer the search gives about the creek, and the note under the answer says so.
+
+**One heritage event, one result.** Each row of a timeline has a name and an
+address, so each is its own record and its door opens on it.
+
+**When nothing fits, it says what it did.** An unknown word of five letters or
+more is matched to the nearest word on file, one slip away, or two for a long
+word. Failing that, it shows the records with the most of the words asked for.
+A line above the results says which. This runs only when the plain search came
+up empty, so a near match never pushes out a real one.
+
+**The front page has the same box,** under the readings. It sends the question
+to the hub with `#answer` on the end, which is what brings the answer up on a
+phone. A shared link has no mark and still opens at the top, as 73 has it.
+
+**Revisit if:** a misspelling is put right to the wrong word. Raise the length
+in `respell()` before adding a list of exceptions.
