@@ -2400,9 +2400,21 @@
       });
     });
   }
-  function storyHtml(rec) {
+  /* One story, one headline, the way every other list of news on the site has
+     it: the reports go through the rule in fivemile-stories-core.js and come
+     back one row a story, with the other outlets named under it. The row
+     function wants a folded story, never a bare report. Handing it a report
+     was what blanked every search that touched the news in December 2026.
+     See DECISIONS.md 104 and 119. */
+  function storyRows(recs) {
     var rows = window.FivemileArchiveRows;
-    return rows && rows.story ? rows.story(rec.story) : '';
+    var core = window.FivemileStories;
+    if (!rows || !rows.story) return [];
+    var stories = recs.map(function (rec) { return rec.story; });
+    var folded = core && core.group ? core.group(stories) : stories.map(function (story) {
+      return { lead: story, link: story.url, also: [], reports: [story] };
+    });
+    return folded.map(rows.story);
   }
   function moreRows(rowsHtml, shown) {
     var first = rowsHtml.slice(0, shown).join('');
@@ -2428,21 +2440,22 @@
       if (q.strict.length) {
         topic = properCase(asTyped(ctx.raw, q) || q.phrase, [TOWN_ORDER.join(' ')].concat((hits.length ? hits : all).slice(0, 40).map(function (rec) { return rec.story.title + ' ' + rec.story.summary + ' ' + rec.story.town; })));
       }
+      var rows = storyRows(hits);
       var noun = obits ? ['obituary', 'obituaries'] : ['story', 'stories'];
       var when = win ? ' ' + win.say : '';
       var over = win ? isOver(win) : false;
       var say = [];
       if (topic) {
         say.push(hits.length
-          ? yesNo(ctx, true) + cap(counted(hits.length, noun[0], noun[1])) + ' on file ' + (hits.length === 1 ? 'mentions ' : 'mention ') + topic + when + '.'
+          ? yesNo(ctx, true) + cap(counted(rows.length, noun[0], noun[1])) + ' on file ' + (rows.length === 1 ? 'mentions ' : 'mention ') + topic + when + '.'
           : yesNo(ctx, false) + 'No ' + noun[0] + ' on file mentions ' + topic + when + '.');
       } else {
-        say.push(cap(counted(hits.length, noun[0], noun[1])) + (hits.length === 1 ? (over ? ' ran' : ' has run') : (over ? ' ran' : ' have run')) + ' on the news page' + (when || ' since the archive starts') + '.');
+        say.push(cap(counted(rows.length, noun[0], noun[1])) + (rows.length === 1 ? (over ? ' ran' : ' has run') : (over ? ' ran' : ' have run')) + ' on the news page' + (when || ' since the archive starts') + '.');
       }
       if (hits.length) say.push('The newest is from ' + (hits[0].story.outlet || 'an outlet') + ', on ' + onDate(hits[0].key) + '.');
       return card({
         kicker: obits ? 'Obituaries' : 'Stories', tag: 'News page', say: say,
-        extra: moreRows(hits.map(storyHtml), 6),
+        extra: moreRows(rows, 6),
         door: { href: 'fivemile-news-archive.html', label: 'Story index' }
       });
     });
@@ -2742,7 +2755,7 @@
       var stories = scored(sets[2]).sort(function (a, b) {
         return b.points - a.points || (a.rec.key < b.rec.key ? 1 : -1);
       });
-      if (stories.length) groups.push({ name: 'Stories', rows: stories.map(function (x) { return storyHtml(x.rec); }) });
+      if (stories.length) groups.push({ name: 'Stories', rows: storyRows(stories.map(function (x) { return x.rec; })) });
 
       /* Oldest first among the equally good, so a name reads as a life. */
       var papers = scored(sets[6]).sort(function (a, b) {
