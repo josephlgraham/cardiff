@@ -6911,3 +6911,15 @@ correction or the PDF button is drawn fresh. This is what 74 and 114 promise.
 
 **Revisit if:** the sentences are written over again. Move the date forward to
 the last edition in the old words, or its page will change.
+
+---
+
+## 118. The Kitchen is gone
+**Decided:** December 2026, by Joe. It had been shelved and Joe doesn't expect it
+back.
+
+The page held three recipes and nothing on the site led to it but three buttons
+in the field guide. The buttons, the recipe reader in the search, and the
+sitemap line went with it. `fivemile-kitchen.html` stays as a short page that
+sends an old link to the front page, the same as `fivemile-civic.html`, and
+`cardiff-kitchen.html` still points at it. The recipes are in git.

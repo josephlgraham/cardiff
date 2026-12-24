@@ -298,7 +298,8 @@
 // v147 links the WBRC videos on the road page. See DECISIONS.md 108.
 // v148 rewords the rest of the field guide. See DECISIONS.md 107.
 // v149: About, the archive and its rooms, and the small pages are in plainer
-// words, along with the notes under the search answers.
+// words, along with the notes under the search answers. The Kitchen is gone.
+// See DECISIONS.md 118.
 const CACHE_NAME = 'fivemile-v149';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
@@ -337,7 +338,6 @@ const PRECACHE_URLS = [
   '/fivemile-garden.html',
   '/fivemile-nightsky.html',
   '/fivemile-nature.html',
-  '/fivemile-kitchen.html',
   // Every fieldcraft item, a door from the almanac's One thing worth
   // knowing, with the one file it and the almanac card both read.
   '/fivemile-fieldcraft.html',

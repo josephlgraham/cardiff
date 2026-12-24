@@ -2595,18 +2595,6 @@
       }
     });
     flush();
-    /* The kitchen draws its recipes from a list in its own script, so its
-       markup holds none of them. The list is read off the page all the same,
-       and each recipe links to itself the way the field guide links to it. */
-    var recipe = /\{id:'([^']+)',title:'((?:[^'\\]|\\.)*)',subtitle:'((?:[^'\\]|\\.)*)',label:'((?:[^'\\]|\\.)*)'[\s\S]*?intro:'((?:[^'\\]|\\.)*)'/g;
-    var unquote = function (s) { return String(s).replace(/\\'/g, "'"); };
-    var found;
-    while ((found = recipe.exec(html))) {
-      records.push(record({
-        kind: 'page', page: title, href: path + '#' + found[1], title: title,
-        head: unquote(found[2]), text: unquote(found[5]), extra: unquote(found[3]) + ' ' + unquote(found[4])
-      }));
-    }
     return records;
   }
 
