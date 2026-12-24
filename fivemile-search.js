@@ -260,11 +260,42 @@
     });
   }
   function yearRows(dir, year) {
-    return fetchJson(dir + '/' + year + '.json').then(function (data) {
+    var rows = fetchJson(dir + '/' + year + '.json').then(function (data) {
       return (data && Array.isArray(data.days) ? data.days : [])
         .filter(function (day) { return day && day.date; })
         .sort(byDate);
     }).catch(function () { return []; });
+    if (dir !== CREEK_DIR) return rows;
+    return Promise.all([rows, fetchJson(PEAKS_FILE).catch(function () { return null; })]).then(function (parts) {
+      return withCrests(parts[0], parts[1], year);
+    });
+  }
+  /* The daily record can miss the very day that matters. Before October 2007
+     it holds one average a day, and on May 7, 2003 it holds no height at all,
+     while the USGS yearly list has the creek at 25.41 feet. So the yearly
+     crest stands as the high of its own day wherever it is the higher of the
+     two, and every answer that reads the creek agrees with the record. The
+     rows are copied, because the file they came from is kept for the visit. */
+  function withCrests(rows, data, year) {
+    var crests = {};
+    (data && Array.isArray(data.peaks) ? data.peaks : []).forEach(function (p) {
+      if (p && p.date && num(p.stage_ft) != null && yearOf(p.date) === year) crests[p.date] = num(p.stage_ft);
+    });
+    var out = rows.map(function (day) {
+      var crest = crests[day.date];
+      if (crest == null) return day;
+      delete crests[day.date];
+      if (num(day.high) != null && num(day.high) >= crest) return day;
+      var copy = {};
+      Object.keys(day).forEach(function (key) { copy[key] = day[key]; });
+      copy.high = crest;
+      copy.crest = true;
+      return copy;
+    });
+    Object.keys(crests).forEach(function (date) {
+      out.push({ date: date, low: null, high: crests[date], mean: null, cfs: null, crest: true });
+    });
+    return out.sort(byDate);
   }
   function rowsBetween(dir, from, to) {
     return shelf(dir).then(function (held) {
@@ -713,7 +744,7 @@
   function cell(mark, label, value) { return { mark: mark, label: label, value: value }; }
 
   function card(parts) {
-    var a = { kicker: '', tag: '', say: [], cells: [], table: null, tip: '', note: '', door: null, extra: '', withMatches: false };
+    var a = { kicker: '', tag: '', say: [], cells: [], table: null, tip: '', note: '', door: null, extra: '', withMatches: false, nothing: false };
     Object.keys(parts).forEach(function (key) { a[key] = parts[key]; });
     a.say = a.say.filter(Boolean);
     return a;
@@ -723,7 +754,9 @@
     return card({
       kicker: kicker,
       say: ['We don\u2019t have anything on file ' + win.say + '.'],
-      door: door
+      door: door,
+      /* The gauge has nothing for 1932 and the newspapers might. */
+      withMatches: true, nothing: true
     });
   }
 
@@ -826,6 +859,12 @@
     if (since) {
       notes.push((early ? 'After that, ' : 'On ') + counted(since, 'day', 'days') + ' the gauge didn\u2019t send enough readings to know the high, so we used the average' + (early ? ' too.' : '. The creek may have gone higher or lower than that.'));
     }
+    var crested = days.filter(function (d) { return d.crest; });
+    if (crested.length === 1) {
+      notes.push('The high on ' + onDate(crested[0].date) + ' comes from the USGS list of the highest the creek gets each year.');
+    } else if (crested.length) {
+      notes.push('For each year\u2019s biggest rise, we used the USGS list of the highest the creek gets.');
+    }
     if (days.some(function (d) { return d.partial; })) notes.push('Today isn\u2019t over, so we used the readings so far.');
     if (win && held && held.first) {
       var start = later(win.from, held.first);
@@ -842,8 +881,18 @@
   function answerCreek(ctx) {
     if (!/\b(creek|gauge|water levels?|stage|floods?|flooded|flooding|high water|low water|republic|cfs|flowing|wadable|water temp\w*|oxygen)\b/.test(ctx.q)) return null;
     if (/\b(forecast|going to|will it|supposed to)\b/.test(ctx.q) && !/\bcreek\b/.test(ctx.q)) return null;
+    /* "Why is it called Five Mile Creek" and "the history of the creek" are
+       for the pages, and the gauge has nothing to say about either. */
+    if (/\b(why|history|named|called|who|whose)\b/.test(ctx.q)) return null;
     var r = ctx.rest;
     var win = ctx.win;
+    /* The worst flood is a height, however the question is put, and so is the
+       flood of a year. "When was the biggest flood" used to be read as the
+       last one, and "worst flood" as how high the creek is now. */
+    var looking = !win || (win.kind !== 'now' && win.kind !== 'today' && win.kind !== 'tomorrow' && win.kind !== 'next');
+    var counting = /\b(last time|most recent\w*|how (many|often|long)|number of|first)\b/.test(r);
+    if (looking && !counting && /\b(worst|biggest|highest|deepest|largest)\b/.test(r)) return creekExtreme(ctx, 'max');
+    if (looking && win && !counting && !ctx.aux && /\bfloods?\b/.test(r)) return creekExtreme(ctx, 'max');
     var pastWords = /\b(was|were|been|did|had|got|gotten|get|went|came|come|reached|reach|rose|ever|times|days|last|first|highest|lowest|peak\w*|crest\w*|average|record|when)\b/;
     if (/\boxygen\b|\bwater temp|\bhow (warm|cold|hot) is the water\b/.test(r)) return creekNow(ctx);
     if ((win && (win.kind === 'now' || win.kind === 'today') && !pastWords.test(r)) || (!win && !pastWords.test(r))) return creekNow(ctx);
@@ -975,7 +1024,7 @@
       if (!days.length) return nothingOnFile('The creek', win, CREEK_DOOR);
       var best = which === 'max' ? most(days, pick) : least(days, pick);
       var say = [(which === 'max' ? 'The highest Five Mile Creek came ' : 'The lowest Five Mile Creek got ') +
-        win.say + ' was ' + feet(pick(best)) + ', on ' + onDate(best.date) + '.'];
+        win.say + ' was ' + feet(pick(best)) + (win.from === win.to ? '' : ', on ' + onDate(best.date)) + '.'];
       if (which === 'max' && pick(best) >= lines().high) say.push('That\u2019s over the high water line of ' + looseFeet(lines().high) + '.');
       var ranked = days.slice().sort(function (a, b) {
         return which === 'max' ? pick(b) - pick(a) : pick(a) - pick(b);
@@ -1982,7 +2031,7 @@
     if (/\b(harvest|hunters?|blue|strawberry|wolf|snow|worm|pink|flower|buck|sturgeon|beaver|cold|super|blood) moon\b/.test(q)) return null;
     var door = { href: 'fivemile-nightsky.html', label: 'Night sky' };
     if (/\b(equinox|solstice|longest day|shortest day|first day of (spring|summer|fall|autumn|winter))\b/.test(q)) return skyTurning(ctx, S);
-    if (/\bmoon\w*\b/.test(q)) return skyMoon(ctx, S, door);
+    if (/\b(moons?|moonrise|moonset|moonlight)\b/.test(q)) return skyMoon(ctx, S, door);
     if (/\b(sunrise|sunset|sun ?(come|comes|go|goes|rise|rises|set|sets) ?(up|down)?|daylight|get dark|gets dark|sundown|sunup|dawn|dusk|how long is the day|length of (the )?day)\b/.test(q)) return skySun(ctx, S);
     return null;
   }
@@ -2103,7 +2152,7 @@
     .split(' ').forEach(function (w) { STOP[w] = true; });
   var SOFT = {};
   ('city town meet meets meeting meetings next upcoming event events date dates day days time times schedule scheduled held ' +
-    'happen happens happening going coming soon seen saw spotted find found look looking info information learn')
+    'happen happens happened happening call calls called live lives living people person going coming soon seen saw spotted find found look looking info information learn')
     .split(' ').forEach(function (w) { SOFT[w] = true; });
 
   var COMBINING = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
@@ -2115,6 +2164,8 @@
     if (word.length > 5 && /ies$/.test(word)) return word.slice(0, -3) + 'y';
     if (word.length > 5 && /(sses|shes|ches|xes)$/.test(word)) return word.slice(0, -2);
     if (word.length > 4 && /s$/.test(word) && !/(ss|us|is)$/.test(word)) return word.slice(0, -1);
+    /* Swimming is swim, and falling is still fall. */
+    if (word.length > 6 && /([bdgmnprt])\1ing$/.test(word)) return word.slice(0, -4);
     if (word.length > 6 && /ing$/.test(word)) return word.slice(0, -3);
     if (word.length > 5 && /ed$/.test(word)) return word.slice(0, -2);
     return word;
@@ -2400,9 +2451,21 @@
       });
     });
   }
-  function storyHtml(rec) {
+  /* One story, one headline, the way every other list of news on the site has
+     it: the reports go through the rule in fivemile-stories-core.js and come
+     back one row a story, with the other outlets named under it. The row
+     function wants a folded story, never a bare report. Handing it a report
+     was what blanked every search that touched the news in December 2026.
+     See DECISIONS.md 104 and 119. */
+  function storyRows(recs) {
     var rows = window.FivemileArchiveRows;
-    return rows && rows.story ? rows.story(rec.story) : '';
+    var core = window.FivemileStories;
+    if (!rows || !rows.story) return [];
+    var stories = recs.map(function (rec) { return rec.story; });
+    var folded = core && core.group ? core.group(stories) : stories.map(function (story) {
+      return { lead: story, link: story.url, also: [], reports: [story] };
+    });
+    return folded.map(rows.story);
   }
   function moreRows(rowsHtml, shown) {
     var first = rowsHtml.slice(0, shown).join('');
@@ -2428,21 +2491,22 @@
       if (q.strict.length) {
         topic = properCase(asTyped(ctx.raw, q) || q.phrase, [TOWN_ORDER.join(' ')].concat((hits.length ? hits : all).slice(0, 40).map(function (rec) { return rec.story.title + ' ' + rec.story.summary + ' ' + rec.story.town; })));
       }
+      var rows = storyRows(hits);
       var noun = obits ? ['obituary', 'obituaries'] : ['story', 'stories'];
       var when = win ? ' ' + win.say : '';
       var over = win ? isOver(win) : false;
       var say = [];
       if (topic) {
         say.push(hits.length
-          ? yesNo(ctx, true) + cap(counted(hits.length, noun[0], noun[1])) + ' on file ' + (hits.length === 1 ? 'mentions ' : 'mention ') + topic + when + '.'
+          ? yesNo(ctx, true) + cap(counted(rows.length, noun[0], noun[1])) + ' on file ' + (rows.length === 1 ? 'mentions ' : 'mention ') + topic + when + '.'
           : yesNo(ctx, false) + 'No ' + noun[0] + ' on file mentions ' + topic + when + '.');
       } else {
-        say.push(cap(counted(hits.length, noun[0], noun[1])) + (hits.length === 1 ? (over ? ' ran' : ' has run') : (over ? ' ran' : ' have run')) + ' on the news page' + (when || ' since the archive starts') + '.');
+        say.push(cap(counted(rows.length, noun[0], noun[1])) + (rows.length === 1 ? (over ? ' ran' : ' has run') : (over ? ' ran' : ' have run')) + ' on the news page' + (when || ' since the archive starts') + '.');
       }
       if (hits.length) say.push('The newest is from ' + (hits[0].story.outlet || 'an outlet') + ', on ' + onDate(hits[0].key) + '.');
       return card({
         kicker: obits ? 'Obituaries' : 'Stories', tag: 'News page', say: say,
-        extra: moreRows(hits.map(storyHtml), 6),
+        extra: moreRows(rows, 6), nothing: !rows.length, withMatches: !rows.length,
         door: { href: 'fivemile-news-archive.html', label: 'Story index' }
       });
     });
@@ -2493,7 +2557,7 @@
         var nothing = 'No sighting on record in our area matches ' + properCase(asTyped(ctx.raw, q) || q.phrase, [TOWN_ORDER.join(' ')]) + '.';
         return answerGuide(ctx).then(function (entry) {
           if (entry) { entry.say.unshift(nothing); return entry; }
-          return card({ kicker: 'Sightings', tag: 'Our area', say: [nothing], note: note, door: rollDoor, withMatches: true });
+          return card({ kicker: 'Sightings', tag: 'Our area', say: [nothing], note: note, door: rollDoor, withMatches: true, nothing: true });
         });
       }
       hits.sort(function (a, b) { return a.last < b.last ? 1 : -1; });
@@ -2569,6 +2633,25 @@
       node.remove();
     });
     var records = [];
+    /* A heritage timeline is one section holding dozens of things that
+       happened, and each has a name and an address of its own. Read as one
+       section they all came up as "What happened, and when". So each is its
+       own record, and its door opens on it. */
+    Array.prototype.forEach.call(main.querySelectorAll('.hz-row[id]'), function (row) {
+      var name = row.querySelector('.hz-title');
+      if (!name) return;
+      var when = row.querySelector('.hz-when');
+      var whenText = when ? when.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (whenText === DASH) whenText = '';
+      var head = name.textContent.replace(/\s+/g, ' ').trim();
+      var tags = Array.prototype.map.call(row.querySelectorAll('.town-badge,.tag'), function (el) { return el.textContent.trim(); });
+      var body = Array.prototype.map.call(row.querySelectorAll('p'), function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); });
+      records.push(record({
+        kind: 'page', page: title, label: (whenText ? whenText + ' \u00b7 ' : '') + title, href: path + '#' + row.id, title: title,
+        head: head, text: body.join(' '), extra: [whenText].concat(tags).join(' '), paras: []
+      }));
+      row.remove();
+    });
     var current = { head: '', id: '', parts: [], paras: [] };
     function flush() {
       var text = current.parts.join(' ').replace(/\s+/g, ' ').trim();
@@ -2690,10 +2773,8 @@
       '</div></a>';
   }
 
-  function matches(text, found) {
-    var q = terms(text);
-    if (!q.strict.length) return Promise.resolve([]);
-    var C = window.FivemileCalendar;
+  /* Everything the site keeps, one list a kind. */
+  function shelves() {
     return Promise.all([
       pagesIndex().catch(function () { return []; }),
       calendarRows().catch(function () { return []; }),
@@ -2702,79 +2783,172 @@
       rollIndex().catch(function () { return []; }),
       photoIndex().catch(function () { return []; }),
       paperIndex().catch(function () { return []; })
-    ]).then(function (sets) {
-      function scored(list) {
-        return list.map(function (rec) { return { rec: rec, points: score(rec, q) }; })
-          .filter(function (x) { return x.points > 0; });
-      }
-      var groups = [];
+    ]);
+  }
 
-      var pages = scored(sets[0]).sort(function (a, b) { return b.points - a.points; });
-      if (pages.length) {
-        groups.push({ name: 'Pages', rows: pages.map(function (x) {
-          return hitHtml(x.rec.page, x.rec.href, x.rec.head || x.rec.page, snippet(x.rec.text || x.rec.head, q));
-        }) });
-      }
+  /* WHEN NOTHING FITS
 
-      /* A council that meets every month is one match, shown at its next
-         date, not twenty four. */
-      var dates = {};
-      scored(sets[1]).forEach(function (x) {
-        var id = x.rec.titleHay;
-        var have = dates[id];
-        var better = !have || (upcoming(x.rec) && (!upcoming(have.rec) || x.rec.key < have.rec.key)) ||
-          (!upcoming(x.rec) && !upcoming(have.rec) && x.rec.key > have.rec.key);
-        if (better) dates[id] = x;
-      });
-      var dateList = Object.keys(dates).map(function (id) { return dates[id]; }).sort(function (a, b) {
-        if (b.points !== a.points) return b.points - a.points;
-        var ua = upcoming(a.rec);
-        var ub = upcoming(b.rec);
-        if (ua !== ub) return ua ? -1 : 1;
-        return ua ? (a.rec.key < b.rec.key ? -1 : 1) : (a.rec.key > b.rec.key ? -1 : 1);
-      });
-      if (dateList.length && C) {
-        groups.push({ name: 'Dates', rows: dateList.map(function (x) {
-          return C.stubHtml(x.rec.item, MONTHS[x.rec.month - 1] + ' ' + x.rec.year);
-        }) });
-      }
+     Two things go wrong with a search that finds nothing: a word is spelled
+     another way, or there is one word too many. Both are handled out loud. The
+     line over the results says what was looked for, so a near match is never
+     passed off as the thing that was asked. See DECISIONS.md 119. */
+  function everyRecord(sets) { return [].concat.apply([], sets); }
 
-      var stories = scored(sets[2]).sort(function (a, b) {
-        return b.points - a.points || (a.rec.key < b.rec.key ? 1 : -1);
-      });
-      if (stories.length) groups.push({ name: 'Stories', rows: stories.map(function (x) { return storyHtml(x.rec); }) });
-
-      /* Oldest first among the equally good, so a name reads as a life. */
-      var papers = scored(sets[6]).sort(function (a, b) {
-        return b.points - a.points || (a.rec.key < b.rec.key ? -1 : a.rec.key > b.rec.key ? 1 : 0);
-      });
-      if (papers.length) groups.push({ name: 'Newspapers', rows: papers.map(function (x) { return paperHtml(x.rec, q); }) });
-
-      var guide = scored(sets[3]).filter(function (x) { return !found || x.rec.sp.id !== found.guideId; })
-        .sort(function (a, b) { return b.points - a.points; });
-      if (guide.length) {
-        groups.push({ name: 'Field guide', rows: guide.map(function (x) {
-          return hitHtml(x.rec.sp.sci || 'Field guide', 'fivemile-guide.html#' + x.rec.sp.id, x.rec.sp.name, snippet(x.rec.sp.body, q));
-        }) });
-      }
-
-      var seen = scored(sets[4]).sort(function (a, b) { return a.rec.row.last < b.rec.row.last ? 1 : -1; });
-      if (seen.length) {
-        groups.push({ name: 'Sightings', rows: seen.map(function (x) {
-          var row = x.rec.row;
-          return hitHtml(row.group || 'Nature Watch', 'fivemile-nature.html', row.name,
-            esc('Recorded ' + times(num(row.count)) + ' in our area, ' + (num(row.count) === 1 ? 'on ' : 'most recently on ') + onDate(row.last) + '.'));
-        }) });
-      }
-
-      var photos = scored(sets[5]).sort(function (a, b) { return b.points - a.points; });
-      if (photos.length) {
-        groups.push({ name: 'Photographs', rows: photos.map(function (x) {
-          return hitHtml(x.rec.item.credit ? 'By ' + x.rec.item.credit : 'Gallery', 'fivemile-gallery.html', x.rec.item.title, snippet(x.rec.item.copy, q));
-        }) });
-      }
-      return groups;
+  function vocabulary(sets) {
+    var words = {};
+    everyRecord(sets).forEach(function (rec) {
+      var mine = {};
+      rec.hay.split(' ').forEach(function (word) { mine[word] = true; });
+      Object.keys(mine).forEach(function (word) { words[word] = (words[word] || 0) + 1; });
     });
+    return words;
+  }
+
+  /* How many slips of the finger lie between two words: a letter dropped,
+     added, changed, or swapped with its neighbor. */
+  function slips(a, b) {
+    var rows = [];
+    for (var i = 0; i <= a.length; i++) {
+      rows[i] = [i];
+      for (var j = 1; j <= b.length; j++) {
+        if (i === 0) { rows[0][j] = j; continue; }
+        var same = a[i - 1] === b[j - 1] ? 0 : 1;
+        rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + same);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+        }
+      }
+    }
+    return rows[a.length][b.length];
+  }
+
+  /* The question with its unknown words put right, or null when there was
+     nothing to put right. A word found anywhere on file is left alone, and so
+     is a short one, where every word is one slip from some other. */
+  function respell(text, sets) {
+    var words = vocabulary(sets);
+    var list = Object.keys(words);
+    var swaps = [];
+    terms(text).strict.forEach(function (t) {
+      if (t.word.length < 5 || /\d/.test(t.word)) return;
+      if (list.some(function (word) { return word.indexOf(t.stem) === 0; })) return;
+      var room = t.word.length >= 9 ? 2 : 1;
+      var best = null;
+      list.forEach(function (word) {
+        if (word.charAt(0) !== t.word.charAt(0) || word.length < 5 || Math.abs(word.length - t.word.length) > room) return;
+        var off = slips(t.word, word);
+        if (off > room) return;
+        if (!best || off < best.off || (off === best.off && words[word] > words[best.word])) best = { word: word, off: off };
+      });
+      if (best) swaps.push({ from: t.word, to: best.word });
+    });
+    if (!swaps.length) return null;
+    var fixed = fold(text).split(' ').map(function (word) {
+      var swap = swaps.filter(function (s) { return s.from === word; })[0];
+      return swap ? swap.to : word;
+    }).join(' ');
+    var shown = properCase(swaps.map(function (s) { return s.to; }).join(' '), [TOWN_ORDER.join(' ')]);
+    return { text: fixed, shown: shown };
+  }
+
+  /* The words to fall back on when no record has all of them: whichever are on
+     file, with the rare ones counting for more, since one record naming the
+     pothole beats fifty naming the road. Each record is weighed by the words it
+     has, and only the records with the best set are kept. */
+  function closest(text, sets) {
+    var q = terms(text);
+    var all = everyRecord(sets);
+    var known = [];
+    q.strict.forEach(function (t) {
+      var n = all.filter(function (rec) { return t.re.test(rec.hay); }).length;
+      if (n) known.push({ t: t, weight: Math.log(1 + all.length / n) });
+    });
+    if (!known.length || q.strict.length < 2) return null;
+    var best = 0;
+    var kept = null;
+    all.forEach(function (rec) {
+      var had = known.filter(function (k) { return k.t.re.test(rec.hay); });
+      var weight = had.reduce(function (sum, k) { return sum + k.weight; }, 0);
+      if (weight > best) { best = weight; kept = had; }
+    });
+    var strict = kept.map(function (k) { return k.t; });
+    return { strict: strict, soft: q.soft, phrase: strict.map(function (t) { return t.word; }).join(' ') };
+  }
+
+  function matches(q, found, sets) {
+    if (!q.strict.length) return [];
+    var C = window.FivemileCalendar;
+    function scored(list) {
+      return list.map(function (rec) { return { rec: rec, points: score(rec, q) }; })
+        .filter(function (x) { return x.points > 0; });
+    }
+    var groups = [];
+
+    var pages = scored(sets[0]).sort(function (a, b) { return b.points - a.points; });
+    if (pages.length) {
+      groups.push({ name: 'Pages', rows: pages.map(function (x) {
+        return hitHtml(x.rec.label || x.rec.page, x.rec.href, x.rec.head || x.rec.page, snippet(x.rec.text || x.rec.head, q));
+      }) });
+    }
+
+    /* A council that meets every month is one match, shown at its next
+       date, not twenty four. */
+    var dates = {};
+    scored(sets[1]).forEach(function (x) {
+      var id = x.rec.titleHay;
+      var have = dates[id];
+      var better = !have || (upcoming(x.rec) && (!upcoming(have.rec) || x.rec.key < have.rec.key)) ||
+        (!upcoming(x.rec) && !upcoming(have.rec) && x.rec.key > have.rec.key);
+      if (better) dates[id] = x;
+    });
+    var dateList = Object.keys(dates).map(function (id) { return dates[id]; }).sort(function (a, b) {
+      if (b.points !== a.points) return b.points - a.points;
+      var ua = upcoming(a.rec);
+      var ub = upcoming(b.rec);
+      if (ua !== ub) return ua ? -1 : 1;
+      return ua ? (a.rec.key < b.rec.key ? -1 : 1) : (a.rec.key > b.rec.key ? -1 : 1);
+    });
+    if (dateList.length && C) {
+      groups.push({ name: 'Dates', rows: dateList.map(function (x) {
+        return C.stubHtml(x.rec.item, MONTHS[x.rec.month - 1] + ' ' + x.rec.year);
+      }) });
+    }
+
+    var stories = scored(sets[2]).sort(function (a, b) {
+      return b.points - a.points || (a.rec.key < b.rec.key ? 1 : -1);
+    });
+    if (stories.length) groups.push({ name: 'Stories', rows: storyRows(stories.map(function (x) { return x.rec; })) });
+
+    /* Oldest first among the equally good, so a name reads as a life. */
+    var papers = scored(sets[6]).sort(function (a, b) {
+      return b.points - a.points || (a.rec.key < b.rec.key ? -1 : a.rec.key > b.rec.key ? 1 : 0);
+    });
+    if (papers.length) groups.push({ name: 'Newspapers', rows: papers.map(function (x) { return paperHtml(x.rec, q); }) });
+
+    var guide = scored(sets[3]).filter(function (x) { return !found || x.rec.sp.id !== found.guideId; })
+      .sort(function (a, b) { return b.points - a.points; });
+    if (guide.length) {
+      groups.push({ name: 'Field guide', rows: guide.map(function (x) {
+        return hitHtml(x.rec.sp.sci || 'Field guide', 'fivemile-guide.html#' + x.rec.sp.id, x.rec.sp.name, snippet(x.rec.sp.body, q));
+      }) });
+    }
+
+    var seen = scored(sets[4]).sort(function (a, b) { return a.rec.row.last < b.rec.row.last ? 1 : -1; });
+    if (seen.length) {
+      groups.push({ name: 'Sightings', rows: seen.map(function (x) {
+        var row = x.rec.row;
+        return hitHtml(row.group || 'Nature Watch', 'fivemile-nature.html', row.name,
+          esc('Recorded ' + times(num(row.count)) + ' in our area, ' + (num(row.count) === 1 ? 'on ' : 'most recently on ') + onDate(row.last) + '.'));
+      }) });
+    }
+
+    var photos = scored(sets[5]).sort(function (a, b) { return b.points - a.points; });
+    if (photos.length) {
+      groups.push({ name: 'Photographs', rows: photos.map(function (x) {
+        return hitHtml(x.rec.item.credit ? 'By ' + x.rec.item.credit : 'Gallery', 'fivemile-gallery.html', x.rec.item.title, snippet(x.rec.item.copy, q));
+      }) });
+    }
+    return groups;
   }
 
   function groupHtml(group) {
@@ -2839,8 +3013,9 @@
     return next();
   }
 
-  function paint(found, groups) {
-    var html = found ? answerHtml(found) : '';
+  function paint(found, groups, note) {
+    var html = note ? '<p class="find-note">' + esc(note) + '</p>' : '';
+    if (found) html += answerHtml(found);
     groups.forEach(function (group) { html += groupHtml(group); });
     out.innerHTML = html || '<div class="empty">&mdash;</div>';
   }
@@ -2860,8 +3035,25 @@
     return answer(ctx).then(function (found) {
       if (id !== running) return null;
       if (found && !found.withMatches) return paint(found, []);
-      return matches(text, found).then(function (groups) {
-        if (id === running) paint(found, groups);
+      return shelves().then(function (sets) {
+        if (id !== running) return null;
+        var groups = matches(terms(text), found, sets);
+        if (groups.length || (found && !found.nothing)) return paint(found, groups);
+        /* Nothing fits. Try the spelling first, and put the question to the
+           rules again with the word put right. */
+        var fixed = respell(text, sets);
+        var asking = fixed ? answer(understand(fixed.text)) : Promise.resolve(found);
+        return asking.then(function (second) {
+          if (id !== running) return null;
+          var note = fixed ? 'We looked for ' + fixed.shown + '.' : '';
+          var q = terms(fixed ? fixed.text : text);
+          var more = matches(q, second, sets);
+          if (more.length || (second && !second.nothing)) return paint(second, more, note);
+          var near = closest(fixed ? fixed.text : text, sets);
+          if (!near) return paint(second, []);
+          var words = properCase(near.phrase, [TOWN_ORDER.join(' ')]);
+          return paint(second, matches(near, second, sets), 'Nothing on file has all of those words. Here\u2019s what we have on ' + words + '.');
+        });
       });
     }).catch(function (err) {
       if (window.console) console.warn('FIVEMILE search failed', err);
@@ -3297,7 +3489,7 @@
         return null;
       }).then(function (found) {
         /* A fact with nothing behind it is not a fact. */
-        var empty = !found || !found.say.length || /^Nothing is on file/.test(found.say[0]);
+        var empty = !found || !found.say.length || found.nothing;
         if (!empty) return found;
         var next = showable();
         return attempt(next && next.fact);
@@ -3330,8 +3522,13 @@
 
   var asked = new URLSearchParams(location.search).get('q');
   if (asked) {
+    /* The box on the front page sends its question here with #answer on the
+       end, and that reader pressed Ask, so the answer is brought up for them
+       the way it is for a press on this page. A shared link has no mark on it
+       and opens at the top. */
+    var pressed = location.hash === '#answer';
     input.value = asked;
-    run(asked);
+    run(asked).then(function () { if (pressed) bringUp(); });
   }
 
   /* For checking a rule from the console without touching the page. */

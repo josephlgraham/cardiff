@@ -300,7 +300,10 @@
 // v149: About, the archive and its rooms, and the small pages are in plainer
 // words, along with the notes under the search answers. The Kitchen is gone.
 // See DECISIONS.md 118.
-const CACHE_NAME = 'fivemile-v149';
+// v150: the search answers again when a word is in the news, reads the yearly
+// creek crests, opens the one heritage event, and forgives a misspelling. The
+// front page has its box. See DECISIONS.md 119.
+const CACHE_NAME = 'fivemile-v150';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

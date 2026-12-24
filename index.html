@@ -250,6 +250,24 @@
     </div>
   </section>
 
+  <!-- THE SEARCH ----------------------------------------------------------
+       The box from the Archive hub. It sends the question there, and #answer
+       is how the hub knows somebody pressed Ask. See DECISIONS.md 119.
+       ---------------------------------------------------------------------- -->
+  <section class="blk reveal">
+    <div class="card-feature find-desk" style="margin:0">
+      <p class="cf-kick">Search the archive</p>
+      <h2>What do you want to know?</h2>
+      <form class="find" role="search" action="fivemile-archive.html#answer" method="get">
+        <div class="arc-find">
+          <svg class="fd-glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <input type="search" name="q" placeholder="Ask a question" aria-label="Ask a question, or search a word" autocomplete="off" enterkeyhint="search" maxlength="200" required>
+          <button type="submit" class="find-go">Ask</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- PHOTOGRAPH + COMING UP --------------------------------------------- -->
   <section class="blk reveal">
     <div class="two">

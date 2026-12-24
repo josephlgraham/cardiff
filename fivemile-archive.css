@@ -195,20 +195,9 @@ p.arc-count{margin:0 0 16px}
    focus, and for a reader who has asked for less motion, where it changes
    only after a press. See DECISIONS.md 73.
    --------------------------------------------------------------------------- */
-.find-desk{margin:0 0 18px}
-
-.find{margin:18px 0 0}
-.find-desk .arc-find{position:relative;gap:8px;margin:0}
-.find-desk .arc-find input{min-height:54px;padding:12px 12px 12px 44px;font-size:17px;
-  background:var(--card);border:2px solid var(--card);border-radius:var(--r)}
-.find-desk .arc-find input:focus{border-color:#D9C9A8}
-.fd-glass{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;
-  fill:none;stroke:var(--fm-muted);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
-.find-go{flex:none;min-width:78px;min-height:54px;padding:6px 16px;background:var(--red);
-  border:0;border-radius:var(--r);font-family:var(--mono);font-size:13px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;color:#fff;cursor:pointer;transition:background var(--ease)}
-.find-go:hover{background:#9a0c22}
-.find-go:focus-visible,.find-luck:focus-visible{outline:2px solid #D9C9A8;outline-offset:2px}
+/* The desk's box and its red button are in fivemile-cards.css, beside
+   .card-feature, because the front page has the same box. */
+.find-luck:focus-visible{outline:2px solid #D9C9A8;outline-offset:2px}
 
 .find-luck{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;margin:10px 0 0;
   padding:11px 12px 11px 16px;background:rgba(242,232,213,.07);border:1px solid #7A6444;border-radius:var(--r);
@@ -244,6 +233,8 @@ p.arc-count{margin:0 0 16px}
 .find-out:empty{display:none}
 .find-out[aria-busy="true"]{opacity:.6}
 .find-out > .empty{margin-bottom:24px}
+/* What was looked for, when it was not quite what was typed. */
+.find-note{margin:0 0 14px;font-size:16.5px;line-height:1.5;color:var(--ink2)}
 /* The answer is card prose, the same size as every other sentence in a card.
    It was set at 17 to read larger because it is the thing the reader asked
    for, which is the standfirst argument decision 80 took out. The bar over it
