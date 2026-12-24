@@ -104,8 +104,8 @@
    be carved out by hand: .abt a outweighs .support-btn-primary, so without the
    :not() the Venmo button is red type on a red fill and reads as an empty
    block. */
-.abt a:not(.support-btn){color:var(--red);font-weight:700;text-decoration:none}
-.abt a:not(.support-btn):hover,.abt a:not(.support-btn):focus-visible{text-decoration:underline}
+.abt a:not(.support-btn):not(.fm-share-btn){color:var(--red);font-weight:700;text-decoration:none}
+.abt a:not(.support-btn):not(.fm-share-btn):hover,.abt a:not(.support-btn):not(.fm-share-btn):focus-visible{text-decoration:underline}
 
 /* Support. The one panel on the page with buttons in it. The buttons do not
    grow to a third of a thousand pixels each: they take their content and sit
@@ -172,19 +172,17 @@
   <section class="blk abt reveal">
     <div class="hd"><h1>About the site</h1></div>
     <div class="panel" data-share-in>
-      <p><b class="fm-name">FIVEMILE</b> tells you what is going on in Graysville, Cardiff, and Brookside right now. The weather. The creek. When the council meets. What is happening this weekend. That is the whole idea, and it is why the address is fivemile.now.</p>
+      <p><b class="fm-name">FIVEMILE</b> tells you what's going on in Graysville, Cardiff, and Brookside right now. You can look up how high the creek is before you walk down to it, or find out when the next council meeting is. That's why the address is fivemile.now.</p>
     </div>
   </section>
 
   <section class="blk abt reveal">
     <div class="hd"><h2>What this is for</h2></div>
     <div class="panel">
-      <p>This is one place. One creek, the same hills, the same weather over all of it, and a good many of the same families. We cover it that way.</p>
-      <p>Thirteen more places along this creek belong to it too. Coalburg was a mining camp, where Sloss, the same company that bought the Brookside mine, worked it with prisoners leased from Jefferson County. Republic is where the creek is measured, so every reading of the water on this site comes from there. Three of the sixteen took a charter and the rest did not, which is the only line worth drawing between them, and all sixteen have a place in <a href="fivemile-heritage.html#along-the-creek">Heritage</a>.</p>
-      <ul class="p-list">
-        <li><i aria-hidden="true">📣</i><span><b>Put it where people can find it.</b> What the weather and the creek are doing before you go out in them, where the greenway runs, and what is being planned for here. We put it up plainly and leave the deciding to you.</span></li>
-        <li><i aria-hidden="true">🕰️</i><span><b>Keep it afterward.</b> A year from now somebody wants to know what the creek did last March, or what used to stand on a lot. The Facebook groups are good for talking and no use for remembering. This is the other half.</span></li>
-      </ul>
+      <p>Our towns sit on the same creek and get the same weather, and a lot of the same families live in all of them. So we cover the area as one place.</p>
+      <p>Thirteen more places along the creek are part of it too. Republic is where the creek is measured, so our creek readings come from there. Coalburg was a mining camp. Sloss, the same company that bought the Brookside mine, worked it with prisoners leased from Jefferson County. Only Graysville, Cardiff, and Brookside ever became towns by law, but you can read about all sixteen places in <a href="fivemile-heritage.html#along-the-creek">Heritage</a>.</p>
+      <p>We want you to know what the weather and the creek are doing before you go out in them, and to hear about plans for our area while there's still time to have a say. We give you the facts and leave the deciding to you.</p>
+      <p>We also keep it all afterward. A year from now you might want to know what the creek did last March, or what used to stand on an empty lot. Facebook groups are good for talking, but it's hard to find anything in them later. Here you can look it up.</p>
     </div>
   </section>
 
@@ -196,7 +194,7 @@
           <figure class="fm-map">
             <div data-fm-map></div>
             <noscript><img src="fivemile-area-map.svg" alt="A map of Graysville, Cardiff, and Brookside with Five Mile Creek running west through all three and the Republic gauge to the east." width="1000" height="862"></noscript>
-            <figcaption>Graysville, Cardiff, and Brookside, west to east, with Five Mile Creek running through all three and out to the Locust Fork. The red mark east of Brookside is the gauge at Republic, which is where every creek reading on this site is taken. The channel and the gauge are the US Geological Survey's, and the town limits, roads and rails are OpenStreetMap's.</figcaption>
+            <figcaption>Graysville, Cardiff, and Brookside, from west to east. Five Mile Creek runs through all of them and on to the Locust Fork. The red mark east of Brookside is the gauge at Republic, where our creek readings are taken. The creek and the gauge come from the US Geological Survey. The town limits, roads, and rails come from OpenStreetMap.</figcaption>
           </figure>
     </div>
   </section>
@@ -204,56 +202,52 @@
   <section class="blk abt reveal">
     <div class="hd"><h2>Send us something</h2></div>
     <div class="panel">
-      <p>Photographs, announcements, and events are welcome from anybody in our area. Write to <a id="sendMail" href="mailto:news@fivemile.now">news@fivemile.now</a>.</p>
-      <p>By sending us a photograph you are giving us permission to publish it on this site with your name, unless you tell us not to.</p>
+      <p>If you live around here and you have a photograph or some news, we'd like to see it. If you're putting on an event, tell us about that too. Write to <a id="sendMail" href="mailto:news@fivemile.now">news@fivemile.now</a>.</p>
+      <p>When you send us a photograph, you're saying we can put it on this site with your name on it. If you don't want your name on it, or don't want it on the site, just tell us.</p>
     </div>
   </section>
 
   <section class="blk abt reveal">
     <div class="hd"><h2>Before you send</h2></div>
     <div class="panel">
-      <ul class="p-list">
-        <li><i aria-hidden="true">🤝</i><span><b>Be neighborly.</b> Treat everyone the way you would if you ran into them at the mailbox. Disagreements are fine. Disrespect is not.</span></li>
-        <li><i aria-hidden="true">🚫</i><span><b>No hate speech, bigotry, or discrimination.</b> Anything that targets a person for their race, ethnicity, religion, gender, or identity will not be approved. Period.</span></li>
-        <li><i aria-hidden="true">✍️</i><span><b>You are responsible for what you send.</b> Everything is reviewed before it goes up, and anything published here is published because a person decided to publish it.</span></li>
-      </ul>
+      <p>Be neighborly. Treat people the way you would if you ran into them at the mailbox. It's fine to disagree, as long as you're respectful about it.</p>
+      <p>We will not publish hate speech or bigotry. That means anything that goes after a person for their race, ethnicity, religion, gender, or identity.</p>
+      <p>You're responsible for what you send. A person reads everything that comes in and decides whether it goes up.</p>
     </div>
   </section>
 
   <section class="blk abt reveal">
     <div class="hd"><h2>If we get something wrong</h2></div>
     <div class="panel">
-      <p>Tell us and we will fix it. Write to <a id="fixMail" href="mailto:editor@fivemile.now">editor@fivemile.now</a>. Somebody reading this almost certainly knows more about some corner of the neighborhood than the site does, and that is the point.</p>
+      <p>Tell us and we'll fix it. Write to <a id="fixMail" href="mailto:editor@fivemile.now">editor@fivemile.now</a>. You may well know more about your part of the neighborhood than we do, and we'd like to hear it.</p>
     </div>
   </section>
 
   <section class="blk abt reveal" id="about-the-author">
     <div class="hd"><h2>About the author</h2></div>
     <div class="panel">
-      <p>My name is Joe Graham and I put the site together.</p>
-      <p>My family has been in this part of Jefferson County for eight generations. The Graham side is from Mount Olive, where we still keep a family burying ground. My mother's people lived closer to the water. My grandfather kept a garden in Republic, and that is where I learned this creek, crossing the underwater bridge and fishing with him on hot afternoons.</p>
-      <p>I served on the Cardiff town council, in Seat One, from 2018 until February 2024. I watched the town's government come apart from the inside, and that is part of why this site exists.</p>
-      <p>Most of the photographs here are mine. If you have one you would like to see featured, send it to <a id="authorMail" href="mailto:photos@fivemile.now">photos@fivemile.now</a>.</p>
+      <p>My name is Joe Graham, and I put this site together.</p>
+      <p>My family has been in this part of Jefferson County for eight generations. The Graham side is from Mount Olive, where we still keep a family burying ground. My mother's people lived closer to the water. My grandfather kept a garden in Republic. That's where I learned this creek, crossing the underwater bridge and fishing with him on hot afternoons.</p>
+      <p>I served on the Cardiff town council, in Seat One, from 2018 until February 2024. I watched the town's government come apart from the inside, and that's part of why I made this site.</p>
+      <p>Most of the photographs here are mine. If you have one you'd like to see here, send it to <a id="authorMail" href="mailto:photos@fivemile.now">photos@fivemile.now</a>.</p>
     </div>
   </section>
 
   <section class="blk abt reveal" id="how-this-is-made">
     <div class="hd"><h2>How this site is made</h2></div>
     <div class="panel">
-      <ul class="p-list">
-        <li><i aria-hidden="true">🛠️</i><span><b>I use AI, and I answer for it.</b> Claude helps me write the code, draft pages, and check my work. If I ever put AI to work on these pages in a new way, this section will say so before it happens.</span></li>
-        <li><i aria-hidden="true">⚙️</i><span><b>Some of it runs on its own, by rules you can read.</b> The news page gathers headlines twice a day and sorts them by written rules, with every headline linked to whoever reported it. The archive search and the monthly edition work the same way: they count what is on file and fill in sentences written in advance. Nothing on these pages is made up by a machine while you read it.</span></li>
-        <li><i aria-hidden="true">📷</i><span><b>Some things are never made up.</b> No generated photographs, and no invented quotes, people, dates, or history. When something is not known, the site says so. Around here people can recognize their own grandparents in a picture, and a fake one would be unforgivable.</span></li>
-        <li><i aria-hidden="true">🙋</i><span><b>The mistakes are mine.</b> Using a tool is no excuse for getting something wrong. Tell me and I will fix it, and say that I fixed it.</span></li>
-      </ul>
+      <p>I use AI, and I answer for it. Claude, an AI program, helps me write the code, draft pages, and check my work. If I ever use AI in a new way on these pages, I'll say so here before it happens.</p>
+      <p>Some of the site runs on its own. The news page collects headlines twice a day and sorts them by written rules, and I don't read each one before it goes up. Every headline links to whoever reported it. The archive search and the monthly edition also follow written rules. They count what's on file and fill in sentences that were written ahead of time, so no machine is making up an answer while you read.</p>
+      <p>We never use made-up photographs. We don't invent quotes, people, dates, or history either, and when we don't know something, we say so. People here can recognize their own grandparents in a picture, and a fake one would be unforgivable.</p>
+      <p>If something here is wrong, that's my mistake and not the computer's. Tell me and I'll fix it, and I'll say that I fixed it.</p>
     </div>
   </section>
   
   <section class="blk abt reveal" id="support">
     <div class="hd"><h2>Support this project</h2></div>
     <div class="panel">
-      <p>This is an independent community website built on personal time and personal money. Contributions support the development, upkeep, hosting, tools, and expansion of the site itself. They do not go to the City of Graysville, the Town of Cardiff, the Town of Brookside, or to any official municipal account.</p>
-      <p>I am building this because this neighborhood is home, and I want the place to have a living record that is useful, welcoming, and worth returning to. Support helps me keep documenting it, improving the site, and adding the tools this project still needs.</p>
+      <p>I build this site on my own time and with my own money. If you give, it goes to running the site and making it better. None of it goes to the City of Graysville, the Town of Cardiff, or the Town of Brookside, and it does not go into any government account.</p>
+      <p>I'm doing this because this neighborhood is home, and I want somebody to be keeping a record of it. Your help lets me keep at it.</p>
       <div class="support-uses">
         <span class="support-use">Hosting and tools</span>
         <span class="support-use">Research and writing</span>
@@ -267,7 +261,7 @@
     </div>
   </section>
 
-  <p class="abt-close reveal"><b class="fm-name">FIVEMILE</b> is not connected to the City of Graysville, the Town of Cardiff, the Town of Brookside, or Jefferson County. It is not a government website. It is just a fellow keeping track of things.</p>
+  <p class="abt-close reveal"><b class="fm-name">FIVEMILE</b> is not connected to the City of Graysville, the Town of Cardiff, the Town of Brookside, or Jefferson County. It is not a government website. It's just a fellow keeping track of things.</p>
 
 </main>
 </div>

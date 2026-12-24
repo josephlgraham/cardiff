@@ -322,14 +322,10 @@
       html += '<div class="gd-otw"><em>Worth knowing</em><p>' + esc(sp.otw) + '</p></div>';
     }
 
-    html += '<div class="gd-out">';
-    if (sp.recipe) {
-      html += '<a class="gd-btn" href="' + esc(sp.recipe.href) + '">' + esc(sp.recipe.label) + '</a>';
-    }
     if (sp.quiz) {
-      html += '<button class="gd-btn solid" type="button" data-quiz="' + esc(sp.id) + '">Try the question</button>';
+      html += '<div class="gd-out"><button class="gd-btn solid" type="button" data-quiz="' + esc(sp.id) + '">Try the question</button></div>';
     }
-    html += '</div></div>';
+    html += '</div>';
 
     // Carried on the element so the sheet's arrows know where they are.
     sheetPos = idx;

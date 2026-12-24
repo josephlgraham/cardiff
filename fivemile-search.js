@@ -394,8 +394,8 @@
       return 'From the FIVEMILE weather station' + (station && station.first ? ', whose log starts on ' + onDate(station.first) + '.' : '.') +
         (station && station.missing ? ' It was down for ' + counted(station.missing, 'day', 'days') + ' of that time, and those days aren\u2019t in this answer.' : '');
     }
-    return 'From the official National Weather Service record kept at the Birmingham airport, southeast of here. ' +
-      'It is the long record and the right one for knowing what normal is, and it is not a reading from here.';
+    return 'From the official National Weather Service record at the Birmingham airport, southeast of here. ' +
+      'The weather there isn\u2019t always the same as ours.';
   }
 
   function normalsByDate() {
@@ -722,7 +722,7 @@
   function nothingOnFile(kicker, win, door) {
     return card({
       kicker: kicker,
-      say: ['Nothing is on file ' + win.say + '.'],
+      say: ['We don\u2019t have anything on file ' + win.say + '.'],
       door: door
     });
   }
@@ -801,14 +801,14 @@
   function lineNotes(line, days, win, held) {
     var notes = [];
     if (line.named === 'high') {
-      notes.push('High water is ' + looseFeet(lines().high) + ' at the Republic gauge, the same line the masthead and the almanac draw. ' +
-        'It is not a flood stage, because this gauge does not have one. A day counts if any reading in it reached the line.');
+      notes.push('We call it high water at ' + looseFeet(lines().high) + ' on the Republic gauge. ' +
+        'That doesn\u2019t mean it\u2019s a flood. Nobody has set an official flood level for this gauge. We count a day if the creek got that high at any time.');
     } else if (line.named === 'wadable') {
-      notes.push('Low and wadable is under ' + looseFeet(lines().wadable) + ' at the Republic gauge, the same line the almanac draws, and a day counts if it stayed under all day.');
+      notes.push('We call it low and wadable under ' + looseFeet(lines().wadable) + ' on the Republic gauge. We count a day if the creek stayed under that all day.');
     } else if (line.dir === 'above') {
-      notes.push('A day counts if any reading in it at the Republic gauge reached ' + looseFeet(line.value) + '.');
+      notes.push('We count a day if the creek reached ' + looseFeet(line.value) + ' on the Republic gauge at any time.');
     } else {
-      notes.push('A day counts if any reading in it at the Republic gauge dropped below ' + looseFeet(line.value) + '.');
+      notes.push('We count a day if the creek dropped below ' + looseFeet(line.value) + ' on the Republic gauge at any time.');
     }
     return notes.concat(creekCaveats(days, win, held));
   }
@@ -821,20 +821,19 @@
     var early = averaged.filter(function (d) { return d.date < '2007-10-01'; }).length;
     var since = averaged.length - early;
     if (early) {
-      notes.push('Before October 2007 the gauge kept one average a day and no readings through it, so those days go by the average, which runs under the day\'s peak.');
+      notes.push('Before October 2007 we only have one average for each day, so the creek may have gone higher or lower than that.');
     }
     if (since) {
-      notes.push((early ? 'After that, ' : 'On ') + counted(since, 'day', 'days') + ' in that stretch the gauge sent too few readings for a high, so ' +
-        (since === 1 ? 'that day goes' : 'those days go') + ' by the average' + (early ? ' too.' : ', which runs under the day\'s peak.'));
+      notes.push((early ? 'After that, ' : 'On ') + counted(since, 'day', 'days') + ' the gauge didn\u2019t send enough readings to know the high, so we used the average' + (early ? ' too.' : '. The creek may have gone higher or lower than that.'));
     }
-    if (days.some(function (d) { return d.partial; })) notes.push('Today goes by the readings so far.');
+    if (days.some(function (d) { return d.partial; })) notes.push('Today isn\u2019t over, so we used the readings so far.');
     if (win && held && held.first) {
       var start = later(win.from, held.first);
       var hasToday = days.some(function (d) { return d.partial; });
       var end = sooner(win.to, hasToday ? today() : addDays(today(), -1));
       if (end >= start) {
         var gap = daysApart(start, end) + 1 - days.filter(function (d) { return d.date >= start && d.date <= end; }).length;
-        if (gap > 0) notes.push(cap(counted(gap, 'day', 'days')) + ' in that stretch ' + (gap === 1 ? 'is' : 'are') + ' missing from the record.');
+        if (gap > 0) notes.push(cap(counted(gap, 'day', 'days')) + ' from that time ' + (gap === 1 ? 'is' : 'are') + ' missing from the record.');
       }
     }
     return notes;
@@ -892,7 +891,7 @@
         var oxygenSay = ['Dissolved oxygen in Five Mile Creek at Republic is ' + oxygen.toFixed(1) + ' milligrams a litre, which is ' + enough + '.'];
         var rec = parts[1] && parts[1].oxygenRecord;
         if (rec && num(rec.lowest) != null && rec.lowest_on && rec.first) {
-          oxygenSay.push('The lowest daily minimum since ' + onDate(rec.first) + ' is ' + num(rec.lowest).toFixed(1) + ', on ' + onDate(rec.lowest_on) + '.');
+          oxygenSay.push('The lowest it has been since ' + onDate(rec.first) + ' is ' + num(rec.lowest).toFixed(1) + ', on ' + onDate(rec.lowest_on) + '.');
         }
         say = oxygenSay.concat(say);
       }
@@ -902,7 +901,7 @@
       if (water != null) cells.push(cell('🌡️', 'Water', deg(water)));
       return card({
         kicker: 'The creek', tag: 'Right now', say: say, cells: cells,
-        note: 'Read at the USGS gauge at Republic. A gauge reading is not a safety call, so judge the water from the bank.',
+        note: 'From the USGS gauge at Republic. The gauge can\u2019t tell you if it\u2019s safe, so take a good look at the water before you get in.',
         door: { href: 'fivemile-almanac.html#the-creek', label: 'The creek today' }
       });
     });
@@ -977,14 +976,14 @@
       var best = which === 'max' ? most(days, pick) : least(days, pick);
       var say = [(which === 'max' ? 'The highest Five Mile Creek came ' : 'The lowest Five Mile Creek got ') +
         win.say + ' was ' + feet(pick(best)) + ', on ' + onDate(best.date) + '.'];
-      if (which === 'max' && pick(best) >= lines().high) say.push('That is over the high water line of ' + looseFeet(lines().high) + '.');
+      if (which === 'max' && pick(best) >= lines().high) say.push('That\u2019s over the high water line of ' + looseFeet(lines().high) + '.');
       var ranked = days.slice().sort(function (a, b) {
         return which === 'max' ? pick(b) - pick(a) : pick(a) - pick(b);
       }).filter(function (d) { return pick(d) != null; }).slice(0, 5);
       return card({
         kicker: 'The creek', tag: spanLabel(days[0].date, days[days.length - 1].date), say: say,
         table: { head: ['Day', which === 'max' ? 'High' : 'Low'], rows: ranked.map(function (d) { return [labelDate(d.date), feetShort(pick(d))]; }) },
-        note: ['Each day goes by its ' + (which === 'max' ? 'highest' : 'lowest') + ' reading at the Republic gauge.']
+        note: ['We used the ' + (which === 'max' ? 'highest' : 'lowest') + ' reading of each day at the Republic gauge.']
           .concat(creekCaveats(days, win, got.shelf)).join(' '),
         door: CREEK_DOOR
       });
@@ -1003,12 +1002,12 @@
       return card({
         kicker: 'The creek', tag: 'Since ' + yearOf(peaks[0].date),
         say: [
-          'The highest Five Mile Creek has come on record is ' + feet(num(top.stage_ft)) + ', on ' + onDate(top.date) + '.',
+          'The highest Five Mile Creek has been on record is ' + feet(num(top.stage_ft)) + ', on ' + onDate(top.date) + '.',
           'The most recent yearly peak was ' + feet(num(latest.stage_ft)) + ', on ' + onDate(latest.date) + '.'
         ],
         table: { head: ['Crest', 'Date'], rows: ranked.map(function (p) { return [feetShort(num(p.stage_ft)), onDate(p.date)]; }) },
-        note: 'From the gauge\'s record of one peak a year, which goes back to ' + yearOf(peaks[0].date) + '. ' +
-          'A crest is the single highest moment of a rise, so it runs above anything in the day tables.',
+        note: 'The USGS writes down the highest the creek gets each year, back to ' + yearOf(peaks[0].date) + '. ' +
+          'The creek may only stay that high for a few minutes, so it can be higher than the daily numbers show.',
         door: CREEK_DOOR
       });
     });
@@ -1093,7 +1092,7 @@
       if (cfs != null) cells.push(cell('💧', 'Average flow', flow(cfs) + ' cfs'));
       return card({
         kicker: 'The creek', tag: spanLabel(days[0].date, days[days.length - 1].date), say: say, cells: cells,
-        note: ['The average is of the gauge\'s daily means at Republic.'].concat(creekCaveats(days, win, got.shelf)).join(' '),
+        note: ['This is the average of the daily readings from the Republic gauge.'].concat(creekCaveats(days, win, got.shelf)).join(' '),
         door: CREEK_DOOR
       });
     });
@@ -1177,7 +1176,7 @@
             } else {
               say.push('Normal for the same days at the Birmingham airport is ' + inches(normal) + '.');
             }
-            notes.push('Normal is NOAA\'s 1991 to 2020 figure for the Birmingham airport.');
+            notes.push('Normal is the average at the Birmingham airport from 1991 to 2020.');
           }
         }
       }
@@ -1215,7 +1214,7 @@
         kicker: 'Rain', tag: src.tag + ', ' + spanLabel(days[0].date, days[days.length - 1].date), say: say,
         cells: [cell('📅', 'Days', String(hits.length)), cell('🌧️', 'Total on those days', inchesShort(total(hits, function (d) { return num(d.rain); })))],
         table: hits.length ? { head: ['Day', 'Rain'], label: counted(hits.length, 'day', 'days'), rows: hits.slice().reverse().slice(0, 60).map(function (d) { return [labelDate(d.date), inchesShort(num(d.rain))]; }) } : null,
-        note: (line === 0.01 ? 'A day counts if at least a hundredth of an inch fell. ' : '') + sourceNote(got.source, got.station),
+        note: (line === 0.01 ? 'We count a day if at least a hundredth of an inch fell. ' : '') + sourceNote(got.source, got.station),
         door: WEATHER_DOOR
       });
     });
@@ -1342,7 +1341,7 @@
         kicker: 'Rain', tag: src.tag, say: say,
         cells: current ? [cell('📅', 'Dry now', current.days.length + (current.days.length === 1 ? ' day' : ' days')), cell('📅', 'Longest', longest.days.length + ' days')] : [],
         table: { head: ['Dry stretch', 'Days'], rows: ranked.map(function (run) { return [spanLabel(run.from, run.to), String(run.days.length)]; }) },
-        note: 'A dry day is one with less than a hundredth of an inch. ' + sourceNote(got.source, got.station),
+        note: 'We call a day dry if less than a hundredth of an inch fell. ' + sourceNote(got.source, got.station),
         door: WEATHER_DOOR
       });
     });
@@ -1392,7 +1391,7 @@
       }
       return card({
         kicker: subject === 'rain' ? 'Rain' : 'Temperature', tag: tag, say: say, cells: cells,
-        note: 'NOAA\'s 1991 to 2020 normals for the official record at the Birmingham airport, southeast of here.',
+        note: 'Normal is the average at the Birmingham airport, southeast of here, from 1991 to 2020.',
         door: WEATHER_DOOR
       });
     });
@@ -1483,7 +1482,7 @@
         kicker: 'Temperature', tag: src.tag + ', ' + spanLabel(days[0].date, days[days.length - 1].date), say: say,
         cells: [cell('📅', cap(unit[1]), String(hits.length))],
         table: hits.length ? { head: ['Day', rule.field === 'low' ? 'Low' : 'High'], label: counted(hits.length, unit[0], unit[1]), rows: hits.slice().reverse().slice(0, 60).map(function (d) { return [labelDate(d.date), deg(pick(d))]; }) } : null,
-        note: (rule.field === 'low' ? 'Each night goes by the day\'s low. ' : 'Each day goes by its high. ') + sourceNote(got.source, got.station),
+        note: (rule.field === 'low' ? 'We used the lowest temperature of each day. ' : 'We used the highest temperature of each day. ') + sourceNote(got.source, got.station),
         door: WEATHER_DOOR
       });
     });
@@ -1536,7 +1535,7 @@
       var result = card({
         kicker: 'Temperature', tag: src.tag, say: say,
         table: { head: ['Day', field === 'high' ? 'High' : 'Low'], rows: ranked.map(function (d) { return [onDate(d.date), deg(pick(d))]; }) },
-        note: 'Ties go to the most recent year. ' + sourceNote(got.source, got.station), door: WEATHER_DOOR
+        note: 'If two years tied, we show the newer one. ' + sourceNote(got.source, got.station), door: WEATHER_DOOR
       });
       if (got.source !== 'airport' || win.kind !== 'all' || !got.station.first) return result;
       return weatherRows(span(got.station.first, today(), '', 'all')).then(function (ours) {
@@ -1673,7 +1672,7 @@
         return card({
           kicker: 'Frost', tag: src.tag,
           say: [yesNo(ctx, true) + 'The first freeze of the season came on ' + onDate(hit.date) + ' ' + src.at + ', at ' + degrees(num(hit.low)) + '.'],
-          note: 'A freeze is a low of 32 or colder, and a season runs from July 1. ' + sourceNote(got.source, got.station), door: WEATHER_DOOR
+          note: 'A freeze is a low of 32 or colder. We start each season on July 1. ' + sourceNote(got.source, got.station), door: WEATHER_DOOR
         });
       }
       var lastSeason = span((seasonYear - 1) + '-07-01', seasonYear + '-06-30', '', 'season');
@@ -1682,10 +1681,10 @@
         var then = prior.days.filter(freezes)[0];
         var say = [yesNo(ctx, false) + 'There has not been a freeze yet this season ' + src.at + '.'];
         if (then) say.push('Last season the first one came on ' + onDate(then.date) + ' ' + SOURCES[prior.source].at + '.');
-        if (parts[1]) say.push('The garden desk counts on the first fall frost ' + parts[1].fall + '.');
+        if (parts[1]) say.push('We expect the first fall frost ' + parts[1].fall + '.');
         return card({
           kicker: 'Frost', tag: src.tag, say: say,
-          note: 'A freeze is a low of 32 or colder, and a season runs from July 1. ' + sourceNote(got.source, got.station),
+          note: 'A freeze is a low of 32 or colder. We start each season on July 1. ' + sourceNote(got.source, got.station),
           door: { href: 'fivemile-garden.html', label: 'Garden desk' }
         });
       });
@@ -1722,7 +1721,7 @@
       var springFreeze = lastWhere(STATION_DIR, sooner(addDays(now, -1), yearOf(now) + '-06-30'), function (d) { return num(d.low) != null && num(d.low) <= 32; })
         .catch(function () { return null; });
       return springFreeze.then(function (last) {
-        var say = ['The garden desk counts on the last spring frost ' + frost.spring + ' and the first fall frost ' + frost.fall + '.'];
+        var say = ['We expect the last spring frost ' + frost.spring + ' and the first fall frost ' + frost.fall + '.'];
         if (last && yearOf(last.date) === yearOf(now)) say.push('This year the last freeze at our station came on ' + onDate(last.date) + '.');
         return card({
           kicker: 'Frost', tag: 'Garden desk', say: say, tip: frost.note,
@@ -1757,7 +1756,7 @@
         if (normal) cells.push(cell('🌡️', 'Normal', normal.high + '° and ' + normal.low + '°'));
         return card({
           kicker: 'On this date', tag: label, say: say, cells: cells,
-          note: 'Every ' + label + ' since ' + yearOf(held.first) + '. Ties go to the most recent year. ' + sourceNote('airport'),
+          note: 'Every ' + label + ' since ' + yearOf(held.first) + '. If two years tied, we show the newer one. ' + sourceNote('airport'),
           door: WEATHER_DOOR
         });
       });
@@ -1771,7 +1770,7 @@
     if (!/\b(snow\w*|flurr\w*|blizzard)\b/.test(ctx.q)) return null;
     var r = ctx.rest;
     var snow = function (d) { return num(d.snow); };
-    var note = 'Our station does not measure snow, so this is the official National Weather Service record kept at the Birmingham airport, southeast of here. A trace is not counted.';
+    var note = 'Our station doesn\u2019t measure snow, so this is the official National Weather Service record from the Birmingham airport, southeast of here. We don\u2019t count a trace, which is too little to measure.';
     if (/\b(last time|last snow\w*|most recent\w*|how long (since|has it been))\b/.test(r) || (/\bwhen\b/.test(r) && !ctx.win)) {
       return lastWhere(AIRPORT_DIR, addDays(today(), -1), function (d) { return snow(d) != null && snow(d) >= 0.1; }).then(function (day) {
         if (!day) return null;
@@ -1842,7 +1841,7 @@
     var win = backWindow(ctx, thisYear);
     return shelf(STATION_DIR).then(function (station) {
       if (!station.first || win.from < station.first) {
-        return card({ kicker: 'Wind', say: ['Our station\'s wind log starts on ' + onDate(station.first) + ', and the airport record carries no wind.'], door: WEATHER_DOOR });
+        return card({ kicker: 'Wind', say: ['Our station\'s wind log starts on ' + onDate(station.first) + ', and we don\u2019t have wind from the airport.'], door: WEATHER_DOOR });
       }
       return weatherRows(win, false, true).then(function (got) {
         var pick = function (d) { return num(d.maxGust); };
@@ -2596,18 +2595,6 @@
       }
     });
     flush();
-    /* The kitchen draws its recipes from a list in its own script, so its
-       markup holds none of them. The list is read off the page all the same,
-       and each recipe links to itself the way the field guide links to it. */
-    var recipe = /\{id:'([^']+)',title:'((?:[^'\\]|\\.)*)',subtitle:'((?:[^'\\]|\\.)*)',label:'((?:[^'\\]|\\.)*)'[\s\S]*?intro:'((?:[^'\\]|\\.)*)'/g;
-    var unquote = function (s) { return String(s).replace(/\\'/g, "'"); };
-    var found;
-    while ((found = recipe.exec(html))) {
-      records.push(record({
-        kind: 'page', page: title, href: path + '#' + found[1], title: title,
-        head: unquote(found[2]), text: unquote(found[5]), extra: unquote(found[3]) + ' ' + unquote(found[4])
-      }));
-    }
     return records;
   }
 
@@ -2980,7 +2967,7 @@
           kicker: 'The creek', tag: 'On this date',
           say: ['On this date in ' + yearOf(best.date) + ', Five Mile Creek came up to ' + feet(highOf(best)) + ' at Republic.',
             'That is the highest it has been on a ' + label + ' in the ' + rows.length + ' years on file.'],
-          note: ['Each year goes by the day\'s highest reading at the Republic gauge.'].concat(creekCaveats([best], null, null)).join(' '),
+          note: ['We used the highest reading of the day at the Republic gauge.'].concat(creekCaveats([best], null, null)).join(' '),
           door: CREEK_DOOR
         });
       });
@@ -3010,11 +2997,11 @@
           : 'It has not happened yet this year.';
         return card({
           kicker: 'The creek', tag: 'Since 2008',
-          say: ['No year since 2008 has put Five Mile Creek over the high water line on more days than ' + busiest.year +
-            ', which reached it on ' + counted(busiest.days, 'day', 'days') + '.',
+          say: ['Since 2008, Five Mile Creek has been over the high water line the most in ' + busiest.year +
+            '. It got there on ' + counted(busiest.days, 'day', 'days') + '.',
             'The quietest was ' + quietest.year + ', with ' + counted(quietest.days, 'day', 'days') + '.', over],
-          note: 'High water is ' + looseFeet(lines().high) + ' at the Republic gauge, the same line the masthead and the almanac draw. ' +
-            'It is not a flood stage, because this gauge does not have one. A day counts if any reading in it reached the line.',
+          note: 'We call it high water at ' + looseFeet(lines().high) + ' on the Republic gauge. ' +
+            'That doesn\u2019t mean it\u2019s a flood. Nobody has set an official flood level for this gauge. We count a day if the creek got that high at any time.',
           door: CREEK_DOOR
         });
       });

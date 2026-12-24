@@ -585,12 +585,12 @@ window.FivemileCreekLines = Object.freeze({
         if (currentBox) {
           currentBox.innerHTML = current.length
             ? current.map(renderNoticeCard).join('')
-            : '<div class="archive-note reveal">No current notices. Check back soon.</div>';
+            : '<div class="archive-note reveal">&mdash;</div>';
         }
         if (pastBox) {
           pastBox.innerHTML = past.length
             ? past.map(renderNoticeCard).join('')
-            : '<div class="archive-note reveal">No archived notices yet. Past announcements will appear here.</div>';
+            : '<div class="archive-note reveal">&mdash;</div>';
         }
 
         initReveals(); // wire up scroll-reveal for the freshly injected nodes
@@ -598,7 +598,7 @@ window.FivemileCreekLines = Object.freeze({
       .catch(function () {
         // Leave the static fallback in place; just hide nothing extra.
         if (currentBox) currentBox.innerHTML =
-          '<div class="archive-note reveal">Notices are temporarily unavailable.</div>';
+          '<div class="archive-note reveal">&mdash;</div>';
       });
   }
 

@@ -12,13 +12,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Announcements · FIVEMILE</title>
-<meta name="description" content="Community announcements for Graysville, Cardiff, and Brookside. Meeting dates, notices, and anything else worth knowing.">
+<meta name="description" content="Community announcements and meeting notices for Graysville, Cardiff, and Brookside, Alabama.">
 <link rel="canonical" href="https://fivemile.now/fivemile-announce.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FIVEMILE">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Announcements · FIVEMILE">
-<meta property="og:description" content="Community announcements for Graysville, Cardiff, and Brookside. Meeting dates, notices, and anything else worth knowing.">
+<meta property="og:description" content="Community announcements and meeting notices for Graysville, Cardiff, and Brookside, Alabama.">
 <meta property="og:url" content="https://fivemile.now/fivemile-announce.html">
 <meta property="og:image" content="https://fivemile.now/fivemile-card.jpg">
 <meta property="og:image:alt" content="The FIVEMILE wordmark in cream on masthead brown, with the 5 logo above it, the line One creek. One community., and fivemile.now, over a red strip.">
@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Announcements · FIVEMILE">
-<meta name="twitter:description" content="Community announcements for Graysville, Cardiff, and Brookside. Meeting dates, notices, and anything else worth knowing.">
+<meta name="twitter:description" content="Community announcements and meeting notices for Graysville, Cardiff, and Brookside, Alabama.">
 <meta name="twitter:image" content="https://fivemile.now/fivemile-card.jpg">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -57,6 +57,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .an-kicker::before{content:"";width:14px;height:2px;background:var(--red);display:inline-block;}
 .an-title{font-family:var(--sans);font-size:clamp(2.4rem,6vw,3.8rem);font-weight:800;letter-spacing:-0.02em;line-height:1;color:var(--ink);margin-bottom:0.75rem;}
 .an-sub{font-size:16.5px;line-height:1.78;color:var(--ink2);max-width:560px;}
+.an-hero .fm-share{margin-top:18px;}
+.an-sub a{color:var(--red);font-weight:700;text-decoration:none;}
 
 /* Section rule */
 .s-rule{display:flex;align-items:center;gap:0.75rem;margin:2rem 0 1.5rem;}
@@ -139,22 +141,22 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 <script src="fivemile-intro.js"></script>
 
 <main tabindex="-1" class="wrap" id="main">
-  <div class="an-hero reveal">
+  <div class="an-hero reveal" data-share-in>
     <div class="an-kicker">Graysville &middot; Cardiff &middot; Brookside</div>
     <h1 class="an-title">Announcements</h1>
-    <p class="an-sub">Community notices, meeting dates, and anything else the neighborhood needs to know. This page is unlisted, so share the link directly with folks who need it.</p>
+    <p class="an-sub">Meetings and other news the neighborhood needs to hear about. If you have a notice, send it to <a href="mailto:news@fivemile.now">news@fivemile.now</a>.</p>
   </div>
 
   <!-- Notices are rendered by fivemile-common.js from announcements.json.
        To post or edit a notice, edit announcements.json rather than this file. -->
   <div class="s-rule reveal"><h2>Current notices</h2><hr></div>
   <div id="announceCurrent">
-    <div class="archive-note reveal">Loading notices&hellip;</div>
+    <div class="archive-note reveal">&mdash;</div>
   </div>
 
   <div class="s-rule reveal"><h2>Past notices</h2><hr></div>
   <div id="announcePast">
-    <div class="archive-note reveal">No archived notices yet. Past announcements will appear here.</div>
+    <div class="archive-note reveal">&mdash;</div>
   </div>
 
 </main><!-- /.wrap -->
