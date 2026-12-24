@@ -303,7 +303,10 @@
 // v150: the search answers again when a word is in the news, reads the yearly
 // creek crests, opens the one heritage event, and forgives a misspelling. The
 // front page has its box. See DECISIONS.md 119.
-const CACHE_NAME = 'fivemile-v150';
+// v151: the search knows who to call and how many people live here. Who to call
+// has its own page and came off News. See
+// DECISIONS.md 121.
+const CACHE_NAME = 'fivemile-v151';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -333,6 +336,7 @@ const PRECACHE_URLS = [
   '/fivemile-about.html',
   '/fivemile-news.html',
   '/fivemile-announce.html',
+  '/fivemile-numbers.html',
   '/fivemile-almanac.html',
   // The four almanac desks. Same footing as the almanac itself: a reader who
   // opened one and lost signal should still get the page rather than the

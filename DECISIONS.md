@@ -6956,3 +6956,51 @@ phone. A shared link has no mark and still opens at the top, as 73 has it.
 
 **Revisit if:** a misspelling is put right to the wrong word. Raise the length
 in `respell()` before adding a list of exceptions.
+
+---
+
+## 120. A notice looks like a notice, and a town has to read as a town
+**Decided:** December 2026, Joe's ask. Builds on 19, 22 and 104.
+
+General stories were landing in the obituaries. Any story with "passed away",
+"funeral home" or "celebration of life" in it was filed there, so readers met
+Clint Eastwood, a police dog, and a man who stole stretchers from funeral homes.
+A notice now has to have the shape of one in its headline: a name with its
+dates, a name with the word obituary, or a name and nothing else over a notice's
+wording. Anything else that mentions a death goes through the ordinary rules.
+A notice from another state is left out.
+
+**Warrior, Kimberly, Morris and Corner** are towns here and also a basketball
+team, a first name, a last name and a corner. `NOT_A_PLACE` lists what a word is
+not, and for these four the list never caught up. `READS_AS_PLACE` asks what
+they are: capitalized the way a town is, and not half of somebody's name. A
+Google copy naming Cardiff has to say Alabama or a neighbor, after a school in
+Qatar ran as Cardiff news.
+
+**The monthly rain total is filed under Our area.** It said Cardiff, which put a
+town on the station.
+
+`node scripts/fetch-news.mjs --refile --dry` puts what is already on file through
+today's rules and prints every change. It was run once without `--dry` when this
+was decided. A story that should never have run is an error and not a record, the
+same call 104 made on the boxing match in Wales.
+
+**Revisit if:** a real local story goes missing. Add its wording to the town's
+line in `READS_AS_PLACE`.
+
+---
+
+## 121. Who to call has its own page, and the search reads it
+**Decided:** December 2026, Joe's idea. Replaces the Standing links on News.
+
+The standing links muddied the News page and were too useful to lose. They are
+now `fivemile-numbers.html`, off the top menu, reached from one line at the foot
+of News, from the footer, and from the search. The phone numbers can be tapped.
+
+"Trash pickup" used to find nothing useful while the number was on the site the
+whole time. The search now answers who to call from that page. The rules hold no
+numbers of their own. They read the row off the page, so there is one list to
+keep. A question about police or fire opens with 911.
+
+"How many people live in Brookside" is answered with the 2020 census count from
+the file behind the One Five Mile map.

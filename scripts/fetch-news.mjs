@@ -44,6 +44,8 @@ const UA = 'FivemileBot/1.0 (+https://fivemile.now/; fivemilec@gmail.com)';
 const ARGS = new Set(process.argv.slice(2));
 const NO_IMAGES = ARGS.has('--no-images');
 const DRY_RUN = ARGS.has('--dry');
+/* Puts what is already on file through today's filing rules. See refile(). */
+const REFILE = ARGS.has('--refile');
 
 /* The rule for which reports are the same story is written once, in the file
    the pages read, and loaded here the way build-editions.mjs loads the
@@ -253,14 +255,7 @@ const NOT_A_PLACE = {
        about the creek is the exact thing this word is in the list for. */
     /\bthe republic\b(?! gauge)/
   ],
-  corner: [
-    /corner of/, /street corner/, /four corners/, /corner store/, /corner market/,
-    /around the corner/, /corner kick/, /corner office/
-  ],
-  warrior: [/black warrior/, /warrior river/, /warrior met/, /warrior coal/, /road warrior/],
   trafford: [/old trafford/],
-  morris: [/philip morris/, /morris county/, /morris brown/, /morris chestnut/],
-  kimberly: [/kimberly.clark/],
   cardiff: [/cardiff, wales/, /cardiff city/, /cardiff university/, /cardiff bay/, /\bwales\b/, /\bwelsh\b/,
     /tyson fury/, /anthony joshua/, /\bboxing\b/, /principality stadium/],
   sandusky: [/sandusky, ohio/, /cedar point/, /jerry sandusky/],
@@ -269,6 +264,31 @@ const NOT_A_PLACE = {
   graysville: [/graysville, (tennessee|georgia|ohio|indiana)/],
   brookside: [/brookside, (new jersey|delaware|pennsylvania)/]
 };
+
+/* Four of our towns are also a word or somebody's name, and a list of what
+   they are not never catches up: Kimberly Guilfoyle, Johnny Morris, a corner
+   booth and the Golden State Warriors all ran as local news in 2026. So these
+   four are read in the headline's own capitals, and each has to look like a
+   place at least once before it counts as one. See DECISIONS.md 120. */
+const CIVIC = '(?:Police|Fire|City|Town|Council|Mayor|High|Middle|Elementary|School|Park|Road|Crash|Shooting|Man|Woman|Resident|Area|Community|Shopping|Retail)';
+const NEAR_WORD = '(?:in|In|near|Near|from|From|to|To|for|For|outside|Outside|between|Between|toward|through)';
+const READS_AS_PLACE = {
+  // Lone and capitalized, never the plural, never a river, a mine or a mascot.
+  warrior: /(?<!(?:Black|Fallen|Road|Wounded|Weekend|Happy) )\b(?:Warrior|WARRIOR)\b(?! (?:River|Met|Coal|Kid|Monument|Ethos|Princess|Nun)\b)/,
+  // A first name is followed by a last one.
+  kimberly: new RegExp(`\\bKIMBERLY, Ala|\\bKimberly\\b(?=,? Ala|[.,;:?!’']|\\s+[a-z$0-9]|\\s+${CIVIC}\\b|\\s*$)`),
+  // A last name comes after a first one, and Morris Avenue is downtown Birmingham.
+  morris: new RegExp(`\\bMORRIS, Ala|\\bMorris, Ala|\\b${NEAR_WORD} Morris\\b(?! (?:Ave|Avenue|Day|County|Brown)\\b)|\\bMorris ${CIVIC}\\b`),
+  corner: new RegExp(`\\bCORNER, Ala|\\bCorner, Ala|\\b${NEAR_WORD} Corner\\b(?! (?:of|Store|Market|Office)\\b)|\\bCorner (?:High|Middle|School|Community|community|area)\\b`)
+};
+
+/* The same name in another state: Sandusky, OH. */
+const OTHER_STATE = /^,\s*(?!AL\b|Ala\b|Alabama\b)(?:[A-Z]{2}\b|Ohio|Tenn|Georgia|Florida|Texas|Indiana|Utah|Pennsylvania|New Jersey|Maryland|Illinois|Colorado|California|Delaware)/;
+
+/* Cardiff is the capital of Wales and a brand of school in Qatar. A Google
+   copy that names it from an outlet we don't read directly has to say
+   Alabama, or name a neighbor, before it is ours. */
+const OURS = /\bala(?:bama)?\b|jefferson county|graysville|brookside|adamsville|birmingham/i;
 
 /* The outer ring is two rings, because the county and the city are not the
    same thing to a reader in Graysville.
@@ -375,6 +395,9 @@ const NEVER = [
      alongside its actual news, and a copier machine contract is not something
      anybody here reads. The commission decisions in the same feed still come
      through. */
+  'iron bowl', 'golden state', 'sports editor', 'state title', 'mri results', 'cornerbacks',
+  /* A weather site's page for a town, which Google files as news. */
+  '15-day',
   'bid no', 'bid no.', 'invitation to bid', 'request for proposal',
   'contract period', 'notice of product changes'
 ];
@@ -663,6 +686,37 @@ function hits(blob, list) {
     return !vetoes || !vetoes.some((pattern) => pattern.test(blob));
   });
 }
+/* The places a story names. The town lists go through here and never through
+   hits() alone, because a place name is a claim about where. */
+function placesIn(story, list) {
+  const raw = `${story.title} ${story.summary}`;
+  return hits(blobOf(story), list).filter((name) => {
+    const shape = READS_AS_PLACE[name];
+    if (shape && !shape.test(raw)) return false;
+    if (name === 'cardiff' && isGoogleCopy(story) && !OUTLETS_WE_READ.has(story.outlet) && !OURS.test(raw)) return false;
+    /* Every mention has to be in another state before the name is thrown out. */
+    const after = [...raw.matchAll(new RegExp(`\\b${name}\\b`, 'gi'))].map((m) => raw.slice(m.index + name.length));
+    return !after.length || after.some((rest) => !OTHER_STATE.test(rest));
+  });
+}
+const OUTLETS_WE_READ = new Set(SOURCES.filter((s) => !s.viaGoogle).map((s) => s.outlet));
+function isGoogleCopy(story) {
+  return Boolean(story.viaGoogle) || hostOf(story.url) === 'news.google.com';
+}
+
+/* A death notice and not a story that mentions a death. The words alone put
+   Clint Eastwood, a police dog, and a theft from funeral homes under
+   Obituaries, so the headline has to be shaped like a notice: a name with its
+   dates, a name with the word obituary, or a name and nothing else over a
+   notice's wording. See DECISIONS.md 120. */
+const LIFE_DATES = /\(\s*(?:[A-Z][a-z]+\.?\s*\d{1,2},?\s*\d{4}|\d{4}|D\.)[^)]*\d{4}\s*\)/;
+const BARE_NAME = /^(?:[A-Z][\w.’'“”"-]*,?\s*){2,5}$/;
+function isNotice(story) {
+  const title = story.title.trim();
+  if (LIFE_DATES.test(title)) return true;
+  if (/\bobit(?:uary)?\b/i.test(title)) return true;
+  return BARE_NAME.test(title) && hits(blobOf(story), OBIT_WORDS).length > 0;
+}
 function properCase(word) {
   return word.replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 }
@@ -670,9 +724,9 @@ function properCase(word) {
 function placeOf(story) {
   const blob = blobOf(story);
   for (const town of ['Graysville', 'Cardiff', 'Brookside']) {
-    if (blob.includes(town.toLowerCase())) return town;
+    if (placesIn(story, [town.toLowerCase()]).length) return town;
   }
-  const near = hits(blob, RING_NEARBY)[0];
+  const near = placesIn(story, RING_NEARBY)[0];
   if (near) return properCase(near.replace(' high', '').replace('west jefferson', 'West Jefferson'));
   if (blob.includes('jefferson county')) return 'Jefferson County';
   if (blob.includes('birmingham')) return 'Birmingham';
@@ -695,14 +749,18 @@ function sectionOf(story, source) {
   const blob = blobOf(story);
 
   if (source.kind === 'obituary') return { section: 'obituaries', why: 'obituary feed' };
-  if (hits(blob, OBIT_WORDS).length) return { section: 'obituaries', why: 'obituary wording' };
+  if (isNotice(story)) {
+    if (/,\s(?!AL\b)[A-Z]{2}\b/.test(story.title)) return { section: 'skip', why: 'a notice from another state' };
+    return { section: 'obituaries', why: 'a death notice' };
+  }
+  if (/\/(?:sports|highschoolsports)\//.test(story.url)) return { section: 'skip', why: 'blocked: a sports page' };
   if (hits(blob, NEVER).length) return { section: 'skip', why: `blocked: ${hits(blob, NEVER)[0]}` };
 
-  const townHit = hits(blob, RING_TOWNS)[0];
+  const townHit = placesIn(story, RING_TOWNS)[0];
   if (townHit) return { section: 'towns', why: `names ${townHit}` };
 
   const creekHit = hits(blob, CREEK_WORDS)[0];
-  const nearHit = hits(blob, RING_NEARBY)[0];
+  const nearHit = placesIn(story, RING_NEARBY)[0];
   if (creekHit && (nearHit || blob.includes('jefferson'))) {
     return { section: 'creek', why: `${creekHit}, in the county` };
   }
@@ -737,8 +795,8 @@ function sectionOf(story, source) {
 function scoreOf(story, source) {
   const blob = blobOf(story);
   let score = source.weight || 0;
-  if (hits(blob, RING_TOWNS).length) score += 22;
-  if (hits(blob, RING_NEARBY).length) score += 11;
+  if (placesIn(story, RING_TOWNS).length) score += 22;
+  if (placesIn(story, RING_NEARBY).length) score += 11;
   if (hits(blob, CREEK_WORDS).length) score += 8;
   if (hits(blob, RING_WIDE).length) score += 3;
   score += beatsOf(story).length * 4;
@@ -961,7 +1019,8 @@ async function monthlyRainStory() {
     date: now,
     section: 'towns',
     why: 'filed by the desk',
-    town: 'Cardiff',
+    /* The station has no town in anything a reader sees. */
+    town: 'Our area',
     tags: ['Weather'],
     paywall: false,
     viaGoogle: false,
@@ -1084,7 +1143,46 @@ async function writeArchiveIndex() {
   console.log(`Archive index: ${months.length} month(s), ${total} stories`);
 }
 
+/* A rule fixed today does nothing for what an old rule already filed. This
+   puts the obituaries, every story filed under a town, and the desk's own rain
+   totals through today's rules, moves what belongs somewhere else, and takes
+   out what should never have run. The rest of the file is left alone.
+   Run it with --dry first: it prints every change and writes nothing. */
+async function refile() {
+  const names = (await fs.readdir(ARCHIVE_DIR)).filter((name) => /^\d{4}-\d{2}\.json$/.test(name)).sort();
+  const wide = ['Regional', 'Birmingham', 'Jefferson County'];
+  const verdict = (record) => {
+    if (record.outlet === 'FIVEMILE') return record.town === 'Cardiff' ? { ...record, town: 'Our area' } : record;
+    if (record.section !== 'obituaries' && wide.includes(record.town)) return record;
+    const { section, why } = sectionOf(record, {});
+    if (section === 'skip') { console.log(`  out   [${record.section}/${record.town}] ${record.title}  (${why})`); return null; }
+    const town = placeOf(record);
+    if (section === record.section && town === record.town) return record;
+    console.log(`  moved [${record.section}/${record.town}] to [${section}/${town}] ${record.title}`);
+    return { ...record, section, town, tags: section === 'obituaries' ? ['Obituary'] : beatsOf(record) };
+  };
+  for (const name of names) {
+    const file = path.join(ARCHIVE_DIR, name);
+    const data = JSON.parse(await fs.readFile(file, 'utf8'));
+    const stories = data.stories.map(verdict).filter(Boolean);
+    console.log(`${name}: ${data.stories.length} to ${stories.length}`);
+    if (!DRY_RUN) await fs.writeFile(file, `${JSON.stringify({ ...data, stories }, null, 2)}\n`);
+  }
+  if (!DRY_RUN) await writeArchiveIndex();
+
+  /* What is on the page right now, the same way. */
+  const live = JSON.parse(await fs.readFile(OUT_FILE, 'utf8'));
+  console.log('On the page now:');
+  live.stories = live.stories.map(verdict).filter(Boolean);
+  live.counts = live.stories.reduce((acc, r) => { acc[r.section] = (acc[r.section] || 0) + 1; return acc; }, {});
+  for (const key of Object.keys(live.sections)) {
+    live.sections[key] = live.stories.filter((r) => r.section === key).map((r) => r.id);
+  }
+  if (!DRY_RUN) await fs.writeFile(OUT_FILE, `${JSON.stringify(live, null, 2)}\n`);
+}
+
 async function main() {
+  if (REFILE) { await refile(); return; }
   const gathered = await build();
   /* The desk story leads when there is one. It is ours, it is about here, and
      it only happens twelve times a year. */
