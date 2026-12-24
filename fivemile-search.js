@@ -744,7 +744,7 @@
   function cell(mark, label, value) { return { mark: mark, label: label, value: value }; }
 
   function card(parts) {
-    var a = { kicker: '', tag: '', say: [], cells: [], table: null, tip: '', note: '', door: null, extra: '', withMatches: false, nothing: false };
+    var a = { kicker: '', tag: '', say: [], cells: [], table: null, tip: '', note: '', door: null, doors: [], extra: '', withMatches: false, nothing: false };
     Object.keys(parts).forEach(function (key) { a[key] = parts[key]; });
     a.say = a.say.filter(Boolean);
     return a;
@@ -790,6 +790,11 @@
     if (a.tip) html += '<p class="d-tip">' + esc(a.tip) + '</p>';
     if (a.note) html += '<p class="arc-note">' + esc(a.note) + '</p>';
     if (a.door) html += '<a class="d-go" href="' + esc(a.door.href) + '">' + esc(a.door.label) + ' <span aria-hidden="true">&rarr;</span></a>';
+    /* A door off the site opens in its own tab. */
+    a.doors.forEach(function (d) {
+      html += '<a class="d-go" href="' + esc(d.href) + '"' + (/^https?:/.test(d.href) ? ' target="_blank" rel="noopener"' : '') + '>' +
+        esc(d.label) + ' <span aria-hidden="true">&rarr;</span></a>';
+    });
     html += '</div></article>';
     if (a.extra) html += '<div class="rows find-extra">' + a.extra + '</div>';
     return html;
@@ -2621,6 +2626,100 @@
   }
 
   /* -------------------------------------------------------------------------
+     WHO TO CALL
+
+     fivemile-numbers.html is the one list of numbers on this site and every
+     one of them was confirmed. The rules here only decide which
+     row a question is about. The name, the words and the number are read off
+     the page, so a number changed there is changed here. See DECISIONS.md 121.
+     ------------------------------------------------------------------------- */
+  var CALL_WORDS = /\b(who (do|to|should|can)|call|calling|phone|telephone|number|contact|reach|report|address|hours)\b/;
+  /* The rows a question is about. With `asked`, the question also has to ask
+     for a way to reach somebody, because the word alone means other things:
+     Brookside police is a news story first. */
+  var CALL_TOPICS = [
+    { re: /\b(trash|garbage|rubbish|dumpster)\b/, rows: ['AmWaste'] },
+    { re: /\b(power|electric\w*|lights?) (is |are |went |goes |company |bill)?(out|outages?|off|company|bill)\b|\bno (power|electricity)\b|\balabama power\b/, rows: ['Alabama Power', 'Alabama Power outage map'] },
+    { re: /\b(water|gas) (bill|company|department|service|main)\b/, rows: ['Brookside Water and Gas'] },
+    { re: /\bpotholes?\b|\b(fix|pave|paved) (the|my|our) road\b/, rows: ['Jefferson County Roads and Transportation'] },
+    { re: /\bbefore (i|you|we) dig\b|\b811\b/, rows: ['Alabama 811'] },
+    { re: /\bregister(ed)? to vote\b|\bwhere (do|can) (i|we) vote\b|\bpolling place\b/, rows: ['Alabama VoterView'] },
+    { re: /\b(sheriff|police|deputy|deputies)\b/, asked: true, urgent: true, rows: ['Jefferson County Sheriff'] },
+    { re: /\bfire (department|station)\b/, asked: true, urgent: true, rows: ['Brookside Fire Department'] },
+    { re: /\b(city|town) hall\b/, rows: ['Graysville City Hall', 'Brookside Town Hall'], byTown: true }
+  ];
+
+  function standingRows() {
+    return fetchText('fivemile-numbers.html').then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      return Array.prototype.map.call(doc.querySelectorAll('.standing li'), function (li) {
+        var link = li.querySelector('a');
+        var note = li.querySelector('.n');
+        return link ? { name: link.textContent.trim(), href: link.getAttribute('href'), note: note ? note.textContent.trim() : '' } : null;
+      }).filter(Boolean);
+    });
+  }
+
+  function answerCall(ctx) {
+    if (STORY_WORDS.test(ctx.q)) return null;
+    var asked = CALL_WORDS.test(ctx.q);
+    var topic = CALL_TOPICS.filter(function (t) { return t.re.test(ctx.q) && (!t.asked || asked); })[0];
+    /* Asked for the list itself. */
+    if (!topic && /^(the )?((local|important|emergency|useful|phone|contact) )*numbers?$|^who (do|to|should|can) (i |we |you )?(call|contact)$/.test(ctx.q.replace(/[?.!]+$/, '').trim())) {
+      return card({
+        kicker: 'Who to call',
+        say: ['If it\u2019s an emergency, call 911. For everything else, we keep a list.'],
+        doors: [{ href: 'fivemile-numbers.html', label: 'All the numbers' }],
+        withMatches: true
+      });
+    }
+    if (!topic) return null;
+    return standingRows().then(function (rows) {
+      var wanted = topic.rows.slice();
+      if (topic.byTown) {
+        var town = TOWN_ORDER.filter(function (t) { return ctx.q.indexOf(t.toLowerCase()) > -1; })[0];
+        if (town) wanted = wanted.filter(function (name) { return name.indexOf(town) === 0; });
+      }
+      var hits = wanted.map(function (name) { return rows.filter(function (r) { return r.name === name; })[0]; }).filter(Boolean);
+      if (!hits.length) return null;
+      return card({
+        kicker: 'Who to call', tag: hits.length === 1 ? hits[0].name : '',
+        say: (topic.urgent ? ['If it\u2019s an emergency, call 911.'] : [])
+          .concat(hits.map(function (r) { return (hits.length > 1 ? r.name + '. ' : '') + r.note; })),
+        doors: hits.map(function (r) { return { href: r.href, label: r.name }; }).concat([{ href: 'fivemile-numbers.html', label: 'All the numbers' }]),
+        withMatches: true
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+     HOW MANY PEOPLE
+
+     The 2020 census count for every city and town in the county, off the file
+     the One Five Mile map draws from.
+     ------------------------------------------------------------------------- */
+  function answerPeople(ctx) {
+    if (!/\bpopulation\b|\bhow many (people|folks|residents)\b.*\b(live|living|in|are there)\b|\bhow big is\b/.test(ctx.q)) return null;
+    if (/\b(died|killed|dead|worked|work|seen|voted|hurt)\b/.test(ctx.q)) return null;
+    if (ctx.win && ctx.win.kind !== 'now') return null;
+    return fetchJson('fivemile-onefivemile-map.json').then(function (data) {
+      var counts = data && Array.isArray(data.rank) ? data.rank : [];
+      var hay = ' ' + fold(ctx.q) + ' ';
+      var named = counts.filter(function (row) { return hay.indexOf(' ' + fold(row[0]) + ' ') > -1; });
+      if (!named.length) {
+        if (terms(ctx.rest.replace(/\bpopulation|big|folks|residents\b/g, ' ')).strict.length) return null;
+        named = TOWN_ORDER.map(function (t) { return counts.filter(function (row) { return row[0] === t; })[0]; }).filter(Boolean);
+      }
+      return card({
+        kicker: 'People', tag: '2020 census',
+        say: named.map(function (row) { return row[0] + ' had ' + counted(num(row[1]), 'person', 'people') + ' in the 2020 census.'; }),
+        doors: [{ href: 'fivemile-onefivemile.html', label: 'One Five Mile' }]
+          .concat(data.sources && data.sources.census ? [{ href: data.sources.census, label: 'US Census Bureau' }] : [])
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------------------
      THE MATCHES
      ------------------------------------------------------------------------- */
   function pageRecords(html, path) {
@@ -2964,6 +3063,8 @@
      The rules are tried in a fixed order and the first one that answers wins.
      The order matters where two could claim a question:
 
+     - who to call and how many people go first. Both ask for exact words, and
+       "the power is out" is not a question about the weather;
      - the sky goes before the calendar, so "when is the full moon" is the sky
        engine's, and the named moons go to the calendar, which carries names;
      - stories, sightings and the field guide go before the creek, because
@@ -2978,6 +3079,8 @@
      Anything none of them claims gets the matches alone.
      ------------------------------------------------------------------------- */
   var RULES = [
+    answerCall,
+    answerPeople,
     answerSky,
     function (ctx) { return answerDates(ctx, false); },
     answerStories,
