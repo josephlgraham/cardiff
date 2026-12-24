@@ -6853,3 +6853,57 @@ printed again with it on.
 
 **Revisit if:** a mistake turns up in a forecast's score, which a note at the
 top would not put right.
+
+---
+
+## 115. The letter keeps up with the permits and the road
+**Decided:** December 2026, Joe's ask. Adds to 102.
+
+The monthly letter has a card called What we're keeping up with. It carries what
+goes in the creek and Cardiff-Lynns Crossing Road every month, then anything new
+on the site and anything we got wrong, when there is something to say.
+
+- **The permits write themselves.** The counts come from `fivemile-echo.json`.
+  Each issue in `fivemile-newsletter.json` saves the permit numbers it went out
+  with, and the next letter compares. The line for a year of missing reports is
+  the page's own, four quarters, so the two never differ.
+- **No business is named in the letter**, for the reasons in 63. An email can't
+  be corrected after it is sent, and the EPA's list changes.
+- **Coming off the list is not called good news.** The EPA counts three years
+  back, so a business can drop off because time passed.
+- **The rest is typed by hand** in `fivemile-letter-notes.json`: `road`, `site`
+  or `fixed`, a date, and a sentence or two. A note runs in the letter about the
+  month it is dated. With no road note, the letter says nothing new turned up.
+
+**Revisit if:** the road is settled, or the card runs long.
+
+---
+
+## 116. Nothing in the field guide is credited to the old people without a source
+**Decided:** December 2026, at Joe's word: "If it's not working, let's get rid of
+it."
+
+A tip on 61 entries ran under the heading What the old people said, and many of
+them began with old-timers said. No source was on file for any of it. The heading
+is now Worth knowing and those lines were written over as plain tips. A saying
+can come back when it has a source, the same rule 74 has for the edition.
+
+Photograph captions also name the town or the park now and never a street. A few
+had come in from iNaturalist with a house number on them.
+
+---
+
+## 117. The edition and the letter in plain words, from December 2026 on
+**Decided:** December 2026. Part of the plain wording pass, 107.
+
+The sentences the monthly edition and the letter are filled from were written
+over in plain words: guess for call, wrong for missed, even odds for no lean.
+The rules behind them, the thirds and the scoring are the same.
+
+The edition script draws every edition on every run, so new sentences would have
+reached back and changed eleven editions already out. `OLD_WORDS_THROUGH` stops
+that. Pages through November 2026 are carried over as they stand, and only a
+correction or the PDF button is drawn fresh. This is what 74 and 114 promise.
+
+**Revisit if:** the sentences are written over again. Move the date forward to
+the last edition in the old words, or its page will change.

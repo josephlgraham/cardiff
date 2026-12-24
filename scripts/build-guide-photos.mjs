@@ -21,6 +21,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// A caption names the town or the park and never the street. Somebody's
+// house number can come in with the photograph, and it does not go out again.
+function placeOnly(place) {
+  const road = /^\d|^(US|CR|SR|AL)-\d|^County Road|^[A-Z0-9]{4}\+[A-Z0-9]{2}|\b(Rd|Dr|St|Ave|Ln|Blvd|Pkwy|Pike|Hwy|Highway|Road)\b( [NSEW]{1,2})?$/;
+  const parts = String(place || '').split(',').map((p) => p.trim()).filter(Boolean);
+  const kept = parts.filter((p) => !road.test(p));
+  return kept.join(', ') || null;
+}
+
 const ROOT   = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC    = path.join(ROOT, '_src', 'guide-candidates');
 const OUT    = path.join(ROOT, 'fivemile_photos', 'guide');
@@ -93,7 +102,7 @@ for (const sp of guide.species) {
       credit: c.observer || c.attribution || 'Unknown',
       license: LICENCE[c.license] || c.license,
       url: c.obsUrl,
-      where: c.place || null,
+      where: placeOnly(c.place),
       when: c.observedOn || null,
       source: c.scope === 'Wikimedia Commons' ? 'Wikimedia Commons' : 'iNaturalist'
     });

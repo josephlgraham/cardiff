@@ -383,17 +383,17 @@ function lede(station, creek, key) {
       : 'ran about as warm as usual';
     const r = station.rainNormal ? station.rain / station.rainNormal : null;
     const rain = r == null ? null
-      : r >= 1.5 ? 'came in wet'
-      : r >= 1.15 ? 'came in wetter than usual'
-      : r <= 0.5 ? 'came in dry'
-      : r <= 0.85 ? 'came in short of rain'
-      : 'came in close to normal on rain';
+      : r >= 1.5 ? 'got a lot more rain than usual'
+      : r >= 1.15 ? 'got more rain than usual'
+      : r <= 0.5 ? 'got a lot less rain than usual'
+      : r <= 0.85 ? 'came in a little short on rain'
+      : 'got about the usual rain';
     if (temp && rain) parts.push(monthName(key) + ' ' + temp + ' and ' + rain);
     else if (temp) parts.push(monthName(key) + ' ' + temp);
   }
   if (creek) {
     const c = creek.daysHigh === 0 ? 'Five Mile Creek never reached the high water line'
-      : 'Five Mile Creek rose over the high water line ' + times(creek.rises);
+      : 'Five Mile Creek went over the high water line ' + times(creek.rises);
     if (!parts.length) return c + ' in ' + monthName(key) + '.';
     return parts[0] + ', and ' + c + '.';
   }
@@ -683,8 +683,12 @@ async function workOut(R, E, key, built) {
    RENDERING. Everything below reads the frozen edition and nothing else, apart
    from the calendar's stubHtml and the sayings file for a saying's words.
    ------------------------------------------------------------------------- */
-const THIRD_WORD = { above: 'warm', normal: 'middle', below: 'cool' };
-const RAIN_THIRD_WORD = { above: 'wet', normal: 'middle', below: 'dry' };
+const THIRD_WORD = { above: 'warm', normal: 'average', below: 'cool' };
+/* "an average October", "a warm one". */
+const aThird = (third) => (third === 'normal' ? 'an ' : 'a ') + THIRD_WORD[third];
+/* For a month that is over, against the thirds of 1991 to 2020. */
+const TURNED_OUT = { above: 'warm', normal: 'about average', below: 'cool' };
+const RAIN_TURNED_OUT = { above: 'wet', normal: 'about average on rain', below: 'dry' };
 
 function leanWords(call, kind) {
   const warm = kind === 'temp';
@@ -692,27 +696,29 @@ function leanWords(call, kind) {
   return { word, slight: call.prob != null && call.prob <= 33 };
 }
 
+function monthPhrase(word) { return word === 'near normal' ? 'a normal month' : 'a ' + word + ' than normal month'; }
+
 function noaaSentence(o, monthKey, future) {
   const month = monthName(monthKey);
   const piece = (call, kind) => {
     const noun = kind === 'temp' ? 'temperature' : 'rain';
-    if (call.cat === 'equal') return 'no lean either way on ' + noun;
+    if (call.cat === 'equal') return 'even odds on ' + noun;
     const l = leanWords(call, kind);
-    return l.slight ? 'a slight lean toward a ' + l.word + ' than normal ' + month
-      : 'a ' + call.prob + ' percent chance of a ' + l.word + ' than normal ' + month;
+    const what = l.word === 'near normal' ? 'a normal ' + month : 'a ' + l.word + ' than normal ' + month;
+    return l.slight ? 'slightly better odds of ' + what : 'a ' + call.prob + ' percent chance of ' + what;
   };
   const temp = piece(o.temp, 'temp');
   let rain = piece(o.rain, 'rain');
-  if (o.temp.cat !== 'equal' && o.rain.cat !== 'equal') rain = rain.replace(' ' + month, ' one');
-  const verb = future ? 'gives our area' : 'gave our area';
+  if (o.temp.cat !== 'equal' && o.rain.cat !== 'equal') rain = rain.replace(' ' + month, ' month');
+  const verb = future ? 'gives us' : 'gave us';
   if (o.temp.cat === 'equal' && o.rain.cat === 'equal') {
-    return 'NOAA\'s Climate Prediction Center ' + (future ? 'has' : 'had') + ' no lean either way for ' + month + ', on temperature or on rain.';
+    return 'NOAA, the government\'s weather agency, ' + (future ? 'doesn\'t' : 'didn\'t') + ' pick a side for ' + month + ', on temperature or on rain.';
   }
-  return 'NOAA\'s Climate Prediction Center ' + verb + ' ' + temp + ', and ' + rain + '.';
+  return 'NOAA, the government\'s weather agency, ' + verb + ' ' + temp + ', and ' + rain + '.';
 }
 
 function chip(verdict) {
-  const label = verdict === 'right' ? 'Right' : verdict === 'wrong' ? 'Missed' : 'No call';
+  const label = verdict === 'right' ? 'Right' : verdict === 'wrong' ? 'Wrong' : 'No guess';
   return '<span class="ed-verdict ed-' + verdict + '">' + label + '</span>';
 }
 
@@ -761,12 +767,11 @@ function wasSection(ed) {
     const say = [];
     if (s.tempDiff != null) {
       say.push(Math.abs(s.tempDiff) < 0.5
-        ? 'The average of the highs and lows came to ' + s.avg + ' degrees, right at normal for ' + name + '.'
-        : 'The average of the highs and lows came to ' + s.avg + ' degrees, ' + Math.abs(s.tempDiff).toFixed(1) + ' degrees ' +
+        ? 'It averaged ' + s.avg + ' degrees, day and night together. That\'s about normal for ' + name + '.'
+        : 'It averaged ' + s.avg + ' degrees, day and night together. That\'s ' + Math.abs(s.tempDiff).toFixed(1) + ' degrees ' +
           (s.tempDiff > 0 ? 'warmer' : 'cooler') + ' than normal for ' + name + '.');
     }
-    say.push('Our station measured ' + inches(s.rain) + ' inches of rain, against a normal of ' + inches(s.rainNormal) +
-      ' at the Birmingham airport.' + (s.wettest ? ' The wettest day was ' + onDay(s.wettest.date) + ', with ' + inches(s.wettest.value) + ' inches.' : ''));
+    say.push('Our station measured ' + inches(s.rain) + ' inches of rain. The Birmingham airport usually gets ' + inches(s.rainNormal) + ' in ' + name + '.' + (s.wettest ? ' The wettest day was ' + onDay(s.wettest.date) + ', with ' + inches(s.wettest.value) + ' inches.' : ''));
     const r = ed.was.ranks;
     const rankLine = (kind) => {
       const x = r[kind];
@@ -776,7 +781,7 @@ function wasSection(ed) {
     };
     const ranked = [rankLine('temp'), rankLine('rain')].filter(Boolean);
     if (ranked.length) {
-      say.push('At the Birmingham airport, whose record goes back to 1930, it was ' + listWords(ranked) + ' on the books.');
+      say.push('At the airport it was ' + listWords(ranked) + ' since they started keeping track in 1930.');
     }
     const list = [
       ['🌡️', 'Hottest', s.hot.value + '° on ' + shortDay(s.hot.date)],
@@ -786,21 +791,21 @@ function wasSection(ed) {
     if (s.ninety) list.push(['☀️', 'Days of 90° or more', String(s.ninety)]);
     else if (s.freezing) list.push(['❄️', 'Nights at freezing', String(s.freezing)]);
     cards.push(card('Weather', 'Our station', rows(list) + paras(say) +
-      tip(s.days < s.daysInMonth ? 'Our station has ' + s.days + ' of the month\'s ' + s.daysInMonth + ' days on file.' : '') +
+      tip(s.days < s.daysInMonth ? 'Our station has ' + s.days + ' of the ' + s.daysInMonth + ' days on file. It missed the rest.' : '') +
       door('fivemile-weather-archive.html', 'Weather log')));
   }
   const c = ed.was.creek;
   if (c) {
     const say = [];
     say.push(c.daysHigh
-      ? 'It reached the high water line, ' + c.line + ' feet at Republic, on ' + counted(c.daysHigh, 'day', 'days') + ', in ' +
-        counted(c.rises, 'separate rise', 'separate rises') + '.'
-      : 'It never reached the high water line, ' + c.line + ' feet at Republic.');
+      ? 'The creek went over the high water line on ' + counted(c.daysHigh, 'day', 'days') + '. That line is ' + c.line + ' feet at Republic.' +
+        (c.daysHigh > 1 ? ' It came up ' + times(c.rises) + (c.rises === 1 ? ' and stayed up.' : '.') : '')
+      : 'The creek stayed under the high water line all month. That line is ' + c.line + ' feet at Republic.');
     if (c.typicalPeak != null) {
       const ratio = c.peak.value / c.typicalPeak;
       const how = ratio >= 1.05 ? 'higher than' : ratio <= 0.95 ? 'lower than' : 'about the same as';
-      say.push('Its highest reading, ' + feet(c.peak.value) + ' feet on ' + onDay(c.peak.date) + ', was ' + how +
-        ' the ' + feet(c.typicalPeak) + ' feet the creek reaches in a typical ' + name + ' since ' + CREEK_HIGHS_FROM + '.');
+      say.push('The highest it got was ' + feet(c.peak.value) + ' feet, on ' + onDay(c.peak.date) + '. That\'s ' + how + ' usual. Since ' + CREEK_HIGHS_FROM +
+        ', it has usually topped out around ' + feet(c.typicalPeak) + ' feet in ' + name + '.');
     }
     cards.push(card('The creek', 'Five Mile Creek at Republic',
       rows([
@@ -808,7 +813,7 @@ function wasSection(ed) {
         ['🪨', 'Lowest', feet(c.low.value) + ' ft on ' + shortDay(c.low.date)],
         ['📈', 'Days at high water', String(c.daysHigh)]
       ]) + paras(say) +
-      tip('The high water line is the one the masthead uses. It is not a flood stage, because this gauge does not have one.') +
+      tip('High water doesn\'t mean a flood. Nobody has set a flood stage for this gauge.') +
       door('fivemile-creek-archive.html', 'Creek log')));
   }
   const st = ed.was.stories;
@@ -817,17 +822,17 @@ function wasSection(ed) {
       const n = x.n === 0 ? 'none' : words(x.n);
       return n + (i === 0 ? (x.n === 1 ? ' was' : ' were') : '') + ' about ' + x.town;
     });
-    const say = [cap(counted(st.count, 'story', 'stories')) + ' ran in ' + name + ', not counting obituaries.',
-      cap(t[0]) + ', ' + t[1] + ', and ' + t[2] + '. The rest were about the county and the places around us.'];
-    if (st.startsLate) say.push('The story index starts on ' + onDay(st.startsLate) + '.');
+    const say = [cap(counted(st.count, 'story', 'stories')) + ' ran on the news page in ' + name + ', not counting obituaries.',
+      cap(t[0]) + ', ' + t[1] + ', and ' + t[2] + '. The rest were about the county and the places near us.'];
+    if (st.startsLate) say.push('Our list of stories starts on ' + onDay(st.startsLate) + '.');
     cards.push(card('Stories', 'News page',
       rows(st.towns.map((x) => ['📰', x.town, String(x.n)])) + paras(say) + door('fivemile-news-archive.html', 'Story index')));
   }
   const si = ed.was.sightings;
   if (si) {
-    const say = cap(counted(si.count, 'species was', 'species were')) + ' recorded in Graysville, Cardiff, and Brookside for the first time on file' +
-      (si.names.length ? ', among them ' + listWords(si.names) : '') + '.';
-    cards.push(card('Sightings', 'Our area', rows([['🦉', 'New to the roll', String(si.count)]]) + paras([say]) +
+    const say = cap(counted(si.count, 'plant or animal', 'plants and animals')) + ' went on our list for the first time.' +
+      (si.names.length ? (si.names.length < si.count ? ' They include ' : si.count === 1 ? ' It was the ' : ' They were the ') + listWords(si.names) + '.' : '');
+    cards.push(card('Sightings', 'Our area', rows([['🦉', 'New to our list', String(si.count)]]) + paras([say]) +
       door('fivemile-nature.html', 'Nature Watch')));
   }
   if (!cards.length) return '';
@@ -843,20 +848,20 @@ function sayingName(s) {
 function sayingResultSentence(s, r, year) {
   switch (s.id) {
     case 'candlemas':
-      return 'Candlemas this year was ' + (r.fair ? 'dry' : 'wet') + ' at the airport, and the six weeks after it ran ' +
-        (r.cold ? 'colder' : 'milder') + ' than normal, so the saying ' + (r.held ? 'held' : 'did not hold') + ' in ' + year + '.';
+      return 'Candlemas this year was ' + (r.fair ? 'dry' : 'wet') + ' at the airport. The six weeks after it were ' +
+        (r.cold ? 'colder' : 'warmer') + ' than normal. So the saying ' + (r.held ? 'was right' : 'was wrong') + ' in ' + year + '.';
     case 'lion-lamb':
       return 'March came in ' + (r.roughStart ? 'rough' : 'gentle') + ' and went out ' + (r.gentleEnd ? 'gentle' : 'rough') +
-        ' at the airport, so the saying ' + (r.held ? 'held' : 'did not hold') + ' in ' + year + '.';
+        ' at the airport. So the saying ' + (r.held ? 'was right' : 'was wrong') + ' in ' + year + '.';
     case 'dogwood-winter':
     case 'blackberry-winter':
       return r.held
-        ? 'It came this year: the airport got down to ' + r.low + ' degrees on ' + onDay(r.day) + ', ' + (r.normal - r.low) + ' degrees under the normal low.'
-        : 'It did not come this year, by the test written for it.';
+        ? 'It came this year: the airport got down to ' + r.low + ' degrees on ' + onDay(r.day) + ', ' + (r.normal - r.low) + ' degrees colder than a normal night.'
+        : 'It didn\'t come this year. No night got cold enough to count.';
     case 'dog-days':
       return r.held
-        ? 'The hottest day of the summer at the airport, ' + r.high + ' degrees, came on ' + onDay(r.day) + ', inside the dog days.'
-        : 'The hottest day of the summer at the airport, ' + r.high + ' degrees, came on ' + onDay(r.day) + ', outside the dog days.';
+        ? 'The hottest day of the summer at the airport, ' + r.high + ' degrees, came on ' + onDay(r.day) + '. That\'s during the dog days.'
+        : 'The hottest day of the summer at the airport, ' + r.high + ' degrees, came on ' + onDay(r.day) + '. That\'s not during the dog days.';
     default:
       return '';
   }
@@ -870,61 +875,62 @@ function callsSection(ed, sayings) {
   const out = c.outcome;
   const say = [];
   if (out.temp) {
-    say.push('Set against the same month in 1991 to 2020 at the Birmingham airport, ' + name + ' finished in the ' +
-      THIRD_WORD[out.temp] + ' third for temperature' + (out.rain ? ' and the ' + RAIN_THIRD_WORD[out.rain] + ' third for rain' : '') + '.');
+    say.push(name + ' turned out ' + (out.temp === 'normal' && out.rain === 'normal' ? 'about average, for heat and for rain,'
+      : TURNED_OUT[out.temp] + (out.rain ? ' and ' + RAIN_TURNED_OUT[out.rain] : '')) +
+      ' at the Birmingham airport. We go by how it ranks against every ' + name + ' from 1991 to 2020.');
   }
   if (c.noaa) {
     const issued = onDay(c.noaa.issued) + (c.noaa.issued.slice(0, 4) !== key.slice(0, 4) ? ', ' + c.noaa.issued.slice(0, 4) : '');
     if (c.noaa.temp.cat === 'equal') {
-      say.push('NOAA\'s outlook, issued ' + issued + ', had no lean either way on temperature, so there was nothing to score.');
+      say.push('NOAA\'s forecast, made on ' + issued + ', didn\'t say if it would be warm or cool. So there was nothing to check.');
     } else {
       const l = leanWords(c.noaa.temp, 'temp');
-      say.push('NOAA\'s outlook, issued ' + issued + ', ' + (l.slight ? 'leaned slightly' : 'gave a ' + c.noaa.temp.prob + ' percent chance of') + ' ' +
-        (l.slight ? 'toward ' : '') + 'a ' + l.word + ' than normal month. ' + (c.noaa.tempVerdict === 'right' ? 'That was right.' : 'That missed.'));
+      say.push('On ' + issued + ', NOAA gave ' + (l.slight ? 'slightly better odds of ' : 'a ' + c.noaa.temp.prob + ' percent chance of ') +
+        monthPhrase(l.word) + '. ' + (c.noaa.tempVerdict === 'right' ? 'That was right.' : 'That was wrong.'));
     }
     if (c.noaa.rain.cat !== 'equal') {
       const l = leanWords(c.noaa.rain, 'rain');
-      say.push('On rain it ' + (l.slight ? 'leaned slightly' : 'gave a ' + c.noaa.rain.prob + ' percent chance of') + ' ' + (l.slight ? 'toward ' : '') +
-        'a ' + l.word + ' than normal month, and ' + (c.noaa.rainVerdict === 'right' ? 'that was right too.' : 'that missed.'));
+      say.push('For rain, it gave ' + (l.slight ? 'slightly better odds of ' : 'a ' + c.noaa.rain.prob + ' percent chance of ') +
+        monthPhrase(l.word) + '. ' + (c.noaa.rainVerdict === 'right' ? 'That was right.' : 'That was wrong.'));
     }
   }
   const fm = c.fivemile;
   if (fm.cat === 'none') {
-    say.push('FIVEMILE made no call for ' + name + ', because the record had no clear lean after ' +
-      (fm.prevThird ? 'a ' + THIRD_WORD[fm.prevThird] + ' ' + monthName(addMonth(key, -1)) : 'the month before') + '.');
+    say.push('FIVEMILE didn\'t make a guess for ' + name + '. After ' +
+      (fm.prevThird ? aThird(fm.prevThird) + ' ' + monthName(addMonth(key, -1)) : 'the month before') + ', it could have gone either way.');
   } else {
-    say.push('FIVEMILE called it ' + THIRD_WORD[fm.cat] + ', because after a ' + THIRD_WORD[fm.prevThird] + ' ' + monthName(addMonth(key, -1)) +
-      ', ' + name + ' had come in ' + THIRD_WORD[fm.cat] + ' in ' + fm.hits + ' of ' + fm.n + ' years. ' +
-      (fm.verdict === 'right' ? 'That was right.' : 'That missed.'));
+    say.push('FIVEMILE said it would be ' + THIRD_WORD[fm.cat] + '. After ' + aThird(fm.prevThird) + ' ' + monthName(addMonth(key, -1)) +
+      ', ' + name + ' had been ' + THIRD_WORD[fm.cat] + ' in ' + fm.hits + ' of ' + fm.n + ' years. ' +
+      (fm.verdict === 'right' ? 'That was right.' : 'That was wrong.'));
   }
   const nt = c.noaaTally.temp;
   const ft = c.fivemileTally;
   const tally = [];
   if (c.noaaTally.since) {
-    tally.push('Since ' + monthYear(c.noaaTally.since) + ', NOAA\'s temperature outlook for our area has been right ' +
-      times(nt.right) + ' and missed ' + times(nt.wrong) + ', with no lean ' + times(nt.none) + '.');
+    tally.push('Since ' + monthYear(c.noaaTally.since) + ', NOAA has been right about our temperatures ' +
+      times(nt.right) + ' and wrong ' + times(nt.wrong) + '. It didn\'t pick a side ' + times(nt.none) + '.');
   }
   const fmCalls = ft.right + ft.wrong;
-  const since = ' it has made a call since January 2026.';
-  tally.push(!fmCalls ? 'FIVEMILE has not made a call yet since January 2026.'
+  const since = ' it has made a guess since January 2026.';
+  tally.push(!fmCalls ? 'FIVEMILE hasn\'t made a guess yet since January 2026.'
     : ft.right === fmCalls && fmCalls === 1 ? 'FIVEMILE has been right the one time' + since
     : ft.right === fmCalls && fmCalls === 2 ? 'FIVEMILE has been right both times' + since
     : ft.right === fmCalls ? 'FIVEMILE has been right all ' + words(fmCalls) + ' times' + since
     : 'FIVEMILE has been right ' + words(ft.right) + ' of the ' + counted(fmCalls, 'time', 'times') + since);
-  tally.push('A call made by guessing would be right about one time in three.');
+  tally.push('Somebody picking warm, average or cool out of a hat would be right about one time in three.');
   const list = [['🛰️', 'NOAA', c.noaa ? chip(c.noaa.tempVerdict) : chip('none')], ['📜', 'FIVEMILE', chip(fm.verdict)]];
-  parts.push(card('The calls for ' + name, 'Temperature', rows(list) + paras(say) + tip(tally.join(' '))));
+  parts.push(card('The forecasts for ' + name, 'Temperature', rows(list) + paras(say) + tip(tally.join(' '))));
 
   for (const check of c.sayings || []) {
     const s = sayingById(sayings, check.id);
     if (!s) continue;
     parts.push(card(sayingName(s), 'The old ' + (s.saying ? 'saying' : 'belief'),
-      rows([['🪶', 'This year', chip(check.result.held ? 'right' : 'wrong').replace('>Right<', '>Held<').replace('>Missed<', '>Did not hold<')]]) +
+      rows([['🪶', 'This year', chip(check.result.held ? 'right' : 'wrong')]]) +
       paras([s.define, sayingResultSentence(s, check.result, yearOf(key))]) +
       door(s.url, s.source, true)));
   }
   return '<section class="blk" id="the-calls">' +
-    '<div class="hd"><h2>How the calls did</h2></div>' + grid(parts) + '</section>';
+    '<div class="hd"><h2>How the forecasts did</h2></div>' + grid(parts) + '</section>';
 }
 
 function aheadSection(ed, sayings, E) {
@@ -938,29 +944,29 @@ function aheadSection(ed, sayings, E) {
   if (a.noaa) {
     say.push(noaaSentence(a.noaa, key, true));
     const t = a.noaa.temp;
-    list.push(['🛰️', 'NOAA', t.cat === 'equal' ? 'No lean' : (leanWords(t, 'temp').slight ? 'Slightly ' : t.prob + '% ') + leanWords(t, 'temp').word]);
+    list.push(['🛰️', 'NOAA', t.cat === 'equal' ? 'Even odds' : (leanWords(t, 'temp').slight ? 'Slightly ' : t.prob + '% ') + leanWords(t, 'temp').word]);
   }
   const fm = a.fivemile;
   if (fm.cat === 'none') {
-    say.push('FIVEMILE has no call for ' + name + '. After ' + (fm.prevThird ? 'a ' + THIRD_WORD[fm.prevThird] + ' ' + monthName(ed.month) : 'a month like this one') +
-      ', the record has no clear lean.');
-    list.push(['📜', 'FIVEMILE', 'No call']);
+    say.push('FIVEMILE isn\'t making a guess for ' + name + '. After ' + (fm.prevThird ? aThird(fm.prevThird) + ' ' + monthName(ed.month) : 'a month like this one') +
+      ', it could go either way.');
+    list.push(['📜', 'FIVEMILE', 'No guess']);
   } else {
-    say.push('FIVEMILE\'s call is a ' + (fm.cat === 'above' ? 'warmer' : 'cooler') + ' than normal ' + name + '. After a ' + THIRD_WORD[fm.prevThird] + ' ' +
-      monthName(ed.month) + ', ' + name + ' has come in ' + THIRD_WORD[fm.cat] + ' in ' + fm.hits + ' of ' + fm.n + ' years at the airport.');
+    say.push('FIVEMILE\'s guess is a ' + (fm.cat === 'above' ? 'warmer' : 'cooler') + ' than normal ' + name + '. After ' + aThird(fm.prevThird) + ' ' +
+      monthName(ed.month) + ', ' + name + ' has been ' + THIRD_WORD[fm.cat] + ' in ' + fm.hits + ' of ' + fm.n + ' years at the airport.');
     list.push(['📜', 'FIVEMILE', fm.cat === 'above' ? 'Warmer' : 'Cooler']);
   }
   cards.push(card('The outlook', esc(name), rows(list) + paras(say) +
-    tip('FIVEMILE does not call rain. In the airport record a wet month is followed by a wet one no more often than chance would have it.')));
+    tip('We don\'t guess at rain. We checked the airport\'s records, and a wet month doesn\'t tell you anything about the next one.')));
 
   const n = a.normals;
   if (n) {
     const move = (from, to) => (to > from ? 'rise from ' : to < from ? 'fall from ' : 'hold at ') + from + (to !== from ? ' to ' + to : '');
-    const sayN = ['Normal highs at the Birmingham airport ' + move(n.highFrom, n.highTo) + ' degrees over ' + name +
-      ', and normal rain for the month is ' + inches(n.rain) + ' inches.'];
+    const sayN = ['At the Birmingham airport, normal highs ' + move(n.highFrom, n.highTo) + ' degrees by the end of ' + name +
+      '. It usually gets ' + inches(n.rain) + ' inches of rain.'];
     if (n.frost) {
-      sayN.push('It froze at least once in ' + name + ' in ' + n.frost.froze + ' of the ' + n.frost.years + ' years on the airport record, and the ' +
-        (n.frost.spring ? 'latest' : 'earliest') + ' freeze on record in the month came on ' + onDayYear(n.frost.edge.date) + '.');
+      sayN.push('The airport has had a freeze in ' + name + ' in ' + n.frost.froze + ' of ' + n.frost.years + ' years. The ' +
+        (n.frost.spring ? 'latest' : 'earliest') + ' one was ' + onDayYear(n.frost.edge.date) + '.');
     }
     cards.push(card('Normal ' + name, 'Birmingham airport', rows([
       ['🌡️', 'Normal high', n.highFrom + '° to ' + n.highTo + '°'],
@@ -974,9 +980,9 @@ function aheadSection(ed, sayings, E) {
   const sky = a.sky;
   if (sky) {
     const change = sky.last - sky.first;
-    const saySky = ['The days ' + (change < 0 ? 'lose ' : 'gain ') + hoursMinutesWords(Math.abs(change)) + ' of daylight over ' + name +
-      ', from ' + hoursMinutesWords(sky.first) + ' on the 1st to ' + hoursMinutesWords(sky.last) + ' on the ' + daysIn(key) + (daysIn(key) === 31 ? 'st' : 'th') + '.'];
-    if (sky.turning) saySky.push('The ' + TURNING_NAMES[sky.turning.name] + ' comes on ' + onDay(sky.turning.date) + '.');
+    const saySky = ['We ' + (change < 0 ? 'lose ' : 'gain ') + hoursMinutesWords(Math.abs(change)) + ' of daylight in ' + name +
+      '. It goes from ' + hoursMinutesWords(sky.first) + ' on the 1st to ' + hoursMinutesWords(sky.last) + ' on the ' + daysIn(key) + (daysIn(key) === 31 ? 'st' : 'th') + '.'];
+    if (sky.turning) saySky.push('The ' + TURNING_NAMES[sky.turning.name] + ' is ' + onDay(sky.turning.date) + '.');
     const skyRows = [['🌅', 'Daylight on the 1st', hm(sky.first)], ['🌇', 'On the ' + daysIn(key) + (daysIn(key) === 31 ? 'st' : 'th'), hm(sky.last)]];
     if (sky.turning) skyRows.push(['🧭', cap(TURNING_NAMES[sky.turning.name]), shortDay(sky.turning.date)]);
     cards.push(card('The sun', esc(name), rows(skyRows) + paras(saySky) + door('fivemile-almanac.html', 'Almanac')));
@@ -995,7 +1001,7 @@ function aheadSection(ed, sayings, E) {
         '<p class="cf-kick">The old ' + (s.saying ? 'saying' : 'belief') + '</p>' +
         '<h3>' + esc(sayingName(s)) + '</h3>' + words1 +
         '<p class="cf-lede">' + esc(s.define) + '</p>' +
-        '<p class="cf-lede">' + esc('The airport record can test it. ' + s.test + ' In the ' + rec.years + ' years on the record, it held in ' + rec.held + '.') + '</p>' +
+        '<p class="cf-lede">' + esc('We checked it against the airport\'s records. ' + s.test + ' It was right in ' + rec.held + ' of ' + rec.years + ' years.') + '</p>' +
         '<p class="cf-src"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.source) + ' &#8599;</a></p>' +
         '</div>';
     }
@@ -1036,12 +1042,26 @@ function correctionNotice(ed) {
     '    </div>\n').join('');
 }
 
+/* Editions through this month were put out in the older wording, and an
+   edition keeps the words it went out with. Their pages are carried over as
+   they stand, with only a correction or a PDF button refreshed, so a change to
+   the sentences below never reaches back. See DECISIONS.md 114 and 117. */
+const OLD_WORDS_THROUGH = '2026-11';
+function carriedMain(ed, page, hasPdf) {
+  const m = /<main [\s\S]*?<\/main><!-- \/wrap -->/.exec(page || '');
+  if (!m) return null;
+  return m[0]
+    .replace(/ {4}<div class="card-notice"[\s\S]*?\n {4}<\/div>\n/g, '')
+    .replace(/( {4}<\/div>\n)( {2}<\/section>\n)/, (all, a, b) => a + correctionNotice(ed) + b)
+    .replace(/ data-share-in(?: data-share-download="[^"]*")?/, () => ' data-share-in' + (hasPdf ? ' data-share-download="' + pdfName(ed.month) + '"' : ''));
+}
+
 function editionMain(ed, sayings, E, hasPdf) {
   const built = new Date(ed.built + 'T12:00:00');
   const builtWords = MONTHS[built.getMonth()] + ' ' + built.getDate() + ', ' + built.getFullYear();
   const made = ed.backfilled
     ? 'This edition was put together on ' + builtWords + ', after the month was over, from the records as they stood. Its calls were worked out by the same rule as every other month, from what was on file before each month began.'
-    : 'This edition was put together on ' + builtWords + ' from our station, the creek gauge at Republic, the Birmingham airport record, and the stories that ran.';
+    : 'We put this together on ' + builtWords + '. The numbers come from our weather station, the creek gauge at Republic and the Birmingham airport.';
   return '<main tabindex="-1" class="wrap" id="main">\n' +
     '  <section class="top">\n' +
     '    <div class="hd"><h1>' + esc(ed.title) + '</h1><a href="' + ROOM_PAGE + '">Every edition &rarr;</a></div>\n' +
@@ -1057,15 +1077,14 @@ function editionMain(ed, sayings, E, hasPdf) {
     '  ' + aheadSection(ed, sayings, E) + '\n' +
     '  <p class="src-note">\n' +
     '    <strong>Where this comes from</strong>\n' +
-    '    The month\'s weather is the <b class="fm-name">FIVEMILE</b> weather station. Normals, ranks, records and the thirds a month is scored in\n' +
-    '    are the official National Weather Service record kept at the Birmingham airport since 1930, set against 1991 to 2020.\n' +
+    '    The month\'s weather comes from the <b class="fm-name">FIVEMILE</b> weather station. What\'s normal, and the records, come from the\n' +
+    '    National Weather Service at the Birmingham airport, which goes back to 1930. Normal means the average from 1991 to 2020.\n' +
     '    The creek is the <a href="https://waterdata.usgs.gov/monitoring-location/02457595/" target="_blank" rel="noopener">USGS gauge on\n' +
-    '    Fivemile Creek near Republic</a>. The outlook is the monthly outlook from\n' +
-    '    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/30day/" target="_blank" rel="noopener">NOAA\'s Climate Prediction Center</a>,\n' +
-    '    read at the middle of our area. The stories are the ones the news page ran, the sightings are iNaturalist\'s\n' +
-    '    research grade records, and the dates are the calendar\'s. FIVEMILE\'s call is a rule written down in advance: it looks at how the month just gone\n' +
-    '    finished and at what followed every earlier year that started the same way. Every sentence here was written ahead of time and\n' +
-    '    filled in from those records. We don\'t change an edition after it runs. If we find a mistake, we put a correction at the top.\n' +
+    '    Fivemile Creek near Republic</a>. The national forecast is the monthly one from\n' +
+    '    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/30day/" target="_blank" rel="noopener">NOAA\'s Climate Prediction Center</a>.\n' +
+    '    The sightings are ones other people on iNaturalist have checked. Our own guess follows a rule we wrote ahead of time: it looks at how\n' +
+    '    the last month turned out, and then at what came next in every year that started the same way. We don\'t change an edition after\n' +
+    '    it runs. If we find a mistake, we put a correction at the top.\n' +
     '  </p>\n' +
     '</main><!-- /wrap -->';
 }
@@ -1083,7 +1102,7 @@ function replaceOnce(text, from, to, what) {
   return text.split(from).join(to);
 }
 
-function editionPage(shell, ed, sayings, E, hasPdf) {
+function editionPage(shell, ed, sayings, E, hasPdf, standing) {
   const file = 'fivemile-edition-' + ed.month + '.html';
   const desc = ed.lede + ' How the forecasts did, and what ' + monthName(ed.ahead.month) + ' holds.';
   let html = shell;
@@ -1094,7 +1113,7 @@ function editionPage(shell, ed, sayings, E, hasPdf) {
   const open = html.indexOf('<main');
   const close = html.indexOf('</main><!-- /wrap -->');
   if (open === -1 || close === -1) throw new Error('the room page shell has no main to replace');
-  html = html.slice(0, open) + editionMain(ed, sayings, E, hasPdf) + html.slice(close + '</main><!-- /wrap -->'.length);
+  html = html.slice(0, open) + ((ed.month <= OLD_WORDS_THROUGH && carriedMain(ed, standing, hasPdf)) || editionMain(ed, sayings, E, hasPdf)) + html.slice(close + '</main><!-- /wrap -->'.length);
   return { file, html };
 }
 
@@ -1344,7 +1363,8 @@ async function main() {
     const withPdf = new Set();
     for (const ed of onFile) if (await exists(pdfName(ed.month))) withPdf.add(ed.month);
     for (const ed of onFile) {
-      const { file, html } = editionPage(shellPage, ed, R.sayings, E, withPdf.has(ed.month));
+      const { file, html } = editionPage(shellPage, ed, R.sayings, E, withPdf.has(ed.month),
+        await fs.readFile(at('fivemile-edition-' + ed.month + '.html'), 'utf8').then((t) => t.replace(/\r\n/g, '\n')).catch(() => ''));
       if (await writeKeepingNewlines(file, html)) written.add(file);
     }
     const index = {
