@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:38:38.198Z",
+  "updatedAt": "2026-12-24T18:39:01.601Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -24,11 +24,11 @@
     "sourceNote": null,
     "morningReport": {
       "amount": 0,
-      "lowTemp": 38,
-      "highTemp": 39,
-      "windGust": 3,
-      "label": "Since midnight",
-      "isMorning": true,
+      "lowTemp": 39,
+      "highTemp": 43,
+      "windGust": 4,
+      "label": "So far today",
+      "isMorning": false,
       "coverageStart": "2026-12-24"
     }
   },
@@ -48,17 +48,13 @@
       "source_type": "watershed_gauge",
       "stage_ft": 1.24,
       "discharge_cfs": 23.3,
-      "water_temp_f": 53.2,
-      "dissolved_oxygen_mgl": 9,
-      "specific_conductance_uscm": 526,
+      "water_temp_f": 51.6,
+      "dissolved_oxygen_mgl": 12.8,
+      "specific_conductance_uscm": 522,
       "trend": "steady",
       "rise_rate_ft_per_hr": -0.007,
-      "updated_at": "2026-12-24T12:00:00+00:00",
+      "updated_at": "2026-12-24T18:00:00+00:00",
       "stage_history": [
-        {
-          "at": "2026-11-24T12:45:00+00:00",
-          "stage_ft": 1.14
-        },
         {
           "at": "2026-11-24T18:45:00+00:00",
           "stage_ft": 1.14
@@ -534,6 +530,10 @@
         {
           "at": "2026-12-24T12:00:00+00:00",
           "stage_ft": 1.24
+        },
+        {
+          "at": "2026-12-24T18:00:00+00:00",
+          "stage_ft": 1.24
         }
       ],
       "note": "The water is holding steady here."
@@ -551,14 +551,14 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 2.89,
-      "discharge_cfs": 182,
+      "stage_ft": 2.9,
+      "discharge_cfs": 185,
       "water_temp_f": null,
       "dissolved_oxygen_mgl": null,
       "specific_conductance_uscm": null,
       "trend": "steady",
-      "rise_rate_ft_per_hr": -0.007,
-      "updated_at": "2026-12-24T12:00:00+00:00",
+      "rise_rate_ft_per_hr": 0,
+      "updated_at": "2026-12-24T18:00:00+00:00",
       "stage_history": [],
       "note": "The water is holding steady here."
     }
