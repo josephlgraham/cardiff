@@ -115,7 +115,7 @@ const MONO = 'DM Mono,Menlo,Consolas,monospace';
 const C = { red: '#C8102E', paper: '#F2E8D5', card: '#FAF6EE', ink: '#1C1208', ink2: '#4a3418', mast: '#3D2810', line: '#DDCFB8', soft: '#7a6548' };
 const S = {
   h2: 'font-family:' + SANS + ';font-size:22px;line-height:1.25;font-weight:800;color:' + C.ink + ';margin:0 0 4px;',
-  h3: 'font-family:' + MONO + ';font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:' + C.red + ';margin:20px 0 6px;',
+  h3: 'font-family:' + MONO + ';font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:' + C.red + ';margin:20px 0 10px;padding:0 0 6px;border-bottom:1px solid ' + C.line + ';',
   p: 'font-family:' + SANS + ';font-size:16.5px;line-height:1.55;color:' + C.ink2 + ';margin:0 0 12px;',
   a: 'color:' + C.red + ';',
   small: 'font-family:' + MONO + ';font-size:12px;letter-spacing:0.06em;color:' + C.soft + ';'

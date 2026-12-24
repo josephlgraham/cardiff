@@ -251,7 +251,7 @@ section.top{padding:0}
 /* What it gets mistaken for. This is the only part of a field guide entry that
    can keep somebody out of an emergency room, so it is a red notice from the
    card system and not a paragraph in the middle of the note. */
-.gd-body .card-notice p{font-size:16.5px}
+.gd-body .card-notice p:not(.n-kick){font-size:16.5px}
 
 /* What the old people said. Set apart because it is a different kind of claim
    from the rest of the entry: it is testimony, not observation. */
