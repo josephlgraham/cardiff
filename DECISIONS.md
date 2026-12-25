@@ -6708,9 +6708,16 @@ stays as it was, since editions are frozen. See 74.
   player from another site would break the rule that pages load nothing from
   outside. The buttons open WBRC's own video pages.
 - **The worst part, by who has it.** Added 25 December 2026 at Joe's word. The
-  distances are measured along the county's own street lines. The page says it
-  doesn't know where the 2025 score of 99 came from, and it does not say a
-  request has been sent. The words to copy are there for any neighbor to use.
+  distances are measured along the county's own street lines. It does not
+  say a request has been sent. The words to copy are there for any neighbor to use.
+- **The page takes a side on the score of 99.** Joe's call, 25 December 2026. It
+  says plainly that the score is wrong and that the county should explain it.
+  It stays with the number and does not claim anybody lied or why it is there,
+  because no record shows that. Who has to fix the road still gets no verdict.
+- **The commissioner is named as the person to ask.** Office, district and the
+  recorded 2024 vote, and nothing about the election. See 35.
+- **Names people here use.** The place is between the cemetery and the bend in
+  the road. The hiking label on Google's map is not a name anybody uses.
 - **The state maps are linked and not shown.** The 2005 sheet is marked
   copyright State of Alabama.
 - **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
