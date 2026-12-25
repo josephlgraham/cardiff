@@ -103,6 +103,9 @@ section.blk[id]{scroll-margin-top:18px}
 .panel .ch-fig img{border-radius:6px}
 /* A plate between two paragraphs, on the road page. */
 .panel > .ch-fig + p{margin-top:18px}
+/* The records request on the road page. See DECISIONS.md 108. */
+.panel > .ask{margin:0 0 14px;padding-left:24px;font-size:16.5px;line-height:1.65;color:var(--ink2)}
+.panel > .ask li{margin:0 0 6px}
 .panel .ch-fig figcaption{padding:10px 0 0;border-top:1px solid var(--fm-rule);margin-top:11px}
 
 /* ---------------------------------------------------------------------------

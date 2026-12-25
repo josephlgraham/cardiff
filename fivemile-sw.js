@@ -310,7 +310,9 @@
 // four small fixes on the almanac. See DECISIONS.md 123.
 // v153: the letter's sign up form has its own page and is out of the footer.
 // See DECISIONS.md 124.
-const CACHE_NAME = 'fivemile-v153';
+// v154 adds the worst part and the records request to the road page.
+// fivemile-heritage.css changed too. See DECISIONS.md 108.
+const CACHE_NAME = 'fivemile-v154';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
