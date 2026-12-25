@@ -7018,3 +7018,26 @@ Each story in `fivemile-news-live.json` now carries `feed`, the source it came
 in on. When a source fails or comes back empty, `lastFrom()` puts its stories
 back in line. They go through the same rules and age limits as the rest, so
 nothing outstays its time, however long the source is down.
+
+---
+
+## 123. The red strip wishes people a happy holiday, and weather comes first
+**Decided:** December 2026, Joe's idea. He wants FIVEMILE to feel like a clubhouse
+that anyone can visit, so the messages sound like somebody at the door.
+
+The messages are in `fivemile-holidays.json`, one a day, written by hand. The page
+works out the day itself by the clock here, so a message starts and stops at
+midnight whether or not a scheduled job runs. The rules live in
+`stripMessage()` in `fivemile-common.js`:
+
+1. Weather, a severe storm outlook, or high water at the gauge. A holiday never
+   shares the strip with one.
+2. A message pinned by hand in `ticker.json`.
+3. The holiday, then any meeting tomorrow.
+4. Otherwise a plain red bar.
+
+Meeting reminders were already being written into `ticker.json` and nothing ever
+showed them. They run now, only on the day they were written, because they say
+"Tomorrow".
+
+Memorial Day and Veterans Day get no emoji and no "happy".

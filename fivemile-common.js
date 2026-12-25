@@ -374,6 +374,109 @@ window.FivemileCreekLines = Object.freeze({
     stripText.style.setProperty('transform', 'none', 'important');
   }
 
+  /* What the strip says, in this order. Weather comes first and runs alone,
+     apart from a message pinned by hand. With no weather, a pinned message
+     runs. With neither, it is the holiday, then any meeting tomorrow, and on
+     an ordinary day the strip is a plain red bar. See DECISIONS.md 123. */
+  var HOLIDAYS_URL = 'fivemile-holidays.json';
+  var STRIP_GAP = '    \u00b7    ';
+  var holidayList = null;
+
+  // Today by the clock here, wherever the reader is.
+  function localDay(date) {
+    var out = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric'
+    }).formatToParts(date).forEach(function (p) { out[p.type] = Number(p.value); });
+    return { year: out.year, month: out.month, day: out.day };
+  }
+
+  function weekdayOf(year, month, day) {
+    return new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  }
+
+  // Butcher's rule, the same one fivemile-calendar-core.js runs.
+  function easterOf(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+    var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+    var m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var n = h + l - 7 * m + 114;
+    return { month: Math.floor(n / 31), day: (n % 31) + 1 };
+  }
+
+  function fallsOn(rule, today) {
+    var bits = String(rule || '').split(':');
+    if (bits[0] === 'easter') {
+      var e = easterOf(today.year);
+      return e.month === today.month && e.day === today.day;
+    }
+    if (bits[0] === 'nth' || bits[0] === 'last') {
+      if (Number(bits[1]) !== today.month) return false;
+      var isLast = bits[0] === 'last';
+      if (weekdayOf(today.year, today.month, today.day) !== Number(bits[isLast ? 2 : 3])) return false;
+      if (isLast) return today.day + 7 > new Date(Date.UTC(today.year, today.month, 0)).getUTCDate();
+      return Math.ceil(today.day / 7) === Number(bits[2]);
+    }
+    var md = String(rule || '').split('-');
+    return Number(md[0]) === today.month && Number(md[1]) === today.day;
+  }
+
+  function holidayMessage(list, now) {
+    var today = localDay(now);
+    var hit = (list || []).filter(function (h) { return h && h.message && fallsOn(h.day, today); })[0];
+    return hit ? hit.message : '';
+  }
+
+  // A reminder says "Tomorrow", so it is only true on the day it was written.
+  function remindersToday(data, now) {
+    var lines = (data && data.calendarReminders) || [];
+    var written = data && data.updatedAt ? new Date(data.updatedAt) : null;
+    if (!lines.length || !written || isNaN(written)) return [];
+    var a = localDay(written), b = localDay(now);
+    return a.year === b.year && a.month === b.month && a.day === b.day ? lines : [];
+  }
+
+  function stripMessage(data, list, now) {
+    data = data || {};
+    var pinned = (data.pinnedMessage || '').trim();
+    if (pinned && data.pinnedMessageExpires && new Date(data.pinnedMessageExpires) <= now) pinned = '';
+    if (data.hasAlerts) {
+      return [pinned, (data.ticker || DEFAULT_TICKER).trim()].filter(Boolean).join(STRIP_GAP);
+    }
+    if (pinned) return pinned;
+    if (data.showTicker) return (data.ticker || DEFAULT_TICKER).trim();
+    return [holidayMessage(list, now)].concat(remindersToday(data, now)).filter(Boolean).join(STRIP_GAP);
+  }
+
+  function loadHolidays() {
+    if (holidayList) return Promise.resolve(holidayList);
+    return fetch(HOLIDAYS_URL)
+      .then(function (res) { if (!res.ok) throw new Error('missing'); return res.json(); })
+      .then(function (data) { holidayList = data.holidays || []; return holidayList; })
+      .catch(function () { return []; });
+  }
+
+  function paintStrip(data) {
+    return loadHolidays().then(function (list) {
+      var stripText = document.querySelector('.announce-strip-text');
+      var strip = document.querySelector('.announce-strip');
+      var msg = stripMessage(data, list, new Date());
+      // The siren test notice on the almanac holds the strip while it runs.
+      if (stripText && stripText.hasAttribute('data-held')) return;
+      // The same words again would start the scroll over from the edge.
+      if (stripText && stripText.textContent !== msg) {
+        stripText.textContent = msg;
+        setTickerMotion(stripText, !!msg, msg);
+      }
+      if (strip) {
+        var color = getStripColor(data && data.alerts);
+        strip.style.background = (color && data.hasAlerts) ? color : '';
+      }
+    });
+  }
+
   function loadTicker() {
     fetch(TICKER_URL, { cache: 'no-store' })
       .then(function (res) {
@@ -381,33 +484,7 @@ window.FivemileCreekLines = Object.freeze({
         return res.json();
       })
       .then(function (data) {
-        var pinnedMsg = (data && data.pinnedMessage) ? data.pinnedMessage.trim() : '';
-        if (pinnedMsg && data.pinnedMessageExpires && new Date(data.pinnedMessageExpires) <= new Date()) {
-          pinnedMsg = '';
-        }
-        var shouldShowTicker = !!(data && (data.hasAlerts || data.showTicker || pinnedMsg));
-
-        // Update ticker strip text
-        var stripText = document.querySelector('.announce-strip-text');
-        if (stripText) {
-          var msg;
-          if (pinnedMsg && data.hasAlerts) {
-            msg = pinnedMsg + '    ·    ' + (data.ticker || '').trim();
-          } else if (pinnedMsg) {
-            msg = pinnedMsg;
-          } else {
-            msg = (data.ticker || DEFAULT_TICKER).trim();
-          }
-          stripText.textContent = shouldShowTicker ? msg : '';
-          setTickerMotion(stripText, shouldShowTicker, msg);
-        }
-
-        // Change strip color for active alerts
-        var strip = document.querySelector('.announce-strip');
-        if (strip) {
-          var color = getStripColor(data.alerts);
-          strip.style.background = (color && data.hasAlerts) ? color : '';
-        }
+        paintStrip(data);
 
         // Update news page bulletin box if present
         var bulletin = document.getElementById('deskBulletin');
@@ -417,18 +494,15 @@ window.FivemileCreekLines = Object.freeze({
           var top = data.alerts[0];
           var text = top.emoji + ' ' + top.headline;
           if (top.endsShort) text += ' \u00b7 Through ' + top.endsShort;
-          if (top.description) text += ' \u2014 ' + top.description;
+          if (top.description) text += '. ' + top.description;
           bulletin.textContent = text;
           if (bulletinBox) bulletinBox.style.display = '';
           if (topWatch) topWatch.style.display = '';
         }
       })
       .catch(function () {
-        var stripText = document.querySelector('.announce-strip-text');
-        if (stripText) {
-          stripText.textContent = '';
-          setTickerMotion(stripText, false, '');
-        }
+        // No alert file is not a reason to skip a holiday.
+        paintStrip(null);
       });
   }
 
