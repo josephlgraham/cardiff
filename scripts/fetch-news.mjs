@@ -852,13 +852,13 @@ async function readSource(source) {
     ({ text: xml } = await getText(url, { headers: { Accept: 'application/rss+xml, application/xml, text/xml, */*' } }));
   } catch (error) {
     console.warn(`  ${source.id}: ${error.message}`);
-    return [];
+    return null;
   }
 
   const { kind, entries } = splitEntries(xml);
   if (!entries.length) {
     console.warn(`  ${source.id}: no items found, check the address`);
-    return [];
+    return null;
   }
 
 /* True for "August 27", "8/27/2026", "August 27, 2026" and the like: a title
@@ -906,13 +906,31 @@ function titleFromSummary(title, summary) {
   }).filter((s) => s.title && s.url);
 }
 
+/* A source that does not answer keeps the stories it gave last time, straight
+   off the page as it stands. They go back through the same rules as everything
+   else, so one that has aged out, or that a newer rule turns away, still
+   leaves. See DECISIONS.md 122. */
+async function lastFrom(source) {
+  let live;
+  try { live = JSON.parse(await fs.readFile(OUT_FILE, 'utf8')); } catch { return []; }
+  return (live.stories || []).filter((r) => r.feed === source.id).map((r) => ({
+    title: r.title, outlet: r.outlet, url: r.url, summary: r.summary,
+    date: parseDate(r.published_at), image: r.image,
+    sourceId: source.id, paywall: Boolean(r.paywall), viaGoogle: Boolean(source.viaGoogle)
+  }));
+}
+
 async function build() {
   const STORIES = await loadStoryRule();
   console.log(`Reading ${SOURCES.length} sources...`);
   const raw = [];
   for (const source of SOURCES) {
-    const items = await readSource(source);
-    if (items.length) console.log(`  ${source.id}: ${items.length}`);
+    let items = await readSource(source);
+    if (items) console.log(`  ${source.id}: ${items.length}`);
+    else {
+      items = await lastFrom(source);
+      console.log(`  ${source.id}: no answer, ${items.length} kept from the page`);
+    }
     raw.push(...items.map((item) => ({ item, source })));
     await sleep(250);
   }
@@ -1046,6 +1064,7 @@ function toRecord(story, index) {
     town: story.town,
     tags: story.tags,
     outlet: story.outlet,
+    feed: story.sourceId || '',   // which source it came in on, for lastFrom()
     paywall: story.paywall,
     image: story.image || null,
     obit: story.obit || null,

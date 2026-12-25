@@ -7004,3 +7004,17 @@ keep. A question about police or fire opens with 911.
 
 "How many people live in Brookside" is answered with the 2020 census count from
 the file behind the One Five Mile map.
+
+---
+
+## 122. A source that does not answer keeps its stories on the News page
+**Decided:** December 2026.
+
+The News page is rebuilt from scratch every run, so a source that was down for
+one run took all its stories off the page. On Christmas Eve Google News turned
+away one search, and a neighbor's obituary went with it.
+
+Each story in `fivemile-news-live.json` now carries `feed`, the source it came
+in on. When a source fails or comes back empty, `lastFrom()` puts its stories
+back in line. They go through the same rules and age limits as the rest, so
+nothing outstays its time, however long the source is down.
