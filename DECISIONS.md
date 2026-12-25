@@ -7023,7 +7023,8 @@ nothing outstays its time, however long the source is down.
 
 ## 123. The red strip wishes people a happy holiday, and weather comes first
 **Decided:** December 2026, Joe's idea. He wants FIVEMILE to feel like a clubhouse
-that anyone can visit, so the messages sound like somebody at the door.
+that anyone can visit. The messages stay short, in the shape Joe picked: "🎄Merry
+Christmas from FIVEMILE 🎁". No second sentence.
 
 The messages are in `fivemile-holidays.json`, one a day, written by hand. The page
 works out the day itself by the clock here, so a message starts and stops at
@@ -7040,4 +7041,5 @@ Meeting reminders were already being written into `ticker.json` and nothing ever
 showed them. They run now, only on the day they were written, because they say
 "Tomorrow".
 
-Memorial Day and Veterans Day get no emoji and no "happy".
+Memorial Day, Veterans Day, and Martin Luther King Jr. Day get no emoji and no
+"happy". Easter and the Monday holidays are worked out fresh every year.

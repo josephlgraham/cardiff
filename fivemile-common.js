@@ -425,8 +425,9 @@ window.FivemileCreekLines = Object.freeze({
 
   function holidayMessage(list, now) {
     var today = localDay(now);
-    var hit = (list || []).filter(function (h) { return h && h.message && fallsOn(h.day, today); })[0];
-    return hit ? hit.message : '';
+    // Father's Day lands on Juneteenth some years. Both run.
+    return (list || []).filter(function (h) { return h && h.message && fallsOn(h.day, today); })
+      .map(function (h) { return h.message; }).join(STRIP_GAP);
   }
 
   // A reminder says "Tomorrow", so it is only true on the day it was written.
