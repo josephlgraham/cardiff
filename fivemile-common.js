@@ -101,7 +101,9 @@ window.FivemileCreekLines = Object.freeze({
     // See DECISIONS.md 38.
     { label: 'This site', items: [
       { href: 'index.html',             label: 'Home' },
-      { href: 'fivemile-about.html',    label: 'About' }
+      { href: 'fivemile-about.html',    label: 'About' },
+      // The sign up form's one home. See DECISIONS.md 124.
+      { href: 'fivemile-signup.html',   label: 'Monthly letter' }
     ] }
   ];
 
@@ -123,6 +125,8 @@ window.FivemileCreekLines = Object.freeze({
   // to the mailing list, which sends that email. The birthday asks for month
   // and day, never the year, and opens only when "Give me a shoutout" is
   // ticked, which the stylesheet does with :has(). See DECISIONS.md 102.
+  // It fills #letterForm on fivemile-signup.html and shows nowhere else.
+  // See DECISIONS.md 124.
   var LETTER = {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSd_XbTT4zz3TeEtkg7s1kyulyBoHGY5sdmc8RzEQFBtGS7mbw/formResponse',
     names: { email: 'entry.1088940754', first_name: 'entry.1937432858', town: 'entry.1624580441',
@@ -144,8 +148,6 @@ window.FivemileCreekLines = Object.freeze({
     for (var q = 0; q < LETTER_PLACES.length; q++) places += '<option>' + LETTER_PLACES[q] + '</option>';
     return '<iframe name="fm-letter-sink" class="fm-letter-sink" title="" tabindex="-1" aria-hidden="true"></iframe>' +
       '<form class="fm-letter" id="fm-letter" action="' + LETTER.action + '" method="post" target="fm-letter-sink">' +
-      '<span class="fm-letter-head">The monthly letter</span>' +
-      '<p class="fm-letter-say">Once a month we write to tell you how things went along the creek, what is coming up, and whose birthday it is.</p>' +
       '<div class="fm-letter-fields">' +
       '<div class="fm-letter-row">' +
       '<label class="fm-letter-field fm-letter-email"><span>Email</span>' +
@@ -173,7 +175,10 @@ window.FivemileCreekLines = Object.freeze({
   // The frame cannot be read once Google answers, so the thanks goes up when
   // the post is sent. A form the browser refuses as invalid never fires
   // submit, so a missing address never gets thanked.
-  function wireLetterForm() {
+  function mountLetterForm() {
+    var box = document.getElementById('letterForm');
+    if (!box) return;
+    box.innerHTML = buildLetterForm();
     var form = document.getElementById('fm-letter');
     if (!form) return;
     form.addEventListener('submit', function () {
@@ -214,7 +219,6 @@ window.FivemileCreekLines = Object.freeze({
 
     return '<footer class="cardiff-site-footer" id="cardiff-site-footer">' +
       '<div class="cardiff-site-footer-inner">' +
-      buildLetterForm() +
       '<nav class="cardiff-site-footer-nav" aria-label="All pages">' +
       '<ul class="fnav-cols">' + cols + '</ul></nav>' +
       '<div class="cardiff-site-footer-copy">Copyright ' + brand + ' ' + year + '</div>' +
@@ -229,7 +233,6 @@ window.FivemileCreekLines = Object.freeze({
     var page = document.querySelector('.page') || document.body;
     if (!page) return;
     page.insertAdjacentHTML('beforeend', buildFooter());
-    wireLetterForm();
   }
 
   function loadAppLayer() {
@@ -1051,6 +1054,7 @@ window.FivemileCreekLines = Object.freeze({
 
   function boot() {
     injectFooter();
+    mountLetterForm();
     loadAppLayer();
     centerActiveTab();
     initSmoothMarquee();
