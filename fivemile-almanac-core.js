@@ -505,8 +505,8 @@
 
   /* The daily ratings the fishing desk and the almanac both show. Three stars
      is the ceiling and it is not generous: a creek is a creek. */
-  function fishingRows(wx, measured) {
-    const water = Number.isFinite(measured) ? measured : estimateWaterTemp(wx.temp, new Date().getMonth());
+  function fishingRows(wx) {
+    const water = estimateWaterTemp(wx.temp, new Date().getMonth());
     const pressure = pressureNote(wx.pressureIn);
     const catfishScore = (wx.condition === "Rain" ? 3 : 2) + (water >= 58 ? 1 : 0);
     const bassScore = (pressure.label === "High and settled" ? 3 : 2) + (water >= 55 && water <= 75 ? 1 : 0);
@@ -518,9 +518,7 @@
         stars: catfishScore >= 4 ? "★★★" : "★★",
         cls: catfishScore >= 4 ? "f-good" : "f-mid",
         name: "Catfish",
-        note: wx.condition === "Rain" ? "Fresh color and moving water can make the creek feel alive for catfish." : water >= 58
-          ? "Stable warm water keeps catfish worth a try around deeper bends and cover."
-          : "The water's cold, so catfish are slow. Try the deepest holes and give them time to find your bait."
+        note: wx.condition === "Rain" ? "Fresh color and moving water can make the creek feel alive for catfish." : "Stable warm water keeps catfish worth a try around deeper bends and cover."
       },
       {
         key: "bass",

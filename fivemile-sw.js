@@ -306,9 +306,7 @@
 // v151: the search knows who to call and how many people live here. Who to call
 // has its own page and came off News. See
 // DECISIONS.md 121.
-// v152: holiday messages in the red strip, from fivemile-holidays.json, and
-// four small fixes on the almanac. See DECISIONS.md 123.
-const CACHE_NAME = 'fivemile-v152';
+const CACHE_NAME = 'fivemile-v151';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -397,7 +395,6 @@ const PRECACHE_URLS = [
   '/fivemile-stories-core.js',
   '/fivemile-season-data.js',
   '/turnings.json',
-  '/fivemile-holidays.json',
   '/fivemile-almanac-core.js',
   // The sky arithmetic and the block that renders it. Both are wanted by the
   // news page and by two of the almanac desks, and none of them can draw a

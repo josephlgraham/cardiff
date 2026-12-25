@@ -25,6 +25,7 @@
   const WATERSHED_URL = "fivemile-watershed.json";
   const WATERSHED_FORECAST_URL = "fivemile-watershed-weather.json";
   const TICKER_URL = "ticker.json";
+  const DEFAULT_TICKER = "FIVEMILE · Graysville, Cardiff, Brookside · weather and roads · the creek · schools · public decisions · daily life around western Jefferson County";
   const TICKER_REFRESH_MS = 5 * 60 * 1000;
   const DAYS_LONG = FA.DAYS_LONG;
   const MONTHS_LONG = FA.MONTHS_LONG;
@@ -570,14 +571,22 @@
       : "";
   }
 
-  /* The month's rain off the watershed file, which is the total every other
-     line on the page quotes. The station's own count can sit a hundredth off. */
-  let monthRainOnFile = null;
+  function refreshRainEmojiLayer(yesterdayRain, rawData) {
+    noteYearGap(rawData);
+    const yest = Number.isFinite(yesterdayRain) ? yesterdayRain : null;
+    const weekly = rawData && Number.isFinite(rawData.weeklyRain) ? rawData.weeklyRain : null;
+    const monthly = rawData && Number.isFinite(rawData.monthlyRain) ? rawData.monthlyRain : null;
+    const yearly = rawData && Number.isFinite(rawData.yearlyRain) ? rawData.yearlyRain : null;
+    setHTML("rainYesterday", emojiText("📅", formatInches(yest)));
+    setHTML("rainWeekly", emojiText("📆", formatInches(weekly)));
+    setHTML("rainMonthly", emojiText("🗂️", formatInches(monthly)));
+    setHTML("rainYearly", emojiText("📏", formatInches(yearly)));
+  }
 
   function buildRainSummary(yesterdayRain, rawData) {
     const yest = Number.isFinite(yesterdayRain) ? yesterdayRain : null;
     const weekly = rawData && Number.isFinite(rawData.weeklyRain) ? rawData.weeklyRain : null;
-    const monthly = monthRainOnFile !== null ? monthRainOnFile : rawData && Number.isFinite(rawData.monthlyRain) ? rawData.monthlyRain : null;
+    const monthly = rawData && Number.isFinite(rawData.monthlyRain) ? rawData.monthlyRain : null;
     const yearly = rawData && Number.isFinite(rawData.yearlyRain) ? rawData.yearlyRain : null;
     setText("rainYesterday", formatInches(yest));
     setText("rainWeekly", formatInches(weekly));
@@ -626,8 +635,6 @@
     }
     const total = Number(rainContext.monthToDate);
     const label = rainContext.monthLabel || "this month";
-    monthRainOnFile = total;
-    setText("rainMonthly", formatInches(total));
     paintTile("creekRain", total.toFixed(2) + '"',
       "Rain at our own station so far in " + label + ".");
   }
@@ -854,8 +861,8 @@
     setText("wxNarrative", buildYesterdayNarrative({ high: yHigh, low: yLow, rain: yRain }));
 
     buildRainSummary(yRain, rawData);
-    noteYearGap(rawData);
     buildMorningReport(rain && rain.morningReport ? rain.morningReport : null);
+    refreshRainEmojiLayer(yRain, rawData);
   }
 
   function summarizeWeather(wx) {
@@ -928,6 +935,11 @@
     }
   }
 
+  function getStripColor(alerts) {
+    if (!alerts || !alerts.length) return "";
+    return STRIP_COLORS[(alerts[0].severity || "").toLowerCase()] || STRIP_COLORS.moderate;
+  }
+
   function setTickerMotion(stripText, shouldScroll, message) {
     if (!stripText) return;
     if (shouldScroll) {
@@ -957,13 +969,11 @@
     return totalMin >= 590 && totalMin <= 605;
   }
 
-  const SIREN_MSG = "🚨 SIREN TEST IN PROGRESS. Jefferson County is testing outdoor warning sirens today (first Wednesday of the month, 10:00 AM, 3 minutes). This is a test only. No action needed. jeffcoema.org/sirens";
+  const SIREN_MSG = "🚨 SIREN TEST IN PROGRESS — Jefferson County is testing outdoor warning sirens today (first Wednesday of the month, 10:00 AM, 3 minutes). This is a test only. No action needed. jeffcoema.org/sirens";
 
   function applySirenNotice() {
-    const stripText = document.querySelector(".announce-strip-text");
-    /* data-held keeps fivemile-common.js from painting over the notice. */
-    if (stripText) stripText.toggleAttribute("data-held", sirenTestWindow());
     if (!sirenTestWindow()) return;
+    const stripText = document.querySelector(".announce-strip-text");
     const strip = document.querySelector(".announce-strip");
     if (stripText) {
       stripText.textContent = SIREN_MSG;
@@ -977,10 +987,25 @@
       const response = await fetch(TICKER_URL, { cache: "no-store" });
       if (!response.ok) throw new Error("ticker");
       const data = await response.json();
-      /* fivemile-common.js paints the strip, here as on every page. */
+      const stripText = document.querySelector(".announce-strip-text");
+      const strip = document.querySelector(".announce-strip");
+      if (stripText) {
+        const message = (data.ticker || DEFAULT_TICKER).trim();
+        stripText.textContent = data.hasAlerts ? message : "";
+        setTickerMotion(stripText, !!data.hasAlerts, message);
+      }
+      if (strip) {
+        const color = getStripColor(data.alerts);
+        strip.style.background = (data.hasAlerts && color) ? color : "";
+      }
       buildAlertsActiveOnly(Array.isArray(data.alerts) ? data.alerts : []);
       applySirenNotice();
     } catch (error) {
+      const stripText = document.querySelector(".announce-strip-text");
+      if (stripText) {
+        stripText.textContent = "";
+        setTickerMotion(stripText, false, "");
+      }
       buildAlertsActiveOnly([]);
       applySirenNotice();
     }
@@ -1144,10 +1169,8 @@
     /* Fishing. The reading a person wants off this card is whether it is worth
        going, so the blurb is the best-rated species and why. */
     if (wx) {
-      /* Measured beats estimated, the same call the Fishing page makes. */
-      const measured = watershedLeadGauge ? numericOrNaN(watershedLeadGauge.water_temp_f) : NaN;
-      const water = Number.isFinite(measured) ? Math.round(measured) : FA.estimateWaterTemp(wx.temp, month);
-      const rows = FA.fishingRows(wx, water);
+      const water = FA.estimateWaterTemp(wx.temp, month);
+      const rows = FA.fishingRows(wx);
       const window = FA.bestFishingWindow(wx);
       const best = rows.slice().sort((a, b) => b.stars.length - a.stars.length)[0];
       setText("deskFishTag", best ? best.name : "Creek conditions");
@@ -1166,7 +1189,6 @@
     const plant = FA.PLANTING_GUIDE[month];
     if (plant) {
       setText("deskGardenTag", MONTHS_LONG[month]);
-      setText("deskGardenJobLbl", plant.items[0].action);
       setText("deskGardenJob", plant.items[0].name);
       setText("deskGardenNote", plant.lead);
     }
@@ -1194,7 +1216,6 @@
       setText("deskNatureNote", nature.lead);
     }
     const windows = FA.seasonEntries(now, ["nature", "hunting", "frost", "tradition"], 3);
-    setText("deskNatureWindowLbl", windows.length && windows[0].active ? "In season" : "Next season");
     setText("deskNatureWindow", windows.length ? windows[0].title : "—");
     setText("deskNatureLight", (Math.round(FA.dayLengthHours(sun) * 10) / 10) + " hours");
   }
