@@ -308,7 +308,9 @@
 // DECISIONS.md 121.
 // v152: holiday messages in the red strip, from fivemile-holidays.json, and
 // four small fixes on the almanac. See DECISIONS.md 123.
-const CACHE_NAME = 'fivemile-v152';
+// v153: the letter's sign up form has its own page and is out of the footer.
+// See DECISIONS.md 124.
+const CACHE_NAME = 'fivemile-v153';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -336,6 +338,7 @@ const PRECACHE_URLS = [
   '/fivemile-heritage-after.html',
   '/fivemile-heritage-back.html',
   '/fivemile-about.html',
+  '/fivemile-signup.html',
   '/fivemile-news.html',
   '/fivemile-announce.html',
   '/fivemile-numbers.html',

@@ -7043,3 +7043,19 @@ showed them. They run now, only on the day they were written, because they say
 
 Memorial Day, Veterans Day, and Martin Luther King Jr. Day get no emoji and no
 "happy". Easter and the Monday holidays are worked out fresh every year.
+
+---
+
+## 124. The letter's sign up is a link, not a card on every page
+**Decided:** December 2026, Joe's ask. Changes where the form sits in 102.
+
+Joe did not want the sign up box so prominent. The form came out of the footer
+and lives on its own page, `fivemile-signup.html`. Two links go there: one line
+at the bottom of the front page, and Monthly letter in the footer under This
+site. The form itself, the Google Form behind it, and the birthday question did
+not change.
+
+`fivemile-letter.html` could not hold the form, because the letter script writes
+that whole page over again every month.
+
+**Revisit if:** sign ups dry up and Joe wants more of them.

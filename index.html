@@ -134,6 +134,10 @@
 .send h2{margin:0 0 6px;font-size:20px;font-weight:800}
 .send p{margin:0 auto 14px;color:#6B6156;font-size:16.5px;max-width:52ch}
 .send .btn{min-height:44px;font-size:15.5px}
+/* The letter gets one quiet line, not a card. See DECISIONS.md 124. */
+.letter-line{margin:14px 0 0;text-align:center;font-size:16.5px;color:#4a3418}
+.letter-line a{display:inline-block;padding:12px 0;color:var(--red);font-weight:700;text-decoration:none}
+.letter-line a:hover,.letter-line a:focus-visible{text-decoration:underline}
 
 @media(max-width:820px){
   .now-grid{grid-template-columns:repeat(2,1fr)}
@@ -374,6 +378,8 @@
     <p>Did you take a good picture, or is something coming up that people ought to know about? Send it in. It doesn't matter which end of the creek you live on.</p>
     <a class="btn" id="sendMail" href="mailto:news@fivemile.now">news@fivemile.now</a>
   </div>
+
+  <p class="letter-line reveal">We also write a letter once a month. <a href="fivemile-signup.html">Sign up for it here</a></p>
 
 </main>
 </div>

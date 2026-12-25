@@ -21,7 +21,7 @@
    with the ones saved with the last issue. The road and the site come from
    fivemile-letter-notes.json, which is written by hand. See DECISIONS.md 115.
 
-   BIRTHDAYS. The footer form asks for a first name, a place, and a birthday's
+   BIRTHDAYS. The sign up form asks for a first name, a place, and a birthday's
    month and day, never the year, and only when the reader ticks "Give me a
    shoutout". A shoutout prints the first name and the place and nothing else.
    Names live in a private Google Sheet and in the sent email only: this
@@ -58,7 +58,7 @@ const PREVIEW_FILE = path.join('_src', 'newsletter-preview.html');
    not to their name and birthday sitting on the open web. */
 const WEB_FILE = 'fivemile-letter.html';
 const TOWNS = ['Graysville', 'Cardiff', 'Brookside'];
-/* Every place the footer form offers, so a shoutout prints only a place the
+/* Every place the sign up form offers, so a shoutout prints only a place the
    site knows. Keep in step with LETTER_PLACES in fivemile-common.js. */
 const PLACES = TOWNS.concat(['Adamsville', 'Alden', 'Blossburg', 'Chetopa', 'Coalburg', 'Daisey City', 'Dogtown', 'Edgewater', 'Forestdale', 'Linn Crossing', 'Maytown', 'McDonald Chapel', 'Mineral Springs', 'Minor', 'Mount Olive', 'Mulga', 'New Town', 'Pinckney City', 'Republic', 'Scarlet Town', 'Sylvan Springs', 'Watson']);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -444,7 +444,7 @@ function headers(key, extra) {
 }
 
 /* Birthdays come from the sign up desk, a Google Apps Script beside the
-   Google Form the footer posts to (scripts/apps-script/letter-signup.gs).
+   Google Form the sign up page posts to (scripts/apps-script/letter-signup.gs).
    Buttondown's free plan keeps no details beyond the address. The desk
    answers with first name, town and day, only for readers who ticked the
    shoutout box and are still subscribed. Its address is the secret
