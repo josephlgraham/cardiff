@@ -1,0 +1,20 @@
+{
+  "about": "Holiday messages for the red strip. They run on their own for the whole day, unless there is a weather alert. A day is month-day, or a rule: nth:month:which:weekday, last:month:weekday (Sunday is 0), or easter. See DECISIONS.md 123.",
+  "holidays": [
+    { "name": "New Year's Day", "day": "01-01", "message": "🎉Happy New Year from FIVEMILE 🎆" },
+    { "name": "Martin Luther King Jr. Day", "day": "nth:1:3:1", "message": "Honoring Dr. Martin Luther King Jr. today, from FIVEMILE" },
+    { "name": "Easter", "day": "easter", "message": "🌷Happy Easter from FIVEMILE 🐣" },
+    { "name": "Mother's Day", "day": "nth:5:2:0", "message": "💐Happy Mother's Day from FIVEMILE 🌸" },
+    { "name": "Memorial Day", "day": "last:5:1", "message": "Remembering those who died serving our country, from FIVEMILE" },
+    { "name": "Juneteenth", "day": "06-19", "message": "🎉Happy Juneteenth from FIVEMILE ⭐" },
+    { "name": "Father's Day", "day": "nth:6:3:0", "message": "🎣Happy Father's Day from FIVEMILE 🐟" },
+    { "name": "Independence Day", "day": "07-04", "message": "🎆Happy Fourth of July from FIVEMILE 🎇" },
+    { "name": "Labor Day", "day": "nth:9:1:1", "message": "🛠️Happy Labor Day from FIVEMILE 🍉" },
+    { "name": "Halloween", "day": "10-31", "message": "🎃Happy Halloween from FIVEMILE 👻" },
+    { "name": "Veterans Day", "day": "11-11", "message": "Thank you to our veterans, from FIVEMILE" },
+    { "name": "Thanksgiving", "day": "nth:11:4:4", "message": "🦃Happy Thanksgiving from FIVEMILE 🍂" },
+    { "name": "Christmas Eve", "day": "12-24", "message": "🎄Merry Christmas Eve from FIVEMILE 🌟" },
+    { "name": "Christmas Day", "day": "12-25", "message": "🎄Merry Christmas from FIVEMILE 🎁" },
+    { "name": "New Year's Eve", "day": "12-31", "message": "🎉Happy New Year's Eve from FIVEMILE 🌙" }
+  ]
+}
