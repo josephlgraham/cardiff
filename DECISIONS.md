@@ -6707,6 +6707,10 @@ stays as it was, since editions are frozen. See 74.
   December 2026. The footage is WBRC's, the station shows no embed code, and a
   player from another site would break the rule that pages load nothing from
   outside. The buttons open WBRC's own video pages.
+- **The worst part, by who has it.** Added 25 December 2026 at Joe's word. The
+  distances are measured along the county's own street lines. The page says it
+  doesn't know where the 2025 score of 99 came from, and it does not say a
+  request has been sent. The words to copy are there for any neighbor to use.
 - **The state maps are linked and not shown.** The 2005 sheet is marked
   copyright State of Alabama.
 - **The trestle photograph** is HAER AL-62-1, shown with its negative edge like
