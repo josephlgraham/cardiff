@@ -289,6 +289,7 @@
     const windows = FA.seasonEntries(now, LANES, 3);
     if (windows.length) {
       const lead = windows.find(function (entry) { return entry.active; }) || windows[0];
+      FA.setText("natureWindowLbl", lead.active ? "In season now" : "Next season window");
       paintTile("natureWindow", lead.title,
         (lead.longDateLabel || lead.dateLabel || lead.windowLabel || "Dates vary") + ". " + (lead.summary || ""));
     } else {
