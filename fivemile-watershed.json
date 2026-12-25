@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:25:23.567Z",
+  "updatedAt": "2026-12-25T17:31:11.491Z",
   "leadGaugeId": "02457595",
   "oxygenRecord": {
     "parameter": "Dissolved oxygen, daily minimum",
@@ -13,7 +13,7 @@
     "first": "2026-09-26",
     "last": "2026-12-24"
   },
-  "summary": "We haven't measured any rain today, and Five Mile Creek at Republic is holding steady. The water is 1.18 feet high at the gauge, and about 19 cubic feet of it go by every second. We've had 2.05 inches of rain this month.",
+  "summary": "We haven't measured any rain today, and Five Mile Creek at Republic is holding steady. The water is 1.20 feet high at the gauge, and about 20 cubic feet of it go by every second. We've had 2.05 inches of rain this month.",
   "rainContext": {
     "today": 0,
     "monthToDate": 2.05,
@@ -25,10 +25,10 @@
     "morningReport": {
       "amount": 0,
       "lowTemp": 20,
-      "highTemp": 21,
-      "windGust": 0,
-      "label": "Since midnight",
-      "isMorning": true,
+      "highTemp": 46,
+      "windGust": 3,
+      "label": "So far today",
+      "isMorning": false,
       "coverageStart": "2026-12-25"
     }
   },
@@ -46,19 +46,15 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 1.18,
-      "discharge_cfs": 18.6,
-      "water_temp_f": 43.9,
-      "dissolved_oxygen_mgl": 10.7,
-      "specific_conductance_uscm": 507,
+      "stage_ft": 1.2,
+      "discharge_cfs": 20,
+      "water_temp_f": 43.5,
+      "dissolved_oxygen_mgl": 12.9,
+      "specific_conductance_uscm": 506,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-25T12:00:00+00:00",
+      "rise_rate_ft_per_hr": 0.007,
+      "updated_at": "2026-12-25T17:00:00+00:00",
       "stage_history": [
-        {
-          "at": "2026-11-25T12:30:00+00:00",
-          "stage_ft": 1.14
-        },
         {
           "at": "2026-11-25T18:30:00+00:00",
           "stage_ft": 1.13
@@ -532,8 +528,12 @@
           "stage_ft": 1.2
         },
         {
-          "at": "2026-12-25T12:00:00+00:00",
+          "at": "2026-12-25T11:45:00+00:00",
           "stage_ft": 1.18
+        },
+        {
+          "at": "2026-12-25T17:00:00+00:00",
+          "stage_ft": 1.2
         }
       ],
       "note": "The water is holding steady here."
@@ -551,14 +551,14 @@
       ],
       "source_name": "USGS",
       "source_type": "watershed_gauge",
-      "stage_ft": 2.91,
-      "discharge_cfs": 188,
+      "stage_ft": 2.9,
+      "discharge_cfs": 185,
       "water_temp_f": null,
       "dissolved_oxygen_mgl": null,
       "specific_conductance_uscm": null,
       "trend": "steady",
-      "rise_rate_ft_per_hr": 0,
-      "updated_at": "2026-12-25T12:00:00+00:00",
+      "rise_rate_ft_per_hr": -0.007,
+      "updated_at": "2026-12-25T17:00:00+00:00",
       "stage_history": [],
       "note": "The water is holding steady here."
     }
