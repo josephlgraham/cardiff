@@ -26,6 +26,10 @@
      the night sky   once a month, off the Night Sky page
      the garden      once a month, off the planting guide
      the lookout     once a month, animals to watch for, off Nature Watch
+     worth knowing   once a month, one of the fieldcraft tips with its source
+     holidays        the message the red strip carries that day
+     a new season    the first day of each, with the sunrise and sunset
+     our station     the first freeze of fall and the first 90 degree day
 
    WHAT IT NEVER POSTS. Obituaries, by DECISIONS.md 22. Shootings, deaths, and
    arrests, because a Page brings a comment section with it. Weather warnings,
@@ -102,7 +106,7 @@ async function loadShared() {
   for (const file of ['fivemile-season-data.js', 'fivemile-stories-core.js', 'fivemile-sky.js', 'fivemile-almanac-core.js']) {
     vm.runInContext(await fs.readFile(at(file), 'utf8'), context, { filename: file });
   }
-  return { season: context.CardiffSeasonData, stories: context.FivemileStories, sky: context.FivemileSky, guide: context.FivemileAlmanac.PLANTING_GUIDE, nature: context.FivemileAlmanac.NATURE_GUIDE };
+  return { season: context.CardiffSeasonData, stories: context.FivemileStories, sky: context.FivemileSky, guide: context.FivemileAlmanac.PLANTING_GUIDE, nature: context.FivemileAlmanac.NATURE_GUIDE, sunTimes: context.FivemileAlmanac.getSunTimes };
 }
 
 /* ---------- what there is to say ----------
@@ -118,6 +122,11 @@ function meetings(now, shared) {
     const day = addDays(now, ahead);
     for (const row of shared.season.getEntriesForMonth(day.getFullYear(), day.getMonth() + 1)) {
       const e = row.entry;
+      /* The county's drop-off days print their hours in the summary. */
+      if (/^(hhw|electronics)-/.test(e.id) && keyOf(row.start) === keyOf(day) && ahead === 1) {
+        out.push({ key: 'meeting:' + e.id + ':' + keyOf(row.start), kind: 'drop-off day', text: e.title + ', ' + dayWords(row.start) + '.\n\n' + e.summary, link: SITE + 'fivemile-calendar.html' });
+        continue;
+      }
       if (row.standing || e.ticker === false || !Number.isFinite(e.hour) || e.timeTBD) continue;
       if (!['civic', 'community', 'market'].includes(String(e.lane || '').toLowerCase())) continue;
       if (keyOf(row.start) !== keyOf(day)) continue;
@@ -398,6 +407,98 @@ function lookout(now, shared) {
   }];
 }
 
+/* One fieldcraft tip a month. The ones that run in the fewest months go first,
+   because they have the fewest chances, and none comes back inside a year.
+   Snow tracks are left out: a post about snow we don't have reads wrong. */
+const WORTH_DAY = 25;
+async function worthKnowing(now, posted) {
+  if (!inTurn(now, WORTH_DAY)) return [];
+  const month = keyOf(now).slice(0, 7);
+  if (posted.some((p) => p.kind === 'worth knowing' && keyOf(new Date(p.at)).slice(0, 7) === month)) return [];
+  const used = new Set(posted.filter((p) => p.kind === 'worth knowing' && now - Date.parse(p.at) < 350 * DAY).map((p) => p.key.split(':')[1]));
+  const tip = ((await readJson('fivemile-fieldcraft.json')).items || [])
+    .filter((i) => i.months.includes(now.getMonth() + 1) && i.sources.length && i.id !== 'thin-snow' && !used.has(i.id))
+    .sort((a, b) => a.months.length - b.months.length)[0];
+  if (!tip) return [];
+  return [{
+    key: 'worth knowing:' + tip.id + ':' + month, kind: 'worth knowing',
+    text: sentence(tip.title) + '\n\n' + tip.body + '\n\nFrom ' + listWords(tip.sources.map((x) => (/^(National|US|Centers|Alabama (Dep|For)|Cornell)/.test(x.name) ? 'the ' : '') + x.name)) + '.',
+    link: SITE + 'fivemile-fieldcraft.html'
+  }];
+}
+
+function easter(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+}
+
+/* The rules are the ones fivemile-holidays.json explains at its top. */
+function holidayOn(rule, now) {
+  if (rule === 'easter') return keyOf(easter(now.getFullYear())) === keyOf(now);
+  const [how, m, a, b] = rule.split(':');
+  if (!b && how !== 'last') return rule === keyOf(now).slice(5);
+  if (now.getMonth() + 1 !== Number(m)) return false;
+  if (how === 'nth') return now.getDay() === Number(b) && Math.ceil(now.getDate() / 7) === Number(a);
+  return now.getDay() === Number(a) && addDays(now, 7).getMonth() !== now.getMonth();
+}
+
+/* The two eves are left to the site, so nobody gets a wish two days running. */
+async function holiday(now) {
+  const file = await readJson('fivemile-holidays.json', { holidays: [] });
+  return (file.holidays || [])
+    .filter((h) => !/ Eve$/.test(h.name) && holidayOn(h.day, now))
+    .map((h) => ({ key: 'holiday:' + keyOf(now), kind: 'holiday', text: h.message, link: SITE }));
+}
+
+const SEASONS = [
+  ['spring-equinox', 'spring', 'Day and night are about the same length now, and the days keep getting longer from here.'],
+  ['summer-solstice', 'summer', 'It\'s also the longest day of the year.'],
+  ['fall-equinox', 'fall', 'Day and night are about the same length now, and the nights keep getting longer from here.'],
+  ['winter-solstice', 'winter', 'It\'s also the shortest day of the year, so the days start getting longer after this.']
+];
+function newSeason(now, shared) {
+  for (const [id, name, line] of SEASONS) {
+    const at = shared.sky.sunTurning(now.getFullYear(), id);
+    if (!at || keyOf(at) !== keyOf(now)) continue;
+    const sun = shared.sunTimes(new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12));
+    const clock = (d) => hourWords(d.getHours(), d.getMinutes());
+    return [{
+      key: 'season:' + id + ':' + now.getFullYear(), kind: 'a new season',
+      text: dayWords(now) + ' is the first day of ' + name + '. ' + line + '\n\nSunrise is at ' + clock(sun.rise) + ' and sunset is at ' + clock(sun.set) + '.',
+      link: SITE + 'fivemile-almanac.html'
+    }];
+  }
+  return [];
+}
+
+/* A first is only a first if the station saw every day before it, so one
+   missing day since the season's start and nothing is said. */
+const FIRSTS = [
+  { id: 'freeze', from: [9, 1], to: [11, 31], hit: (d) => d.low <= 32, say: (d) => 'got down to ' + Math.round(d.low), tail: 'That\'s our first freeze of the fall.' },
+  { id: 'ninety', from: [3, 1], to: [8, 30], hit: (d) => d.high >= 90, say: (d) => 'got up to ' + Math.round(d.high), tail: 'That\'s our first 90 degree day of the year.' }
+];
+async function stationFirst(now) {
+  const out = [];
+  for (const f of FIRSTS) {
+    const from = new Date(now.getFullYear(), f.from[0], f.from[1], 12);
+    if (now < from || now > new Date(now.getFullYear(), f.to[0], f.to[1], 23)) continue;
+    const days = (await daysOf('fivemile-weather-archive', now)).filter((d) => d.date >= keyOf(from) && Number.isFinite(d.high) && Number.isFinite(d.low));
+    const i = days.findIndex(f.hit);
+    if (i === -1) continue;
+    const day = new Date(days[i].date + 'T12:00:00');
+    if (keyOf(addDays(from, i)) !== days[i].date || keyOf(addDays(now, -2)) > days[i].date) continue;
+    out.push({
+      key: 'first ' + f.id + ':' + now.getFullYear(), kind: 'our station',
+      text: 'It ' + f.say(days[i]) + ' at our weather station on ' + dayWords(day) + '. ' + f.tail,
+      link: SITE + 'fivemile-weather-archive.html'
+    });
+  }
+  return out;
+}
+
 /* The date on most rows is the day it ran in the paper, and the thing itself
    may have been days before. So the post says which of the two it is. */
 async function onThisDay(now) {
@@ -432,13 +533,17 @@ async function postsFor(now, shared, posted) {
   const done = new Set(posted.map((p) => p.key));
   const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
   const makers = [
-    () => meetings(now, shared), () => notices(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
-    () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now),
-    () => nightSky(now), () => garden(now, shared), () => lookout(now, shared)
+    () => meetings(now, shared), () => notices(now), () => holiday(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
+    () => newSeason(now, shared), () => stationFirst(now),
+    () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now)
+  ];
+  /* On a holiday the monthly ones wait. Nobody wants a poison ivy tip on Christmas. */
+  const monthly = (await holiday(now)).length ? [] : [
+    () => nightSky(now), () => garden(now, shared), () => lookout(now, shared), () => worthKnowing(now, posted)
   ];
   const all = [];
   /* One bad file costs its own post and no other. */
-  for (const make of makers) {
+  for (const make of [...makers, ...monthly]) {
     try { all.push(...await make()); } catch (error) { console.error(error.message); }
   }
   return all.filter((p) => !done.has(p.key)).slice(0, Math.max(0, MAX_A_DAY - today));
