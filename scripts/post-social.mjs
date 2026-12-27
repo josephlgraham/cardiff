@@ -1,0 +1,316 @@
+/* The Facebook Page.
+
+     node scripts/post-social.mjs                        what the schedule runs: posts, if autoPost is true in fivemile-social.json
+     node scripts/post-social.mjs --preview              print today's posts, touch nothing
+     node scripts/post-social.mjs --preview --from 2026-12-01 --days 30
+                                                         print what a stretch of days would have posted
+     node scripts/post-social.mjs --check                ask Facebook if the key works, post nothing
+     node scripts/post-social.mjs --post                 post today's, whatever autoPost says
+
+   WHAT IT IS. Once a morning this reads files the site already keeps and puts
+   at most two posts on the Page. Every sentence is written below and filled by
+   rule, the same as the edition and the letter. Nothing is generated.
+   See DECISIONS.md 125.
+
+   WHAT IT POSTS, in the order it picks them:
+     a meeting       the morning before, with the day, the hour and the place
+     a notice        when it goes up on the Announcements page
+     the edition     when the month's edition comes out
+     the news        a story about one of our towns, with a link to the outlet
+     on this day     a dated newspaper item from the history files
+
+   WHAT IT NEVER POSTS. Obituaries, by DECISIONS.md 22. Shootings, deaths, and
+   arrests, because a Page brings a comment section with it. Weather warnings,
+   because GitHub runs these jobs hours late and an old warning is worse than
+   none. It reads no comments and answers nobody.
+
+   ANOTHER NETWORK LATER. postsFor() decides what is said and knows nothing
+   about Facebook. A second network is a second sender beside sendToFacebook().
+
+   THE KEY. FACEBOOK_PAGE_ID and FACEBOOK_TOKEN come from the environment,
+   which in Actions is repository secrets. Neither is ever printed. */
+
+process.env.TZ = 'America/Chicago';
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const at = (...p) => path.join(ROOT, ...p);
+const SITE = 'https://fivemile.now/';
+const STATE_FILE = 'fivemile-social.json';
+/* Meta retires a version about two years after it comes out. */
+const GRAPH = 'https://graph.facebook.com/v27.0/';
+const TOWNS = ['Graysville', 'Cardiff', 'Brookside'];
+const DAY = 864e5;
+
+const MAX_A_DAY = 2;
+/* A story older than this is not news on a Page. */
+const NEWS_HOURS = 48;
+/* Brookside's police department made the news eleven days out of sixty. A
+   story named in fivemile-running-stories.json gets a post this often at most. */
+const RUNNING_GAP_DAYS = 3;
+/* The edition is due on the 2nd and can be a few days late. */
+const EDITION_DAYS = 5;
+/* How long a posted item is remembered. Longer than any window above. */
+const KEEP_DAYS = 400;
+
+/* A headline with any of these in it is left for the News page. Grows when a
+   real one gets through. */
+const HOLD = /\b(shot|shoot\w*|kill\w*|dead|deadly|die[sd]?|dying|death\w*|fatal\w*|murder\w*|homicide|manslaughter|stab\w*|bod(y|ies)|suicide|overdose\w*|rape\w*|sex\w*|assault\w*|abus\w*|molest\w*|kidnap\w*|missing|arrest\w*|charged|indict\w*|suspect\w*|custody|convict\w*|sentenced|jail\w*|robb\w*|burglar\w*|crash\w*|wreck\w*|injur\w*|victim\w*|obituar\w*|funeral\w*)\b/i;
+
+/* A column is somebody's opinion, and the Page doesn't take sides. Same rule:
+   a name goes here when one gets through. */
+const COLUMN = /^(archibald|whitmire|opinion|editorial|column|letter)\b/i;
+
+/* ---------- small things ---------- */
+const pad = (n) => String(n).padStart(2, '0');
+const keyOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dayWords = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+const hourWords = (h, m) => (h % 12 || 12) + ':' + pad(m || 0) + (h < 12 ? ' AM' : ' PM');
+const listWords = (a) => a.length < 2 ? a.join('') : a.length === 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
+const sentence = (s) => /[.!?]$/.test(s.trim()) ? s.trim() : s.trim() + '.';
+
+async function readJson(file, fallback) {
+  try {
+    return JSON.parse(await fs.readFile(at(file), 'utf8'));
+  } catch (error) {
+    if (fallback !== undefined && error.code === 'ENOENT') return fallback;
+    throw new Error(file + ' could not be read: ' + error.message);
+  }
+}
+
+async function loadShared() {
+  const context = vm.createContext({});
+  context.window = context;
+  for (const file of ['fivemile-season-data.js', 'fivemile-stories-core.js']) {
+    vm.runInContext(await fs.readFile(at(file), 'utf8'), context, { filename: file });
+  }
+  return { season: context.CardiffSeasonData, stories: context.FivemileStories };
+}
+
+/* ---------- what there is to say ----------
+   Each of these takes the moment and what has been posted, and returns
+   { key, kind, text, link } rows. A post always prints the date and never
+   says tomorrow, because Facebook shows people posts days old. */
+
+/* No hour, no post. That is what keeps Cardiff's council date off the Page: it
+   is only held as needed, and a reminder would send somebody to a dark hall. */
+function meetings(now, shared) {
+  const out = [];
+  for (const ahead of [1, 0]) {
+    const day = addDays(now, ahead);
+    for (const row of shared.season.getEntriesForMonth(day.getFullYear(), day.getMonth() + 1)) {
+      const e = row.entry;
+      if (row.standing || e.ticker === false || !Number.isFinite(e.hour) || e.timeTBD) continue;
+      if (!['civic', 'community', 'market'].includes(String(e.lane || '').toLowerCase())) continue;
+      if (keyOf(row.start) !== keyOf(day)) continue;
+      if (ahead === 0 && now.getHours() >= e.hour - 1) continue;
+      const when = dayWords(row.start) + ', at ' + hourWords(e.hour, e.minute);
+      let text;
+      if (e.id === 'tornado-siren-test') {
+        text = 'Jefferson County tests its tornado sirens ' + when + '. It\'s only a test, so you don\'t need to do anything.';
+      } else if (/ meeting$/.test(e.title) && e.place) {
+        text = 'The ' + e.title.replace(/ meeting$/, '') + ' meets ' + when + ' at ' + e.place + '.' +
+          (row.shiftNote ? ' ' + sentence(row.shiftNote) : '') +
+          '\n\nDates can change, so it\'s worth checking with ' + e.place + ' before you drive over.';
+      } else {
+        text = e.title + ': ' + when + (e.place ? ' at ' + e.place : '') + '.' + (e.summary ? '\n\n' + e.summary : '');
+      }
+      out.push({ key: 'meeting:' + e.id + ':' + keyOf(row.start), kind: 'meeting', text, link: SITE + 'fivemile-calendar.html' });
+    }
+  }
+  return out;
+}
+
+async function notices(now) {
+  const file = await readJson('announcements.json', { announcements: [] });
+  return (file.announcements || [])
+    .filter((n) => n.headline && /^\d{4}-\d{2}-\d{2}$/.test(n.date || '') && n.date >= keyOf(now))
+    .map((n) => {
+      const when = dayWords(new Date(n.date + 'T12:00:00')) + (n.time ? ', at ' + n.time : '') + (n.location ? ', at ' + n.location : '');
+      const more = n.summary || (Array.isArray(n.body) ? n.body[0] : '') || '';
+      return {
+        key: 'notice:' + n.date + ':' + n.headline, kind: 'notice',
+        text: sentence(n.headline) + '\n' + when + '.' + (more ? '\n\n' + more : ''),
+        link: SITE + 'fivemile-announce.html'
+      };
+    });
+}
+
+async function edition(now) {
+  const index = await readJson('fivemile-editions/index.json', { editions: [] });
+  const months = (index.editions || []).map((e) => e.month).sort().reverse();
+  for (const month of months) {
+    const ed = await readJson('fivemile-editions/' + month + '.json');
+    const age = now - new Date(ed.built + 'T00:00:00');
+    if (age < 0) continue;
+    if (ed.backfilled || age > EDITION_DAYS * DAY) return [];
+    return [{
+      key: 'edition:' + month, kind: 'edition',
+      text: ed.title + ' is out. ' + sentence(ed.lede) + '\n\nIt has how the month went, and the dates to know for the next one.',
+      link: SITE + 'fivemile-edition-' + month + '.html'
+    }];
+  }
+  return [];
+}
+
+async function news(now, shared, posted) {
+  const running = (await readJson('fivemile-running-stories.json', { stories: [] })).stories;
+  const last = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const reports = [];
+  for (const d of [last, now]) {
+    const file = await readJson('news-archive/' + keyOf(d).slice(0, 7) + '.json', { stories: [] });
+    reports.push(...(file.stories || []));
+  }
+  const ours = reports
+    .filter((s) => TOWNS.includes(s.town) && s.section !== 'obituaries' && !(s.tags || []).includes('Obituary'))
+    .filter((s) => /^https?:\/\//.test(s.url || '') && s.title && Date.parse(s.published_at) <= now.getTime())
+    .sort((a, b) => a.published_at.localeCompare(b.published_at));
+  const seen = new Set(posted.flatMap((p) => p.urls || []));
+  const out = [];
+  for (const g of shared.stories.group(ours)) {
+    if (now - Date.parse(g.lead.published_at) > NEWS_HOURS * 36e5) continue;
+    if (g.reports.some((r) => seen.has(r.url) || HOLD.test(r.title) || COLUMN.test(r.title))) continue;
+    const run = shared.stories.runningStoryOf(g.lead, running);
+    if (run && posted.some((p) => p.running === run.id && now - Date.parse(p.at) < (RUNNING_GAP_DAYS - 0.5) * DAY)) continue;
+    /* An outlet's own address before one that goes through Google News, which
+       draws no proper card on Facebook. */
+    const outlets = [{ outlet: g.lead.outlet, title: g.lead.title, url: g.link || g.lead.url }, ...g.also];
+    const lead = outlets.find((s) => !/^https?:\/\/news\.google\.com\//.test(s.url)) || outlets[0];
+    const link = lead.url;
+    const also = outlets.filter((s) => s !== lead).map((s) => s.outlet);
+    out.push({
+      key: 'news:' + link, kind: 'news', urls: g.reports.map((r) => r.url), running: run ? run.id : undefined,
+      text: 'From ' + lead.outlet + ': ' + sentence(lead.title) + (also.length ? '\n\n' + listWords(also) + ' covered it too.' : ''),
+      link
+    });
+  }
+  /* One a day. The newest first, and the rest get their turn inside 48 hours. */
+  return out.reverse().slice(0, 1);
+}
+
+async function onThisDay(now) {
+  const file = await readJson('fivemile-heritage-days.json', { days: [] });
+  const md = keyOf(now).slice(5);
+  const rows = (file.days || []).filter((d) => d.md === md && d.line && d.cite);
+  if (!rows.length) return [];
+  const d = rows[now.getFullYear() % rows.length];
+  const date = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + ', ' + d.year;
+  return [{
+    key: 'day:' + d.md + ':' + d.year + ':' + now.getFullYear(), kind: 'on this day',
+    text: 'On this day, ' + date + (d.place ? ', in ' + d.place : '') + '.\n\n' + d.line + '\n\n' + d.cite,
+    link: SITE + 'fivemile-heritage.html'
+  }];
+}
+
+async function postsFor(now, shared, posted) {
+  const done = new Set(posted.map((p) => p.key));
+  const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
+  const makers = [
+    () => meetings(now, shared), () => notices(now), () => edition(now),
+    () => news(now, shared, posted), () => onThisDay(now)
+  ];
+  const all = [];
+  /* One bad file costs its own post and no other. */
+  for (const make of makers) {
+    try { all.push(...await make()); } catch (error) { console.error(error.message); }
+  }
+  return all.filter((p) => !done.has(p.key)).slice(0, Math.max(0, MAX_A_DAY - today));
+}
+
+/* ---------- Facebook ---------- */
+async function graph(route, options) {
+  const res = await fetch(GRAPH + route, { ...options, signal: AbortSignal.timeout(30000) });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.error) {
+    const e = body.error || {};
+    throw new Error('Facebook said no: HTTP ' + res.status + (e.code ? ', code ' + e.code : '') + (e.message ? ', ' + e.message : '') +
+      (e.code === 190 ? '. The key in FACEBOOK_TOKEN has stopped working and needs making again.' : ''));
+  }
+  return body;
+}
+
+/* The secret can be a system user's key or the Page's own. Asking for the
+   Page's key answers for both, and proves the id and the key go together. */
+async function pageKey() {
+  const id = (process.env.FACEBOOK_PAGE_ID || '').trim();
+  const token = (process.env.FACEBOOK_TOKEN || '').trim();
+  if (!id || !token) throw new Error('FACEBOOK_PAGE_ID and FACEBOOK_TOKEN are not both set.');
+  if (!/^\d+$/.test(id)) throw new Error('FACEBOOK_PAGE_ID should be all digits.');
+  const page = await graph(id + '?fields=name,access_token', { headers: { Authorization: 'Bearer ' + token } });
+  return { id, name: page.name, token: page.access_token || token };
+}
+
+async function sendToFacebook(page, post) {
+  const res = await graph(page.id + '/feed', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + page.token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: post.text, link: post.link })
+  });
+  return res.id || null;
+}
+
+/* ---------- main ---------- */
+const has = (name) => process.argv.includes(name);
+function arg(name) {
+  const i = process.argv.indexOf(name);
+  return i === -1 ? null : process.argv[i + 1] || null;
+}
+const record = (post, now, id) => ({ key: post.key, kind: post.kind, at: now.toISOString(), id, urls: post.urls, running: post.running });
+
+async function preview(shared, posted) {
+  const from = arg('--from');
+  const days = Number(arg('--days') || 1);
+  if (from && !/^\d{4}-\d{2}-\d{2}$/.test(from)) throw new Error('--from wants a date like 2026-12-01.');
+  const start = from ? new Date(from + 'T07:00:00') : new Date();
+  const memory = from ? [] : posted.slice();
+  let count = 0;
+  for (let i = 0; i < days; i += 1) {
+    const now = addDays(start, i);
+    for (const post of await postsFor(now, shared, memory)) {
+      memory.push(record(post, now, null));
+      count += 1;
+      console.log('--- ' + dayWords(now) + ' (' + post.kind + ')\n' + post.text + '\n' + post.link + '\n');
+    }
+  }
+  console.log(count + ' posts over ' + days + (days === 1 ? ' day.' : ' days.'));
+}
+
+async function main() {
+  if (has('--check')) {
+    const page = await pageKey();
+    console.log('The key works. The Page is ' + page.name + '. Nothing was posted.');
+    return;
+  }
+  const state = await readJson(STATE_FILE, { autoPost: false, posted: [] });
+  const posted = state.posted || [];
+  const shared = await loadShared();
+  if (has('--preview')) return preview(shared, posted);
+  if (!state.autoPost && !has('--post')) {
+    console.log('autoPost is off in ' + STATE_FILE + '. Nothing was posted.');
+    return;
+  }
+
+  const now = new Date();
+  const posts = await postsFor(now, shared, posted);
+  if (!posts.length) { console.log('Nothing to post today.'); return; }
+  const page = await pageKey();
+  for (const post of posts) {
+    const id = await sendToFacebook(page, post);
+    /* Written after each one, so a failure on the second never repeats the first. */
+    state.posted = posted.filter((p) => now - Date.parse(p.at) < KEEP_DAYS * DAY);
+    posted.push(record(post, now, id));
+    state.posted.push(posted[posted.length - 1]);
+    await fs.writeFile(at(STATE_FILE), JSON.stringify(state, null, 2) + '\n');
+    console.log('Posted: ' + post.key);
+  }
+}
+
+main().catch((error) => {
+  console.error(error.message || error);
+  process.exit(1);
+});

@@ -7070,3 +7070,43 @@ not change.
 that whole page over again every month.
 
 **Revisit if:** sign ups dry up and Joe wants more of them.
+
+---
+
+## 125. A robot posts to the Facebook Page
+**Decided:** December 2026, Joe's ask. Facebook only for now. He may want
+Instagram later and isn't sure.
+
+`scripts/post-social.mjs` runs once a morning and puts up at most two posts. It
+reads files the site already keeps: the calendar engine, `announcements.json`,
+the editions, the news archive, and `fivemile-heritage-days.json`. Every sentence
+is written in the script and filled by rule, the same as the edition and the
+letter. No model writes anything.
+
+It stays off until `autoPost` is true in `fivemile-social.json`, which also
+remembers what went up so nothing is posted twice. `--preview` with `--from` and
+`--days` prints what any stretch of days would have posted.
+
+**What it leaves out, and why:**
+
+- Obituaries. Decision 22 covers this.
+- Shootings, deaths, and arrests. A Page brings a comment section with it, and
+  the people in those stories live here. They still run on the News page. The
+  words are in `HOLD`.
+- Opinion columns. The Page doesn't take sides.
+- Weather warnings and high water. GitHub starts these jobs hours late, and
+  Facebook shows people posts days old. An old tornado warning is worse than none.
+- Cardiff's council date. It is only held as needed, and the script skips any
+  meeting with no hour on it.
+
+A post prints the date and never says tomorrow, for the same Facebook reason. A
+running story gets a post every three days at most, because Brookside's police
+department was in the news almost daily in October.
+
+It reads no comments and answers nobody. That is a person's job.
+
+It posts to a Page, not to a group. Meta closed groups to outside programs in 2024.
+
+**Revisit if:** the posts get no readers, or Joe adds Instagram. Instagram takes a
+picture with every post and doesn't make links in a caption work, so it needs its
+own answer and not a second copy of this one.

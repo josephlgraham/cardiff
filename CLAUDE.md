@@ -109,6 +109,9 @@ so and stop rather than adding one. The one exception is the monthly letter:
 the sign up form on `fivemile-signup.html` posts to a Google Form that feeds Buttondown, and a scheduled job mails the
 letter. See DECISIONS.md 102 and 124. News of the road, new pages, and corrections for the
 letter go in `fivemile-letter-notes.json` by hand. See DECISIONS.md 115.
+The Facebook Page is the other thing that leaves the site: a scheduled job,
+`scripts/post-social.mjs`, posts to it from the same files. No page loads
+anything from Facebook. See DECISIONS.md 125.
 
 Nothing on a page talks to the outside world. The browser reads JSON files
 committed to this repo and nothing else. No third party API is called at
