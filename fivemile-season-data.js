@@ -89,7 +89,13 @@
          meeting moves to the second Monday, which is what happens every
          September because the first Monday is Labor Day. holidayShift below is
          what works that out, rather than a list of exceptions somebody has to
-         remember to extend. */
+         remember to extend.
+
+         No hour, Joe's call: the town's own site listed a meeting at 5:30 and this
+         said 6:00. The date stays and town hall gives the time. askTime is what
+         lets the Facebook Page post a meeting with no hour. The first sentence
+         of the summary carries it, because News prints only that one. See
+         DECISIONS.md 128. */
       id: "brookside-town-council",
       title: "Brookside Town Council meeting",
       category: "Civic",
@@ -98,13 +104,14 @@
       kind: "recurring-weekday",
       nth: 1,
       weekday: 1,
-      hour: 18,
+      askTime: true,
+      phone: "205-674-9275",
       holidayShift: true,
       place: "Brookside Town Hall",
-      windowLabel: "First Monday of each month, 6:00 PM",
-      calendarLabel: "First Monday, 6:00 PM",
-      ticker: { emoji: "🏛️", short: "Brookside Town Hall · 6:00 PM" },
-      summary: "Brookside's council meets on the first Monday of the month at 6:00 PM at Brookside Town Hall. When that Monday falls on a holiday the meeting moves to the second Monday."
+      windowLabel: "First Monday of each month, check with town hall for the time",
+      calendarLabel: "First Monday, check for the time",
+      ticker: { emoji: "🏛️", short: "Brookside Town Hall · check with them for the time" },
+      summary: "Brookside's council meets on the first Monday of the month at Brookside Town Hall, and you can call them at 205-674-9275 for the exact time. When that Monday falls on a holiday the meeting moves to the second Monday."
     },
     {
       /* Two Brookside events off the town's own listing. The lane is community
