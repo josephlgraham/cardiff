@@ -7083,8 +7083,8 @@ the editions, the news archive, and `fivemile-heritage-days.json`. Every sentenc
 is written in the script and filled by rule, the same as the edition and the
 letter. No model writes anything.
 
-It stays off until `autoPost` is true in `fivemile-social.json`, which also
-remembers what went up so nothing is posted twice. `--preview` with `--from` and
+Joe turned it on December 27, 2026. `autoPost` in `fivemile-social.json` is the
+switch, and false stops it. That file also remembers what went up so nothing is posted twice. `--preview` with `--from` and
 `--days` prints what any stretch of days would have posted.
 
 **What it leaves out, and why:**
