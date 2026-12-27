@@ -44,8 +44,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
         with:
-          # refresh posts and records nothing, so it can be tried on a branch.
-          ref: ${{ github.event.inputs.mode == 'refresh' && github.ref_name || 'main' }}
+          # refresh and picture post and record nothing, so they can be tried on a branch.
+          ref: ${{ contains(fromJSON('["refresh", "picture"]'), github.event.inputs.mode) && github.ref_name || 'main' }}
 
       - name: Set up Node
         uses: actions/setup-node@v5
