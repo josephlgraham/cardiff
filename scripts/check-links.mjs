@@ -19,8 +19,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'FivemileBot/1.0 (+https://fivemile.now/; fivemilec@gmail.com)';
-const PAUSE = 700;       // between two asks of the same site
-const TIMEOUT = 25000;
+const PAUSE = 700;       // between asks of the same site, in each of its two lanes
+const TIMEOUT = 20000;
 
 /* Files that aren't links a reader follows, or that turn over by themselves. */
 const SKIP_FILES = /^(package|package-lock|manifest|fivemile-news-live|fivemile-news-feed|fivemile-news-feed-template|fivemile-observations|fivemile-watershed|fivemile-watershed-weather|fivemile-weather|fivemile-cms-sources|fivemile-social)\.json$/;
@@ -89,13 +89,28 @@ const isDead = (r) => r.status === 404 || r.status === 410 || r.code === 'ENOTFO
 async function checkHost(urls, out) {
   for (const url of urls) {
     let r = await ask(url);
-    if (r.status !== 200) { await wait(5000); r = await ask(url); }
+    /* A 403 is a site that doesn't want robots, and asking again won't change it. */
+    if (r.status !== 200 && r.status !== 403) { await wait(3000); r = await ask(url); }
     const from = new URL(url); const to = new URL(r.end);
     if (isDead(r)) out.push({ url, kind: 'DEAD', why: r.status || r.code });
     else if (r.status !== 200) out.push({ url, kind: 'UNSURE', why: r.status || r.code });
     /* A page that's gone often lands on the front door instead of a 404. */
     else if (from.pathname.length > 1 && to.pathname === '/' && !to.search) out.push({ url, kind: 'UNSURE', why: 'now goes to the front page, ' + r.end });
     await wait(PAUSE);
+  }
+}
+
+/* The field guide credits a couple hundred photographs to iNaturalist. Its API
+   takes two hundred ids at once, so they cost two asks instead of two hundred. */
+const INAT = /^https:\/\/www\.inaturalist\.org\/observations\/(\d+)$/;
+async function checkInat(urls, out) {
+  for (let i = 0; i < urls.length; i += 200) {
+    const batch = new Map(urls.slice(i, i + 200).map((u) => [u.match(INAT)[1], u]));
+    const r = await ask(`https://api.inaturalist.org/v1/observations?per_page=200&id=${[...batch.keys()].join(',')}`, true);
+    if (r.status !== 200) { out.push({ url: [...batch.values()][0], kind: 'UNSURE', why: `${r.status || r.code}, and ${batch.size - 1} more iNaturalist pages not looked at,` }); continue; }
+    const there = new Set(JSON.parse(r.text).results.map((o) => String(o.id)));
+    for (const [id, url] of batch) if (!there.has(id)) out.push({ url, kind: 'DEAD', why: 'gone from iNaturalist' });
+    await wait(1500);
   }
 }
 
@@ -121,15 +136,17 @@ async function phones() {
 async function main() {
   const { links, broken, pages } = await gather();
   const hosts = new Map();
+  const inat = [...links.keys()].filter((u) => INAT.test(u));
   for (const url of links.keys()) {
+    if (INAT.test(url)) continue;
     const h = new URL(url).hostname;
     if (!hosts.has(h)) hosts.set(h, []);
     hosts.get(h).push(url);
   }
   const out = [];
-  await Promise.all([...hosts.values()].map((urls) => checkHost(urls, out)));
+  await Promise.all([...hosts.values()].flatMap((urls) => [0, 1].map((lane) => checkHost(urls.filter((u, i) => i % 2 === lane), out))).concat(checkInat(inat, out)));
 
-  console.log(`${pages} pages, ${links.size} links to ${hosts.size} sites.`);
+  console.log(`${pages} pages, ${links.size} links to ${hosts.size + (inat.length ? 1 : 0)} sites.`);
   console.log(`\nOUR OWN PAGES: ${broken.length} broken`);
   broken.forEach((b) => console.log('  ' + b));
   for (const kind of ['DEAD', 'UNSURE']) {
