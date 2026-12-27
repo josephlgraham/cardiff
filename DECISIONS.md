@@ -7182,9 +7182,13 @@ each meeting goes in its town's section, newest first, written by hand from the
 recording or the minutes. Nothing comes off it, so it is its own archive. It is off the top menu, reached from the front page, News, the
 footer and the search.
 
-`fivemile-meetings.json` has a row for each one. The front page and News print the
+`fivemile-meetings.json` has a row for each one. News prints the
 newest, the calendar links the meeting's date to it, and the Facebook Page posts
 it once. It stays out of the red strip, which is for weather and notices.
+
+The opening of the page, and its block on the front page, are about the area and
+not about any one vote. Joe's call: the garbage price was up there for an hour
+and read wrong. A meeting's news stays in its town's section.
 
 A price that changes is printed with the old number beside the new one, "from $22
 to $24", Joe's call.

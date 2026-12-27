@@ -1,4 +1,4 @@
-/* The newest council write-up, for the front page and News. It reads
+/* The newest council write-up, for News. It reads
    fivemile-meetings.json and fills the panel marked data-townhall-latest. The
    panel is written with a real one in it, so a file that doesn't load still
    leaves something true. See DECISIONS.md 127. */
