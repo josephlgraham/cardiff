@@ -577,7 +577,7 @@ async function main() {
   const writeWeb = async () => {
     const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<meta name="robots" content="noindex"><title>' + esc(subject) + '</title>' +
-      '<link rel="icon" href="icons/icon-192.png"><meta property="og:image" content="https://fivemile.now/fivemile-card.jpg">' +
+      '<link rel="icon" href="icons/icon-192.png"><meta property="og:image" content="https://fivemile.now/fivemile-card-2x.png">' +
       '</head><body style="margin:0;background:#F2E8D5;">' + webHtml + '</body></html>';
     await fs.writeFile(at(WEB_FILE), page);
     console.log('Wrote ' + WEB_FILE);
