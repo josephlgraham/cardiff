@@ -5,7 +5,7 @@ name: Post to Facebook
 # nothing it posts depends on the hour. See DECISIONS.md 125.
 #
 # Scheduled runs post only when autoPost is true in fivemile-social.json, which
-# stays false until Joe says so. A manual run picks its own mode.
+# is the switch. A manual run picks its own mode.
 on:
   workflow_dispatch:
     inputs:
