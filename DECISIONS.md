@@ -7253,3 +7253,18 @@ nothing goes up that day and the other posts still do.
 
 **Revisit if:** Joe adds Instagram, since this is the one post that already has
 the picture it needs.
+
+---
+
+## 130. The state's germ tests are on What goes in
+**Decided:** December 2026, Joe's ask
+
+Joe wants the site to catch what people here never hear about. The first piece is
+the state's 2025 report on E. coli in the lower creek, on `fivemile-discharges.html`.
+It is typed by hand, because it is one report and not a feed.
+
+The limit printed is 235, the swimming limit, because that is the one the report
+uses. The state also has a 298 summer limit for a creek like this. The rain comes
+from our airport record, and the page doesn't say the rain is the whole cause.
+
+**Revisit if:** the state's 2027 tests come out.
