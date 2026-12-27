@@ -7253,3 +7253,28 @@ nothing goes up that day and the other posts still do.
 
 **Revisit if:** Joe adds Instagram, since this is the one post that already has
 the picture it needs.
+
+---
+
+## 130. Three checks that tell Joe in the project, not by email
+**Decided:** December 2026, Joe's ask.
+
+The alarm in 79 opens one issue and then goes quiet, which is how the station
+could be off for most of November after the first notice. It also can't tell a
+quiet station from a late GitHub run, and it can't see a sensor that is stuck. So
+three more things get looked at, and Joe hears only when something is wrong.
+
+Every day `scripts/check-station.mjs` asks if the station is sending and if its
+readings make sense beside the airport's. Once a week `post-social.mjs --read`
+prints what is really on the Facebook Page, so the posts can be checked against
+their sources. Once a month `scripts/check-links.mjs` looks for dead links and for
+numbers on Who to call that an office's own page no longer prints.
+
+None of them opens an issue, commits anything, or fails over what it finds,
+because a failed run sends mail. They only print. The schedule and the message to
+Joe are kept outside this repository.
+
+A link that answers with anything but a clear "gone" is looked at by hand before
+anybody calls it dead. Many sites turn robots away and work fine in a browser.
+
+**Revisit if:** Joe wants these by email after all, or the checks cry wolf.
