@@ -7318,6 +7318,11 @@ The same check found things that were simply broken:
 - The ring around whatever a keyboard is on was a quarter-strength red, too pale to
   see. It is the full red now. A mouse or a thumb never sees it.
 
+- The robot that writes the readings into the pages had been failing on the almanac
+  since December 25, because its stand-in for a browser didn't know one command the
+  holiday strip uses. Readers saw fresh numbers. The numbers in the page source, which
+  a search engine reads first, were old.
+
 The small red links beside a heading keep their size, and an unseen edge around them
 brings the part you can tap up to 44px.
 
