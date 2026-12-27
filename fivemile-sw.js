@@ -343,6 +343,7 @@ const PRECACHE_URLS = [
   '/fivemile-heritage-back.html',
   '/fivemile-about.html',
   '/fivemile-signup.html',
+  '/fivemile-privacy.html',
   '/fivemile-news.html',
   '/fivemile-announce.html',
   '/fivemile-numbers.html',

@@ -7105,6 +7105,10 @@ department was in the news almost daily in October.
 
 It reads no comments and answers nobody. That is a person's job.
 
+`fivemile-privacy.html` came with it, because Meta won't publish an app without a
+privacy page. It has to stay true: if the site starts keeping something new about
+a reader, it goes there first.
+
 It posts to a Page, not to a group. Meta closed groups to outside programs in 2024.
 
 **Revisit if:** the posts get no readers, or Joe adds Instagram. Instagram takes a

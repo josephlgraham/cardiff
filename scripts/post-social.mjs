@@ -27,8 +27,9 @@
    ANOTHER NETWORK LATER. postsFor() decides what is said and knows nothing
    about Facebook. A second network is a second sender beside sendToFacebook().
 
-   THE KEY. FACEBOOK_PAGE_ID and FACEBOOK_TOKEN come from the environment,
-   which in Actions is repository secrets. Neither is ever printed. */
+   THE KEY. FACEBOOK_TOKEN comes from the environment, which in Actions is a
+   repository secret. It is never printed. It belongs to one Page, so the
+   script asks Facebook which. FACEBOOK_PAGE_ID settles it if there are ever two. */
 
 process.env.TZ = 'America/Chicago';
 
@@ -234,15 +235,19 @@ async function graph(route, options) {
   return body;
 }
 
-/* The secret can be a system user's key or the Page's own. Asking for the
-   Page's key answers for both, and proves the id and the key go together. */
+/* The secret is a person's or a system user's key. Facebook answers with the
+   Pages it can post to, each with a key of its own, which is the one that posts. */
 async function pageKey() {
   const id = (process.env.FACEBOOK_PAGE_ID || '').trim();
   const token = (process.env.FACEBOOK_TOKEN || '').trim();
-  if (!id || !token) throw new Error('FACEBOOK_PAGE_ID and FACEBOOK_TOKEN are not both set.');
-  if (!/^\d+$/.test(id)) throw new Error('FACEBOOK_PAGE_ID should be all digits.');
-  const page = await graph(id + '?fields=name,access_token', { headers: { Authorization: 'Bearer ' + token } });
-  return { id, name: page.name, token: page.access_token || token };
+  if (!token) throw new Error('FACEBOOK_TOKEN is not set.');
+  const res = await graph('me/accounts?fields=id,name,access_token&limit=100', { headers: { Authorization: 'Bearer ' + token } });
+  const pages = (res.data || []).filter((p) => p.access_token && (!id || p.id === id));
+  if (pages.length !== 1) {
+    throw new Error('The key should reach one Page and it reaches ' + pages.length + '.' +
+      (pages.length ? ' Set FACEBOOK_PAGE_ID to one of: ' + pages.map((p) => p.name + ' ' + p.id).join(', ') : ''));
+  }
+  return { id: pages[0].id, name: pages[0].name, token: pages[0].access_token };
 }
 
 async function sendToFacebook(page, post) {
