@@ -7114,3 +7114,21 @@ It posts to a Page, not to a group. Meta closed groups to outside programs in 20
 **Revisit if:** the posts get no readers, or Joe adds Instagram. Instagram takes a
 picture with every post and doesn't make links in a caption work, so it needs its
 own answer and not a second copy of this one.
+
+---
+
+## 126. The share picture is twice the size, and a PNG
+**Decided:** December 2026, after Joe saw the first Facebook post and said the
+picture under it looked soft.
+
+`fivemile-card.jpg` was 1200 by 630 and squeezed to 50 KB. A sharp screen shows
+that picture at more than 1200 dots across, so it was being stretched, and JPEG
+smears the edges of lettering before Facebook squeezes it again.
+
+`fivemile-card-2x.png` is the same card at 2400 by 1260, and a PNG keeps edges
+clean. Its source is `docs/fivemile-share-card.html`. It has a new name because
+Facebook holds on to a picture by its address. The old file stays, because links
+people already shared point at it.
+
+**Revisit if:** Facebook still shows it soft. It makes its own copy of every
+picture, and that part is out of our hands.
