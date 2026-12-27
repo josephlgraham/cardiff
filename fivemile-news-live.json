@@ -1,23 +1,26 @@
 {
-  "updatedAt": "2026-12-26T16:50:54.504Z",
+  "updatedAt": "2026-12-27T02:31:07.320Z",
   "counts": {
-    "nearby": 1,
-    "county": 3,
+    "nearby": 2,
+    "creek": 1,
+    "county": 2,
     "obituaries": 1
   },
   "sections": {
     "towns": [],
     "nearby": [
-      "news-1-wbrc-fultondale-police-experiencing-temporary-phone-outage-911-re"
+      "news-1-wbrc-fultondale-police-experiencing-temporary-phone-outage-911-re",
+      "news-5-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju"
     ],
-    "creek": [],
+    "creek": [
+      "news-2-wbrc-how-to-recycle-your-christmas-tree-in-jefferson-shelby-count"
+    ],
     "county": [
-      "news-2-cbs-42-family-of-birmingham-woman-who-died-following-crash-found",
-      "news-3-jefferson-county-fy27-paca-assessment-budgets-are-due",
+      "news-3-cbs-42-family-of-birmingham-woman-who-died-following-crash-found",
       "news-4-birmingham-times-for-me-to-be-standing-here-45-years-later-it-s-truly-amazing"
     ],
     "obituaries": [
-      "news-5-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi"
+      "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi"
     ]
   },
   "stories": [
@@ -39,7 +42,7 @@
         "credit": "WBRC"
       },
       "obit": null,
-      "score": 34,
+      "score": 35,
       "source_type": "media_feed",
       "source_name": "WBRC",
       "source": "WBRC",
@@ -48,8 +51,8 @@
       "description": "Officials did say you are still able to call 911 for emergencies.",
       "url": "https://www.wbrc.com/2026/12/26/fultondale-police-experiencing-temporary-phone-outage-911-remains-available/",
       "link": "https://www.wbrc.com/2026/12/26/fultondale-police-experiencing-temporary-phone-outage-911-remains-available/",
-      "published_at": "2026-12-26T05:02:52.000Z",
-      "date": "2026-12-26T05:02:52.000Z",
+      "published_at": "2026-12-27T02:02:59.000Z",
+      "date": "2026-12-27T02:02:59.000Z",
       "location_tags": [
         "fultondale"
       ],
@@ -66,7 +69,47 @@
       "also": []
     },
     {
-      "id": "news-2-cbs-42-family-of-birmingham-woman-who-died-following-crash-found",
+      "id": "news-2-wbrc-how-to-recycle-your-christmas-tree-in-jefferson-shelby-count",
+      "section": "creek",
+      "why": "erosion, in the county",
+      "town": "Regional",
+      "tags": [],
+      "outlet": "WBRC",
+      "feed": "wbrc",
+      "paywall": false,
+      "image": {
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//ZOUYHIPL7ZHDPJHM4JWEH3KJDI.jpg?auth=c78f13f364b4393d0cad070c3ae9c30ac0ed77bfa1482511a5bc2770ec67c840&smart=false",
+        "from": "feed",
+        "width": null,
+        "credit": "WBRC"
+      },
+      "obit": null,
+      "score": 28,
+      "source_type": "media_feed",
+      "source_name": "WBRC",
+      "source": "WBRC",
+      "title": "How to recycle your Christmas tree in Jefferson, Shelby counties",
+      "summary": "The trees will be used to make landscaping and erosion-control materials for Shelby County facilities.",
+      "description": "The trees will be used to make landscaping and erosion-control materials for Shelby County facilities.",
+      "url": "https://www.wbrc.com/2026/12/27/how-recycle-your-christmas-tree-jefferson-shelby-counties/",
+      "link": "https://www.wbrc.com/2026/12/27/how-recycle-your-christmas-tree-jefferson-shelby-counties/",
+      "published_at": "2026-12-27T00:11:28.000Z",
+      "date": "2026-12-27T00:11:28.000Z",
+      "location_tags": [
+        "regional"
+      ],
+      "topic_tags": [],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//ZOUYHIPL7ZHDPJHM4JWEH3KJDI.jpg?auth=c78f13f364b4393d0cad070c3ae9c30ac0ed77bfa1482511a5bc2770ec67c840&smart=false",
+      "also": []
+    },
+    {
+      "id": "news-3-cbs-42-family-of-birmingham-woman-who-died-following-crash-found",
       "section": "county",
       "why": "birmingham, roads",
       "town": "Birmingham",
@@ -107,45 +150,6 @@
       "is_alert": false,
       "is_featured": false,
       "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Janie-Lee-McCall-.jpg?w=900",
-      "also": []
-    },
-    {
-      "id": "news-3-jefferson-county-fy27-paca-assessment-budgets-are-due",
-      "section": "county",
-      "why": "jefferson county, government",
-      "town": "Jefferson County",
-      "tags": [
-        "Government"
-      ],
-      "outlet": "Jefferson County",
-      "feed": "jeffco",
-      "paywall": false,
-      "image": null,
-      "obit": null,
-      "score": 21,
-      "source_type": "media_feed",
-      "source_name": "Jefferson County",
-      "source": "Jefferson County",
-      "title": "FY27 PACA ASSESSMENT      BUDGETS ARE DUE",
-      "summary": "DEADLINE EXTENDED: PLEASE SUBMIT BUDGETS BY JANUARY 4, 2027",
-      "description": "DEADLINE EXTENDED: PLEASE SUBMIT BUDGETS BY JANUARY 4, 2027",
-      "url": "https://www.jccal.org/CivicAlerts.aspx?aid=194",
-      "link": "https://www.jccal.org/CivicAlerts.aspx?aid=194",
-      "published_at": "2026-12-22T23:39:15.000Z",
-      "date": "2026-12-22T23:39:15.000Z",
-      "location_tags": [
-        "jefferson-county"
-      ],
-      "topic_tags": [
-        "government"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "",
       "also": []
     },
     {
@@ -193,7 +197,42 @@
       "also": []
     },
     {
-      "id": "news-5-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
+      "id": "news-5-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju",
+      "section": "nearby",
+      "why": "names fultondale",
+      "town": "Fultondale",
+      "tags": [],
+      "outlet": "CBS 42",
+      "feed": "gn-nearby",
+      "paywall": false,
+      "image": null,
+      "obit": null,
+      "score": 14,
+      "source_type": "media_feed",
+      "source_name": "CBS 42",
+      "source": "CBS 42",
+      "title": "Box truck strikes Fultondale hotel, driver suffers minor injuries",
+      "summary": "",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdWxzeUU1OVZLMGtVY3V3M1J3SlBNUk90ajhEaF85aURwUC1JRWhJYlhydmhkY2tSM3VKUS14dFZob0ZGNERQb0hjUEtQRkVhbDhDN1NFeURxY1RKMUpLUUpLa0ZYUVg2NzVvVUZLQTBrTmRSNFFGLVF2cnhmeE5iUGhVcmJjOFJoLVRZbFdXODdRc3NhNGlGbXhRaE1WaUtManJDMWNn0gGrAUFVX3lxTFBWVXM3N3BmMTZORWF0WEppU0FYbjJyeDFzRzlSV0d5d0Q5cllPVkVUNVhEMjVvTmRHaHlDa2I1Unp6c25FSU4zeDE1TEVkV3pob09hc2xXLXItamI0MXYybHhyYURQcm11enRJQnJJYmx0bXpvMTdCSEdCdEJ1d1I5TzlEVTE0UHkxSjNUWVE1NXZrUGpmbG1NYTJhNTh1X3VtYXg5bFBOVlRFQQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdWxzeUU1OVZLMGtVY3V3M1J3SlBNUk90ajhEaF85aURwUC1JRWhJYlhydmhkY2tSM3VKUS14dFZob0ZGNERQb0hjUEtQRkVhbDhDN1NFeURxY1RKMUpLUUpLa0ZYUVg2NzVvVUZLQTBrTmRSNFFGLVF2cnhmeE5iUGhVcmJjOFJoLVRZbFdXODdRc3NhNGlGbXhRaE1WaUtManJDMWNn0gGrAUFVX3lxTFBWVXM3N3BmMTZORWF0WEppU0FYbjJyeDFzRzlSV0d5d0Q5cllPVkVUNVhEMjVvTmRHaHlDa2I1Unp6c25FSU4zeDE1TEVkV3pob09hc2xXLXItamI0MXYybHhyYURQcm11enRJQnJJYmx0bXpvMTdCSEdCdEJ1d1I5TzlEVTE0UHkxSjNUWVE1NXZrUGpmbG1NYTJhNTh1X3VtYXg5bFBOVlRFQQ?oc=5",
+      "published_at": "2026-12-22T21:08:33.000Z",
+      "date": "2026-12-22T21:08:33.000Z",
+      "location_tags": [
+        "fultondale"
+      ],
+      "topic_tags": [],
+      "priority_level": 2,
+      "priority": 2,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "",
+      "also": []
+    },
+    {
+      "id": "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
       "section": "obituaries",
       "why": "a death notice",
       "town": "Adamsville",
