@@ -7231,7 +7231,32 @@ old wording. See 74.
 
 ---
 
-## 129. Three checks that tell Joe in the project, not by email
+## 129. The Facebook Page gets a picture once a month
+**Decided:** December 2026, Joe's ask.
+
+Joe passed on a printed sheet for bulletin boards and liked the same page as a
+picture. It has the council dates and the county's drop-off days in big letters,
+and up to two boxes under them.
+
+The dates come off the calendar, so nobody types them twice and Cardiff's date
+stays off, for the reason in 125. The boxes are typed into
+`fivemile-monthly-card.json`, and Joe reads them first. A month with no boxes goes
+up with its dates alone, so it never waits on anybody.
+
+It goes up the last day of the month before, because a council can meet on the
+1st. The same words are in the post, for anyone who can't see the picture.
+
+`scripts/lib/monthly-card.mjs` draws it with the Chrome already on GitHub's
+machine. The `picture` mode in the workflow sends it to Facebook hidden and
+deletes it, which is how to test a change without posting. If the drawing fails,
+nothing goes up that day and the other posts still do.
+
+**Revisit if:** Joe adds Instagram, since this is the one post that already has
+the picture it needs.
+
+---
+
+## 130. Three checks that tell Joe in the project, not by email
 **Decided:** December 2026, Joe's ask.
 
 The alarm in 79 opens one issue and then goes quiet, which is how the station

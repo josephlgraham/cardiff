@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview prints them, check tests the key, post puts them up, say posts the words below, refresh has Facebook read our pages again, read prints what is on the Page'
+        description: 'preview prints them, check tests the key, post puts them up, say posts the words below, picture tries the monthly picture without anybody seeing it, refresh has Facebook read our pages again, read prints what is on the Page'
         required: true
         default: preview
         type: choice
-        options: [preview, check, post, say, refresh, read]
+        options: [preview, check, post, say, picture, refresh, read]
       say:
         description: 'For say only: the words. Put a | where a new paragraph starts.'
         required: false
@@ -44,8 +44,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
         with:
-          # refresh and read post and record nothing, so they can be tried on a branch.
-          ref: ${{ contains(fromJSON('["refresh", "read"]'), github.event.inputs.mode) && github.ref_name || 'main' }}
+          # refresh, picture and read post and record nothing, so they can be tried on a branch.
+          ref: ${{ contains(fromJSON('["refresh", "picture", "read"]'), github.event.inputs.mode) && github.ref_name || 'main' }}
 
       - name: Set up Node
         uses: actions/setup-node@v5

@@ -5,7 +5,7 @@
    It reads every page in sitemap.xml and the files those pages are written from.
    News stories are left out: an outlet taking an old story down is not something
    we can fix. It opens nothing, changes nothing, and always exits 0, so it never
-   sends mail. See DECISIONS.md 129.
+   sends mail. See DECISIONS.md 130.
 
    DEAD is a 404, a 410, or a name that no longer exists. UNSURE is everything
    else that wasn't a page: plenty of sites turn robots away and are fine in a

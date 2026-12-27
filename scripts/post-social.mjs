@@ -7,6 +7,8 @@
      node scripts/post-social.mjs --check                ask Facebook if the key works, post nothing
      node scripts/post-social.mjs --post                 post today's, whatever autoPost says
      node scripts/post-social.mjs --say                  post the words in SAY, written by hand, with a link to SAY_LINK
+     node scripts/post-social.mjs --picture              draw next month's picture and hand it to Facebook hidden, then delete it. Posts nothing
+     node scripts/post-social.mjs --draw 2027-02 out.png draw a month's picture to a file, touch nothing else
      node scripts/post-social.mjs --refresh              have Facebook read every page in sitemap.xml again, post nothing
      node scripts/post-social.mjs --read                 print the last ten days off the Page itself, post nothing
 
@@ -19,6 +21,7 @@
      a meeting       the morning before, with the day, the hour and the place
      a notice        when it goes up on the Announcements page
      town hall       when a council write-up goes on the Town hall page
+     the month       a picture of the dates to know, the day before the month starts
      the edition     when the month's edition comes out
      the news        a story about one of our towns, with a link to the outlet
      the full moon   the morning of, with when it comes up and an old name for it
@@ -52,6 +55,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { cardFor, cardWords, drawCard } from './lib/monthly-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...p) => path.join(ROOT, ...p);
@@ -170,6 +174,21 @@ async function notices(now) {
         link: SITE + 'fivemile-announce.html'
       };
     });
+}
+
+/* The one post with a picture in place of a link. It goes up the last day of
+   the month before, because a council can meet on the 1st, and it has three
+   more days to find room. After that some of its dates would be over. */
+async function monthAhead(now, shared) {
+  const ahead = addDays(now, 1);
+  if (ahead.getDate() > 4) return [];
+  const card = cardFor(shared.season, await readJson('fivemile-monthly-card.json', { months: {} }), ahead.getFullYear(), ahead.getMonth() + 1);
+  if (!card) return [];
+  return [{
+    key: 'month:' + keyOf(ahead).slice(0, 7), kind: 'the month', card,
+    text: 'Dates to know in ' + monthName(ahead) + '\n\n' + cardWords(card).join('\n\n') + '\n\nThe rest of the month is on our calendar: ' + SITE + 'fivemile-calendar.html',
+    link: null
+  }];
 }
 
 /* A council write-up, once, in the words written for it by hand. */
@@ -551,7 +570,7 @@ async function postsFor(now, shared, posted) {
   const done = new Set(posted.map((p) => p.key));
   const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
   const makers = [
-    () => meetings(now, shared), () => notices(now), () => townHall(now), () => holiday(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
+    () => meetings(now, shared), () => notices(now), () => townHall(now), () => holiday(now), () => monthAhead(now, shared), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
     () => newSeason(now, shared), () => stationFirst(now),
     () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now)
   ];
@@ -601,6 +620,27 @@ async function sendToFacebook(page, post) {
     body: JSON.stringify({ message: post.text, link: post.link })
   });
   return res.id || null;
+}
+
+/* A hidden picture is one nobody can see, for trying the whole path out. */
+async function sendPicture(page, card, text, hidden) {
+  const form = new FormData();
+  form.set('source', new Blob([await drawCard(card)], { type: 'image/png' }), 'fivemile.png');
+  form.set('caption', text);
+  form.set('alt_text_custom', card.title + '. ' + cardWords(card).join(' '));
+  if (hidden) form.set('published', 'false');
+  const res = await graph(page.id + '/photos', { method: 'POST', headers: { Authorization: 'Bearer ' + page.token }, body: form });
+  return hidden ? res.id : res.post_id || res.id || null;
+}
+
+async function tryPicture(shared) {
+  const next = new Date(); next.setDate(1); next.setMonth(next.getMonth() + 1);
+  const card = cardFor(shared.season, await readJson('fivemile-monthly-card.json', { months: {} }), next.getFullYear(), next.getMonth() + 1);
+  const page = await pageKey();
+  const id = await sendPicture(page, card, 'A test nobody should see.', true);
+  console.log('Facebook took the picture for ' + card.title + ', hidden.');
+  await graph(id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + page.token } });
+  console.log('It was deleted. Nothing was posted.');
 }
 
 /* Facebook keeps its own copy of a page's title and picture. After either one
@@ -664,7 +704,7 @@ async function preview(shared, posted) {
     for (const post of await postsFor(now, shared, memory)) {
       memory.push(record(post, now, null));
       count += 1;
-      console.log('--- ' + dayWords(now) + ' (' + post.kind + ')\n' + post.text + '\n' + post.link + '\n');
+      console.log('--- ' + dayWords(now) + ' (' + post.kind + ')\n' + post.text + '\n' + (post.link || 'with a picture') + '\n');
     }
   }
   console.log(count + ' posts over ' + days + (days === 1 ? ' day.' : ' days.'));
@@ -685,6 +725,14 @@ async function main() {
   }
   const shared = await loadShared();
   if (has('--preview')) return preview(shared, posted);
+  if (has('--picture')) return tryPicture(shared);
+  if (has('--draw')) {
+    const i = process.argv.indexOf('--draw');
+    const [month, out] = process.argv.slice(i + 1, i + 3);
+    if (!/^\d{4}-\d{2}$/.test(month || '') || !out) throw new Error('--draw wants a month and a file, like 2027-02 out.png.');
+    await fs.writeFile(out, await drawCard(cardFor(shared.season, await readJson('fivemile-monthly-card.json', { months: {} }), ...month.split('-').map(Number))));
+    return;
+  }
   if (!state.autoPost && !has('--post') && !has('--say')) {
     console.log('autoPost is off in ' + STATE_FILE + '. Nothing was posted.');
     return;
@@ -696,7 +744,17 @@ async function main() {
   if (!posts.length) { console.log('Nothing to post today.'); return; }
   const page = await pageKey();
   for (const post of posts) {
-    const id = await sendToFacebook(page, post);
+    let id;
+    try {
+      id = post.card ? await sendPicture(page, post.card, post.text, false) : await sendToFacebook(page, post);
+    } catch (error) {
+      /* A picture that won't draw costs itself and not the post after it. The
+         run still ends red, so somebody hears about it. */
+      if (!post.card) throw error;
+      console.error(error.message);
+      process.exitCode = 1;
+      continue;
+    }
     /* Written after each one, so a failure on the second never repeats the first. */
     state.posted = posted.filter((p) => now - Date.parse(p.at) < KEEP_DAYS * DAY);
     posted.push(record(post, now, id));

@@ -15,7 +15,7 @@
 
    The limits were set against every day of 2026. The only ones past them were
    the known bad stretches. It prints what it found, opens nothing, changes
-   nothing, and always exits 0. See DECISIONS.md 129.
+   nothing, and always exits 0. See DECISIONS.md 130.
 
      node scripts/check-station.mjs
      node scripts/check-station.mjs --now 2026-11-10T14:00:00Z --root /some/older/copy */
