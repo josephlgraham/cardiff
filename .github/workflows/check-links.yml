@@ -3,12 +3,13 @@ name: Check Links
 # Looks for dead links and for numbers on Who to call that an office's own page
 # no longer prints. It writes its answer in the log and nowhere else, opens no
 # issue, and never fails over what it finds. Started once a month from outside,
-# and whenever the script changes. See DECISIONS.md 129.
+# and whenever the script or Who to call changes. See DECISIONS.md 129.
 on:
   workflow_dispatch:
   push:
     paths:
       - scripts/check-links.mjs
+      - fivemile-numbers.html
 
 permissions:
   contents: read
