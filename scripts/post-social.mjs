@@ -229,13 +229,14 @@ async function highWater(now, posted) {
   const told = posted.filter((p) => p.kind === 'high water').map((p) => p.key.slice('high water:'.length)).filter((k) => k >= near);
   if (told.some((k) => top.high < ((days.find((d) => d.date === k) || {}).high || 0) + 1)) return [];
   const before = days.filter((d) => d.date < near && d.high >= top.high).pop();
-  const old = before && top.date.slice(0, 4) !== before.date.slice(0, 4);
+  const since = !before ? '' : before.date.slice(0, 4) === top.date.slice(0, 4) ? monthDay(before.date)
+    : new Date(before.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   const usual = median(days.slice(-365).map((d) => d.mean).filter(Number.isFinite));
   return [{
     key: 'high water:' + top.date, kind: 'high water',
-    text: 'Five Mile Creek got up to ' + feet(top.high) + ' on ' + dayWords(new Date(top.date + 'T12:00:00')) + ', at the gauge near Republic. Most days it\'s around ' + feet(usual) + '.' +
-      (before ? '\n\nIt hadn\'t been that high since ' + monthDay(before.date) + (old ? ', ' + before.date.slice(0, 4) : '') + '.' : '') +
-      '\n\nThe creek comes up and goes down fast, so it may be back down already. The front page of our site has the latest reading.',
+    text: 'Five Mile Creek rose to ' + feet(top.high) + ' on ' + dayWords(new Date(top.date + 'T12:00:00')) + '. It\'s usually around ' + usual.toFixed(1) + '.' +
+      (since ? '\n\nThat\'s the highest it\'s been since ' + since + '.' : '') +
+      '\n\nThe creek drops fast, so it may already be back down. Our front page has the latest reading from the gauge near Republic.',
     link: SITE
   }];
 }
@@ -260,19 +261,23 @@ async function creekWeek(now) {
 
   const rain = (await daysOf('fivemile-weather-archive', now)).filter((d) => inWeek(d) && Number.isFinite(d.rain));
   const inches = rain.reduce((n, d) => n + d.rain, 0);
-  const flat = top.high - low < 0.5;
-  const ran = flat
-    ? 'The creek held steady at about ' + feet(mid) + ' at the gauge near Republic.'
-    : 'The creek got as high as ' + feet(top.high) + ' at the gauge near Republic, on ' + new Date(top.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' }) + '. The lowest it got was ' + feet(low) + '.';
-  const that = flat ? 'That\'s' : 'Most of the week it was around ' + feet(mid) + ', which is';
+  const quiet = top.high - low < 0.5;
+  const wet = rain.length < 7 ? '' : inches < 0.01 ? 'We didn\'t get any rain' : inches < 0.1 ? 'We hardly got any rain' : 'We got ' + (inches.toFixed(1) === '1.0' ? 'an inch' : inches.toFixed(1) + ' inches') + ' of rain';
   const gap = mid - usual;
-  const beside = Math.abs(gap) < 0.15
-    ? that + ' about normal for this time of year.'
-    : that + ' ' + (gap < 0 ? 'lower' : 'higher') + ' than normal. This time of year it\'s usually about ' + feet(usual) + '.';
-  const fell = rain.length < 7 ? '' : inches < 0.01 ? '\n\nWe didn\'t get any rain.' : '\n\nWe had ' + inches.toFixed(2) + ' inches of rain.';
+  const size = Math.abs(gap) < 0.35 ? 'a little ' : '';
+  const beside = Math.abs(gap) < 0.15 ? 'about normal for this time of year.'
+    : size + (gap < 0 ? 'low' : 'high') + ' for this time of year. It\'s usually closer to ' + usual.toFixed(1) + '.';
+  const on = new Date(top.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' });
+  const dates = monthDay(first) + ' to ' + (first.slice(0, 7) === last.slice(0, 7) ? Number(last.slice(8)) : monthDay(last));
+  const told = quiet
+    ? 'It was a quiet week on the creek. The water stayed around ' + feet(mid) + ', which is ' + beside + (wet ? ' ' + wet + '.' : '')
+    /* High on Monday is mostly the weekend's rain still running off. */
+    : top.date === first
+    ? 'The creek started the week up at ' + feet(top.high) + ' and came back down. Most of the week it was around ' + mid.toFixed(1) + ', which is ' + beside + (wet ? ' ' + wet + '.' : '')
+    : (wet ? wet + (inches < 0.1 ? ', but' : ', and') + ' the creek' : 'The creek') + ' came up to ' + feet(top.high) + ' on ' + on + '. Most of the week it was around ' + mid.toFixed(1) + ', which is ' + beside;
   return [{
     key: 'creek week:' + first, kind: 'the creek',
-    text: 'A look back at Five Mile Creek, ' + monthDay(first) + ' to ' + monthDay(last) + '.\n\n' + ran + ' ' + beside + fell,
+    text: 'Five Mile Creek, ' + dates + '\n\n' + told + '\n\nReadings are from the gauge near Republic.',
     link: SITE + 'fivemile-creek-archive.html'
   }];
 }
