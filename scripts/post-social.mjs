@@ -19,12 +19,18 @@
      a notice        when it goes up on the Announcements page
      the edition     when the month's edition comes out
      the news        a story about one of our towns, with a link to the outlet
+     the full moon   the morning of, with when it comes up and an old name for it
+     high water      the day after the creek gets up past CREEK_HIGH, looking back
+     the creek       once a week, how it ran and how much rain we had
      on this day     a dated newspaper item from the history files
+     the night sky   once a month, off the Night Sky page
+     the garden      once a month, off the planting guide
 
    WHAT IT NEVER POSTS. Obituaries, by DECISIONS.md 22. Shootings, deaths, and
    arrests, because a Page brings a comment section with it. Weather warnings,
    because GitHub runs these jobs hours late and an old warning is worse than
-   none. It reads no comments and answers nobody.
+   none. High water is only ever told the day after, with its date, and never as
+   what the creek is doing now. It reads no comments and answers nobody.
 
    ANOTHER NETWORK LATER. postsFor() decides what is said and knows nothing
    about Facebook. A second network is a second sender beside sendToFacebook().
@@ -57,6 +63,9 @@ const NEWS_HOURS = 48;
 const RUNNING_GAP_DAYS = 3;
 /* The edition is due on the 2nd and can be a few days late. */
 const EDITION_DAYS = 5;
+/* Feet at the Republic gauge. The creek got here about 6 separate times
+   a year from 2017 to 2026, so it is news and not a habit. */
+const CREEK_HIGH = 6;
 /* How long a posted item is remembered. Longer than any window above. */
 const KEEP_DAYS = 400;
 
@@ -89,10 +98,10 @@ async function readJson(file, fallback) {
 async function loadShared() {
   const context = vm.createContext({});
   context.window = context;
-  for (const file of ['fivemile-season-data.js', 'fivemile-stories-core.js']) {
+  for (const file of ['fivemile-season-data.js', 'fivemile-stories-core.js', 'fivemile-sky.js', 'fivemile-almanac-core.js']) {
     vm.runInContext(await fs.readFile(at(file), 'utf8'), context, { filename: file });
   }
-  return { season: context.CardiffSeasonData, stories: context.FivemileStories };
+  return { season: context.CardiffSeasonData, stories: context.FivemileStories, sky: context.FivemileSky, guide: context.FivemileAlmanac.PLANTING_GUIDE };
 }
 
 /* ---------- what there is to say ----------
@@ -196,16 +205,195 @@ async function news(now, shared, posted) {
   return out.reverse().slice(0, 1);
 }
 
+/* ---------- the creek ---------- */
+const feet = (n) => n.toFixed(1) + ' feet';
+const monthDay = (key) => new Date(key + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+const median = (a) => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+
+/* Every whole day in one of the archives that is over by now, oldest first. */
+async function daysOf(dir, now) {
+  const index = await readJson(dir + '/index.json', { years: [] });
+  const out = [];
+  for (const y of index.years || []) {
+    const file = await readJson(dir + '/' + (y.year || y) + '.json', { days: [] });
+    out.push(...(file.days || []));
+  }
+  return out.filter((d) => d.date < keyOf(now)).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/* The day after a big rise, and only then. */
+async function highWater(now, posted) {
+  const days = (await daysOf('fivemile-creek-archive', now)).filter((d) => Number.isFinite(d.high));
+  const from = keyOf(addDays(now, -2));
+  const top = days.filter((d) => d.date >= from).sort((a, b) => b.high - a.high)[0];
+  if (!top || top.high < CREEK_HIGH) return [];
+  /* A rise that runs past midnight is one rise, unless the second day beat the first. */
+  const near = keyOf(addDays(new Date(top.date + 'T12:00:00'), -3));
+  const told = posted.filter((p) => p.kind === 'high water').map((p) => p.key.slice('high water:'.length)).filter((k) => k >= near);
+  if (told.some((k) => top.high < ((days.find((d) => d.date === k) || {}).high || 0) + 1)) return [];
+  const before = days.filter((d) => d.date < near && d.high >= top.high).pop();
+  const since = !before ? '' : before.date.slice(0, 4) === top.date.slice(0, 4) ? monthDay(before.date)
+    : new Date(before.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const usual = median(days.slice(-365).map((d) => d.mean).filter(Number.isFinite));
+  return [{
+    key: 'high water:' + top.date, kind: 'high water',
+    text: 'Five Mile Creek rose to ' + feet(top.high) + ' on ' + dayWords(new Date(top.date + 'T12:00:00')) + '. It\'s usually around ' + usual.toFixed(1) + '.' +
+      (since ? '\n\nThat\'s the highest it\'s been since ' + since + '.' : '') +
+      '\n\nThe creek drops fast, so it may already be back down. Our front page has the latest reading from the gauge near Republic.',
+    link: SITE
+  }];
+}
+
+/* Monday through Sunday, told on Monday, or on Tuesday if Monday was full. */
+async function creekWeek(now) {
+  const dow = now.getDay();
+  if (dow !== 1 && dow !== 2) return [];
+  const last = keyOf(addDays(now, -dow));
+  const first = keyOf(addDays(now, -dow - 6));
+  const inWeek = (d) => d.date >= first && d.date <= last;
+  const all = (await daysOf('fivemile-creek-archive', now)).filter((d) => Number.isFinite(d.high) && Number.isFinite(d.low) && Number.isFinite(d.mean));
+  const week = all.filter(inWeek);
+  if (week.length < 7) return [];
+  const top = week.slice().sort((a, b) => b.high - a.high)[0];
+  const low = Math.min(...week.map((d) => d.low));
+  /* The same dates in every other year on file, give or take a week. */
+  const near = new Set();
+  for (let i = -7; i < 14; i += 1) near.add(keyOf(addDays(new Date(first + 'T12:00:00'), i)).slice(5));
+  const usual = median(all.filter((d) => d.date < first && near.has(d.date.slice(5))).map((d) => d.mean));
+  const mid = median(week.map((d) => d.mean));
+
+  const rain = (await daysOf('fivemile-weather-archive', now)).filter((d) => inWeek(d) && Number.isFinite(d.rain));
+  const inches = rain.reduce((n, d) => n + d.rain, 0);
+  const quiet = top.high - low < 0.5;
+  const wet = rain.length < 7 ? '' : inches < 0.01 ? 'We didn\'t get any rain' : inches < 0.1 ? 'We hardly got any rain' : 'We got ' + (inches.toFixed(1) === '1.0' ? 'an inch' : inches.toFixed(1) + ' inches') + ' of rain';
+  const gap = mid - usual;
+  const size = Math.abs(gap) < 0.35 ? 'a little ' : '';
+  const beside = Math.abs(gap) < 0.15 ? 'about normal for this time of year.'
+    : size + (gap < 0 ? 'low' : 'high') + ' for this time of year. It\'s usually closer to ' + usual.toFixed(1) + '.';
+  const on = new Date(top.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' });
+  const dates = monthDay(first) + ' to ' + (first.slice(0, 7) === last.slice(0, 7) ? Number(last.slice(8)) : monthDay(last));
+  const told = quiet
+    ? 'It was a quiet week on the creek. The water stayed around ' + feet(mid) + ', which is ' + beside + (wet ? ' ' + wet + '.' : '')
+    /* High on Monday is mostly the weekend's rain still running off. */
+    : top.date === first
+    ? 'The creek started the week up at ' + feet(top.high) + ' and came back down. Most of the week it was around ' + mid.toFixed(1) + ', which is ' + beside + (wet ? ' ' + wet + '.' : '')
+    : (wet ? wet + (inches < 0.1 ? ', but' : ', and') + ' the creek' : 'The creek') + ' came up to ' + feet(top.high) + ' on ' + on + '. Most of the week it was around ' + mid.toFixed(1) + ', which is ' + beside;
+  return [{
+    key: 'creek week:' + first, kind: 'the creek',
+    text: 'Five Mile Creek, ' + dates + '\n\n' + told + '\n\nReadings are from the gauge near Republic.',
+    link: SITE + 'fivemile-creek-archive.html'
+  }];
+}
+
+/* ---------- the sky and the garden ---------- */
+/* The names and the reasons are the Old Farmer's Almanac's, retold:
+   https://www.almanac.com/full-moon-names. The Great Lakes are EarthSky's. */
+const MOONS = [
+  ['Wolf Moon', 'People gave it that name because they\'d hear wolves howling this time of year.'],
+  ['Snow Moon', 'February is when a lot of the country gets its heaviest snow. We don\'t usually see much of it here.'],
+  ['Worm Moon', 'That\'s for the earthworms that start coming up when the ground warms.'],
+  ['Pink Moon', 'It won\'t look pink. It\'s named for moss pink, a wildflower that blooms early in spring.'],
+  ['Flower Moon', 'You can guess that one. It\'s when so much is in bloom.'],
+  ['Strawberry Moon', 'It came around when the strawberries were ripe and ready to pick.'],
+  ['Buck Moon', 'It\'s named for the bucks, because their antlers are growing in now.'],
+  ['Sturgeon Moon', 'Sturgeon are big fish, and people on the Great Lakes caught the most of them this time of year.'],
+  ['Corn Moon', 'It came around when the corn was ready to bring in.'],
+  ['Hunter\'s Moon', 'People hunted now to put up meat for the winter.'],
+  ['Beaver Moon', 'It\'s when beavers settle into their lodges for the winter.'],
+  ['Cold Moon', 'The nights are long now, and winter is setting in.']
+];
+
+/* The full moon nearest the fall equinox is the Harvest Moon and the next one
+   is the Hunter's, whatever months they land in. */
+function moonName(full, sky) {
+  const year = full.getFullYear();
+  const equinox = sky.sunTurning(year, 'fall-equinox');
+  if (equinox) {
+    const near = [];
+    for (let t = addDays(equinox, -45); near.length < 4;) {
+      const hit = sky.nextMoonPhase(t, 'Full Moon');
+      if (!hit) break;
+      near.push(hit);
+      t = addDays(hit, 1);
+    }
+    const best = near.reduce((a, b, i) => Math.abs(b - equinox) < Math.abs(near[a] - equinox) ? i : a, 0);
+    if (near[best] && keyOf(near[best]) === keyOf(full)) return ['Harvest Moon', 'It\'s the full moon closest to the first day of fall, and it gave farmers light to work late.'];
+    if (near[best + 1] && keyOf(near[best + 1]) === keyOf(full)) return MOONS[9];
+  }
+  const first = sky.nextMoonPhase(new Date(year, full.getMonth(), 1), 'Full Moon');
+  if (first && keyOf(first) !== keyOf(full)) return ['Blue Moon', 'That\'s what people call the second full moon in one month. It won\'t look blue.'];
+  return MOONS[full.getMonth()];
+}
+
+/* The date is the calendar page's, the local day the moon is full. */
+function fullMoon(now, shared) {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const full = shared.sky.nextMoonPhase(start, 'Full Moon');
+  if (!full || keyOf(full) !== keyOf(now)) return [];
+  const rise = shared.sky.moonTimes(start).rise;
+  if (!rise || keyOf(rise) !== keyOf(now) || now >= rise) return [];
+  const minutes = Math.round((rise.getHours() * 60 + rise.getMinutes()) / 5) * 5;
+  const [name, why] = moonName(full, shared.sky);
+  return [{
+    key: 'full moon:' + keyOf(full), kind: 'the full moon',
+    text: 'The moon is full on ' + dayWords(now) + '. Look east at about ' + hourWords(Math.floor(minutes / 60), minutes % 60) + ' to see it come up. If there\'s a hill or trees in the way, give it a little longer.\n\n' +
+      'An old name for this one is the ' + name + '. ' + why + '\n\nThe name is from the Old Farmer\'s Almanac.',
+    link: SITE + 'fivemile-nightsky.html'
+  }];
+}
+
+/* Once a month, on a day that suits what it says, with four days to find room. */
+const SKY_DAY = 12;
+const SKY_DAYS = { 3: 20, 7: 10 };       // the Lyrids and the Perseids
+const GARDEN_DAY = 5;
+const GARDEN_DAYS = { 1: 10, 2: 14, 6: 20 };   // potatoes, the last frost, fall tomatoes
+const ROOM_DAYS = 4;
+const inTurn = (now, day) => now.getDate() >= day && now.getDate() < day + ROOM_DAYS;
+const monthName = (now) => now.toLocaleDateString('en-US', { month: 'long' });
+
+async function nightSky(now) {
+  const m = now.getMonth();
+  if (!inTurn(now, SKY_DAYS[m] || SKY_DAY)) return [];
+  const month = ((await readJson('fivemile-skywatch.json')).months || {})[m];
+  if (!month) return [];
+  /* A title that names a thing in the sky stays. A headline does not. */
+  const more = SKY_DAYS[m] ? month.calendar : month.pattern || month.special;
+  return [{
+    key: 'night sky:' + keyOf(now).slice(0, 7), kind: 'the night sky',
+    text: 'The night sky in ' + monthName(now) + '\n\n' + month.opening + (more ? '\n\n' + (/^The /.test(more.title) ? more.title + ': ' : '') + more.note : ''),
+    link: SITE + 'fivemile-nightsky.html'
+  }];
+}
+
+function garden(now, shared) {
+  const m = now.getMonth();
+  if (!inTurn(now, GARDEN_DAYS[m] || GARDEN_DAY)) return [];
+  const month = shared.guide[m];
+  if (!month) return [];
+  const items = month.items.filter((i) => i.action !== 'Watch').slice(0, 2);
+  return [{
+    key: 'garden:' + keyOf(now).slice(0, 7), kind: 'the garden',
+    text: 'In the garden in ' + monthName(now) + '\n\n' + month.lead + ' ' + month.note + '\n\n' + items.map((i) => i.name + ': ' + i.note).join('\n\n'),
+    link: SITE + 'fivemile-garden.html'
+  }];
+}
+
+/* The date on most rows is the day it ran in the paper, and the thing itself
+   may have been days before. So the post says which of the two it is. */
 async function onThisDay(now) {
   const file = await readJson('fivemile-heritage-days.json', { days: [] });
   const md = keyOf(now).slice(5);
   const rows = (file.days || []).filter((d) => d.md === md && d.line && d.cite);
   if (!rows.length) return [];
   const d = rows[now.getFullYear() % rows.length];
-  const date = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + ', ' + d.year;
+  const m = d.cite.match(/^(.+), (\d{1,2}) ([A-Z][a-z]+) (\d{4})(?:, p\. (\w+))?$/);
+  const printed = m ? new Date(m[3] + ' ' + m[2] + ', ' + m[4] + ' 12:00:00') : null;
+  const ranToday = printed && keyOf(printed) === d.year + '-' + d.md;
+  const place = d.place && !['The creek', 'Alabama'].includes(d.place) && !d.line.includes(d.place) ? ', in ' + d.place : '';
+  const cite = m ? m[1] + ', ' + m[3] + ' ' + m[2] + ', ' + m[4] + (m[5] ? ', page ' + m[5] : '') : d.cite;
   return [{
     key: 'day:' + d.md + ':' + d.year + ':' + now.getFullYear(), kind: 'on this day',
-    text: 'On this day, ' + date + (d.place ? ', in ' + d.place : '') + '.\n\n' + d.line + '\n\n' + d.cite,
+    text: (ranToday ? 'In the paper on this day in ' : 'On this day in ') + d.year + place + ': ' + d.line + '\n\n' + cite,
     link: SITE + 'fivemile-heritage.html'
   }];
 }
@@ -224,8 +412,9 @@ async function postsFor(now, shared, posted) {
   const done = new Set(posted.map((p) => p.key));
   const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
   const makers = [
-    () => meetings(now, shared), () => notices(now), () => edition(now),
-    () => news(now, shared, posted), () => onThisDay(now)
+    () => meetings(now, shared), () => notices(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
+    () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now),
+    () => nightSky(now), () => garden(now, shared)
   ];
   const all = [];
   /* One bad file costs its own post and no other. */

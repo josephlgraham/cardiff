@@ -7094,14 +7094,33 @@ switch, and false stops it. That file also remembers what went up so nothing is 
   the people in those stories live here. They still run on the News page. The
   words are in `HOLD`.
 - Opinion columns. The Page doesn't take sides.
-- Weather warnings and high water. GitHub starts these jobs hours late, and
-  Facebook shows people posts days old. An old tornado warning is worse than none.
+- Weather warnings, and high water while it's happening. GitHub starts these jobs
+  hours late, and Facebook shows people posts days old. An old tornado warning is
+  worse than none.
 - Cardiff's council date. It is only held as needed, and the script skips any
   meeting with no hour on it.
 
 A post prints the date and never says tomorrow, for the same Facebook reason. A
 running story gets a post every three days at most, because Brookside's police
 department was in the news almost daily in October.
+
+**The creek**, Joe's ask the same day. On Monday it tells how the creek ran the
+week before, set beside the same dates in other years, and how much rain we had.
+It leaves the rain out if our station missed a day. The day after the creek
+passes 6 feet at the Republic gauge, it says so as a look back with the date on
+it. That has happened 2 to 11 times a year since 2017. Six feet is our line for
+what's worth a post and not a flood stage, because this gauge doesn't have one.
+
+**The full moon** gets its own post, Joe's ask. It gives the hour the moon comes up
+and one old name, from the Old Farmer's Almanac, which the post names. The Harvest
+and Hunter's moons are worked out from the equinox and not from the month.
+
+**The night sky and the garden** get one post a month each, in words the site
+already uses. Each has a day picked to suit what it says, and four days to find
+room, so a council date never loses its place to a tomato.
+
+**The history posts** say "In the paper on this day" when the date is the day the
+item was printed, because the thing itself may have happened days before.
 
 It reads no comments and answers nobody. That is a person's job.
 
