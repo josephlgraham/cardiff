@@ -627,7 +627,7 @@ async function sendPicture(page, card, text, hidden) {
   form.set('source', new Blob([await drawCard(card)], { type: 'image/png' }), 'fivemile.png');
   form.set('caption', text);
   form.set('alt_text_custom', card.title + '. ' + cardWords(card).join(' '));
-  if (hidden) { form.set('published', 'false'); form.set('temporary', 'true'); }
+  if (hidden) form.set('published', 'false');
   const res = await graph(page.id + '/photos', { method: 'POST', headers: { Authorization: 'Bearer ' + page.token }, body: form });
   return hidden ? res.id : res.post_id || res.id || null;
 }
