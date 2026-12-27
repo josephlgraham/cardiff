@@ -165,8 +165,8 @@ p.arc-count{margin:0 0 16px}
    placeholder already says what it searches, and a label would say the same
    words twice.
    --------------------------------------------------------------------------- */
-.arc-find{display:flex;gap:10px;align-items:center;margin:0 0 14px}
-.arc-find input{flex:1;min-width:0;min-height:44px;padding:10px 13px;font-family:var(--sans);
+.arc-find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.arc-find input{flex:1 1 220px;min-width:0;min-height:44px;padding:10px 13px;font-family:var(--sans);
   font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--fm-rule);
   border-radius:var(--r);transition:border-color var(--ease)}
 .arc-find input:focus{outline:none;border-color:var(--masthead)}

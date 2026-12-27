@@ -260,6 +260,17 @@ window.FivemileCreekLines = Object.freeze({
   // load — but our async cards then render and push the target down, leaving the
   // visitor stranded above it. Re-align to the target as the page settles, and
   // bow out the moment the visitor scrolls on their own.
+  function measureMasthead() {
+    var head = document.querySelector('.cardiff-masthead');
+    if (!head) return;
+    function set() {
+      document.documentElement.style.setProperty('--masthead-offset', (Math.ceil(head.getBoundingClientRect().height) + 14) + 'px');
+    }
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(head);
+    else window.addEventListener('resize', set);
+  }
+
   function honorHashAnchor() {
     var hash = window.location.hash;
     if (!hash || hash.length < 2) return;
@@ -1055,6 +1066,7 @@ window.FivemileCreekLines = Object.freeze({
   // ─────────────────────────────────────────────────────────────────
 
   function boot() {
+    measureMasthead();
     injectFooter();
     mountLetterForm();
     loadAppLayer();
@@ -1406,6 +1418,9 @@ window.FivemileCreekLines = Object.freeze({
     host.innerHTML = '';
     host.appendChild(svg.cloneNode(true));
     host.setAttribute('data-fm-map', 'done');
+    /* On a phone the map slides sideways, and a keyboard has to be able to
+       reach it to do that. */
+    if (host.scrollWidth > host.clientWidth) host.tabIndex = 0;
   }
 
   function build() {

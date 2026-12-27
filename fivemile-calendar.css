@@ -59,7 +59,6 @@
    empty transparent cell rather than a dead button. The column keeps its
    width, so the month title does not slide sideways in January.
    --------------------------------------------------------------------------- */
-#the-month-block{scroll-margin-top:160px}
 
 .mo-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px;
   margin:0 0 6px}

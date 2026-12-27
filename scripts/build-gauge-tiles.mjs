@@ -208,6 +208,13 @@ class ShimElement {
     return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
   }
   setAttribute(name, value) { this.attributes[name] = String(value); this.touched = true; }
+  toggleAttribute(name, force) {
+    const on = force === undefined ? !(name in this.attributes) : !!force;
+    if (on) this.attributes[name] = '';
+    else delete this.attributes[name];
+    this.touched = true;
+    return on;
+  }
   removeAttribute(name) { delete this.attributes[name]; this.touched = true; }
   hasAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name); }
   appendChild(child) { this.children.push(child); return child; }

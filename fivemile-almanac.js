@@ -236,6 +236,7 @@
         watershedChartRange = 7;
       }
       btn.classList.toggle("active", range === watershedChartRange);
+      btn.setAttribute("aria-pressed", String(range === watershedChartRange));
     });
   }
 

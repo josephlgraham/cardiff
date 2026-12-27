@@ -277,7 +277,7 @@
        needed :has() to match. One class is cheaper and it reads. */
     var ends = (prev ? '' : ' no-prev') + (next ? '' : ' no-next');
 
-    return '<nav class="ch-nav ' + variant + ends + '" aria-label="Chapter navigation">' +
+    return '<nav class="ch-nav ' + variant + ends + '" aria-label="' + (variant === 'foot' ? 'More chapters' : 'Chapter navigation') + '">' +
       navCell(prev, 'prev', 'Previous') +
       '<a class="chn-hub" href="' + HUB + '">' +
         '<b>Heritage</b><i>' + place + '</i>' +

@@ -3662,7 +3662,7 @@
         esc(shortStation(station).replace(', ', ' ')) + '</a>';
     }).join(', ') + '.';
 
-    host.innerHTML = '<div class="arc-scroll">' + head + rows + '</tbody></table></div>' +
+    host.innerHTML = '<div class="arc-scroll" tabindex="0" role="region" aria-label="Samples by station">' + head + rows + '</tbody></table></div>' +
       (reads ? '<p class="arc-say">' + reads + '</p>' : '') +
       '<p class="arc-say">' + note + (caveat ? ' ' + caveat : '') + '</p>' +
       '<p class="arc-say">' + links + '</p>';
@@ -3830,7 +3830,7 @@
     var thingsHost = byId('samplesThings');
     if (thingsHost) {
       thingsHost.innerHTML = things.length
-        ? '<div class="arc-scroll"><table class="arc-table arc-named"><thead><tr>' +
+        ? '<div class="arc-scroll" tabindex="0" role="region" aria-label="Samples by reading"><table class="arc-table arc-named"><thead><tr>' +
           '<th scope="col">Reading</th><th scope="col">Samples</th><th scope="col">Stations</th><th scope="col">Years</th>' +
           '</tr></thead><tbody>' +
           things.map(function (row) {
@@ -3849,7 +3849,7 @@
 
     var stationsHost = byId('samplesStations');
     if (stationsHost) {
-      stationsHost.innerHTML = '<div class="arc-scroll"><table class="arc-table arc-named"><thead><tr>' +
+      stationsHost.innerHTML = '<div class="arc-scroll" tabindex="0" role="region" aria-label="Samples by place"><table class="arc-table arc-named"><thead><tr>' +
         '<th scope="col">Where</th><th scope="col">Samples</th><th scope="col">Years</th>' +
         '</tr></thead><tbody>' +
         stations.map(function (row) {
