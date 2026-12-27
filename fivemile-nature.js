@@ -95,6 +95,7 @@
       return;
     }
     toggle.hidden = false;
+    toggle.setAttribute("aria-expanded", String(expanded));
     toggle.textContent = expanded ? "Show the next three months" : "Show the full run of seasons";
     toggle.onclick = function () {
       expanded = !expanded;
@@ -230,6 +231,7 @@
       return;
     }
     toggle.hidden = false;
+    toggle.setAttribute("aria-expanded", String(obsExpanded));
     toggle.textContent = obsExpanded
       ? "Show the last " + OBS_PREVIEW
       : "Show all " + entries.length;

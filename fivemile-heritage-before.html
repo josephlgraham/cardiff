@@ -321,7 +321,7 @@
 
   <div id="chapterNavFoot">
     <!--PRERENDER:chapterNavFoot-->
-<nav class="ch-nav foot no-prev" aria-label="Chapter navigation"><span class="chn chn-prev chn-none" aria-hidden="true"></span><a class="chn-hub" href="fivemile-heritage.html"><b>Heritage</b><i>Chapter 1</i></a><a class="chn chn-next" href="fivemile-heritage-camps.html"><span class="chn-dir">Next &rarr;</span><span class="chn-name">The camps</span></a></nav>
+<nav class="ch-nav foot no-prev" aria-label="More chapters"><span class="chn chn-prev chn-none" aria-hidden="true"></span><a class="chn-hub" href="fivemile-heritage.html"><b>Heritage</b><i>Chapter 1</i></a><a class="chn chn-next" href="fivemile-heritage-camps.html"><span class="chn-dir">Next &rarr;</span><span class="chn-name">The camps</span></a></nav>
 <!--/PRERENDER-->
   </div>
 
@@ -343,8 +343,10 @@
 <script>
 if(window.BRAND && window.BRAND.email){
   var mail = document.getElementById('sendMail');
-  mail.href = 'mailto:' + window.BRAND.mail.history;
-  mail.textContent = window.BRAND.mail.history;
+  if(mail){
+    mail.href = 'mailto:' + window.BRAND.mail.history;
+    mail.textContent = window.BRAND.mail.history;
+  }
 }
 </script>
 <script src="fivemile-common.js"></script>

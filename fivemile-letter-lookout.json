@@ -1,6 +1,36 @@
 {
   "about": "One plant or animal from the field guide for each month, for the letter. Keyed by the month the letter looks ahead to. guide is the species id in fivemile-guide.json, photo is which of its photos, img is an email safe JPG of that photo. Every fact in text must already be in the guide entry.",
   "months": {
+    "10": {
+      "guide": "geese",
+      "photo": 2,
+      "img": "fivemile_photos/letter/geese_2024_allan5519_3.jpg",
+      "title": "Canada geese",
+      "text": [
+        "Most of the geese come through from about October to December, when the flocks come down from up north. Some stay here all year. You can hear them pass over at night.",
+        "Look up when you hear the honking. They take turns at the front of the V, because that's the hardest place to fly."
+      ]
+    },
+    "11": {
+      "guide": "lionsmane",
+      "photo": 1,
+      "img": "fivemile_photos/letter/lionsmane_2025_kzoebel_2.jpg",
+      "title": "Lion's mane mushroom",
+      "text": [
+        "It looks like a white beard hanging off a tree. It has no cap and no gills, just long soft white spines. There isn't much else in our woods that looks like it.",
+        "Look on old oaks and beeches, often where a limb broke off, and look up too. If you find one, remember the tree. It may come back in the same spot late next fall."
+      ]
+    },
+    "12": {
+      "guide": "cardinal",
+      "photo": 0,
+      "img": "fivemile_photos/letter/cardinal_2025_kzoebel_1.jpg",
+      "title": "Northern cardinal",
+      "text": [
+        "Cardinals stay here all year, but you notice the red ones most now, when the woods are gray. The females are tan with a little red.",
+        "Put out sunflower seeds. They're often the first ones at the feeder in the morning and the last ones at night. Listen for the song that sounds like \"cheer, cheer, cheer.\""
+      ]
+    },
     "01": {
       "guide": "owls",
       "photo": 1,
@@ -9,6 +39,86 @@
       "text": [
         "Listen after dark this month. The great horned owl starts nesting in the middle of winter, so this is when you'll hear its deep hoot. It's the biggest owl we have. It has yellow eyes and tufts on its head that look like ears, and it's strong enough to carry off a skunk.",
         "If you find a lump of fur and tiny bones under a big tree, look up. An owl swallows a mouse whole and coughs up what it can't use."
+      ]
+    },
+    "02": {
+      "guide": "shedantler",
+      "photo": 0,
+      "img": "fivemile_photos/letter/shedantler_2024_famartin_1.jpg",
+      "title": "Shed antlers",
+      "text": [
+        "A buck drops both antlers every year and grows a new pair. It happens in late winter, so this is a good month to walk the deer trails and look. Check where the deer jump a fence. The bump can knock one loose.",
+        "If you find one, walk a wide circle around it. The other side is often not far away. You can pick one up on your own land. Anywhere else, ask the landowner first."
+      ]
+    },
+    "03": {
+      "guide": "wildflowers",
+      "photo": null,
+      "img": null,
+      "title": "Spring wildflowers",
+      "text": [
+        "Trillium, bloodroot and Virginia bluebells bloom in the woods before the trees leaf out. They have to hurry, while the sun can still reach the ground.",
+        "From now until frost, something is blooming here. Bees and butterflies need these flowers, and so do the birds that eat the bugs."
+      ]
+    },
+    "04": {
+      "guide": "mayfly",
+      "photo": 0,
+      "img": "fivemile_photos/letter/mayfly_2023_jmcalpin_1.jpg",
+      "title": "Mayfly",
+      "text": [
+        "A mayfly lives underwater for up to a year. Then it grows wings and comes out, and it has only a day or two left. When a lot of them come out at once, it's called a hatch, and it's worth seeing.",
+        "Spring is a good time to look, early in the morning or in the evening, and best of all after a warm rain. Young mayflies don't do well in dirty water. If you find them, the creek is in pretty good shape at that spot."
+      ]
+    },
+    "05": {
+      "guide": "bream",
+      "photo": 0,
+      "img": "fivemile_photos/letter/bream_2021_schylerbrown_1.jpg",
+      "title": "Bluegill",
+      "text": [
+        "Around here we call it bream. It's the first fish a lot of kids on Five Mile Creek ever catch. In late spring the males guard their nests in the shallow gravel, and they'll bite at anything that comes close.",
+        "Put a cricket under a bobber and drop it in a shady hole, tight against the bank. If there's a bream in there, it won't take long."
+      ]
+    },
+    "06": {
+      "guide": "bullfrog",
+      "photo": 0,
+      "img": "fivemile_photos/letter/bullfrog_2025_allan5519_1.jpg",
+      "title": "Bullfrog",
+      "text": [
+        "You'll hear a bullfrog before you see it. It's bigger than a green frog, and its voice is much deeper. Warm, wet evenings from late spring to the middle of summer are the best time.",
+        "If you just want to hear them, pick a warm, still night near quiet water and sit for a while."
+      ]
+    },
+    "07": {
+      "guide": "bat",
+      "photo": 0,
+      "img": "fivemile_photos/letter/bat_2023_kzoebel_1.jpg",
+      "title": "Bats",
+      "text": [
+        "Go outside right after the sun goes down and look up. That's about when the bats come out, and they eat bugs all night. One bat can eat hundreds of bugs in an hour, and some of them are mosquitoes.",
+        "Never touch a bat. Most don't have rabies, but some do, and a bite can be too small to see."
+      ]
+    },
+    "08": {
+      "guide": "ironweed",
+      "photo": 1,
+      "img": "fivemile_photos/letter/ironweed_2022_kzoebel_2.jpg",
+      "title": "Ironweed",
+      "text": [
+        "It's tall and bright purple, and it blooms late in summer. You'll see it standing over everything else in a damp field or a ditch. Some plants get taller than you are.",
+        "It's a good place to look for butterflies this month. Swallowtails, monarchs and bees all come to it."
+      ]
+    },
+    "09": {
+      "guide": "goldenrod",
+      "photo": 0,
+      "img": "fivemile_photos/letter/goldenrod_2020_finzelflowers_1.jpg",
+      "title": "Goldenrod",
+      "text": [
+        "This is the tall yellow one that blooms when most other flowers are done. Bees, wasps and butterflies are all over it. It's one of the last big meals the bees get before it turns cold.",
+        "It gets blamed for hay fever, but the sneezing is usually from ragweed, which blooms at the same time. If you mow a field, leave the goldenrod up until after frost."
       ]
     }
   }

@@ -358,7 +358,7 @@ function lookoutSection(monthKey, pick, guide) {
   if (!pick || !guide) return '';
   const sp = (guide.species || []).find((x) => x.id === pick.guide);
   if (!sp) return '';
-  const ph = (sp.photos || [])[pick.photo || 0];
+  const ph = pick.img ? (sp.photos || [])[pick.photo || 0] : null;
   const img = ph && pick.img ? '<img src="' + esc(SITE + pick.img) + '" width="100%" alt="' + esc(ph.alt || sp.name) +
     '" style="display:block;width:100%;max-width:556px;height:auto;border:0;border-radius:10px;margin:6px 0 6px;">' : '';
   const credit = ph ? '<p style="' + S.small + 'margin:0 0 4px;">Photo: <a href="' + esc(ph.url) + '" style="color:' + C.soft + ';">' +

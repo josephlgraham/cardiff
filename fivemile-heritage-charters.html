@@ -552,7 +552,7 @@
 
   <div id="chapterNavFoot">
     <!--PRERENDER:chapterNavFoot-->
-<nav class="ch-nav foot" aria-label="Chapter navigation"><a class="chn chn-prev" href="fivemile-heritage-camps.html"><span class="chn-dir">&larr; Previous</span><span class="chn-name">The camps</span></a><a class="chn-hub" href="fivemile-heritage.html"><b>Heritage</b><i>Chapter 3</i></a><a class="chn chn-next" href="fivemile-heritage-peak.html"><span class="chn-dir">Next &rarr;</span><span class="chn-name">The peak</span></a></nav>
+<nav class="ch-nav foot" aria-label="More chapters"><a class="chn chn-prev" href="fivemile-heritage-camps.html"><span class="chn-dir">&larr; Previous</span><span class="chn-name">The camps</span></a><a class="chn-hub" href="fivemile-heritage.html"><b>Heritage</b><i>Chapter 3</i></a><a class="chn chn-next" href="fivemile-heritage-peak.html"><span class="chn-dir">Next &rarr;</span><span class="chn-name">The peak</span></a></nav>
 <!--/PRERENDER-->
   </div>
 
@@ -574,8 +574,10 @@
 <script>
 if(window.BRAND && window.BRAND.email){
   var mail = document.getElementById('sendMail');
-  mail.href = 'mailto:' + window.BRAND.mail.history;
-  mail.textContent = window.BRAND.mail.history;
+  if(mail){
+    mail.href = 'mailto:' + window.BRAND.mail.history;
+    mail.textContent = window.BRAND.mail.history;
+  }
 }
 </script>
 <script src="fivemile-common.js"></script>
