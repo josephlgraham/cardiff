@@ -165,7 +165,8 @@ text; readers skew older. Test at 390px width.
 
 **The red announcement strip below the masthead is always visible.** It scrolls
 text when there is content and stays a solid red accent bar when empty. It
-never collapses or hides.
+never collapses or hides. The name above it scrolls away; the menu and the strip
+stay.
 
 **No dark mode. No serif fonts. No italics.**
 
@@ -202,7 +203,10 @@ shows". The site should be intuitive, not annotated.
   because they have a different job. See DECISIONS.md 80.
 - Border radius 14px on all cards and infoboxes
 - Separators: 1px `#DDCFB8`, 40px margin top and bottom, no shadow
-- Empty states: an em dash only. No "loading" or "will appear here" text.
+- Nothing is set smaller than 13px, except the line under the wordmark and the
+  numbers inside a chart. See DECISIONS.md 135.
+- Empty states: an em dash only. No "loading" or "will appear here" text. The one
+  exception is a search with no match, which says so.
 
 ## Coverage
 

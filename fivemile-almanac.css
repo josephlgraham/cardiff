@@ -27,7 +27,7 @@
   --paper:#F2E8D5;--paper2:#ede0c8;--card:#FAF6EE;
   --ink:#1C1208;--ink2:#4a3418;--ink3:#7a5838;
   --masthead:#3D2810;
-  --green:#2a7a3a;--amber:#b47800;--blue:#2060a0;
+  --green:#1f6430;--amber-ink:#7f5200;--amber:#b47800;--blue:#2060a0;
   --border:rgba(80,44,8,0.13);--border2:rgba(80,44,8,0.24);--rule:rgba(80,44,8,0.15);
   --sans:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"DM Mono",monospace;
   --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
@@ -193,10 +193,10 @@ section.top{padding:24px 0 0}
 #watershed-card a.d-go{min-height:44px;padding-top:0;text-decoration:none}
 #watershed-card a.d-go:hover{color:var(--masthead)}
 .watershed-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}
-.watershed-chart-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#6B6156;margin-top:3px}
+.watershed-chart-meta{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B6156;margin-top:3px}
 .watershed-range-toggle{display:inline-flex;align-items:center;gap:4px;padding:3px;background:var(--paper);border:1px solid #DDCFB8;border-radius:99px}
 .watershed-range-btn{appearance:none;border:none;background:transparent;color:#6B6156;font:inherit;font-family:var(--mono);
-  font-size:11px;letter-spacing:.09em;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:99px;cursor:pointer;
+  font-size:13px;letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:99px;cursor:pointer;
   transition:background var(--ease),color var(--ease)}
 .watershed-range-btn:hover{color:var(--ink)}
 .watershed-range-btn.active{background:rgba(200,16,46,.12);color:var(--red-mid)}
@@ -222,7 +222,7 @@ section.top{padding:24px 0 0}
    --------------------------------------------------------------------------- */
 .wx-narrative{font-size:16.5px;line-height:1.6;color:var(--ink2)}
 .sci-box{margin-top:12px;padding-top:11px;border-top:1px solid #DDCFB8}
-.sci-label{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#6B6156;margin-bottom:4px}
+.sci-label{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B6156;margin-bottom:4px}
 .sci-box p{font-size:16.5px;line-height:1.6;color:var(--ink2)}
 .wf-grid{display:grid;gap:1px;background:#DDCFB8;border:1px solid #DDCFB8;border-radius:8px;overflow:hidden}
 .wf-place{background:var(--card);padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -249,7 +249,7 @@ section.top{padding:24px 0 0}
 .alm-row:first-child{padding-top:2px}
 .alm-mark{font-family:var(--emoji);font-style:normal;font-size:20px;line-height:1.2}
 .alm-name{font-size:16.5px;font-weight:700;line-height:1.3}
-.alm-status{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:#6B6156;margin:3px 0 2px}
+.alm-status{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B6156;margin:3px 0 2px}
 .alm-note{font-size:16.5px;line-height:1.55;color:var(--ink2)}
 /* A sighting row carries a photograph of the species where there is one, and
    the group emoji where there is not. The mark column widens to hold it, so a
@@ -271,18 +271,18 @@ section.top{padding:24px 0 0}
 
 .alm-head-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .pa-plant{color:var(--green)}
-.pa-harvest{color:var(--amber)}
+.pa-harvest{color:var(--amber-ink)}
 .pa-wait{color:#6B6156}
-.alm-stars{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;white-space:nowrap;color:var(--amber)}
+.alm-stars{font-family:var(--mono);font-size:13px;letter-spacing:.05em;white-space:nowrap;color:var(--amber-ink)}
 .f-good{color:var(--green)}
-.f-mid{color:var(--amber)}
+.f-mid{color:var(--amber-ink)}
 .f-low{color:#6B6156}
 /* Open and closed, for a season that has a gate on it. */
-.alm-open,.alm-closed{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+.alm-open,.alm-closed{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   padding:3px 9px;border-radius:99px;white-space:nowrap}
 .alm-open{background:rgba(42,122,58,.12);color:var(--green);border:1px solid rgba(42,122,58,.28)}
 .alm-closed{background:rgba(80,44,8,.06);color:#6B6156;border:1px solid #DDCFB8}
-.alm-when{font-family:var(--mono);font-size:11.5px;color:#6B6156;margin-top:2px}
+.alm-when{font-family:var(--mono);font-size:13px;color:#6B6156;margin-top:2px}
 /* Observation rows are the only list on a desk page where every row leads
    somewhere off the site, so the species name is the link. It sits in a flex
    line, so it is only as wide as the word and only as tall as the type, which
@@ -294,7 +294,7 @@ section.top{padding:24px 0 0}
 .obs-name:hover{text-decoration-color:var(--red)}
 
 .alm-expand{margin-top:14px;width:100%;min-height:46px;padding:0 14px;border-radius:var(--r);
-  border:1px solid #DDCFB8;background:var(--paper);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
+  border:1px solid #DDCFB8;background:var(--paper);font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink2);cursor:pointer;transition:border-color var(--ease),color var(--ease)}
 .alm-expand:hover{border-color:var(--masthead);color:var(--ink)}
 
@@ -317,10 +317,10 @@ section.top{padding:24px 0 0}
    never appears without the sentence that explains it. A verdict with no
    reason under it is a horoscope.
    --------------------------------------------------------------------------- */
-.fx-verdict{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+.fx-verdict{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   padding:3px 9px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
 .fx-good{background:rgba(42,122,58,.12);color:var(--green);border-color:rgba(42,122,58,.28)}
-.fx-fair{background:rgba(176,124,20,.12);color:var(--amber);border-color:rgba(176,124,20,.30)}
+.fx-fair{background:rgba(176,124,20,.12);color:var(--amber-ink);border-color:rgba(176,124,20,.30)}
 .fx-slow{background:rgba(80,44,8,.06);color:#6B6156;border-color:#DDCFB8}
 .fx-tough{background:rgba(200,16,46,.08);color:var(--red);border-color:rgba(200,16,46,.24)}
 
@@ -363,7 +363,7 @@ section.top{padding:24px 0 0}
    the part that makes it pleasant.
    --------------------------------------------------------------------------- */
 .fish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.fx-group{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+.fx-group{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--masthead);margin:18px 0 9px;display:flex;align-items:baseline;gap:9px}
 .fx-group:first-child{margin-top:0}
 .fx-group b{font-weight:500}
@@ -397,27 +397,27 @@ section.top{padding:24px 0 0}
 .fh-body{padding:13px 15px 14px;display:flex;flex-direction:column;flex:1}
 .fh-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .fh-name{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
-.fh-state{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+.fh-state{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   white-space:nowrap;flex:none;padding:3px 8px;border-radius:99px;
   background:rgba(42,122,58,.12);color:var(--green);border:1px solid rgba(42,122,58,.28)}
 /* Not in its best water. A plain word rather than a second chip, so one chip
    in a row of three is the thing that catches the eye. */
 .fh-state.fx-quiet,.fh-state.fx-off{background:none;border-color:transparent;color:#6B6156;padding:3px 0}
-.fh-state.fx-off{opacity:.75}
-.fh-latin{font-family:var(--mono);font-size:11px;color:#6B6156;margin:3px 0 0}
-.fh-also{font-family:var(--mono);font-size:11px;color:#6B6156;margin:2px 0 0}
+.fh-state.fx-off{opacity:.95}
+.fh-latin{font-family:var(--mono);font-size:13px;color:#6B6156;margin:3px 0 0}
+.fh-also{font-family:var(--mono);font-size:13px;color:#6B6156;margin:2px 0 0}
 /* The line under the name and the three rows under it are one size. The line
    was 15.5 over rows at 14.5, a larger first paragraph. See DECISIONS.md 80. */
 .fh-line{font-size:16.5px;line-height:1.55;color:var(--ink2);margin:9px 0 0}
 .fh-rows{margin:10px 0 0;display:grid;gap:6px}
 .fh-rows > div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px;align-items:baseline}
-.fh-rows dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#6B6156}
+.fh-rows dt{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B6156}
 .fh-rows dd{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink2)}
-.fh-more{margin-top:auto;padding-top:11px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+.fh-more{margin-top:auto;padding-top:11px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--masthead);text-decoration:none;
   display:inline-flex;align-items:center;min-height:44px}
 .fh-more:hover{color:var(--red)}
-.fh-credit{font-family:var(--mono);font-size:10px;color:#6B6156;margin:8px 0 0;line-height:1.45}
+.fh-credit{font-family:var(--mono);font-size:13px;color:#6B6156;margin:8px 0 0;line-height:1.45}
 /* The whole credit is the link out to the observation, and at 10px that is a
    thirteen pixel tap target on a page read outdoors on a phone. Padded to 44
    and given the height back in negative margin, which is the same trick and
@@ -432,7 +432,7 @@ section.top{padding:24px 0 0}
 .moon-wrap{display:flex;align-items:center;gap:14px}
 .moon-big{font-family:var(--emoji);font-style:normal;font-size:44px;line-height:1;flex:none}
 .moon-name{font-size:18px;font-weight:700;letter-spacing:-.01em}
-.moon-meta{font-family:var(--mono);font-size:11.5px;color:#6B6156;margin-top:3px;line-height:1.5}
+.moon-meta{font-family:var(--mono);font-size:13px;color:#6B6156;margin-top:3px;line-height:1.5}
 .moon-lore{font-size:16.5px;line-height:1.6;color:var(--ink2);margin-top:12px;padding-top:11px;border-top:1px solid #DDCFB8}
 /* The eight phases as a strip, for the night sky page. The current one is
    marked, the rest are the reference. */
@@ -440,7 +440,7 @@ section.top{padding:24px 0 0}
 .moon-cell{background:var(--card);padding:10px 4px;text-align:center;display:grid;gap:3px;align-content:start}
 .moon-cell.on{background:var(--paper)}
 .moon-cell .m{font-family:var(--emoji);font-style:normal;font-size:22px;line-height:1.2}
-.moon-cell .n{font-size:11.5px;line-height:1.3;color:#6B6156}
+.moon-cell .n{font-size:13px;line-height:1.3;color:#6B6156}
 .moon-cell.on .n{color:var(--ink);font-weight:700}
 
 /* ---------------------------------------------------------------------------
@@ -451,13 +451,13 @@ section.top{padding:24px 0 0}
    the forecast file ever holds. */
 .week-grid{display:grid;grid-template-columns:repeat(var(--week-days,7),1fr);gap:1px;background:#DDCFB8;border:1px solid #DDCFB8;border-radius:8px;overflow:hidden}
 .week-item{background:var(--card);padding:10px 6px;text-align:center;display:grid;gap:3px;align-content:start}
-.week-item-day{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#6B6156}
+.week-item-day{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B6156}
 .week-item-icon{font-family:var(--emoji);font-style:normal;font-size:20px;line-height:1.2}
 /* The two readings on this page that were still in the mono. A reading is
    set in the sans now, on the cards and here, and the labels around them keep
    the mono the way they always have. See DECISIONS.md 66. */
 .week-item-temp{font-family:var(--sans);font-weight:700;font-size:15px}
-.week-item-note{font-size:12.5px;line-height:1.4;color:#6B6156}
+.week-item-note{font-size:13px;line-height:1.4;color:#6B6156}
 
 /* ---------------------------------------------------------------------------
    THE TWELVE MONTHS
@@ -470,7 +470,7 @@ section.top{padding:24px 0 0}
 .month-cell{background:var(--card);border:1px solid #DDCFB8;border-radius:var(--r);padding:11px 13px;
   text-decoration:none;color:inherit;display:block}
 .month-cell.on{border:1.5px solid var(--masthead);background:var(--paper)}
-.month-name{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6B6156}
+.month-name{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B6156}
 .month-cell.on .month-name{color:var(--masthead)}
 .month-lead{font-size:15px;font-weight:700;line-height:1.35;margin-top:4px}
 .month-note{font-size:13.5px;line-height:1.5;color:#6B6156;margin-top:4px}
@@ -485,7 +485,7 @@ section.top{padding:24px 0 0}
    --------------------------------------------------------------------------- */
 .report-stack,.alert-stack,.sky-stack{display:grid;gap:10px}
 .report-row,.alert-row,.sky-event{background:var(--paper);border:1px solid #DDCFB8;border-radius:var(--r);padding:11px 13px}
-.report-label,.alert-label{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:#6B6156}
+.report-label,.alert-label{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B6156}
 .report-value,.alert-value{font-size:16.5px;font-weight:700;line-height:1.4;margin-top:3px}
 .report-note,.alert-note{font-size:16.5px;line-height:1.55;color:var(--ink2);margin-top:3px}
 .sky-event{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;align-items:start}
@@ -511,10 +511,10 @@ section.top{padding:24px 0 0}
    comes from somewhere else names where. A number with no provenance is a
    rumor, which is the rule the red notice already runs on. */
 .src-note{margin-top:22px;padding-top:14px;border-top:1px solid #DDCFB8;font-family:var(--mono);
-  font-size:11.5px;line-height:1.7;color:#6B6156}
-.src-note a{color:var(--red);text-decoration:none}
+  font-size:13px;line-height:1.7;color:#6B6156}
+.src-note a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
 .src-note a:hover{text-decoration:underline}
-.src-note strong{font-family:var(--sans);font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);
+.src-note strong{font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);
   display:block;margin-bottom:5px}
 
 /* ---------------------------------------------------------------------------
@@ -562,7 +562,7 @@ section.top{padding:24px 0 0}
    a second line rather than losing its last letters. */
 @media(max-width:380px){
   .desk-item{padding-inline:0}
-  .desk-name{font-size:12px;white-space:normal;text-align:center}
+  .desk-name{font-size:13px;white-space:normal;text-align:center}
 }
 @media(max-width:560px){
   .week-grid{grid-template-columns:repeat(2,1fr)}
@@ -581,7 +581,7 @@ section.top{padding:24px 0 0}
   .watershed-range-toggle{flex:0 0 auto}
   /* Smaller type, so the feet figures fit the tighter gutter the chart draws
      itself at this width. See chartBox in fivemile-almanac.js. */
-  .watershed-axis{font-size:11px}
+  .watershed-axis{font-size:13px}
 }
 
 .dl-link{color:inherit;text-decoration:none}

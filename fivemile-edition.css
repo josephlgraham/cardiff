@@ -12,12 +12,12 @@
    =========================================================================== */
 
 /* The small mono word over the lede, the same object as a card kicker. */
-.panel .ed-kick{margin:0 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+.panel .ed-kick{margin:0 0 6px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--fm-muted)}
 
 /* The verdict pill on a call lives in fivemile-cards.css, beside
    .card-feature, because the news page draws it too. */
-.d-body .d-rows.list .d-cell b .ed-verdict{font-size:11px;letter-spacing:.08em}
+.d-body .d-rows.list .d-cell b .ed-verdict{font-size:13px;letter-spacing:.06em}
 
 /* A card here carries its figures and then sentences about them, where most
    department panels carry one or the other, so the first sentence needs the
@@ -52,7 +52,7 @@
 /* Above the stretched title link, so it is a target of its own. */
 .ed-pdf{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;
   border:1px solid var(--fm-rule);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none;
-  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .ed-pdf svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ed-pdf:hover{border-color:var(--red);color:var(--red);background:#fff;text-decoration:none}
 

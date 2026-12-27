@@ -251,7 +251,10 @@ window.FivemileCreekLines = Object.freeze({
     var tabs = document.querySelector('.mh-tabs');
     var active = tabs && tabs.querySelector('a.active');
     if (!tabs || !active) return;
-    active.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+    /* Sideways only. scrollIntoView would move the page too, and stop a link
+       into the page partway there. */
+    var a = active.getBoundingClientRect(), box = tabs.getBoundingClientRect();
+    tabs.scrollLeft += a.left + a.width / 2 - (box.left + box.width / 2);
   }
 
 
@@ -263,12 +266,26 @@ window.FivemileCreekLines = Object.freeze({
   function measureMasthead() {
     var head = document.querySelector('.cardiff-masthead');
     if (!head) return;
+    var name = head.querySelector('.mh-identity');
+    /* The name scrolls away with the page. The menu and the red strip under it
+       stop at the top. The masthead never changes height to do it, so nothing
+       on the page jumps. See DECISIONS.md 135. */
     function set() {
-      document.documentElement.style.setProperty('--masthead-offset', (Math.ceil(head.getBoundingClientRect().height) + 14) + 'px');
+      var tuck = name ? Math.floor(name.getBoundingClientRect().height) : 0;
+      var root = document.documentElement.style;
+      root.setProperty('--masthead-tuck', -tuck + 'px');
+      root.setProperty('--masthead-offset', (Math.ceil(head.getBoundingClientRect().height) - tuck + 14) + 'px');
     }
     set();
-    if (window.ResizeObserver) new ResizeObserver(set).observe(head);
-    else window.addEventListener('resize', set);
+    if (window.ResizeObserver) {
+      var watch = new ResizeObserver(set);
+      watch.observe(head);
+      if (name) watch.observe(name);
+    } else window.addEventListener('resize', set);
+    /* Shift and Tab back up to the name and it comes back into view. */
+    if (name) name.addEventListener('focusin', function () {
+      if (head.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+    });
   }
 
   function honorHashAnchor() {

@@ -50,7 +50,7 @@
 .card-lead .l-img{position:relative;background:#e7dcc6;min-height:240px}
 .card-lead .l-img img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .card-lead .l-credit{position:absolute;left:0;right:0;bottom:0;padding:14px 12px 8px;
-  font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:#fff;background:linear-gradient(to top,rgba(28,18,8,.72),rgba(28,18,8,0))}
 .card-lead .l-bd{padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .card-lead .l-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -58,7 +58,7 @@
   line-height:1.2;margin:0;transition:color var(--ease)}
 .card-lead p{font-size:16.5px;line-height:1.62;color:var(--ink2);margin:0;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card-lead .l-src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--ink3)}
+.card-lead .l-src{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink3)}
 .card-lead.no-photo{grid-template-columns:1fr}
 .card-lead.no-photo .l-img{display:none}
 .card-lead.no-photo .l-bd{padding:24px 26px}
@@ -82,15 +82,15 @@
   text-decoration:none;color:inherit;transition:border-color var(--ease)}
 .card-obit:hover{border-color:var(--masthead);text-decoration:none}
 .card-obit .o-name{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:0 0 4px}
-.card-obit .o-line{font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;color:var(--ink3);
+.card-obit .o-line{font-family:var(--mono);font-size:13px;letter-spacing:.05em;color:var(--ink3);
   margin-bottom:8px}
 .card-obit .o-svc{font-size:16.5px;line-height:1.55;color:var(--ink2);margin:0}
-.card-obit .o-home{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--ink3);
+.card-obit .o-home{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink3);
   margin-top:10px;padding-top:9px;border-top:1px solid var(--fm-rule)}
 
 /* --- a paywall marker ----------------------------------------------------
    Small enough to miss and clear enough to save a tap. */
-.locked{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;
+.locked{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--ink3);border:1px solid var(--fm-rule);border-radius:999px;padding:2px 7px}
 
 /* --- standing links and the sources note ---------------------------------
@@ -109,13 +109,13 @@
 .standing p:last-child,.sources p:last-child{margin-bottom:0}
 .standing a,.sources a{color:var(--red);font-weight:600}
 
-.sources .outlets{font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;color:var(--ink3);
+.sources .outlets{font-family:var(--mono);font-size:13px;letter-spacing:.05em;color:var(--ink3);
   line-height:1.9;margin-top:12px;padding-top:12px;border-top:1px solid var(--fm-rule)}
 
 .stand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 26px;margin-top:16px;
   padding-top:16px;border-top:1px solid var(--fm-rule)}
-.stand-grid h3{margin:0 0 8px;font-family:var(--mono);font-size:10px;font-weight:500;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--fm-muted)}
+.stand-grid h3{margin:0 0 8px;font-family:var(--mono);font-size:13px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--fm-muted)}
 .stand-grid ul{list-style:none;margin:0;padding:0}
 .stand-grid li{padding:3px 0 9px;border-bottom:1px solid var(--fm-rule)}
 .stand-grid li:last-child{border-bottom:none}

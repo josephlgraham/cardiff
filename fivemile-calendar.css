@@ -73,7 +73,7 @@
 .mo-step.next{justify-self:end;justify-content:flex-end;text-align:right}
 .mo-step:hover{border-color:var(--masthead);text-decoration:none}
 .mo-step b{display:block;font-size:15px;font-weight:700;line-height:1.2}
-.mo-step small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+.mo-step small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.07em;
   color:var(--fm-muted)}
 .mo-arrow{flex:none;font-size:22px;line-height:1;color:var(--fm-muted)}
 .mo-step:hover .mo-arrow{color:var(--masthead)}
@@ -84,7 +84,7 @@
 .mo-now{display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:0 8px}
 .mo-now h1,.mo-now h2{margin:0;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
-.mo-count{margin-top:3px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+.mo-count{margin-top:3px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--fm-muted)}
 
 /* ---------------------------------------------------------------------------
@@ -112,7 +112,7 @@
 /* Only on screen when the reader is not on this month, which is the only time
    it has anywhere to go. */
 .mo-back{display:inline-flex;align-items:center;min-height:44px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--red);text-decoration:none}
 .mo-back:hover{text-decoration:underline}
 
@@ -155,7 +155,7 @@
 .submit-form textarea{min-height:140px;resize:vertical}
 .submit-form input:focus,.submit-form select:focus,.submit-form textarea:focus{
   border-color:rgba(200,16,46,.55);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
-.submit-status{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--fm-muted)}
+.submit-status{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--fm-muted)}
 .submit-done{padding:14px 0;font-size:16px;font-weight:700;color:var(--ink)}
 
 @media(max-width:640px){
@@ -175,7 +175,7 @@
 .cal-day.is-today .dl-date{color:var(--red,#C8102E)}
 .cal-whole .dl-date{font-size:20px}
 .cal-past{margin:22px 0 0;border:1px solid #DDCFB8;border-radius:14px;background:#FAF6EE;padding:0 16px}
-.cal-past > summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4a3418;list-style:none}
+.cal-past > summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#4a3418;list-style:none}
 .cal-past > summary::-webkit-details-marker{display:none}
 .cal-past > summary::after{content:"+";margin-left:auto;font-size:18px}
 .cal-past[open] > summary::after{content:"\2212"}

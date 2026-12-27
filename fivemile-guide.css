@@ -38,7 +38,7 @@
      colored by risk except this one line, because a page that paints half its
      species red teaches a reader to stop looking at red. */
   --risk-high:#C8102E;
-  --risk-mid:#b47800;
+  --risk-mid:#7f5200;
   --risk-low:#4A7C59;
 }
 
@@ -53,10 +53,10 @@
 section.top{padding:0}
 
 .src-note{margin-top:34px;padding-top:14px;border-top:1px solid var(--fm-rule);
-  font-family:var(--mono);font-size:12.5px;line-height:1.65;color:var(--fm-muted)}
-.src-note a{color:var(--red);text-decoration:none}
+  font-family:var(--mono);font-size:13px;line-height:1.65;color:var(--fm-muted)}
+.src-note a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
 .src-note a:hover{text-decoration:underline}
-.src-note strong{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.11em;
+.src-note strong{display:block;font-family:var(--sans);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink);margin-bottom:6px}
 
 /* ---------------------------------------------------------------------------
@@ -97,7 +97,7 @@ section.top{padding:0}
   -webkit-overflow-scrolling:touch}
 .gd-chips::-webkit-scrollbar{display:none}
 .gd-chip{flex:none;min-height:44px;padding:6px 14px;background:var(--card);
-  border:1px solid var(--fm-rule);border-radius:99px;font-family:var(--mono);font-size:12.5px;
+  border:1px solid var(--fm-rule);border-radius:99px;font-family:var(--mono);font-size:13px;
   letter-spacing:.06em;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;
   gap:6px;white-space:nowrap;transition:border-color var(--ease),background var(--ease)}
 .gd-chip .ic{font-family:var(--emoji);font-size:14px;line-height:1}
@@ -107,7 +107,7 @@ section.top{padding:0}
    whatever the calendar says is out this season, so it gets the accent. */
 .gd-chip.now[aria-pressed="true"]{background:var(--guide);border-color:var(--guide)}
 
-.gd-count{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+.gd-count{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--fm-muted);white-space:nowrap}
 
 /* ---------------------------------------------------------------------------
@@ -151,9 +151,9 @@ section.top{padding:0}
 
 .sp-bd{padding:10px 12px 11px;display:flex;flex-direction:column;gap:2px;flex:1}
 .sp-name{font-size:15.5px;font-weight:700;line-height:1.25;transition:color var(--ease)}
-.sp-latin{font-family:var(--mono);font-size:11px;color:var(--fm-muted);line-height:1.35}
-.sp-where{margin-top:auto;padding-top:7px;font-family:var(--mono);font-size:10px;
-  letter-spacing:.09em;text-transform:uppercase;color:var(--fm-muted)}
+.sp-latin{overflow-wrap:anywhere;font-family:var(--mono);font-size:13px;color:var(--fm-muted);line-height:1.35}
+.sp-where{margin-top:auto;padding-top:7px;font-family:var(--mono);font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--fm-muted)}
 /* A species that is out right now gets one mark and nothing else. */
 .sp-where .on{color:var(--guide)}
 
@@ -180,7 +180,7 @@ section.top{padding:0}
    article, and it is the browser's own back gesture's visible twin. */
 .gd-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;
   background:var(--masthead);color:var(--paper);padding:0 6px 0 15px;min-height:48px}
-.gd-bar-t{flex:1;min-width:0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+.gd-bar-t{flex:1;min-width:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:#D9C9A8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gd-bar button{appearance:none;border:0;background:none;color:var(--paper);font:inherit;
   min-width:44px;min-height:44px;cursor:pointer;border-radius:var(--r);
@@ -204,7 +204,7 @@ section.top{padding:0}
    under a licence that asks for their name, so the name is on the page and not
    in a file somewhere. The line is small and it is never absent. */
 .gd-credit{background:var(--card);border-bottom:1px solid var(--fm-rule);padding:8px 15px;
-  font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--fm-muted)}
+  font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--fm-muted)}
 .gd-credit a{color:var(--fm-muted);text-decoration:underline;text-underline-offset:2px}
 .gd-credit a:hover{color:var(--red)}
 .gd-credit b{font-weight:500;color:var(--ink2)}
@@ -234,14 +234,14 @@ section.top{padding:0}
 .gd-quick{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--fm-rule);
   border:1px solid var(--fm-rule);border-radius:8px;overflow:hidden}
 .gd-quick div{background:var(--card);padding:9px 11px}
-.gd-quick em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;
-  letter-spacing:.09em;text-transform:uppercase;color:var(--fm-muted);margin-bottom:3px}
+.gd-quick em{display:block;font-style:normal;font-family:var(--mono);font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--fm-muted);margin-bottom:3px}
 .gd-quick b{font-size:14px;font-weight:600;line-height:1.35}
 .gd-quick b.high{color:var(--risk-high)}
 .gd-quick b.mid{color:var(--risk-mid)}
 .gd-quick b.low{color:var(--risk-low)}
 
-.gd-lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+.gd-lab{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--fm-muted);margin-bottom:-6px}
 /* Every paragraph in an entry is card prose, 16.5px in ink2: the note, the
    notice, the testimony, the facts, and the gear line. The note opened at 16
@@ -257,15 +257,15 @@ section.top{padding:0}
    from the rest of the entry: it is testimony, not observation. */
 .gd-otw{background:rgba(61,40,16,.05);border:1px solid var(--fm-rule);border-radius:var(--r-lg);
   padding:13px 15px}
-.gd-otw em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--masthead);margin-bottom:5px}
+.gd-otw em{display:block;font-style:normal;font-family:var(--mono);font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--masthead);margin-bottom:5px}
 .gd-otw p{font-size:16.5px;line-height:1.6;color:var(--ink2)}
 
 .gd-facts{display:grid;gap:10px}
 .gd-fact{border-top:1px solid var(--fm-rule);padding-top:10px}
 .gd-fact:first-child{border-top:0;padding-top:0}
-.gd-fact em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;
-  letter-spacing:.11em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.gd-fact em{display:block;font-style:normal;font-family:var(--mono);font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
 .gd-fact p{font-size:16.5px;line-height:1.55;color:var(--ink2)}
 
 .gd-out{display:flex;flex-wrap:wrap;gap:8px}
@@ -302,7 +302,7 @@ section.top{padding:0}
 .gd-verdict.ok{background:rgba(74,124,89,.12);border:1px solid rgba(74,124,89,.4)}
 .gd-verdict.no{background:rgba(200,16,46,.08);border:1px solid rgba(200,16,46,.32)}
 
-.gd-score{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--fm-muted)}
+.gd-score{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--fm-muted)}
 .gd-tally{font-family:var(--mono);font-size:44px;line-height:1;letter-spacing:-.03em;
   color:var(--red);text-align:center;padding:6px 0}
 
@@ -321,9 +321,9 @@ button.card-quiz{width:100%;text-align:left;border:0;font:inherit;cursor:pointer
 
 .gd-gear{margin-top:auto;padding-top:11px;border-top:1px solid var(--fm-rule);
   font-size:16.5px;line-height:1.5;color:var(--ink2)}
-.gd-gear em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.11em;
+.gd-gear em{font-style:normal;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
-.gd-bcount{font-family:var(--mono);font-size:10.5px;opacity:.88}
+.gd-bcount{font-family:var(--mono);font-size:13px}
 
 /* ---------------------------------------------------------------------------
    RESPONSIVE
