@@ -7198,6 +7198,12 @@ to restart or dissolve it. It gives the law and takes no side. This doesn't undo
 106: One Five Mile still stays off that subject, and the old civic page, which
 pushed for a restart, is still down.
 
+**Why we think our towns should unite** sits under the towns, at Joe's ask. It is a
+second exception to 35, like 92, so it says it is what Fivemile thinks and comes
+after the record, never mixed in with it. That no town has the money by itself is
+printed as our belief, because no budget or audit has been read that shows it. If
+the audits turn up, check it against them.
+
 Names out of a machine transcript aren't used until something else confirms them.
 A private person's business stays off the page even when it is in the minutes.
 
