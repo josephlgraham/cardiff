@@ -9,9 +9,13 @@
   --hdr-nav:rgba(245,234,216,0.82);
 }
 html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}}
 a:hover{text-decoration:underline;}
 [hidden]{display:none !important;}
-[id]{scroll-margin-top:var(--masthead-offset,150px);}
+/* The masthead stays put, so a link into a page has to stop below it. The
+   height is measured by fivemile-common.js, and the number here is only for
+   the moment before that runs. No page sets its own. See DECISIONS.md 132. */
+[id]{scroll-margin-top:var(--masthead-offset,232px);}
 .cardiff-masthead{background:var(--hdr-bg)!important;border-bottom:3px solid var(--red)!important;position:sticky!important;top:0!important;z-index:100!important;}
 /* The masthead is sticky and its bottom edge is the red strip, so a card
    scrolling under it used to meet the strip with nothing between them and the
@@ -598,7 +602,7 @@ a:hover{text-decoration:underline;}
   .today-list .side-val,
   .today-list .side-sub
 ) a:not(.btn):not(.site-link):not(.cta-btn):not(.cs-btn):not(.sub-btn):not(.donate-btn):not(.donate-btn-primary):not(.donate-btn-ghost):not(.icon-btn):focus-visible{
-  outline:2px solid rgba(200,16,46,0.24) !important;
+  outline:2px solid #C8102E !important;
   outline-offset:2px !important;
 }
 
@@ -665,13 +669,14 @@ a:hover{text-decoration:underline;}
 .notify-form button:focus-visible,
 .sub-form button:focus-visible,
 .submit-form button:focus-visible{
-  outline:2px solid rgba(200,16,46,0.24) !important;
+  outline:2px solid #C8102E !important;
   outline-offset:2px !important;
 }
 
 .sub-btn,
 .sub-form button,
 .submit-form button{
+  min-height:44px !important;
   align-self:flex-start !important;
   justify-self:flex-start !important;
   width:fit-content !important;

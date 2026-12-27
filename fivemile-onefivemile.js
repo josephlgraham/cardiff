@@ -90,6 +90,9 @@
   }
 
   function paint() {
+    document.querySelectorAll('.ofm-set').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.classList.contains('is-on') ? 'true' : 'false');
+    });
     /* picked has figures from the census. dots are the coal towns with none. */
     var picked = data.places.filter(function (p, i) { return on[i]; });
     var dots = all.filter(function (p, i) { return on[i] && p.coal; });

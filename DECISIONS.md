@@ -7293,3 +7293,33 @@ uses. The state also has a 298 summer limit for a creek like this. The rain come
 from our airport record, and the page doesn't say the rain is the whole cause.
 
 **Revisit if:** the state's 2027 tests come out.
+
+---
+
+## 132. A link into a page lands below the masthead
+**Decided:** December 2026, from a check of every page.
+
+The masthead stays at the top of the screen and is about 218px tall on a phone.
+Pages guessed at that with numbers from 16 to 236, and most guessed low, so a link
+to a spot on a page put the heading underneath it. `fivemile-common.js` now measures the
+masthead and sets `--masthead-offset`, and `fivemile-common.css` uses it for
+anything with an id. **No page sets a `scroll-margin-top` of its own.**
+
+The same check found things that were simply broken:
+
+- The Story index search box was squeezed to 29px wide on a phone, because the count
+  beside it would not give up any room. The count goes under it now.
+- The Calendar's Send a date in form cleared what people typed as soon as it asked
+  for their mail app. On a computer with no mail app, that was gone for good. The
+  words stay now.
+- Six Heritage chapters stopped their last script on an address they don't have.
+- Stepping to another month on the Calendar lost a keyboard user's place.
+- The Send us a recording button on Town hall had square corners. It matches the rest now.
+- The ring around whatever a keyboard is on was a quarter-strength red, too pale to
+  see. It is the full red now. A mouse or a thumb never sees it.
+
+The small red links beside a heading keep their size, and an unseen edge around them
+brings the part you can tap up to 44px.
+
+**Revisit if:** the masthead starts to shrink as the page scrolls. It is measured, so
+this should follow it.

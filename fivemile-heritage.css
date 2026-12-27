@@ -53,7 +53,6 @@
    its empty state is a point larger because a chapter with nothing in it is
    read rather than glanced at. */
 .wrap{padding-top:26px}
-section.blk[id]{scroll-margin-top:18px}
 .empty{font-size:16px}
 
 /* ---------------------------------------------------------------------------
@@ -375,8 +374,7 @@ section.blk[id]{scroll-margin-top:18px}
 .hz-note{font-size:16.5px;line-height:1.55;color:var(--ink2);margin:0;max-width:68ch}
 /* A folded row in a chapter's timeline. The padding is on the summary, so the
    whole strip is the tap target. */
-/* The margin clears the masthead and the strip when a link lands here. */
-.hz-row.hz-fold{padding:0;scroll-margin-top:236px}
+.hz-row.hz-fold{padding:0}
 .hz-fold summary{position:relative;list-style:none;cursor:pointer;padding:18px 58px 18px 30px}
 .hz-fold summary::-webkit-details-marker{display:none}
 .hz-fold summary .hz-title{margin-bottom:0}
@@ -424,7 +422,7 @@ section.blk[id]{scroll-margin-top:18px}
     padding-top:24px;
     padding-bottom:24px;
   }
-  #along-the-creek .hz-list:not(.is-mosaic) .hz-id{grid-column:1;position:sticky;top:20px}
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-id{grid-column:1;position:sticky;top:var(--masthead-offset,232px)}
   #along-the-creek .hz-list:not(.is-mosaic) .hz-id .hz-top{margin-bottom:6px}
   #along-the-creek .hz-list:not(.is-mosaic) .hz-id .hz-title{font-size:20px}
   #along-the-creek .hz-list:not(.is-mosaic) .hz-note,
@@ -628,7 +626,8 @@ section.blk[id]{scroll-margin-top:18px}
   -webkit-line-clamp:3;overflow:hidden}
 .is-mosaic .t-big .hz-tease{-webkit-line-clamp:7;font-size:16.5px}
 .is-mosaic .hz-more{display:none}
-.is-mosaic .hz-open{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+.is-mosaic .hz-open::after{content:"";position:absolute;inset:-6px 0}
+.is-mosaic .hz-open{position:relative;margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--red);background:none;border:none;text-align:left;cursor:pointer;min-height:32px;padding-left:0}
 .is-mosaic .hz-next .hz-when::after{content:" \00b7  next door"}
 /* Two tiles across on a phone leaves no room for both on one line. */

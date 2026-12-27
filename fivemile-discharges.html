@@ -100,7 +100,8 @@
 .fac-table{width:100%;border-collapse:collapse;font-size:.86rem;}
 .fac-table th{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:.5rem .5rem;border-bottom:1px solid var(--fm-rule);white-space:nowrap;}
 .fac-table td{padding:.6rem .5rem;border-bottom:1px solid var(--fm-rule);vertical-align:top;line-height:1.5;}
-.fac-name{font-weight:700;color:var(--ink);}
+.fac-name{font-weight:700;color:var(--ink);position:relative;}
+.fac-name::after{content:"";position:absolute;inset:-10px 0;}
 .fac-permit{font-family:var(--mono);font-size:.72rem;color:var(--ink3);}
 
 /* The quarters column is a count, and a count reads as a count when it sits

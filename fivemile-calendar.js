@@ -328,7 +328,15 @@
 
     var nav = document.getElementById("calNav");
     if (nav) {
+      /* The steps and the picker are drawn again with every month, so whoever
+         is working them from a keyboard gets put back on the same one. */
+      var held = nav.contains(document.activeElement) ? document.activeElement : null;
+      var again = !held ? "" : held.id === "calPick" ? "#calPick" :
+        held.classList.contains("next") ? "a.mo-step.next" :
+        held.classList.contains("prev") ? "a.mo-step.prev" : "#calPick";
       nav.innerHTML = navHtml(m, counts, today);
+      var back = again && (nav.querySelector(again) || nav.querySelector("#calPick"));
+      if (back) back.focus({ preventScroll: true });
       /* The picker writes the hash and the hashchange draws the month, so it
          goes down the same road a step goes down. Nothing here draws. */
       var pick = document.getElementById("calPick");

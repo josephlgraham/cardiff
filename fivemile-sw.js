@@ -320,7 +320,9 @@
 // v159 adds the county's 2027 drop-off days.
 // v160 mends six dead links. See DECISIONS.md 130.
 // v161 adds the state's germ tests to What goes in. See DECISIONS.md 131.
-const CACHE_NAME = 'fivemile-v161';
+// v162 stops links into a page from landing under the masthead, and mends
+// other small things. See DECISIONS.md 132.
+const CACHE_NAME = 'fivemile-v162';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
