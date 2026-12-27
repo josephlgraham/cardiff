@@ -7342,6 +7342,24 @@ renamed, add or fix its line here too.
 
 The front page's structured data now names FIVEMILE as a
 `NewsMediaOrganization`, the publisher of the website, serving Graysville,
-Cardiff, and Brookside, with hello@ and news@ as contacts. No `sameAs` yet:
-add the Facebook Page's address there once it is written down in this repo.
-Readers see neither change.
+Cardiff, and Brookside, with hello@ and news@ as contacts. Its `sameAs` is the
+Facebook Page (added with 134). Readers see neither change.
+
+## 134. Page titles name the place
+**Decided:** 27 December 2026, at Joe's word.
+
+The title tag used to say only the section, like "News · FIVEMILE". Somebody
+searching for news in Brookside had nothing in it to match. In the ninety days
+before this, the only search that showed FIVEMILE at all was "cardiff alabama".
+Now the main pages say where they are about, like "News for Graysville,
+Cardiff, and Brookside · FIVEMILE", or name the creek when the page is about
+the creek. The towns go in the locked order. "The three towns" is not used.
+
+The share title, `og:title`, stays short, so a link on Facebook or in a text
+looks the same as before and Facebook does not need to read the pages again.
+The site search now names a page by its share title first, so its doors keep
+their short names too. The calendar sets its own title for the month it shows,
+and that names the place the same way.
+
+Heritage chapters, editions, About, Privacy and the sign up page kept their
+titles. A new main page gets a title that names the place it is about.
