@@ -7212,3 +7212,19 @@ Names out of a machine transcript aren't used until something else confirms them
 A private person's business stays off the page even when it is in the minutes.
 
 **Revisit if:** Graysville posts minutes again, or the page gets too long to scroll.
+
+---
+
+## 128. Brookside's council meeting has a date and no time
+**Decided:** December 2026, Joe's call.
+
+Our calendar said 6:00 PM. The town's own site listed a meeting on October 5 at
+5:30 PM. Joe chose to print the date by itself and have people check with town hall
+for the exact time, so the entry gives town hall's number and no hour.
+
+Facebook skips a meeting with no hour, which is what keeps Cardiff's date off the
+Page. Brookside is marked `askTime` in `fivemile-season-data.js`, so its post still
+goes up, with the date and town hall's number. Editions already published keep the
+old wording. See 74.
+
+**Revisit if:** Brookside posts a regular meeting time.

@@ -117,7 +117,9 @@ async function loadShared() {
    says tomorrow, because Facebook shows people posts days old. */
 
 /* No hour, no post. That is what keeps Cardiff's council date off the Page: it
-   is only held as needed, and a reminder would send somebody to a dark hall. */
+   is only held as needed, and a reminder would send somebody to a dark hall.
+   The exception is a meeting marked askTime: the date is good and town hall has
+   the time, so the post says to check with them. See DECISIONS.md 128. */
 function meetings(now, shared) {
   const out = [];
   for (const ahead of [1, 0]) {
@@ -129,18 +131,22 @@ function meetings(now, shared) {
         out.push({ key: 'meeting:' + e.id + ':' + keyOf(row.start), kind: 'drop-off day', text: e.title + ', ' + dayWords(row.start) + '.\n\n' + e.summary, link: SITE + 'fivemile-calendar.html' });
         continue;
       }
-      if (row.standing || e.ticker === false || !Number.isFinite(e.hour) || e.timeTBD) continue;
+      if (row.standing || e.ticker === false || e.timeTBD) continue;
+      const timed = Number.isFinite(e.hour);
+      if (!timed && !e.askTime) continue;
       if (!['civic', 'community', 'market'].includes(String(e.lane || '').toLowerCase())) continue;
       if (keyOf(row.start) !== keyOf(day)) continue;
-      if (ahead === 0 && now.getHours() >= e.hour - 1) continue;
-      const when = dayWords(row.start) + ', at ' + hourWords(e.hour, e.minute);
+      if (ahead === 0 && now.getHours() >= (timed ? e.hour - 1 : 12)) continue;
+      const when = dayWords(row.start) + ',' + (timed ? ' at ' + hourWords(e.hour, e.minute) : '');
       let text;
       if (e.id === 'tornado-siren-test') {
         text = 'Jefferson County tests its tornado sirens ' + when + '. It\'s only a test, so you don\'t need to do anything.';
       } else if (/ meeting$/.test(e.title) && e.place) {
         text = 'The ' + e.title.replace(/ meeting$/, '') + ' meets ' + when + ' at ' + e.place + '.' +
           (row.shiftNote ? ' ' + sentence(row.shiftNote) : '') +
-          '\n\nDates can change, so it\'s worth checking with ' + e.place + ' before you drive over.';
+          (timed
+            ? '\n\nDates can change, so it\'s worth checking with ' + e.place + ' before you drive over.'
+            : '\n\nCheck with town hall for the exact time before you drive over.' + (e.phone ? ' The number is ' + e.phone + '.' : ''));
       } else {
         text = e.title + ': ' + when + (e.place ? ' at ' + e.place : '') + '.' + (e.summary ? '\n\n' + e.summary : '');
       }
