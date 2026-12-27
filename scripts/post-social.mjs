@@ -7,6 +7,7 @@
      node scripts/post-social.mjs --check                ask Facebook if the key works, post nothing
      node scripts/post-social.mjs --post                 post today's, whatever autoPost says
      node scripts/post-social.mjs --say                  post the words in SAY, written by hand, with a link to SAY_LINK
+     node scripts/post-social.mjs --refresh              have Facebook read every page in sitemap.xml again, post nothing
 
    WHAT IT IS. Once a morning this reads files the site already keeps and puts
    at most two posts on the Page. Every sentence is written below and filled by
@@ -270,6 +271,30 @@ async function sendToFacebook(page, post) {
   return res.id || null;
 }
 
+/* Facebook keeps its own copy of a page's title and picture. After either one
+   changes it goes on showing the old copy until it is told to look again. */
+async function refresh() {
+  const page = await pageKey();
+  const xml = await fs.readFile(at('sitemap.xml'), 'utf8');
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  let failed = 0;
+  for (let i = 0; i < urls.length; i += 5) {
+    await Promise.all(urls.slice(i, i + 5).map(async (url) => {
+      try {
+        const seen = await graph('?' + new URLSearchParams({ id: url, scrape: 'true' }), {
+          method: 'POST', headers: { Authorization: 'Bearer ' + page.token }
+        });
+        console.log(url + ' -> ' + (((seen.image || [])[0] || {}).url || 'no picture'));
+      } catch (error) {
+        failed += 1;
+        console.error(url + ': ' + error.message);
+      }
+    }));
+  }
+  if (failed) throw new Error(failed + ' of ' + urls.length + ' pages were not read again.');
+  console.log('Facebook read ' + urls.length + ' pages again. Nothing was posted.');
+}
+
 /* ---------- main ---------- */
 const has = (name) => process.argv.includes(name);
 function arg(name) {
@@ -302,6 +327,7 @@ async function main() {
     console.log('The key works. The Page is ' + page.name + '. Nothing was posted.');
     return;
   }
+  if (has('--refresh')) return refresh();
   const state = await readJson(STATE_FILE, { autoPost: false, posted: [] });
   const posted = state.posted || [];
   const shared = await loadShared();
