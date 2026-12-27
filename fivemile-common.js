@@ -76,6 +76,7 @@ window.FivemileCreekLines = Object.freeze({
       { href: 'fivemile-news.html',     label: 'News' },
       { href: 'fivemile-calendar.html', label: 'Calendar' },
       // Not in the masthead on purpose. Reachable from here and by direct link.
+      { href: 'fivemile-townhall.html', label: 'Town hall' },
       { href: 'fivemile-announce.html', label: 'Announcements' },
       { href: 'fivemile-numbers.html', label: 'Who to call' }
     ] },

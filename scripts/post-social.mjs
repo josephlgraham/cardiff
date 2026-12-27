@@ -17,6 +17,7 @@
    WHAT IT POSTS, in the order it picks them:
      a meeting       the morning before, with the day, the hour and the place
      a notice        when it goes up on the Announcements page
+     town hall       when a council write-up goes on the Town hall page
      the edition     when the month's edition comes out
      the news        a story about one of our towns, with a link to the outlet
      the full moon   the morning of, with when it comes up and an old name for it
@@ -68,6 +69,7 @@ const NEWS_HOURS = 48;
 const RUNNING_GAP_DAYS = 3;
 /* The edition is due on the 2nd and can be a few days late. */
 const EDITION_DAYS = 5;
+const TOWN_HALL_DAYS = 7;
 /* Feet at the Republic gauge. The creek got here about 6 separate times
    a year from 2017 to 2026, so it is news and not a habit. */
 const CREEK_HIGH = 6;
@@ -161,6 +163,15 @@ async function notices(now) {
         link: SITE + 'fivemile-announce.html'
       };
     });
+}
+
+/* A council write-up, once, in the words written for it by hand. */
+async function townHall(now) {
+  const file = await readJson('fivemile-meetings.json', { meetings: [] });
+  return (file.meetings || [])
+    .filter((m) => m.post && /^\d{4}-\d{2}-\d{2}$/.test(m.added || ''))
+    .filter((m) => { const age = now - new Date(m.added + 'T00:00:00'); return age >= 0 && age < TOWN_HALL_DAYS * DAY; })
+    .map((m) => ({ key: 'town hall:' + m.id, kind: 'town hall', text: m.post, link: SITE + 'fivemile-townhall.html#' + m.id }));
 }
 
 async function edition(now) {
@@ -533,7 +544,7 @@ async function postsFor(now, shared, posted) {
   const done = new Set(posted.map((p) => p.key));
   const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
   const makers = [
-    () => meetings(now, shared), () => notices(now), () => holiday(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
+    () => meetings(now, shared), () => notices(now), () => townHall(now), () => holiday(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
     () => newSeason(now, shared), () => stationFirst(now),
     () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now)
   ];

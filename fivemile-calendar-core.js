@@ -325,9 +325,19 @@
      held rather than the data, so paging from August to September is a redraw
      and never a second round trip. */
   var turningsPromise = null;
+  /* "Brookside 2026-12-07" to the id of its section on the Town hall page. */
+  var recaps = {};
 
   function loadTurnings() {
     if (turningsPromise) return turningsPromise;
+    /* The council write-ups come with it, so a meeting that has one can link to
+       it. Without the file the meetings draw the way they always did. */
+    var recapsPromise = fetch("fivemile-meetings.json").then(function (resp) {
+      return resp.json();
+    }).then(function (data) {
+      recaps = {};
+      (data.meetings || []).forEach(function (m) { recaps[m.town + " " + m.date] = m.id; });
+    }).catch(function () {});
     turningsPromise = fetch("turnings.json").then(function (resp) {
       return resp.json();
     }).then(function (data) {
@@ -335,6 +345,8 @@
     }).catch(function (err) {
       console.error("Failed to load turnings.json", err);
       return [];
+    }).then(function (list) {
+      return recapsPromise.then(function () { return list; });
     });
     return turningsPromise;
   }
@@ -404,6 +416,8 @@
           minute: entry.minute || 0,
           place: entry.place || "",
           shiftNote: row.shiftNote || "",
+          recap: (/ council meeting$/i.test(entry.title) &&
+            recaps[entry.town + " " + monthId(row.start.getFullYear(), row.start.getMonth() + 1).slice(2) + "-" + pad2(row.start.getDate())]) || "",
           sort: standing ? monthStart.getTime() - 1 : row.start.getTime()
         });
       });
@@ -473,6 +487,9 @@
 
     if (item.blurb)     body += '<div class="w">' + esc(item.blurb) + '</div>';
     if (item.shiftNote) body += '<div class="k-shift">' + esc(item.shiftNote) + '</div>';
+    if (item.recap) {
+      body += '<a class="k-more" href="fivemile-townhall.html#' + esc(item.recap) + '">What happened &rarr;</a>';
+    }
     if (item.url) {
       body += '<a class="k-more" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
               esc(sourceName(item.url)) + ' &#8599;</a>';
