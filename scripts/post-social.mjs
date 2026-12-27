@@ -19,12 +19,15 @@
      a notice        when it goes up on the Announcements page
      the edition     when the month's edition comes out
      the news        a story about one of our towns, with a link to the outlet
+     high water      the day after the creek gets up past CREEK_HIGH, looking back
+     the creek       once a week, how it ran and how much rain we had
      on this day     a dated newspaper item from the history files
 
    WHAT IT NEVER POSTS. Obituaries, by DECISIONS.md 22. Shootings, deaths, and
    arrests, because a Page brings a comment section with it. Weather warnings,
    because GitHub runs these jobs hours late and an old warning is worse than
-   none. It reads no comments and answers nobody.
+   none. High water is only ever told the day after, with its date, and never as
+   what the creek is doing now. It reads no comments and answers nobody.
 
    ANOTHER NETWORK LATER. postsFor() decides what is said and knows nothing
    about Facebook. A second network is a second sender beside sendToFacebook().
@@ -57,6 +60,9 @@ const NEWS_HOURS = 48;
 const RUNNING_GAP_DAYS = 3;
 /* The edition is due on the 2nd and can be a few days late. */
 const EDITION_DAYS = 5;
+/* Feet at the Republic gauge. The creek got here about 6 separate times
+   a year from 2017 to 2026, so it is news and not a habit. */
+const CREEK_HIGH = 6;
 /* How long a posted item is remembered. Longer than any window above. */
 const KEEP_DAYS = 400;
 
@@ -196,16 +202,97 @@ async function news(now, shared, posted) {
   return out.reverse().slice(0, 1);
 }
 
+/* ---------- the creek ---------- */
+const feet = (n) => n.toFixed(1) + ' feet';
+const monthDay = (key) => new Date(key + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+const median = (a) => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+
+/* Every whole day in one of the archives that is over by now, oldest first. */
+async function daysOf(dir, now) {
+  const index = await readJson(dir + '/index.json', { years: [] });
+  const out = [];
+  for (const y of index.years || []) {
+    const file = await readJson(dir + '/' + (y.year || y) + '.json', { days: [] });
+    out.push(...(file.days || []));
+  }
+  return out.filter((d) => d.date < keyOf(now)).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/* The day after a big rise, and only then. */
+async function highWater(now, posted) {
+  const days = (await daysOf('fivemile-creek-archive', now)).filter((d) => Number.isFinite(d.high));
+  const from = keyOf(addDays(now, -2));
+  const top = days.filter((d) => d.date >= from).sort((a, b) => b.high - a.high)[0];
+  if (!top || top.high < CREEK_HIGH) return [];
+  /* A rise that runs past midnight is one rise, unless the second day beat the first. */
+  const near = keyOf(addDays(new Date(top.date + 'T12:00:00'), -3));
+  const told = posted.filter((p) => p.kind === 'high water').map((p) => p.key.slice('high water:'.length)).filter((k) => k >= near);
+  if (told.some((k) => top.high < ((days.find((d) => d.date === k) || {}).high || 0) + 1)) return [];
+  const before = days.filter((d) => d.date < near && d.high >= top.high).pop();
+  const old = before && top.date.slice(0, 4) !== before.date.slice(0, 4);
+  const usual = median(days.slice(-365).map((d) => d.mean).filter(Number.isFinite));
+  return [{
+    key: 'high water:' + top.date, kind: 'high water',
+    text: 'Five Mile Creek got up to ' + feet(top.high) + ' on ' + dayWords(new Date(top.date + 'T12:00:00')) + ', at the gauge near Republic. Most days it\'s around ' + feet(usual) + '.' +
+      (before ? '\n\nIt hadn\'t been that high since ' + monthDay(before.date) + (old ? ', ' + before.date.slice(0, 4) : '') + '.' : '') +
+      '\n\nThe creek comes up and goes down fast, so it may be back down already. The front page of our site has the latest reading.',
+    link: SITE
+  }];
+}
+
+/* Monday through Sunday, told on Monday, or on Tuesday if Monday was full. */
+async function creekWeek(now) {
+  const dow = now.getDay();
+  if (dow !== 1 && dow !== 2) return [];
+  const last = keyOf(addDays(now, -dow));
+  const first = keyOf(addDays(now, -dow - 6));
+  const inWeek = (d) => d.date >= first && d.date <= last;
+  const all = (await daysOf('fivemile-creek-archive', now)).filter((d) => Number.isFinite(d.high) && Number.isFinite(d.low) && Number.isFinite(d.mean));
+  const week = all.filter(inWeek);
+  if (week.length < 7) return [];
+  const top = week.slice().sort((a, b) => b.high - a.high)[0];
+  const low = Math.min(...week.map((d) => d.low));
+  /* The same dates in every other year on file, give or take a week. */
+  const near = new Set();
+  for (let i = -7; i < 14; i += 1) near.add(keyOf(addDays(new Date(first + 'T12:00:00'), i)).slice(5));
+  const usual = median(all.filter((d) => d.date < first && near.has(d.date.slice(5))).map((d) => d.mean));
+  const mid = median(week.map((d) => d.mean));
+
+  const rain = (await daysOf('fivemile-weather-archive', now)).filter((d) => inWeek(d) && Number.isFinite(d.rain));
+  const inches = rain.reduce((n, d) => n + d.rain, 0);
+  const flat = top.high - low < 0.5;
+  const ran = flat
+    ? 'The creek held steady at about ' + feet(mid) + ' at the gauge near Republic.'
+    : 'The creek got as high as ' + feet(top.high) + ' at the gauge near Republic, on ' + new Date(top.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' }) + '. The lowest it got was ' + feet(low) + '.';
+  const that = flat ? 'That\'s' : 'Most of the week it was around ' + feet(mid) + ', which is';
+  const gap = mid - usual;
+  const beside = Math.abs(gap) < 0.15
+    ? that + ' about normal for this time of year.'
+    : that + ' ' + (gap < 0 ? 'lower' : 'higher') + ' than normal. This time of year it\'s usually about ' + feet(usual) + '.';
+  const fell = rain.length < 7 ? '' : inches < 0.01 ? '\n\nWe didn\'t get any rain.' : '\n\nWe had ' + inches.toFixed(2) + ' inches of rain.';
+  return [{
+    key: 'creek week:' + first, kind: 'the creek',
+    text: 'A look back at Five Mile Creek, ' + monthDay(first) + ' to ' + monthDay(last) + '.\n\n' + ran + ' ' + beside + fell,
+    link: SITE + 'fivemile-creek-archive.html'
+  }];
+}
+
+/* The date on most rows is the day it ran in the paper, and the thing itself
+   may have been days before. So the post says which of the two it is. */
 async function onThisDay(now) {
   const file = await readJson('fivemile-heritage-days.json', { days: [] });
   const md = keyOf(now).slice(5);
   const rows = (file.days || []).filter((d) => d.md === md && d.line && d.cite);
   if (!rows.length) return [];
   const d = rows[now.getFullYear() % rows.length];
-  const date = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + ', ' + d.year;
+  const m = d.cite.match(/^(.+), (\d{1,2}) ([A-Z][a-z]+) (\d{4})(?:, p\. (\w+))?$/);
+  const printed = m ? new Date(m[3] + ' ' + m[2] + ', ' + m[4] + ' 12:00:00') : null;
+  const ranToday = printed && keyOf(printed) === d.year + '-' + d.md;
+  const place = d.place && !['The creek', 'Alabama'].includes(d.place) && !d.line.includes(d.place) ? ', in ' + d.place : '';
+  const cite = m ? m[1] + ', ' + m[3] + ' ' + m[2] + ', ' + m[4] + (m[5] ? ', page ' + m[5] : '') : d.cite;
   return [{
     key: 'day:' + d.md + ':' + d.year + ':' + now.getFullYear(), kind: 'on this day',
-    text: 'On this day, ' + date + (d.place ? ', in ' + d.place : '') + '.\n\n' + d.line + '\n\n' + d.cite,
+    text: (ranToday ? 'In the paper on this day in ' : 'On this day in ') + d.year + place + ': ' + d.line + '\n\n' + cite,
     link: SITE + 'fivemile-heritage.html'
   }];
 }
@@ -224,8 +311,8 @@ async function postsFor(now, shared, posted) {
   const done = new Set(posted.map((p) => p.key));
   const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
   const makers = [
-    () => meetings(now, shared), () => notices(now), () => edition(now),
-    () => news(now, shared, posted), () => onThisDay(now)
+    () => meetings(now, shared), () => notices(now), () => highWater(now, posted), () => edition(now),
+    () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now)
   ];
   const all = [];
   /* One bad file costs its own post and no other. */
