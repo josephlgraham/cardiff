@@ -318,8 +318,9 @@
 // v157 opens Town hall on the area. See DECISIONS.md 127.
 // v158 takes the hour off Brookside's council meeting. See DECISIONS.md 128.
 // v159 adds the county's 2027 drop-off days.
-// v160 adds the state's germ tests to What goes in. See DECISIONS.md 130.
-const CACHE_NAME = 'fivemile-v160';
+// v160 mends six dead links. See DECISIONS.md 130.
+// v161 adds the state's germ tests to What goes in. See DECISIONS.md 131.
+const CACHE_NAME = 'fivemile-v161';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
