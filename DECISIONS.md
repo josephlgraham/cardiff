@@ -7111,6 +7111,14 @@ passes 6 feet at the Republic gauge, it says so as a look back with the date on
 it. That has happened 2 to 11 times a year since 2017. Six feet is our line for
 what's worth a post and not a flood stage, because this gauge doesn't have one.
 
+**The full moon** gets its own post, Joe's ask. It gives the hour the moon comes up
+and one old name, from the Old Farmer's Almanac, which the post names. The Harvest
+and Hunter's moons are worked out from the equinox and not from the month.
+
+**The night sky and the garden** get one post a month each, in words the site
+already uses. Each has a day picked to suit what it says, and four days to find
+room, so a council date never loses its place to a tomato.
+
 **The history posts** say "In the paper on this day" when the date is the day the
 item was printed, because the thing itself may have happened days before.
 

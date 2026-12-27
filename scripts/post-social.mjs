@@ -19,9 +19,12 @@
      a notice        when it goes up on the Announcements page
      the edition     when the month's edition comes out
      the news        a story about one of our towns, with a link to the outlet
+     the full moon   the morning of, with when it comes up and an old name for it
      high water      the day after the creek gets up past CREEK_HIGH, looking back
      the creek       once a week, how it ran and how much rain we had
      on this day     a dated newspaper item from the history files
+     the night sky   once a month, off the Night Sky page
+     the garden      once a month, off the planting guide
 
    WHAT IT NEVER POSTS. Obituaries, by DECISIONS.md 22. Shootings, deaths, and
    arrests, because a Page brings a comment section with it. Weather warnings,
@@ -95,10 +98,10 @@ async function readJson(file, fallback) {
 async function loadShared() {
   const context = vm.createContext({});
   context.window = context;
-  for (const file of ['fivemile-season-data.js', 'fivemile-stories-core.js']) {
+  for (const file of ['fivemile-season-data.js', 'fivemile-stories-core.js', 'fivemile-sky.js', 'fivemile-almanac-core.js']) {
     vm.runInContext(await fs.readFile(at(file), 'utf8'), context, { filename: file });
   }
-  return { season: context.CardiffSeasonData, stories: context.FivemileStories };
+  return { season: context.CardiffSeasonData, stories: context.FivemileStories, sky: context.FivemileSky, guide: context.FivemileAlmanac.PLANTING_GUIDE };
 }
 
 /* ---------- what there is to say ----------
@@ -282,6 +285,99 @@ async function creekWeek(now) {
   }];
 }
 
+/* ---------- the sky and the garden ---------- */
+/* The names and the reasons are the Old Farmer's Almanac's, retold:
+   https://www.almanac.com/full-moon-names. The Great Lakes are EarthSky's. */
+const MOONS = [
+  ['Wolf Moon', 'People gave it that name because they\'d hear wolves howling this time of year.'],
+  ['Snow Moon', 'February is when a lot of the country gets its heaviest snow. We don\'t usually see much of it here.'],
+  ['Worm Moon', 'That\'s for the earthworms that start coming up when the ground warms.'],
+  ['Pink Moon', 'It won\'t look pink. It\'s named for moss pink, a wildflower that blooms early in spring.'],
+  ['Flower Moon', 'You can guess that one. It\'s when so much is in bloom.'],
+  ['Strawberry Moon', 'It came around when the strawberries were ripe and ready to pick.'],
+  ['Buck Moon', 'It\'s named for the bucks, because their antlers are growing in now.'],
+  ['Sturgeon Moon', 'Sturgeon are big fish, and people on the Great Lakes caught the most of them this time of year.'],
+  ['Corn Moon', 'It came around when the corn was ready to bring in.'],
+  ['Hunter\'s Moon', 'People hunted now to put up meat for the winter.'],
+  ['Beaver Moon', 'It\'s when beavers settle into their lodges for the winter.'],
+  ['Cold Moon', 'The nights are long now, and winter is setting in.']
+];
+
+/* The full moon nearest the fall equinox is the Harvest Moon and the next one
+   is the Hunter's, whatever months they land in. */
+function moonName(full, sky) {
+  const year = full.getFullYear();
+  const equinox = sky.sunTurning(year, 'fall-equinox');
+  if (equinox) {
+    const near = [];
+    for (let t = addDays(equinox, -45); near.length < 4;) {
+      const hit = sky.nextMoonPhase(t, 'Full Moon');
+      if (!hit) break;
+      near.push(hit);
+      t = addDays(hit, 1);
+    }
+    const best = near.reduce((a, b, i) => Math.abs(b - equinox) < Math.abs(near[a] - equinox) ? i : a, 0);
+    if (near[best] && keyOf(near[best]) === keyOf(full)) return ['Harvest Moon', 'It\'s the full moon closest to the first day of fall, and it gave farmers light to work late.'];
+    if (near[best + 1] && keyOf(near[best + 1]) === keyOf(full)) return MOONS[9];
+  }
+  const first = sky.nextMoonPhase(new Date(year, full.getMonth(), 1), 'Full Moon');
+  if (first && keyOf(first) !== keyOf(full)) return ['Blue Moon', 'That\'s what people call the second full moon in one month. It won\'t look blue.'];
+  return MOONS[full.getMonth()];
+}
+
+/* The date is the calendar page's, the local day the moon is full. */
+function fullMoon(now, shared) {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const full = shared.sky.nextMoonPhase(start, 'Full Moon');
+  if (!full || keyOf(full) !== keyOf(now)) return [];
+  const rise = shared.sky.moonTimes(start).rise;
+  if (!rise || keyOf(rise) !== keyOf(now) || now >= rise) return [];
+  const minutes = Math.round((rise.getHours() * 60 + rise.getMinutes()) / 5) * 5;
+  const [name, why] = moonName(full, shared.sky);
+  return [{
+    key: 'full moon:' + keyOf(full), kind: 'the full moon',
+    text: 'The moon is full on ' + dayWords(now) + '. Look east at about ' + hourWords(Math.floor(minutes / 60), minutes % 60) + ' to see it come up. If there\'s a hill or trees in the way, give it a little longer.\n\n' +
+      'An old name for this one is the ' + name + '. ' + why + '\n\nThe name is from the Old Farmer\'s Almanac.',
+    link: SITE + 'fivemile-nightsky.html'
+  }];
+}
+
+/* Once a month, on a day that suits what it says, with four days to find room. */
+const SKY_DAY = 12;
+const SKY_DAYS = { 3: 20, 7: 10 };       // the Lyrids and the Perseids
+const GARDEN_DAY = 5;
+const GARDEN_DAYS = { 1: 10, 2: 14, 6: 20 };   // potatoes, the last frost, fall tomatoes
+const ROOM_DAYS = 4;
+const inTurn = (now, day) => now.getDate() >= day && now.getDate() < day + ROOM_DAYS;
+const monthName = (now) => now.toLocaleDateString('en-US', { month: 'long' });
+
+async function nightSky(now) {
+  const m = now.getMonth();
+  if (!inTurn(now, SKY_DAYS[m] || SKY_DAY)) return [];
+  const month = ((await readJson('fivemile-skywatch.json')).months || {})[m];
+  if (!month) return [];
+  /* A title that names a thing in the sky stays. A headline does not. */
+  const more = SKY_DAYS[m] ? month.calendar : month.pattern || month.special;
+  return [{
+    key: 'night sky:' + keyOf(now).slice(0, 7), kind: 'the night sky',
+    text: 'The night sky in ' + monthName(now) + '\n\n' + month.opening + (more ? '\n\n' + (/^The /.test(more.title) ? more.title + ': ' : '') + more.note : ''),
+    link: SITE + 'fivemile-nightsky.html'
+  }];
+}
+
+function garden(now, shared) {
+  const m = now.getMonth();
+  if (!inTurn(now, GARDEN_DAYS[m] || GARDEN_DAY)) return [];
+  const month = shared.guide[m];
+  if (!month) return [];
+  const items = month.items.filter((i) => i.action !== 'Watch').slice(0, 2);
+  return [{
+    key: 'garden:' + keyOf(now).slice(0, 7), kind: 'the garden',
+    text: 'In the garden in ' + monthName(now) + '\n\n' + month.lead + ' ' + month.note + '\n\n' + items.map((i) => i.name + ': ' + i.note).join('\n\n'),
+    link: SITE + 'fivemile-garden.html'
+  }];
+}
+
 /* The date on most rows is the day it ran in the paper, and the thing itself
    may have been days before. So the post says which of the two it is. */
 async function onThisDay(now) {
@@ -316,8 +412,9 @@ async function postsFor(now, shared, posted) {
   const done = new Set(posted.map((p) => p.key));
   const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
   const makers = [
-    () => meetings(now, shared), () => notices(now), () => highWater(now, posted), () => edition(now),
-    () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now)
+    () => meetings(now, shared), () => notices(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
+    () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now),
+    () => nightSky(now), () => garden(now, shared)
   ];
   const all = [];
   /* One bad file costs its own post and no other. */
