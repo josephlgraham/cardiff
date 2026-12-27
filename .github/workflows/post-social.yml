@@ -10,11 +10,19 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview prints them, check tests the key, post puts them up'
+        description: 'preview prints them, check tests the key, post puts them up, say posts the words below'
         required: true
         default: preview
         type: choice
-        options: [preview, check, post]
+        options: [preview, check, post, say]
+      say:
+        description: 'For say only: the words. Put a | where a new paragraph starts.'
+        required: false
+        default: ''
+      link:
+        description: 'For say only: the link under it. Blank for the front page.'
+        required: false
+        default: ''
   schedule:
     - cron: '41 12 * * *'
 
@@ -49,6 +57,8 @@ jobs:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_TOKEN: ${{ secrets.FACEBOOK_TOKEN }}
           MODE: ${{ github.event.inputs.mode }}
+          SAY: ${{ github.event.inputs.say }}
+          SAY_LINK: ${{ github.event.inputs.link }}
         run: node scripts/post-social.mjs ${MODE:+--$MODE}
 
       # Runs even when a post failed, because the one before it may have gone up.

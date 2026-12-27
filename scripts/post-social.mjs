@@ -6,6 +6,7 @@
                                                          print what a stretch of days would have posted
      node scripts/post-social.mjs --check                ask Facebook if the key works, post nothing
      node scripts/post-social.mjs --post                 post today's, whatever autoPost says
+     node scripts/post-social.mjs --say                  post the words in SAY, written by hand, with a link to SAY_LINK
 
    WHAT IT IS. Once a morning this reads files the site already keeps and puts
    at most two posts on the Page. Every sentence is written below and filled by
@@ -208,6 +209,16 @@ async function onThisDay(now) {
   }];
 }
 
+/* A post somebody wrote, for a hello or a thank you. A blank line in it is
+   typed as a bar, because the box in GitHub's Run workflow is one line. */
+function byHand() {
+  const text = String(process.env.SAY || '').split('|').map((s) => s.trim()).filter(Boolean).join('\n\n');
+  if (!text) throw new Error('SAY is empty, so there is nothing to post.');
+  const link = (process.env.SAY_LINK || '').trim() || SITE;
+  if (!link.startsWith('https://')) throw new Error('SAY_LINK should start with https://');
+  return [{ key: 'by hand:' + text, kind: 'by hand', text, link }];
+}
+
 async function postsFor(now, shared, posted) {
   const done = new Set(posted.map((p) => p.key));
   const today = posted.filter((p) => keyOf(new Date(p.at)) === keyOf(now)).length;
@@ -295,13 +306,14 @@ async function main() {
   const posted = state.posted || [];
   const shared = await loadShared();
   if (has('--preview')) return preview(shared, posted);
-  if (!state.autoPost && !has('--post')) {
+  if (!state.autoPost && !has('--post') && !has('--say')) {
     console.log('autoPost is off in ' + STATE_FILE + '. Nothing was posted.');
     return;
   }
 
   const now = new Date();
-  const posts = await postsFor(now, shared, posted);
+  const posts = has('--say') ? byHand() : await postsFor(now, shared, posted);
+  if (has('--say') && posted.some((p) => p.key === posts[0].key)) throw new Error('Those same words already went up.');
   if (!posts.length) { console.log('Nothing to post today.'); return; }
   const page = await pageKey();
   for (const post of posts) {
