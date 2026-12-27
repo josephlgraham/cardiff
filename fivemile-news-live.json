@@ -1,31 +1,27 @@
 {
-  "updatedAt": "2026-12-27T02:31:07.320Z",
+  "updatedAt": "2026-12-27T17:21:24.286Z",
   "counts": {
     "nearby": 2,
     "creek": 1,
-    "county": 2,
     "obituaries": 1
   },
   "sections": {
     "towns": [],
     "nearby": [
-      "news-1-wbrc-fultondale-police-experiencing-temporary-phone-outage-911-re",
-      "news-5-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju"
+      "news-1-wbrc-police-phone-services-restored-at-fultondale-police-departme",
+      "news-3-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju"
     ],
     "creek": [
       "news-2-wbrc-how-to-recycle-your-christmas-tree-in-jefferson-shelby-count"
     ],
-    "county": [
-      "news-3-cbs-42-family-of-birmingham-woman-who-died-following-crash-found",
-      "news-4-birmingham-times-for-me-to-be-standing-here-45-years-later-it-s-truly-amazing"
-    ],
+    "county": [],
     "obituaries": [
-      "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi"
+      "news-4-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi"
     ]
   },
   "stories": [
     {
-      "id": "news-1-wbrc-fultondale-police-experiencing-temporary-phone-outage-911-re",
+      "id": "news-1-wbrc-police-phone-services-restored-at-fultondale-police-departme",
       "section": "nearby",
       "why": "names fultondale",
       "town": "Fultondale",
@@ -46,13 +42,13 @@
       "source_type": "media_feed",
       "source_name": "WBRC",
       "source": "WBRC",
-      "title": "Fultondale Police experiencing temporary phone outage, 911 remains available",
+      "title": "Police: Phone services restored at Fultondale Police Department",
       "summary": "Officials did say you are still able to call 911 for emergencies.",
       "description": "Officials did say you are still able to call 911 for emergencies.",
-      "url": "https://www.wbrc.com/2026/12/26/fultondale-police-experiencing-temporary-phone-outage-911-remains-available/",
-      "link": "https://www.wbrc.com/2026/12/26/fultondale-police-experiencing-temporary-phone-outage-911-remains-available/",
-      "published_at": "2026-12-27T02:02:59.000Z",
-      "date": "2026-12-27T02:02:59.000Z",
+      "url": "https://www.wbrc.com/2026/12/27/police-phone-services-restored-fultondale-police-department/",
+      "link": "https://www.wbrc.com/2026/12/27/police-phone-services-restored-fultondale-police-department/",
+      "published_at": "2026-12-27T16:41:33.000Z",
+      "date": "2026-12-27T16:41:33.000Z",
       "location_tags": [
         "fultondale"
       ],
@@ -63,7 +59,7 @@
       "priority": 4,
       "section_target": "news",
       "module_target": "regional_news_tracker",
-      "is_alert": true,
+      "is_alert": false,
       "is_featured": false,
       "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//V76OHX2RDVDDLLODUCCGONBXKA.png?auth=cab7a8e4a12946cd63de4d88454f5533668e0b97c2946fa4bff4fe041c239cd4&smart=false",
       "also": []
@@ -84,7 +80,7 @@
         "credit": "WBRC"
       },
       "obit": null,
-      "score": 28,
+      "score": 27,
       "source_type": "media_feed",
       "source_name": "WBRC",
       "source": "WBRC",
@@ -99,8 +95,8 @@
         "regional"
       ],
       "topic_tags": [],
-      "priority_level": 4,
-      "priority": 4,
+      "priority_level": 3,
+      "priority": 3,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
@@ -109,95 +105,7 @@
       "also": []
     },
     {
-      "id": "news-3-cbs-42-family-of-birmingham-woman-who-died-following-crash-found",
-      "section": "county",
-      "why": "birmingham, roads",
-      "town": "Birmingham",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "CBS 42",
-      "feed": "cbs42",
-      "paywall": false,
-      "image": {
-        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Janie-Lee-McCall-.jpg?w=900",
-        "from": "feed",
-        "width": null,
-        "credit": "CBS 42"
-      },
-      "obit": null,
-      "score": 21,
-      "source_type": "media_feed",
-      "source_name": "CBS 42",
-      "source": "CBS 42",
-      "title": "Family of Birmingham woman who died following crash found",
-      "summary": "A Birmingham woman died following a crash on Interstate 65 early Tuesday morning.",
-      "description": "A Birmingham woman died following a crash on Interstate 65 early Tuesday morning.",
-      "url": "https://www.alabamas42.com/news/traffic-news/coroners-office-searching-for-family-of-birmingham-woman-who-died-following-crash/",
-      "link": "https://www.alabamas42.com/news/traffic-news/coroners-office-searching-for-family-of-birmingham-woman-who-died-following-crash/",
-      "published_at": "2026-12-23T16:04:53.000Z",
-      "date": "2026-12-23T16:04:53.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/Janie-Lee-McCall-.jpg?w=900",
-      "also": []
-    },
-    {
-      "id": "news-4-birmingham-times-for-me-to-be-standing-here-45-years-later-it-s-truly-amazing",
-      "section": "county",
-      "why": "birmingham, roads",
-      "town": "Birmingham",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "Birmingham Times",
-      "feed": "bhamtimes",
-      "paywall": false,
-      "image": {
-        "url": "https://www.birminghamtimes.com/wp-content/uploads/2026/12/QUOTE-3-672x1024.jpg",
-        "from": "feed",
-        "width": null,
-        "credit": "Birmingham Times"
-      },
-      "obit": null,
-      "score": 19,
-      "source_type": "media_feed",
-      "source_name": "Birmingham Times",
-      "source": "Birmingham Times",
-      "title": "“For me to be standing here, 45 years later, it’s truly amazing.”",
-      "summary": "LESTER MILLIGAN, REFLECTING ON THE COMPLETION OF THE HARMER STREET BRIDGE REPLACEMENT PROJECT IN BRIGHTON AND HIS CHILDHOOD MEMORIES OF THE AREA, THE BIRMINGHAM TIMES, DECEMBER 17.",
-      "description": "LESTER MILLIGAN, REFLECTING ON THE COMPLETION OF THE HARMER STREET BRIDGE REPLACEMENT PROJECT IN BRIGHTON AND HIS CHILDHOOD MEMORIES OF THE AREA, THE BIRMINGHAM TIMES, DECEMBER 17.",
-      "url": "https://www.birminghamtimes.com/2026/12/for-me-to-be-standing-here-45-years-later-its-truly-amazing/",
-      "link": "https://www.birminghamtimes.com/2026/12/for-me-to-be-standing-here-45-years-later-its-truly-amazing/",
-      "published_at": "2026-12-23T04:02:17.000Z",
-      "date": "2026-12-23T04:02:17.000Z",
-      "location_tags": [
-        "birmingham"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.birminghamtimes.com/wp-content/uploads/2026/12/QUOTE-3-672x1024.jpg",
-      "also": []
-    },
-    {
-      "id": "news-5-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju",
+      "id": "news-3-cbs-42-box-truck-strikes-fultondale-hotel-driver-suffers-minor-inju",
       "section": "nearby",
       "why": "names fultondale",
       "town": "Fultondale",
@@ -207,7 +115,7 @@
       "paywall": false,
       "image": null,
       "obit": null,
-      "score": 14,
+      "score": 13,
       "source_type": "media_feed",
       "source_name": "CBS 42",
       "source": "CBS 42",
@@ -232,7 +140,7 @@
       "also": []
     },
     {
-      "id": "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
+      "id": "news-4-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
       "section": "obituaries",
       "why": "a death notice",
       "town": "Adamsville",
