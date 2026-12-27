@@ -314,7 +314,8 @@
 // fivemile-heritage.css changed too. See DECISIONS.md 108.
 // v155 rewords the worst part and takes up the score of 99 on the road page.
 // See DECISIONS.md 108.
-const CACHE_NAME = 'fivemile-v155';
+// v156 adds the Town hall page. See DECISIONS.md 127.
+const CACHE_NAME = 'fivemile-v156';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -347,6 +348,9 @@ const PRECACHE_URLS = [
   '/fivemile-news.html',
   '/fivemile-announce.html',
   '/fivemile-numbers.html',
+  '/fivemile-townhall.html',
+  '/fivemile-townhall.js',
+  '/fivemile-meetings.json',
   '/fivemile-almanac.html',
   // The four almanac desks. Same footing as the almanac itself: a reader who
   // opened one and lost signal should still get the page rather than the

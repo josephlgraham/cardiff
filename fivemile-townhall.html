@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRM4E0C4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WVRM4E0C4X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Town hall · FIVEMILE</title>
+<meta name="description" content="What the town councils in Graysville and Brookside, Alabama decided, in plain words, and why the town of Cardiff is dormant.">
+<link rel="canonical" href="https://fivemile.now/fivemile-townhall.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIVEMILE">
+<meta property="og:title" content="Town hall · FIVEMILE">
+<meta property="og:description" content="What the town councils in Graysville and Brookside, Alabama decided, in plain words, and why the town of Cardiff is dormant.">
+<meta property="og:url" content="https://fivemile.now/fivemile-townhall.html">
+<meta property="og:image" content="https://fivemile.now/fivemile-card-bold.png">
+<meta name="theme-color" content="#3d2810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair is the wordmark face and nothing else. Every page loads it,
+     because without it the nameplate falls back to Georgia and the arc in
+     fivemile-common.css is measured against cap heights Georgia does not have.
+     See DECISIONS.md 14. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="fivemile-brand.js"></script>
+<!-- Masthead intro gate. Runs before the first paint. Same as every page.
+     The stored value is a date, so the intro plays once a day. See index.html
+     for the full note and DECISIONS.md 16 for why. -->
+<script>(function(){var d=document.documentElement;try{var t=new Date();var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();var seen=localStorage.getItem('fivemile-intro-seen')===k;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'pending');}catch(e){d.setAttribute('data-intro','done');}setTimeout(function(){if(d.getAttribute('data-intro')==='pending'){d.setAttribute('data-intro','done');}},2600);})();</script>
+<!-- No inline style block on this page any more. The shell, the cards, and the
+     page's own furniture are four stylesheets in the load order every rebuilt
+     page uses: common, cards, shell, then the page. See DECISIONS.md 40 and 41. -->
+<link rel="stylesheet" href="fivemile-common.css">
+<link rel="stylesheet" href="fivemile-cards.css">
+<link rel="stylesheet" href="fivemile-shell.css">
+<link rel="stylesheet" href="fivemile-news.css">
+<style>
+.panel > h3{margin:0 0 12px;font-size:20px;font-weight:800;line-height:1.3}
+.th-date{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--ink3);margin-bottom:6px!important}
+.panel .btn{text-decoration:none;border-radius:14px}
+[id]{scroll-margin-top:16px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="topo-canvas"></canvas>
+<div class="page">
+<header class="cardiff-masthead">
+  <div class="mh-identity">
+    <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
+    <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
+    <div class="mh-mobile-pills">
+      <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
+    </div>
+  </div>
+  <nav class="mh-tabs">
+    <a href="index.html" id="tab-home">Home</a>
+    <a href="fivemile-news.html" id="tab-news">News</a>
+    <a href="fivemile-calendar.html" id="tab-calendar">Calendar</a>
+    <a href="fivemile-almanac.html" id="tab-almanac">Almanac</a>
+    <a href="fivemile-guide.html" id="tab-guide">Field Guide</a>
+    <a href="fivemile-heritage.html" id="tab-heritage">Heritage</a>
+    <a href="fivemile-onefivemile.html" id="tab-onefivemile">One Five Mile</a>
+    <a href="fivemile-archive.html" id="tab-archive">Archive</a>
+  </nav>
+  <div class="announce-strip">
+    <div class="announce-strip-scroll"><span class="announce-strip-text"></span></div>
+  </div>
+</header>
+<!-- Loaded here, synchronously, so the wordmark is split before the first
+     paint. Do not move this to the end of the body and do not add defer. -->
+<script src="fivemile-intro.js"></script>
+
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <!-- One section for each town, in the locked order. A meeting goes in its
+       town's section, newest first, and nothing comes off. The words are
+       written by hand from the recording or the minutes. Each meeting has a row
+       in fivemile-meetings.json with the same id, which the front page, News,
+       the calendar and the Facebook Page read. See DECISIONS.md 127. -->
+  <section class="top numbers-top">
+    <div class="hd"><h1>Town hall</h1><a href="fivemile-calendar.html">Next meetings &rarr;</a></div>
+    <div class="panel" data-share-in>
+      <p>Not everybody can make it to a council meeting. If you missed one, here's what got decided.</p>
+      <p data-townhall-latest>Garbage in Brookside increases from $22 to $24 a month. The council also voted on December 7 to
+        close the police department. <a href="fivemile-townhall.html#brookside-2026-12-07">Here's what happened</a>.</p>
+    </div>
+  </section>
+
+  <!-- Take this down, or reword it, when the city posts minutes again. -->
+  <section class="blk" id="graysville">
+    <div class="hd"><h2>Graysville</h2></div>
+    <div class="panel">
+      <h3>Were you at the last meeting?</h3>
+      <p>We'd like to tell you what Graysville's council has been up to, but we don't have much to go on. The
+        city used to <a href="https://graysvillecity.nexbillpayonline.com/council-meeting-minutes/" target="_blank" rel="noopener">post its minutes online</a>.
+        When we looked on December 27, 2026, the newest ones were from March 16, 2023.</p>
+      <p>So we're asking you. If you go to a meeting, record it on your phone and send it to us. It doesn't have to
+        be perfect. We'll listen to it, sort out what got decided, and write it up here. We won't use your name
+        unless you want us to.</p>
+      <p><a class="btn primary" href="mailto:news@fivemile.now?subject=Graysville%20council%20meeting&amp;body=What%20day%20was%20the%20meeting%3F%0A%0A">Send us a recording</a></p>
+      <p>If the file is too big to email, put it in Google Drive or iCloud and send us the link. Notes or a
+        picture of the agenda help too.</p>
+      <p>You're allowed to do this. <a href="https://law.justia.com/codes/alabama/title-36/chapter-25a/section-36-25a-6/" target="_blank" rel="noopener">Alabama law</a>
+        lets anybody at an open council meeting record it, as long as it doesn't disrupt the meeting. The council can
+        set reasonable rules about it. If the council goes into a closed session, you can't record that part.</p>
+      <p>Graysville's council meets on the first and third Thursday of the month at 6:00 PM at City Hall. The
+        dates are on the <a href="fivemile-calendar.html">calendar</a>.</p>
+    </div>
+  </section>
+
+  <!-- The cause is Joe's firsthand word, December 2026. The rest is the Code. -->
+  <section class="blk" id="cardiff">
+    <div class="hd"><h2>Cardiff</h2></div>
+    <div class="panel">
+      <h3>Why there's nobody at town hall</h3>
+      <p>Cardiff is still a town, but its government is dormant. That means it's still on the books and nobody is
+        running it. It got that way because a mayor was never appointed. There's no
+        council or clerk right now either.</p>
+      <p>A town can't start back up or close down by itself. Somebody has to
+        ask the judge at the Jefferson County Probate Court.</p>
+      <p>To bring the town back, more than half of Cardiff's taxpayers would have to
+        <a href="https://law.onecle.com/alabama/title-11/11-41-7.html" target="_blank" rel="noopener">sign a petition</a>.
+        The judge would then put the government back in place and appoint a mayor and a council. They'd serve until
+        the next regular town election. That part of the law doesn't say who counts as a taxpayer, so that's a
+        question for the court.</p>
+      <p>To close the town for good, three out of four of the voters who live in Cardiff would have to
+        <a href="https://law.onecle.com/alabama/title-11/11-41-21.html" target="_blank" rel="noopener">sign a petition</a>.
+        That's called dissolving it.</p>
+      <p>There's one more way a town can end. If a small town goes more than a year past an election without
+        electing a mayor, <a href="https://law.onecle.com/alabama/title-11/11-41-24.html" target="_blank" rel="noopener">the law</a>
+        says it can lose its charter. That doesn't happen on its own either. The county commission or any five voters
+        in the county would have to <a href="https://law.onecle.com/alabama/title-11/11-41-25.html" target="_blank" rel="noopener">ask the judge</a>,
+        and there would be a hearing.</p>
+      <p>We're not telling anybody which one to pick. That belongs to the people who live there.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="brookside">
+    <div class="hd"><h2>Brookside</h2></div>
+    <article class="panel" id="brookside-2026-12-07">
+      <p class="th-date">Council meeting, December 7, 2026</p>
+      <h3>The police department closes, and garbage increases from $22 to $24</h3>
+      <p>Brookside doesn't have its own police department anymore. The town council voted on Monday, December 7,
+        to close it, and every member said yes. It ended just after midnight that night.</p>
+      <p>The reason was insurance. The mayor told
+        <a href="https://www.wbrc.com/2026/10/06/brookside-mayor-says-insurer-forcing-move-abolish-police-department/" target="_blank" rel="noopener">WBRC</a>
+        in October that the town's insurance company wouldn't renew its coverage if Brookside kept its own police.
+        The coverage was set to end on December 19. At the meeting, the head of the town's safety committee said
+        nobody had talked about closing the department until the cancellation notice came on July 27.</p>
+      <p>The Jefferson County Sheriff's Office is taking over. The mayor told
+        <a href="https://www.wbrc.com/2026/12/08/brookside-city-leaders-vote-dissolve-police-department/" target="_blank" rel="noopener">WBRC</a>
+        that people will have protection day and night. The town and the county were still working out the contract
+        when that story ran on December 8. In an emergency, call 911. The
+        <a href="https://jeffcosheriffal.com/contact-us/" target="_blank" rel="noopener">sheriff's number</a> for
+        everything else is <a href="tel:+12053251450">(205) 325-1450</a>, option 2.</p>
+      <p>If you have a ticket or a court date in Brookside, it still counts. The town court is still open, and the
+        new law says closing the department doesn't cancel tickets, fines, or warrants.</p>
+      <p>Garbage pickup increases from $22 to $24 a month, starting with the December 20 bill. The town said its
+        garbage company raised its price and it couldn't cover the difference.</p>
+      <p>The town posts a <a href="https://townofbrookside.com/council-meetings" target="_blank" rel="noopener">recording of the meeting</a>.
+        The full reading of the police ordinance is in it.</p>
+    </article>
+  </section>
+
+  <!-- The one part of this page that is an opinion, at Joe's ask, and it says
+       so. Every fact in it is on public record. See DECISIONS.md 92 and 127. -->
+  <section class="blk" id="together">
+    <div class="hd"><h2>Why we think our towns should unite</h2><a href="fivemile-onefivemile.html">One Five Mile &rarr;</a></div>
+    <div class="panel">
+      <p>Everything above is what's on record. This part is what we think at Fivemile.</p>
+      <p>We don't believe any of our towns has the money, by itself, to do what's right for the people who live
+        there. We're not saying anybody did a bad job. A small town has to buy insurance and pave roads like a big
+        one does, with a lot fewer people to split the bill.</p>
+      <p>You can see it in what's already happened. Brookside gave up its police department because it couldn't get
+        insurance with one. Graysville's mayor
+        <a href="https://www.wbrc.com/2023/03/10/graysville-mayor-makes-cuts-police-department-hoping-get-city-back-track-financially/" target="_blank" rel="noopener">cut 13 part-time police jobs in 2023</a>
+        to get the city's money back on track. Cardiff has 52 people, and nobody is running the town.</p>
+      <p>Graysville has 1,950 people and Brookside has 1,253, by the
+        <a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-main.html" target="_blank" rel="noopener">2020 census</a>.
+        Put all of us together and it's 3,255. That's still a small town, but it would have one council and one set
+        of bills to pay. It would also have one voice when we need something from the county.</p>
+      <p>Uniting wouldn't fix everything. The new town would take on whatever the old ones owe, and nobody has
+        worked out yet how much money it would save. We'd want to see those numbers before anybody votes. And it would
+        take a vote, because no town can be merged unless its own people say yes.</p>
+      <p>You'd still be from where you're from. <a href="fivemile-onefivemile.html">See what one town could look like</a>,
+        and if you think we've got it wrong, <a href="mailto:editor@fivemile.now">tell us</a>.</p>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script defer src="fivemile-townhall.js"></script>
+<script defer src="fivemile-common.js"></script>
+<script defer src="/fivemile-pwa.js"></script>
+</body>
+</html>

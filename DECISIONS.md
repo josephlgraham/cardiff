@@ -7170,3 +7170,41 @@ address under the picture anyway. It is the card every page uses now.
 
 **Revisit if:** the words get hard to read again. Before adding anything to the
 card, shrink it to about 520 pixels across, save it as a rough JPEG, and look.
+
+---
+
+## 127. Town hall says what the councils decided
+**Decided:** December 2026, Joe's ask
+
+The site said when a council meets and never said what happened. Town hall,
+`fivemile-townhall.html`, has a section for each town, in the locked order, and
+each meeting goes in its town's section, newest first, written by hand from the
+recording or the minutes. Nothing comes off it, so it is its own archive. It is off the top menu, reached from the front page, News, the
+footer and the search.
+
+`fivemile-meetings.json` has a row for each one. The front page and News print the
+newest, the calendar links the meeting's date to it, and the Facebook Page posts
+it once. It stays out of the red strip, which is for weather and notices.
+
+A price that changes is printed with the old number beside the new one, "from $22
+to $24", Joe's call.
+
+**Graysville.** The city's posted minutes stop at March 16, 2023. Joe chose not to
+write to the city about it. The page asks readers for a recording instead, by
+email, because an upload box would need a backend. See 2.
+
+**Cardiff.** Joe asked for a part on why the town is dormant and what it would take
+to restart or dissolve it. It gives the law and takes no side. This doesn't undo
+106: One Five Mile still stays off that subject, and the old civic page, which
+pushed for a restart, is still down.
+
+**Why we think our towns should unite** sits under the towns, at Joe's ask. It is a
+second exception to 35, like 92, so it says it is what Fivemile thinks and comes
+after the record, never mixed in with it. That no town has the money by itself is
+printed as our belief, because no budget or audit has been read that shows it. If
+the audits turn up, check it against them.
+
+Names out of a machine transcript aren't used until something else confirms them.
+A private person's business stays off the page even when it is in the minutes.
+
+**Revisit if:** Graysville posts minutes again, or the page gets too long to scroll.
