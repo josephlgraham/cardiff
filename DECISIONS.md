@@ -7328,3 +7328,20 @@ brings the part you can tap up to 44px.
 
 **Revisit if:** the masthead starts to shrink as the page scrolls. It is measured, so
 this should follow it.
+
+## 133. A plain summary for AI tools, and the publisher named for Google
+**Decided:** 27 December 2026, as part of getting the site found.
+
+`llms.txt` at the root is a short plain text summary of FIVEMILE: what it is,
+where it covers, the main pages, and the site addresses to write to. AI
+assistants and the tools that feed them read it. It is a young convention, not
+a standard, and it costs nothing. It follows the same rules as a page: no
+weather station location, nothing about how the site is kept beyond the
+rhythm, and every address is a site address. When a main page is added or
+renamed, add or fix its line here too.
+
+The front page's structured data now names FIVEMILE as a
+`NewsMediaOrganization`, the publisher of the website, serving Graysville,
+Cardiff, and Brookside, with hello@ and news@ as contacts. No `sameAs` yet:
+add the Facebook Page's address there once it is written down in this repo.
+Readers see neither change.
