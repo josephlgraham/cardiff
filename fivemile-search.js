@@ -3123,7 +3123,7 @@
     var html = note ? '<p class="find-note">' + esc(note) + '</p>' : '';
     if (found) html += answerHtml(found);
     groups.forEach(function (group) { html += groupHtml(group); });
-    out.innerHTML = html || '<div class="empty">&mdash;</div>';
+    out.innerHTML = html || '<p class="find-note">We don\'t have anything on that yet.</p>';
   }
 
   var running = 0;

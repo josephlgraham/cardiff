@@ -59,12 +59,12 @@
    The towns have no colors. There is no .graysville / .cardiff / .brookside
    variant and there must never be one. See DECISIONS.md 11.
    --------------------------------------------------------------------------- */
-.town-badge{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--masthead);
+.town-badge{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--masthead);
   padding:3px 9px;border-radius:99px;vertical-align:middle}
 
-.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;
-  font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;
+  font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);
   background:var(--card);border:1px solid var(--fm-rule);border-radius:4px;
   padding:3px 9px 3px 0;overflow:hidden;vertical-align:middle;text-decoration:none}
 /* The bar reads one variable, --accent, and every colored variant sets it
@@ -167,7 +167,7 @@ a.tag:hover{border-color:var(--masthead);text-decoration:none}
    The graduations become the perforation down the edge of a ticket stub,
    which is the right object for something you turn up to. */
 .card-gauge.event .g-ticks i{left:6px;width:6px;height:6px;border-radius:50%;opacity:.55}
-.g-kick{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--fm-muted);margin:0;
+.g-kick{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fm-muted);margin:0;
   display:flex;align-items:center;gap:6px}
 /* The mark on a tile. It rides the kicker line rather than the figure, so the
    three rows of the tile stay the three rows the subgrid is built on, and it
@@ -244,7 +244,7 @@ a.tag:hover{border-color:var(--masthead);text-decoration:none}
    instead leaves every other bar on the site pixel for pixel where it was,
    because on all fifty three of them this slot holds nothing but text.
    See DECISIONS.md 65. */
-.d-bar .r{font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,.88)}
+.d-bar .r{font-family:var(--mono);font-size:13px;color:#fff}
 .d-body{padding:15px;flex:1;display:flex;flex-direction:column}
 /* A body holding nothing but the hairline grid gives the grid all of it. Two
    panels side by side stretch to the taller one, and without this the shorter
@@ -306,7 +306,7 @@ a.tag:hover{border-color:var(--masthead);text-decoration:none}
    written to fix. */
 .d-body .d-rows.list .d-cell{display:flex;flex-direction:row;align-items:center;
   justify-content:space-between;gap:14px;padding:9px 14px}
-.d-body .d-rows.list .d-cell em{margin-bottom:0;font-size:12px;letter-spacing:.07em}
+.d-body .d-rows.list .d-cell em{margin-bottom:0;font-size:13px;letter-spacing:.07em}
 /* The label grows with the figure. 9.5px is a caption size, set for a label
    stacked over a reading in a narrow cell where it has to stay out of the
    way. On its own row it has a whole line to itself and is one of two things
@@ -366,13 +366,13 @@ a.card-dept:hover .d-go{color:var(--masthead)}
 /* The destination line. Red, arrowed, pinned to the bottom of the body, and
    the same label idiom as the red link in a section head: it names where the
    card goes and nothing else. Never an instruction. */
-.d-body .d-go{margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:12px;
+.d-body .d-go{margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:13px;
   letter-spacing:.06em;color:var(--red);display:flex;align-items:center;gap:7px}
 .d-body .d-go span{font-family:var(--sans);font-size:15px;line-height:1}
 
 .d-rows{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--fm-rule);border:1px solid var(--fm-rule);border-radius:8px;overflow:hidden}
 .d-cell{background:var(--card);padding:9px 11px}
-.d-cell em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+.d-cell em{display:block;font-style:normal;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--fm-muted);margin-bottom:2px}
 /* The reading, and it is set in the sans.
 
@@ -409,8 +409,8 @@ a.card-dept:hover .d-go{color:var(--masthead)}
    label to say what is being measured. Both are aria-hidden or labelled at
    the call site, so nothing gets read out twice. */
 .d-cell .wx-mark{font-family:var(--emoji);display:block;margin:4px 0 2px;font-size:21px;line-height:1.2}
-.d-cell .d-mark{font-family:var(--emoji);font-style:normal;font-size:12px;margin-right:5px;vertical-align:-1px}
-.d-cell .wx-pop{display:block;font-style:normal;font-family:var(--mono);font-size:10px;
+.d-cell .d-mark{font-family:var(--emoji);font-style:normal;font-size:13px;margin-right:5px;vertical-align:-1px}
+.d-cell .wx-pop{display:block;font-style:normal;font-family:var(--mono);font-size:13px;
   letter-spacing:.02em;color:var(--fm-muted);margin-top:3px}
 /* The low, set behind the high on the same line. A day is a high and a low
    and the chance of rain, and a strip carrying only the high asks a reader to
@@ -547,7 +547,7 @@ a.card-dept:hover .d-go{color:var(--masthead)}
 .d-trace figcaption{display:flex;justify-content:space-between;align-items:baseline;
   gap:10px;margin-top:8px}
 .d-trace figcaption em,.d-trace figcaption b{font-style:normal;font-family:var(--mono);
-  font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--fm-muted)}
+  font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fm-muted)}
 .d-trace figcaption b{font-weight:500;color:var(--ink)}
 
 /* The suggestion under the forecast. Ruled off, because it is the one line on
@@ -565,7 +565,7 @@ a.card-dept:hover .d-go{color:var(--masthead)}
   padding:15px 17px;position:relative;margin-top:17px;min-height:var(--h-panel);
   display:flex;flex-direction:column}
 .t-tab{position:absolute;top:-17px;left:-1.5px;background:var(--masthead);color:var(--paper);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   padding:3px 14px;border-radius:6px 6px 0 0}
 .t-title{font-size:17px;font-weight:700;margin:2px 0 11px}
 .t-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--fm-rule);font-size:14.5px}
@@ -613,10 +613,10 @@ a.card-tab:hover .t-title{color:var(--red)}
    in it still reads straight down its left edge. */
 .k-date{background:var(--masthead);color:var(--paper);padding:10px 13px;text-align:center;min-width:94px;
   display:flex;flex-direction:column;justify-content:center;flex:none}
-.k-date .mo{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+.k-date .mo{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .k-date .dy{font-family:var(--mono);font-size:26px;line-height:1.12;font-weight:500}
 /* .card-stub.window  ·  a date that is not a day. ALL MONTH, THURSDAYS. */
-.k-date .wd{font-family:var(--mono);font-size:11px;line-height:1.3;letter-spacing:.09em;
+.k-date .wd{font-family:var(--mono);font-size:13px;line-height:1.3;letter-spacing:.06em;
   text-transform:uppercase;padding-top:3px}
 /* .card-stub.today  ·  the date block goes red. One row on a page can have it,
    and only on the day itself. */
@@ -653,20 +653,20 @@ a.card-tab:hover .t-title{color:var(--red)}
    word. 44px tall, which is the floor in CLAUDE.md. */
 .k-more{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;
   min-height:44px;padding-top:6px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--red);
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--red);
   text-decoration:none}
 .k-more:hover{text-decoration:underline}
 
 /* A note on a stub that has moved off its usual date. Small, ruled off, and it
    says why. The Brookside council meeting is the one that does this. */
 .k-shift{margin-top:6px;padding-top:6px;border-top:1px solid var(--fm-rule);
-  font-family:var(--mono);font-size:11px;line-height:1.45;color:var(--fm-muted)}
+  font-family:var(--mono);font-size:13px;line-height:1.45;color:var(--fm-muted)}
 
 .card-stub.story .k-bd{padding:12px 16px}
 .card-stub.story .k-top{gap:10px;margin-bottom:6px}
 .card-stub.story h3{margin:0;font-size:16.5px;line-height:1.34}
 .card-stub.story:hover h3{color:var(--red)}
-.k-src{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--fm-muted)}
+.k-src{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--fm-muted)}
 
 /* .story-set  ·  one story, more than one outlet
 
@@ -681,8 +681,8 @@ a.card-tab:hover .t-title{color:var(--red)}
 .story-set > .card-stub,.story-set > .card-lead{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .story-also{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:0;padding:0 16px;
   background:var(--card);border:1px solid var(--fm-rule);border-top:0;
-  border-radius:0 0 var(--fm-card-r) var(--fm-card-r);font-family:var(--mono);font-size:12px}
-.story-also .sa-k{color:var(--fm-muted);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+  border-radius:0 0 var(--fm-card-r) var(--fm-card-r);font-family:var(--mono);font-size:13px}
+.story-also .sa-k{color:var(--fm-muted);letter-spacing:.06em;text-transform:uppercase;font-size:13px}
 .story-also a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);text-decoration:none}
 .story-also a:hover{text-decoration:underline}
 
@@ -700,7 +700,7 @@ a.card-tab:hover .t-title{color:var(--red)}
    image sets the height and the ratio is lost. */
 .p-img{aspect-ratio:16/9;min-height:0;position:relative;overflow:hidden;background:var(--paper);
   border-bottom:1px solid var(--fm-rule);
-  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--fm-muted)}
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--fm-muted)}
 .p-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .p-bd{display:flex;flex:1}
 .p-lf{flex:1;padding:13px 15px;border-right:1px solid var(--fm-rule);min-width:0}
@@ -716,9 +716,9 @@ a.card-tab:hover .t-title{color:var(--red)}
 .p-rt{width:116px;padding:13px 12px;display:flex;flex-direction:column;align-items:stretch;
   justify-content:flex-start;gap:7px;flex:none}
 .p-stamp{min-height:38px;padding:7px 6px;border:1.5px dashed var(--fm-rule);border-radius:3px;display:flex;
-  align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;letter-spacing:.07em;
+  align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;letter-spacing:.07em;
   color:var(--fm-muted);text-align:center;line-height:1.25}
-.p-yr{font-family:var(--mono);font-size:11px;color:var(--red);text-align:center}
+.p-yr{font-family:var(--mono);font-size:13px;color:var(--red);text-align:center}
 
 /* The postcard is a link wherever the picture leads somewhere, the gallery
    from the front page being the case that matters. Mirrors a.card-tab. */
@@ -732,7 +732,7 @@ a.card-post:hover .p-lf h3{color:var(--red)}
 .card-packet{background:var(--card);border:1.5px solid var(--masthead);border-radius:var(--fm-card-r);
   overflow:hidden;display:grid;grid-template-rows:auto auto auto 1fr}
 .s-top{background:var(--red);color:#fff;padding:9px 14px 11px;text-align:center}
-.s-top .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;opacity:.87}
+.s-top .k{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.87}
 .s-top h3{margin:3px 0 0;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .s-win{aspect-ratio:4/3;background:var(--paper);
   display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;color:var(--fm-muted)}
@@ -753,7 +753,7 @@ a.card-post:hover .p-lf h3{color:var(--red)}
    photograph, and the row shares the strip's height below so that a long
    credit wrapping to two lines cannot push one packet's rows a line under its
    neighbour's. That is the stagger the gauge tiles were just cured of. */
-.s-credit{margin:0;padding:8px 14px;font-family:var(--mono);font-size:11px;line-height:1.5;
+.s-credit{margin:0;padding:8px 14px;font-family:var(--mono);font-size:13px;line-height:1.5;
   color:var(--fm-muted);border-bottom:1.5px solid var(--masthead);background:var(--card)}
 .s-credit a{color:var(--fm-muted);text-decoration:underline;text-underline-offset:2px}
 .s-credit a:hover{color:var(--red)}
@@ -769,16 +769,16 @@ a.card-post:hover .p-lf h3{color:var(--red)}
   position:relative;min-height:var(--h-panel);display:flex;flex-direction:column}
 .b-hole{position:absolute;top:12px;right:14px;width:15px;height:15px;border-radius:50%;
   background:var(--paper);box-shadow:inset 0 0 0 2px var(--masthead)}
-.b-num{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#D9C9A8}
+.b-num{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#D9C9A8}
 .b-name{font-size:19px;font-weight:800;margin:4px 0 1px;letter-spacing:-.012em;padding-right:26px}
-.b-latin{font-family:var(--mono);font-size:11.5px;color:#BBA985;margin-bottom:11px}
+.b-latin{font-family:var(--mono);font-size:13px;color:#BBA985;margin-bottom:11px}
 .b-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-.b-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
+.b-tag{font-family:var(--mono);font-size:13px;letter-spacing:.07em;text-transform:uppercase;
   border:1px solid #7A6444;color:#E4D8BE;padding:2px 8px;border-radius:99px}
 .b-tag.on{background:var(--red);border-color:var(--red);color:#fff}
 .b-line{font-size:14px;color:#DCCEB3;line-height:1.5}
 .b-foot{margin-top:auto;padding-top:10px;border-top:1px solid #5C4A31;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#BBA985}
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#BBA985}
 
 /* ---------------------------------------------------------------------------
    08  NOTICE  .card-notice / .card-notice.info  ·  full width
@@ -788,13 +788,13 @@ a.card-post:hover .p-lf h3{color:var(--red)}
    --------------------------------------------------------------------------- */
 .card-notice{background:var(--card);border:1px solid var(--fm-rule);border-left:5px solid var(--red);
   border-radius:0 var(--fm-card-r) var(--fm-card-r) 0;padding:14px 17px}
-.n-kick{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+.n-kick{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--red);margin:0 0 4px}
 .card-notice h3{margin:0 0 5px;font-size:17px;font-weight:700;line-height:1.3}
 .card-notice p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink2)}
 /* The rule above is stronger than .n-kick alone and was setting the label as big as the words. */
-.card-notice .n-kick{font-size:11px;color:var(--red);margin:0 0 4px}
-.n-src{font-family:var(--mono);font-size:11px;color:var(--fm-muted);margin-top:9px}
+.card-notice .n-kick{font-size:13px;color:var(--red);margin:0 0 4px}
+.n-src{font-family:var(--mono);font-size:13px;color:var(--fm-muted);margin-top:9px}
 .n-src a{color:inherit}
 .card-notice.info{border-left-color:var(--masthead)}
 .card-notice.info .n-kick{color:var(--masthead)}
@@ -808,10 +808,10 @@ a.card-post:hover .p-lf h3{color:var(--red)}
   text-decoration:none;display:flex;flex-direction:column;min-height:var(--h-panel);position:relative;overflow:hidden}
 .card-quiz::after{content:"";position:absolute;right:-28px;bottom:-28px;width:104px;height:104px;
   border-radius:50%;background:var(--red);opacity:.22}
-.q-kick{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#D9C9A8}
+.q-kick{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#D9C9A8}
 .card-quiz h3{margin:8px 0 6px;font-size:23px;font-weight:800;line-height:1.18;letter-spacing:-.02em;color:#fff;position:relative}
 .card-quiz p{margin:0;font-size:16.5px;color:#DCCEB3;line-height:1.5;position:relative}
-.q-go{margin-top:auto;padding-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+.q-go{margin-top:auto;padding-top:14px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:#fff;position:relative}
 a.card-quiz:hover{text-decoration:none}
 
@@ -834,13 +834,13 @@ a.card-quiz:hover{text-decoration:none}
 .card-feature::after{content:"";position:absolute;right:-46px;top:-46px;width:168px;height:168px;
   border-radius:50%;background:var(--red);opacity:.22;pointer-events:none}
 .card-feature > *{position:relative;z-index:1}
-.cf-kick{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#D9C9A8}
+.cf-kick{margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#D9C9A8}
 .card-feature h2,.card-feature h3{margin:7px 0 8px;font-size:26px;font-weight:800;line-height:1.18;
   letter-spacing:-.02em;color:#fff}
 .cf-lede{margin:0;font-size:16.5px;line-height:1.5;color:#DCCEB3;max-width:none}
 .cf-lede + .cf-lede{margin-top:10px}
 .cf-foot{margin:18px 0 0;padding-top:14px;border-top:1px solid #5C4A31;font-size:16.5px;line-height:1.55;color:#BBA985}
-.cf-src{margin:14px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.cf-src{margin:14px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.04em}
 .cf-src a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 /* A feature panel that is a door, the news page's edition card. Tappable over
    its whole face, with the destination named at the foot the way .d-go names
@@ -866,7 +866,7 @@ a.card-quiz:hover{text-decoration:none}
 a.card-feature{display:block;text-decoration:none;color:var(--paper)}
 a.card-feature:hover{text-decoration:none}
 a.card-feature:hover .cf-go{text-decoration:underline}
-.cf-go{margin:14px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#fff}
+.cf-go{margin:14px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#fff}
 /* .ed-verdict  ·  how a forecast call did
 
    The same pill as the fishing desk's .fx-verdict: green for right, red for a
@@ -877,10 +877,10 @@ a.card-feature:hover .cf-go{text-decoration:underline}
    On a .card-feature it takes the panel's own colour, for the reason decision
    65 gives for a chip on the red bar: green and red on the masthead brown are
    a vibration, and the word inside already says which it is. */
-.ed-verdict{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;
+.ed-verdict{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;
   text-transform:uppercase;padding:3px 10px;border-radius:99px;white-space:nowrap;border:1px solid transparent;
   line-height:1.4;vertical-align:middle}
-.ed-right{background:rgba(42,122,58,.12);color:#2a7a3a;border-color:rgba(42,122,58,.3)}
+.ed-right{background:rgba(42,122,58,.12);color:#1f6430;border-color:rgba(42,122,58,.3)}
 .ed-wrong{background:rgba(200,16,46,.08);color:#C8102E;border-color:rgba(200,16,46,.26)}
 .ed-none{background:rgba(80,44,8,.06);color:#6B6156;border-color:#DDCFB8}
 .card-feature .ed-verdict{background:rgba(242,232,213,.1);color:#fff;border-color:rgba(242,232,213,.3)}
@@ -888,7 +888,7 @@ a.card-feature:hover .cf-go{text-decoration:underline}
    between the two calls and never strands a pill away from its name. */
 .ed-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
 .ed-call{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.ed-who{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fm-muted)}
+.ed-who{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fm-muted)}
 .card-feature .ed-who{color:#D9C9A8}
 
 @media(max-width:600px){
@@ -946,14 +946,14 @@ a.card-feature:hover .cf-go{text-decoration:underline}
 .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
   border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:16px}
 .hd h1,.hd h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.hd time,.hd .hd-note{font-family:var(--mono);font-size:12px;color:var(--fm-muted)}
-.hd a{font-family:var(--mono);font-size:11.5px;color:var(--red);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.hd time,.hd .hd-note{font-family:var(--mono);font-size:13px;color:var(--fm-muted)}
+.hd a{font-family:var(--mono);font-size:13px;color:var(--red);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
 .hd a:hover{text-decoration:underline}
 /* The link is small type and the thumb is not. This is the 44px, and it draws
    nothing. */
 .hd a{position:relative}
 .hd a::after{content:"";position:absolute;inset:-14px -8px}
-.card-tab .t-src{margin:10px 0 0;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--fm-muted,#6B6156)}
+.card-tab .t-src{margin:10px 0 0;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--fm-muted,#6B6156)}
 .card-tab .t-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* The front page's From the record card. Its tab sits 17px above the card,
    so the card needs room under the section rule. */

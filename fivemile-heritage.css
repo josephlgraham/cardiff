@@ -70,7 +70,7 @@
    fivemile-cards.css because one page uses it, which is the rule at the top
    of that file read the other way round. No italics anywhere on this site, so
    this is a span rather than the <i> the shape suggests. */
-.t-mark{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--red);
+.t-mark{font-family:var(--mono);font-size:13px;font-weight:400;color:var(--red);
   vertical-align:super;line-height:1;margin-left:2px}
 
 /* ---------------------------------------------------------------------------
@@ -218,7 +218,7 @@
   height:auto;border-radius:6px}
 .hub-plate .ch-fig img.crop-top{object-position:center top}
 
-.hub-span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+.hub-span{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--fm-muted)}
 
 /* The rung number, and the reason the ladder reads as one. Big enough to
@@ -234,7 +234,7 @@
    is the honest part: three entries and eleven entries should not look the
    same from out here. */
 .hub-go{display:flex;align-items:center;gap:9px;margin-top:15px;min-height:44px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
 .hub-arrow{display:inline-block;transition:transform var(--ease)}
 .hub-count{color:var(--fm-muted);letter-spacing:.06em}
 .hub-count::before{content:"\00b7";margin-right:9px}
@@ -259,7 +259,7 @@
 .ch-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-bottom:22px}
 .ch-no{font-family:var(--mono);font-size:42px;line-height:.82;font-weight:500;color:var(--red);
   letter-spacing:-.03em}
-.ch-span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.17em;
+.ch-span{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--fm-muted);margin-bottom:5px}
 .ch-title{font-size:30px;font-weight:800;letter-spacing:-.022em;line-height:1.04;margin:0}
 
@@ -286,7 +286,7 @@
 .ch-fig img{display:block;width:100%;height:auto;background:var(--paper)}
 .ch-fig figcaption{padding:11px 14px 12px;font-size:16px;line-height:1.5;color:var(--ink2);
   border-top:1px solid var(--fm-rule)}
-.fig-credit{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;
+.fig-credit{display:block;margin-top:6px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--fm-muted);line-height:1.5}
 .fig-credit a{color:inherit;text-decoration:underline;text-decoration-color:var(--fm-rule);
   text-underline-offset:2px}
@@ -364,7 +364,7 @@
    badge stays masthead brown on every row and the color on the line is the
    tag's alone. */
 .hz-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.hz-when{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+.hz-when{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--red);white-space:nowrap}
 
 .hz-title{display:block;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.012em;
@@ -422,7 +422,7 @@
     padding-top:24px;
     padding-bottom:24px;
   }
-  #along-the-creek .hz-list:not(.is-mosaic) .hz-id{grid-column:1;position:sticky;top:var(--masthead-offset,232px)}
+  #along-the-creek .hz-list:not(.is-mosaic) .hz-id{grid-column:1;position:sticky;top:var(--masthead-offset,90px)}
   #along-the-creek .hz-list:not(.is-mosaic) .hz-id .hz-top{margin-bottom:6px}
   #along-the-creek .hz-list:not(.is-mosaic) .hz-id .hz-title{font-size:20px}
   #along-the-creek .hz-list:not(.is-mosaic) .hz-note,
@@ -432,7 +432,7 @@
 
 /* The source line. Mono, quiet, and under every single entry, because a fact
    on this page with no source is a fact this page should not be running. */
-.hz-src{margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--fm-muted);line-height:1.5}
+.hz-src{margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--fm-muted);line-height:1.5}
 .hz-src a{color:inherit;text-decoration:underline;text-decoration-color:var(--fm-rule);
   text-underline-offset:2px}
 .hz-src a:hover{color:var(--red);text-decoration-color:var(--red)}
@@ -480,7 +480,7 @@
 .ch-nav.top{margin-bottom:22px;gap:0;background:var(--card);border:1px solid var(--fm-rule);
   border-radius:var(--fm-card-r,14px);overflow:hidden}
 .ch-nav.top .chn,.ch-nav.top .chn-hub{display:flex;align-items:center;gap:8px;min-height:44px;
-  padding:10px 15px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--fm-muted);
+  padding:10px 15px;font-family:var(--mono);font-size:13px;letter-spacing:.07em;color:var(--fm-muted);
   transition:color var(--ease),background var(--ease)}
 .ch-nav.top .chn-hub{border-left:1px solid var(--fm-rule);border-right:1px solid var(--fm-rule)}
 .ch-nav.top a:hover{background:var(--paper)}
@@ -505,8 +505,8 @@
 .ch-nav.foot .chn:hover,.ch-nav.foot .chn-hub:hover{border-color:var(--masthead)}
 .ch-nav.foot .chn:hover .chn-name,.ch-nav.foot .chn-hub:hover b{color:var(--red)}
 .ch-nav.foot .chn-next{text-align:right;align-items:flex-end}
-.ch-nav.foot .chn-dir,.ch-nav.foot .chn-hub i{font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--fm-muted);font-style:normal}
+.ch-nav.foot .chn-dir,.ch-nav.foot .chn-hub i{font-family:var(--mono);font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--fm-muted);font-style:normal}
 .ch-nav.foot .chn-name,.ch-nav.foot .chn-hub b{font-size:16.5px;font-weight:700;line-height:1.25;
   letter-spacing:-.01em;transition:color var(--ease)}
 
@@ -521,7 +521,7 @@
   border:1px solid var(--fm-rule);border-radius:var(--fm-card-r,14px);
   font-size:16.5px;line-height:1.6;color:var(--fm-muted)}
 .src-note > p{max-width:none}
-.src-note strong{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+.src-note strong{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink);margin-bottom:9px;font-weight:500}
 .src-note p{margin:0 0 12px}
 .src-note p:last-of-type{margin-bottom:0}
@@ -627,7 +627,7 @@
 .is-mosaic .t-big .hz-tease{-webkit-line-clamp:7;font-size:16.5px}
 .is-mosaic .hz-more{display:none}
 .is-mosaic .hz-open::after{content:"";position:absolute;inset:-6px 0}
-.is-mosaic .hz-open{position:relative;margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+.is-mosaic .hz-open{position:relative;margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--red);background:none;border:none;text-align:left;cursor:pointer;min-height:32px;padding-left:0}
 .is-mosaic .hz-next .hz-when::after{content:" \00b7  next door"}
 /* Two tiles across on a phone leaves no room for both on one line. */
@@ -637,3 +637,9 @@
 .is-mosaic .is-open .hz-more{display:block;max-height:70vh;overflow:auto;padding-right:6px;margin-top:6px;overscroll-behavior:contain}
 .is-mosaic .is-open .hz-title{font-size:24px}
 .is-mosaic .is-open .hz-note{max-width:68ch}
+
+/* The smallest phones. Three cells of 13px type only fit with less air. */
+@media(max-width:360px){
+  .ch-nav.top .chn,.ch-nav.top .chn-hub{padding:10px 5px}
+  .ch-nav.top .chn-dir,.ch-nav.top .chn-hub i{letter-spacing:0!important}
+}

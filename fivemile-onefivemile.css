@@ -9,7 +9,7 @@
 @media (min-width:760px){.ofm-clip{grid-template-columns:280px minmax(0,1fr);align-items:stretch}}
 .ofm-paper{margin:0;background:#fbfaf6;border:1px solid #DDCFB8;border-radius:14px;padding:16px}
 .ofm-paper img{display:block;width:100%;max-width:306px;height:auto;margin:0 auto;mix-blend-mode:multiply}
-.ofm-paper figcaption{margin-top:10px;font-family:var(--mono);font-size:11px;color:#7a6650;text-align:center}
+.ofm-paper figcaption{margin-top:10px;font-family:var(--mono);font-size:13px;color:#6b5842;text-align:center}
 .ofm-clip-bd p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
 .ofm-quote{font-weight:800;font-size:1.6rem!important;line-height:1.15!important;color:#1C1208!important;letter-spacing:-0.02em;margin:0 0 12px}
 
@@ -73,16 +73,16 @@
 .ofm-lbl{font:700 30px 'Plus Jakarta Sans',sans-serif;fill:#1C1208;text-anchor:middle;paint-order:stroke;stroke:#FAF6EE;stroke-width:6px;stroke-linejoin:round;cursor:pointer;opacity:0;transition:opacity .2s}
 .ofm-lbl.is-home,.ofm-lbl.is-on{opacity:1}
 .ofm-lbl.is-on{fill:#fff;stroke:#7d0a1d}
-.ofm-credit{font:400 16px var(--mono);fill:#7a6650;text-anchor:end;pointer-events:none}
+.ofm-credit{font:400 16px var(--mono);fill:#6b5842;text-anchor:end;pointer-events:none}
 .ofm-total{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:4px solid #C8102E;margin-bottom:10px}
 .ofm-num{font-weight:800;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1;letter-spacing:-0.03em;color:#1C1208}
 .ofm-unit{font-size:16px;color:#4a3418}
 .ofm-rank{font-size:16.5px!important;color:#1C1208!important;font-weight:600;line-height:1.45;margin:0 0 12px!important}
 .ofm-dl{margin:0;display:grid;gap:0}
 .ofm-dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #DDCFB8}
-.ofm-dl dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a6650;align-self:center}
+.ofm-dl dt{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6b5842;align-self:center}
 .ofm-dl dd{margin:0;font-weight:700;font-size:17px;color:#1C1208;text-align:right}
-.ofm-mixhd{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a6650;margin:16px 0 8px!important}
+.ofm-mixhd{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6b5842;margin:16px 0 8px!important}
 .ofm-mix{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#DDCFB8}
 .ofm-mix span{display:block;height:100%;transition:width .4s}
 .m0{background:#d9c7a7}.m1{background:#3D2810}.m2{background:#C8102E}.m3{background:#2f6f9a}
@@ -91,10 +91,10 @@
 .ofm-key i{width:12px;height:12px;border-radius:3px;flex:none}
 .ofm-key b{margin-left:auto;color:#1C1208}
 .ofm-last{margin-top:14px!important}
-.ofm-none{font-size:2rem;color:#7a6650;margin:0}
+.ofm-none{font-size:2rem;color:#6b5842;margin:0}
 .ofm-places{display:flex;flex-wrap:wrap;gap:8px}
 .ofm-place{min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid #DDCFB8;background:#FAF6EE;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#3D2810;cursor:pointer;display:flex;align-items:center;gap:8px}
-.ofm-place b{font:400 12px var(--mono);color:#7a6650}
+.ofm-place b{font:400 13px var(--mono);color:#6b5842}
 .ofm-place.is-on{background:#C8102E;border-color:#C8102E;color:#fff}
 .ofm-place.is-on b{color:#ffe3e7}
 
@@ -122,13 +122,13 @@
 /* The ladder. Every rung is placed by transform, so a tap slides the new town
    past its neighbors. The window shows seven rungs, or three on a phone. It
    follows the new town, and it scrolls to every other one. */
-.ofm-ladder .ofm-mixhd{margin:0 0 8px!important;font-weight:400;font-size:11.5px;letter-spacing:0;text-transform:none}
+.ofm-ladder .ofm-mixhd{margin:0 0 8px!important;font-weight:400;font-size:13px;letter-spacing:0;text-transform:none}
 .ofm-rungs{position:relative;height:294px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b39b74 transparent;scrollbar-gutter:stable}
 .ofm-rungs:focus-visible{outline:2px solid #C8102E;outline-offset:2px;border-radius:10px}
 .ofm-run{position:relative;overflow:hidden}
 @media (max-width:899px){.ofm-rungs{height:126px}.ofm-ladder .ofm-mixhd{margin-bottom:4px!important}}
 .ofm-rung{position:absolute;left:0;right:0;top:0;height:42px;display:grid;grid-template-columns:26px 124px minmax(0,1fr) 66px;gap:8px;align-items:center;padding:0 8px;border-radius:10px;font-size:16px;color:#4a3418;transition:transform .6s cubic-bezier(.3,.9,.3,1),opacity .4s}
-.ofm-rung i{font:400 12px var(--mono);color:#7a6650;text-align:right}
+.ofm-rung i{font:400 13px var(--mono);color:#6b5842;text-align:right}
 .ofm-rung b{font-weight:600;white-space:nowrap}
 .ofm-rung em{font-style:normal;font-weight:600;text-align:right}
 .ofm-rung u{display:block;height:12px;border-radius:6px;background:#d9c7a7;text-decoration:none;min-width:3px;transition:width .6s}
@@ -171,7 +171,7 @@
 .ofm-snake{display:grid;gap:14px;margin-bottom:18px}
 .ofm-snake figure{margin:0}
 .ofm-snake img{display:block;width:100%;max-width:260px;height:auto;margin:0 auto;border-radius:8px}
-.ofm-snake figcaption{margin-top:8px;font-family:var(--mono);font-size:12px;color:#7a6650;text-align:center}
+.ofm-snake figcaption{margin-top:8px;font-family:var(--mono);font-size:13px;color:#6b5842;text-align:center}
 .ofm-snake p{font-size:16.5px;color:#4a3418;line-height:1.55;margin:0 0 12px}
 /* The gap sets the snake's words on the same left edge as Foreman's below. */
 @media (min-width:760px){.ofm-snake{grid-template-columns:260px minmax(0,1fr);gap:38px;align-items:start}}

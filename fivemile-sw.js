@@ -322,7 +322,9 @@
 // v161 adds the state's germ tests to What goes in. See DECISIONS.md 131.
 // v162 stops links into a page from landing under the masthead, and mends
 // other small things. See DECISIONS.md 132.
-const CACHE_NAME = 'fivemile-v162';
+// v163 lets the name scroll away, and sets no type smaller than 13px.
+// See DECISIONS.md 135.
+const CACHE_NAME = 'fivemile-v163';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

@@ -239,7 +239,7 @@ function submitCalendarDate(){
   window.location.href='mailto:'+'news@fivemile.now'+'?subject='+subject+'&body='+body;
   /* What was typed stays put. Not every computer has a mail app to open, and
      clearing the form threw the reader's words away with nothing sent. */
-  status.textContent='Your mail app should be opening now.';
+  status.innerHTML='Your mail app should be opening now. If nothing opened, write to <a href="mailto:news@fivemile.now">news@fivemile.now</a>.';
 }
 </script>
 <script defer src="fivemile-season-data.js"></script>

@@ -7363,3 +7363,30 @@ and that names the place the same way.
 
 Heritage chapters, editions, About, Privacy and the sign up page kept their
 titles. A new main page gets a title that names the place it is about.
+
+## 135. The name scrolls away, and nothing is smaller than 13px
+**Decided:** 27 December 2026, at Joe's word, from the same check as 132.
+
+**The masthead.** It held 218px of a phone screen, and nearly half of one turned
+sideways. Now the name and the creek reading scroll off with the page, and the menu
+and the red strip stop at the top, 76px in all. It is done with a negative sticky
+`top`, `--masthead-tuck`, and not by changing the height, so nothing on the page
+jumps. `centerActiveTab()` moves the menu sideways only. It used `scrollIntoView`,
+which now moved the page as well and stopped a link partway to its spot.
+
+**Small type.** Labels, dates, badges and sources ran from 9 to 12.5px. They are 13
+now, with the letters a little closer together so they take up about the same room.
+The line under the wordmark and the numbers inside charts stay as they were.
+
+**Color.** The green and gold words are darker, so they pass AA. The dots, bars and
+borders keep the old gold. Links in the source notes are underlined, because the
+red and the gray beside it are the same darkness.
+
+**Dates.** The cards on the front page and News show the whole sentence. They used to
+stop at two lines, which cut a council meeting off before the place.
+
+**Search.** Nothing found says "We don't have anything on that yet." It is the one
+exception to an empty state being a dash, because the reader asked a question.
+
+**Send a date in.** Not every computer has a mail app, so after the button it also
+gives the address to write to.
