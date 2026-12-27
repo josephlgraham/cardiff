@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview prints them, check tests the key, post puts them up, say posts the words below'
+        description: 'preview prints them, check tests the key, post puts them up, say posts the words below, refresh has Facebook read our pages again'
         required: true
         default: preview
         type: choice
-        options: [preview, check, post, say]
+        options: [preview, check, post, say, refresh]
       say:
         description: 'For say only: the words. Put a | where a new paragraph starts.'
         required: false
@@ -44,7 +44,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
         with:
-          ref: main
+          # refresh posts and records nothing, so it can be tried on a branch.
+          ref: ${{ github.event.inputs.mode == 'refresh' && github.ref_name || 'main' }}
 
       - name: Set up Node
         uses: actions/setup-node@v5

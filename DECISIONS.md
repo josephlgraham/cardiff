@@ -7130,5 +7130,10 @@ clean. Its source is `docs/fivemile-share-card.html`. It has a new name because
 Facebook holds on to a picture by its address. The old file stays, because links
 people already shared point at it.
 
+A new picture isn't enough by itself. Facebook also keeps a copy of each page, so
+the About page still showed the old card after this went live. Run the Post to
+Facebook workflow with `refresh` after changing a page's title or picture, and
+Facebook reads every page in `sitemap.xml` again.
+
 **Revisit if:** Facebook still shows it soft. It makes its own copy of every
 picture, and that part is out of our hands.
