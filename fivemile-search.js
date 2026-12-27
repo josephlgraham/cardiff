@@ -2724,7 +2724,10 @@
      ------------------------------------------------------------------------- */
   function pageRecords(html, path) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
-    var title = String(doc.title || '').replace(/\s*·\s*FIVEMILE\s*$/, '').trim();
+    /* The share title is the page's short name. The title tag also names the
+       place for search engines, which is too long for a door here. */
+    var og = doc.querySelector('meta[property="og:title"]');
+    var title = String((og && og.getAttribute('content')) || doc.title || '').replace(/\s*·\s*FIVEMILE\s*$/, '').trim();
     if (!title || /^FIVEMILE\b/.test(title)) title = 'Front page';
     var main = doc.querySelector('main') || doc.body;
     if (!main) return [];

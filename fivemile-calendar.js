@@ -353,7 +353,7 @@
       rows.innerHTML = items.length ? monthHtml(items, m, today) : '<div class="empty">&mdash;</div>';
     }
 
-    document.title = C.MONTH_FULL[m.month - 1] + " " + m.year + " · Calendar · FIVEMILE";
+    document.title = C.MONTH_FULL[m.month - 1] + " " + m.year + " events in Graysville, Cardiff, and Brookside · FIVEMILE";
 
     /* Somebody arriving on a link to March lands on March. Somebody stepping
        from August to September, with the control already in front of them,
