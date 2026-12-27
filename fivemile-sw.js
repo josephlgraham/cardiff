@@ -315,7 +315,8 @@
 // v155 rewords the worst part and takes up the score of 99 on the road page.
 // See DECISIONS.md 108.
 // v156 adds the Town hall page. See DECISIONS.md 127.
-const CACHE_NAME = 'fivemile-v156';
+// v157 opens Town hall on the area. See DECISIONS.md 127.
+const CACHE_NAME = 'fivemile-v157';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
