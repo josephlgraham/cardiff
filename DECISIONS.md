@@ -7135,5 +7135,11 @@ the About page still showed the old card after this went live. Run the Post to
 Facebook workflow with `refresh` after changing a page's title or picture, and
 Facebook reads every page in `sitemap.xml` again.
 
-**Revisit if:** Facebook still shows it soft. It makes its own copy of every
-picture, and that part is out of our hands.
+The same afternoon it was still fuzzy. Facebook makes its own small JPEG of any
+picture, PNG or not, and thin light letters on dark brown come out speckled. We
+can't stop that, so the card changed instead. `fivemile-card-bold.png` has a
+bigger nameplate, a thick creek line, and no small print. Facebook prints the web
+address under the picture anyway. It is the card every page uses now.
+
+**Revisit if:** the words get hard to read again. Before adding anything to the
+card, shrink it to about 520 pixels across, save it as a rough JPEG, and look.
