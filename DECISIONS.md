@@ -7115,9 +7115,17 @@ what's worth a post and not a flood stage, because this gauge doesn't have one.
 and one old name, from the Old Farmer's Almanac, which the post names. The Harvest
 and Hunter's moons are worked out from the equinox and not from the month.
 
-**The night sky and the garden** get one post a month each, in words the site
-already uses. Each has a day picked to suit what it says, and four days to find
-room, so a council date never loses its place to a tomato.
+**The night sky, the garden, and animals to look out for** get one post a month
+each, in words the site already uses. So does one fieldcraft tip, with its source
+named. Each has a day picked to suit what it says, and four days to find room, so
+a council date never loses its place to a tomato. None of them runs on a holiday.
+
+**Joe asked for anything else on the site that makes sense.** That added the
+holiday messages the red strip carries, the first day of each season, the
+county's drop-off days, and our station's first freeze and first 90 degree day. A
+first is left out if the station missed a day before it. Left out on purpose:
+hunting seasons, a big rain day from our station, because its counter has doubled
+rain before, and wildlife sightings, because they can show where an animal is.
 
 **The history posts** say "In the paper on this day" when the date is the day the
 item was printed, because the thing itself may have happened days before.
