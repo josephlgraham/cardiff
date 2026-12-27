@@ -7390,3 +7390,25 @@ exception to an empty state being a dash, because the reader asked a question.
 
 **Send a date in.** Not every computer has a mail app, so after the button it also
 gives the address to write to.
+
+## 136. Bing hears when a page changes
+**Decided:** 27 December 2026, at Joe's word, after he set up Bing Webmaster
+Tools by importing the site from Google Search Console.
+
+Bing is the index that ChatGPT search and Copilot lean on, and it had nothing
+of ours. Bing and a few other search engines share IndexNow: a site sends the
+addresses of pages that changed, and they read them within hours.
+
+`.github/workflows/ping-indexnow.yml` runs after a push to main that changes a
+page and sends `scripts/ping-indexnow.mjs` those pages. Only pages in
+`sitemap.xml` go, so the old stubs and unlisted pages never do. A manual run
+with "all" sends every listed page once. A failed ping is logged and the run
+still passes.
+
+`fivemile-indexnow.txt` holds the key. It is public on purpose: IndexNow checks
+that our own site serves it. Do not delete it. The script reads the key from that file, so a new key
+only means writing a new one there.
+
+Pages that the scheduled data jobs rewrite do not trigger it, because GitHub
+does not start one workflow from another's push. The sitemap in Bing Webmaster
+Tools covers those.
