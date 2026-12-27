@@ -8,6 +8,7 @@
      node scripts/post-social.mjs --post                 post today's, whatever autoPost says
      node scripts/post-social.mjs --say                  post the words in SAY, written by hand, with a link to SAY_LINK
      node scripts/post-social.mjs --refresh              have Facebook read every page in sitemap.xml again, post nothing
+     node scripts/post-social.mjs --read                 print the last ten days off the Page itself, post nothing
 
    WHAT IT IS. Once a morning this reads files the site already keeps and puts
    at most two posts on the Page. Every sentence is written below and filled by
@@ -626,6 +627,23 @@ async function refresh() {
   console.log('Facebook read ' + urls.length + ' pages again. Nothing was posted.');
 }
 
+/* What a reader sees on the Page, beside what we have down as posted. Used by
+   the weekly look at whether posts went up and had their facts right. It says
+   what went wrong and does not fail, because a failed run sends mail. */
+async function readBack(posted) {
+  const since = Date.now() - 10 * DAY;
+  const page = await pageKey();
+  const res = await graph(page.id + '/posts?' + new URLSearchParams({
+    fields: 'id,created_time,message,permalink_url', since: String(Math.floor(since / 1000)), limit: '50'
+  }), { headers: { Authorization: 'Bearer ' + page.token } });
+  const up = res.data || [];
+  for (const p of up) console.log('--- ' + p.created_time + ' ' + p.id + '\n' + (p.message || '(no words)') + '\n' + (p.permalink_url || '') + '\n');
+  const ids = new Set(up.map((p) => p.id));
+  const gone = posted.filter((p) => Date.parse(p.at) > since && !ids.has(p.id));
+  gone.forEach((p) => console.log('NOT ON THE PAGE: ' + p.key + ', recorded ' + p.at));
+  console.log(up.length + ' on the Page in ten days, ' + gone.length + ' recorded and not there.');
+}
+
 /* ---------- main ---------- */
 const has = (name) => process.argv.includes(name);
 function arg(name) {
@@ -661,6 +679,10 @@ async function main() {
   if (has('--refresh')) return refresh();
   const state = await readJson(STATE_FILE, { autoPost: false, posted: [] });
   const posted = state.posted || [];
+  if (has('--read')) {
+    try { await readBack(posted); } catch (error) { console.log('COULD NOT READ THE PAGE: ' + error.message); }
+    return;
+  }
   const shared = await loadShared();
   if (has('--preview')) return preview(shared, posted);
   if (!state.autoPost && !has('--post') && !has('--say')) {

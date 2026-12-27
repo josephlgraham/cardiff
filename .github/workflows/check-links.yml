@@ -1,0 +1,31 @@
+name: Check Links
+
+# Looks for dead links and for numbers on Who to call that an office's own page
+# no longer prints. It writes its answer in the log and nowhere else, opens no
+# issue, and never fails over what it finds. Started once a month from outside,
+# and whenever the script changes. See DECISIONS.md 129.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/check-links.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Check links and numbers
+        run: node scripts/check-links.mjs
