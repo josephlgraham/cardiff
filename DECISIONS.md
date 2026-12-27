@@ -7410,5 +7410,5 @@ that our own site serves it. Do not delete it. The script reads the key from tha
 only means writing a new one there.
 
 Pages that the scheduled data jobs rewrite do not trigger it, because GitHub
-does not start one workflow from another's push. The sitemap Joe submitted in
-Bing covers those.
+does not start one workflow from another's push. The sitemap in Bing Webmaster
+Tools covers those.
