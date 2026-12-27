@@ -350,6 +350,24 @@ function keepingUpSection(ed, permits, notes) {
   return card(out.join(''));
 }
 
+/* One plant or animal from the field guide for the month ahead, picked by hand
+   in fivemile-letter-lookout.json. The name, the photo and its credit come
+   from the guide, so the letter and the guide never disagree. A month with
+   no pick has no card. */
+function lookoutSection(monthKey, pick, guide) {
+  if (!pick || !guide) return '';
+  const sp = (guide.species || []).find((x) => x.id === pick.guide);
+  if (!sp) return '';
+  const ph = (sp.photos || [])[pick.photo || 0];
+  const img = ph && pick.img ? '<img src="' + esc(SITE + pick.img) + '" width="100%" alt="' + esc(ph.alt || sp.name) +
+    '" style="display:block;width:100%;max-width:556px;height:auto;border:0;border-radius:10px;margin:6px 0 6px;">' : '';
+  const credit = ph ? '<p style="' + S.small + 'margin:0 0 4px;">Photo: <a href="' + esc(ph.url) + '" style="color:' + C.soft + ';">' +
+    esc(ph.credit) + '</a>, ' + esc(ph.license) + (ph.source ? ', ' + esc(ph.source) : '') + '</p>' : '';
+  return card(h2('On the lookout in ' + monthName(monthKey)) + h3(pick.title || sp.name) + img + credit + gap(8) +
+    (pick.text || []).map((x) => p(esc(x))).join('') +
+    door('fivemile-guide.html#' + sp.id, sp.name + ' in the field guide'));
+}
+
 function birthdaySection(monthKey, people) {
   if (!people.length) return '';
   const name = monthName(monthKey);
@@ -359,7 +377,7 @@ function birthdaySection(monthKey, people) {
     p(esc('Happy birthday from all of us along the creek.')));
 }
 
-function letterHtml(ed, stories, birthdays, permits, notes) {
+function letterHtml(ed, stories, birthdays, permits, notes, lookout) {
   const editionPage = 'fivemile-edition-' + ed.month + '.html';
   const issue = monthName(ed.ahead.month) + ' ' + ed.ahead.month.slice(0, 4);
   const masthead = table(
@@ -382,7 +400,7 @@ function letterHtml(ed, stories, birthdays, permits, notes) {
     '<a href="' + SITE + '" style="color:' + C.soft + ';">fivemile.now</a> \u00b7 ' +
     '<a href="mailto:letter@fivemile.now" style="color:' + C.soft + ';">letter@fivemile.now</a></p>';
 
-  const body = masthead + tiles(ed) + monthSection(ed, stories) + keepingUpSection(ed, permits, notes) + aheadSection(ed) + birthdaySection(ed.ahead.month, birthdays) + close + foot;
+  const body = masthead + tiles(ed) + monthSection(ed, stories) + keepingUpSection(ed, permits, notes) + aheadSection(ed) + (lookout || '') + birthdaySection(ed.ahead.month, birthdays) + close + foot;
   return table('<tr><td align="center" style="padding:20px 12px 28px;">' +
     '<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->' +
     '<div style="max-width:600px;margin:0 auto;text-align:left;">' + body + '</div>' +
@@ -570,10 +588,14 @@ async function main() {
     before: earlier ? earlier.permits : null
   };
   const notes = (await readJson(NOTES_FILE, { notes: [] })).notes || [];
-  const html = letterHtml(ed, stories, birthdays, permits, notes);
+  /* --lookout MM shows a month's pick in a preview before its edition exists. */
+  const lookMonth = (mode === 'preview' && arg('--lookout')) || ed.ahead.month.slice(5, 7);
+  const picks = (await readJson('fivemile-letter-lookout.json', { months: {} })).months || {};
+  const lookout = lookoutSection(ed.ahead.month.slice(0, 5) + lookMonth, picks[lookMonth], await readJson('fivemile-guide.json', null));
+  const html = letterHtml(ed, stories, birthdays, permits, notes, lookout);
   console.log(subject + ': ' + stories.length + ' stories, ' + (ed.ahead.dates || []).length + ' dates, ' + birthdays.length + ' birthdays.');
 
-  const webHtml = birthdays.length ? letterHtml(ed, stories, [], permits, notes) : html;
+  const webHtml = birthdays.length ? letterHtml(ed, stories, [], permits, notes, lookout) : html;
   const writeWeb = async () => {
     const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<meta name="robots" content="noindex"><title>' + esc(subject) + '</title>' +
