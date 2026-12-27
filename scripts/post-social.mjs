@@ -25,6 +25,7 @@
      on this day     a dated newspaper item from the history files
      the night sky   once a month, off the Night Sky page
      the garden      once a month, off the planting guide
+     the lookout     once a month, animals to watch for, off Nature Watch
 
    WHAT IT NEVER POSTS. Obituaries, by DECISIONS.md 22. Shootings, deaths, and
    arrests, because a Page brings a comment section with it. Weather warnings,
@@ -101,7 +102,7 @@ async function loadShared() {
   for (const file of ['fivemile-season-data.js', 'fivemile-stories-core.js', 'fivemile-sky.js', 'fivemile-almanac-core.js']) {
     vm.runInContext(await fs.readFile(at(file), 'utf8'), context, { filename: file });
   }
-  return { season: context.CardiffSeasonData, stories: context.FivemileStories, sky: context.FivemileSky, guide: context.FivemileAlmanac.PLANTING_GUIDE };
+  return { season: context.CardiffSeasonData, stories: context.FivemileStories, sky: context.FivemileSky, guide: context.FivemileAlmanac.PLANTING_GUIDE, nature: context.FivemileAlmanac.NATURE_GUIDE };
 }
 
 /* ---------- what there is to say ----------
@@ -378,6 +379,25 @@ function garden(now, shared) {
   }];
 }
 
+/* The rows in each month's Nature Watch that are about animals, by their place
+   in the list. None of them says where anything we hunt can be found. */
+const LOOKOUT_DAY = 17;
+const LOOKOUT = [[0, 1], [0], [1, 2], [0, 1], [0, 1], [0, 1], [1], [0, 1], [0], [1, 2], [1, 2], [0, 1]];
+
+function lookout(now, shared) {
+  const m = now.getMonth();
+  if (!inTurn(now, LOOKOUT_DAY)) return [];
+  const month = shared.nature[m];
+  const items = month ? LOOKOUT[m].map((i) => month.items[i]).filter(Boolean) : [];
+  if (!items.length) return [];
+  return [{
+    key: 'lookout:' + keyOf(now).slice(0, 7), kind: 'the lookout',
+    text: 'Be on the lookout in ' + monthName(now) + '\n\n' + month.lead + '\n\n' + items.map((i) => i.title + ': ' + i.note).join('\n\n') +
+      '\n\nIf you get a good picture, send it to photos@fivemile.now. We\'d love to see it.',
+    link: SITE + 'fivemile-nature.html'
+  }];
+}
+
 /* The date on most rows is the day it ran in the paper, and the thing itself
    may have been days before. So the post says which of the two it is. */
 async function onThisDay(now) {
@@ -414,7 +434,7 @@ async function postsFor(now, shared, posted) {
   const makers = [
     () => meetings(now, shared), () => notices(now), () => fullMoon(now, shared), () => highWater(now, posted), () => edition(now),
     () => news(now, shared, posted), () => creekWeek(now), () => onThisDay(now),
-    () => nightSky(now), () => garden(now, shared)
+    () => nightSky(now), () => garden(now, shared), () => lookout(now, shared)
   ];
   const all = [];
   /* One bad file costs its own post and no other. */

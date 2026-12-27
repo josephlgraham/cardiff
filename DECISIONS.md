@@ -7115,7 +7115,8 @@ what's worth a post and not a flood stage, because this gauge doesn't have one.
 and one old name, from the Old Farmer's Almanac, which the post names. The Harvest
 and Hunter's moons are worked out from the equinox and not from the month.
 
-**The night sky and the garden** get one post a month each, in words the site
+**The night sky, the garden, and animals to look out for** get one post a month
+each, in words the site
 already uses. Each has a day picked to suit what it says, and four days to find
 room, so a council date never loses its place to a tomato.
 
