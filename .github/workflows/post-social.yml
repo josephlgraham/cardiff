@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview prints them, check tests the key, post puts them up, say posts the words below, refresh has Facebook read our pages again'
+        description: 'preview prints them, check tests the key, post puts them up, say posts the words below, picture tries the monthly picture without anybody seeing it, refresh has Facebook read our pages again'
         required: true
         default: preview
         type: choice
-        options: [preview, check, post, say, refresh]
+        options: [preview, check, post, say, picture, refresh]
       say:
         description: 'For say only: the words. Put a | where a new paragraph starts.'
         required: false
