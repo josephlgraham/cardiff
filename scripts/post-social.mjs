@@ -153,7 +153,7 @@ function meetings(now, shared) {
         text = 'The ' + e.title.replace(/ meeting$/, '') + ' meets ' + when + ' at ' + e.place + '.' +
           (row.shiftNote ? ' ' + sentence(row.shiftNote) : '') +
           (timed
-            ? '\n\nDates can change, so it\'s worth checking with ' + e.place + ' before you drive over.'
+            ? '\n\nDates can change, so it\'s worth checking with ' + (e.checkWith || e.place) + ' before you drive over.'
             : '\n\nCheck with town hall for the exact time before you drive over.' + (e.phone ? ' The number is ' + e.phone + '.' : ''));
       } else {
         text = e.title + ': ' + when + (e.place ? ' at ' + e.place : '') + '.' + (e.summary ? '\n\n' + e.summary : '');

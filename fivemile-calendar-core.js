@@ -311,6 +311,8 @@
     var host = String(url).replace(/^https?:\/\//, "").split("/")[0].replace(/^www\./, "");
     if (host.indexOf("wikipedia.org") > -1) return "Wikipedia";
     if (host.indexOf("stnicholasbrookside.org") > -1) return "St. Nicholas";
+    if (host.indexOf("jeffersoncountyal.iqm2.com") > -1) return "Jefferson County";
+    if (host.indexOf("jefcoed.com") > -1) return "County schools";
     if (host.indexOf("revenue.alabama.gov") > -1) return "Alabama Department of Revenue";
     if (host.indexOf("jccal.org") > -1) return "Jefferson County";
     return host;
