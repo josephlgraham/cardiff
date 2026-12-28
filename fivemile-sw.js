@@ -330,7 +330,8 @@
 // v167 adds county school and commission dates to the calendar.
 // v168 takes the old-country days off the calendar. See DECISIONS.md 138.
 // v169 adds the winter piece to Heritage. See DECISIONS.md 138.
-const CACHE_NAME = 'fivemile-v169';
+// v170 swaps 49 field guide photographs. See DECISIONS.md 140.
+const CACHE_NAME = 'fivemile-v170';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would

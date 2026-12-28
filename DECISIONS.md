@@ -7479,3 +7479,25 @@ deer, are marked there now as not for commercial use, so the Page doesn't use th
 
 **Revisit if:** fewer people come to the site from Facebook, since a picture is harder
 to follow back than a link.
+
+---
+
+## 140. The field guide only runs photographs that are free for any use
+**Decided:** 28 December 2026, Joe's call.
+
+All 238 of the guide's iNaturalist photographs were checked against their pages. The
+license had changed on 50 since we took them. One got looser. The other 49 are now
+marked not for commercial use, most of them Kristi Zoebelein's. This site makes no
+money, so they could have stayed, but Joe would rather be careful.
+
+They came out, and all but one were replaced with photographs marked CC0, CC BY, or
+CC BY-SA on the day they were fetched. Gar has two now, because nothing free was good
+enough. The letter's lion's mane, bat, and ironweed changed with them. Alabama
+photographs were used where a good one turned up, and 9 of the new ones are from
+somewhere else.
+
+In `scripts/guide-photo-picks.json` a new pick is the iNaturalist photo number in
+quotes, and the build script leaves that photograph alone.
+
+**Revisit if:** the photographs are fetched again. A photographer can change a license
+any time, so check the page before using one somewhere new.
