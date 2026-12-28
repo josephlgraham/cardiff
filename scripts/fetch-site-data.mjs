@@ -109,7 +109,8 @@ const TZ_PARTS_FORMATTER = new Intl.DateTimeFormat('en-US', {
 
 async function fetchJson(url, init = {}) {
   const response = await fetch(url, init);
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText} for ${url}`);
+  /* The station's keys ride after the question mark, and run logs are public. */
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} for ${String(url).split('?')[0]}`);
   return response.json();
 }
 

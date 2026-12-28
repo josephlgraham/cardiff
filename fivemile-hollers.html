@@ -385,7 +385,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
         '" alt="' + esc(n.imageAlt) + '" loading="lazy"></div>';
     }
 
-    var kick = [n.kind, n.town].filter(Boolean).join(' &middot; ');
+    var kick = [n.kind, n.town].filter(Boolean).map(esc).join(' &middot; ');
 
     return '<article class="notice' + (n.paid ? ' is-paid' : '') + '">' +
       '<div class="notice-top">' +

@@ -26,7 +26,8 @@
   function esc(value) {
     var box = document.createElement('div');
     box.textContent = String(value == null ? '' : value);
-    return box.innerHTML;
+    /* innerHTML leaves a quote alone, and this goes inside attributes too. */
+    return box.innerHTML.replace(/"/g, '&quot;');
   }
 
   function setText(id, value) {
