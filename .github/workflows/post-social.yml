@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview prints them, check tests the key, post puts them up, say posts the words below, picture tries the monthly picture without anybody seeing it, refresh has Facebook read our pages again, read prints what is on the Page'
+        description: 'preview prints them, check tests the key, post puts them up, say posts the words below, picture tries the pictures without anybody seeing them, refresh has Facebook read our pages again, read prints what is on the Page'
         required: true
         default: preview
         type: choice

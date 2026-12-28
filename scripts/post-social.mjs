@@ -7,8 +7,10 @@
      node scripts/post-social.mjs --check                ask Facebook if the key works, post nothing
      node scripts/post-social.mjs --post                 post today's, whatever autoPost says
      node scripts/post-social.mjs --say                  post the words in SAY, written by hand, with a link to SAY_LINK
-     node scripts/post-social.mjs --picture              draw next month's picture and hand it to Facebook hidden, then delete it. Posts nothing
+     node scripts/post-social.mjs --picture              draw next month's picture and one of each other kind, hand Facebook the first two hidden, then delete them. Posts nothing
      node scripts/post-social.mjs --draw 2027-02 out.png draw a month's picture to a file, touch nothing else
+     node scripts/post-social.mjs --draw-day 2027-01-05 folder
+                                                         draw the pictures that day's posts would carry, touch nothing else
      node scripts/post-social.mjs --refresh              have Facebook read every page in sitemap.xml again, post nothing
      node scripts/post-social.mjs --read                 print the last ten days off the Page itself, post nothing
 
@@ -36,6 +38,11 @@
      a new season    the first day of each, with the sunrise and sunset
      our station     the first freeze of fall and the first 90 degree day
 
+   EVERY POST HAS A PICTURE that is about that post, Joe's ask. The news shows
+   the outlet's own. The rest carry a picture row, which lib/post-card.mjs draws.
+   A picture post can't also be a link, so the address goes in the words. If a
+   picture won't draw, the post goes up as a link. See DECISIONS.md 139.
+
    WHAT IT NEVER POSTS. Obituaries, by DECISIONS.md 22. Shootings, deaths, and
    arrests, because a Page brings a comment section with it. Weather warnings,
    because GitHub runs these jobs hours late and an old warning is worse than
@@ -56,6 +63,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { cardFor, cardWords, drawCard } from './lib/monthly-card.mjs';
+import { drawPicture, pictureWords } from './lib/post-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...p) => path.join(ROOT, ...p);
@@ -101,6 +109,12 @@ const hourWords = (h, m) => (h % 12 || 12) + ':' + pad(m || 0) + (h < 12 ? ' AM'
 const listWords = (a) => a.length < 2 ? a.join('') : a.length === 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
 const sentence = (s) => /[.!?]$/.test(s.trim()) ? s.trim() : s.trim() + '.';
 
+/* The first sentence big, and the rest under it. A dot in 109. or p. is not an end. */
+function firstOf(s) {
+  const m = String(s || '').match(/^(.{12,}?[a-z)][.!?])\s+(?=[A-Z])([\s\S]+)$/);
+  return m ? { title: m[1], detail: m[2] } : { title: String(s || ''), detail: '' };
+}
+
 async function readJson(file, fallback) {
   try {
     return JSON.parse(await fs.readFile(at(file), 'utf8'));
@@ -121,7 +135,7 @@ async function loadShared() {
 
 /* ---------- what there is to say ----------
    Each of these takes the moment and what has been posted, and returns
-   { key, kind, text, link } rows. A post always prints the date and never
+   { key, kind, text, link, picture } rows. A post always prints the date and never
    says tomorrow, because Facebook shows people posts days old. */
 
 /* No hour, no post. That is what keeps Cardiff's council date off the Page: it
@@ -136,7 +150,8 @@ function meetings(now, shared) {
       const e = row.entry;
       /* The county's drop-off days print their hours in the summary. */
       if (/^(hhw|electronics)-/.test(e.id) && keyOf(row.start) === keyOf(day) && ahead === 1) {
-        out.push({ key: 'meeting:' + e.id + ':' + keyOf(row.start), kind: 'drop-off day', text: e.title + ', ' + dayWords(row.start) + '.\n\n' + e.summary, link: SITE + 'fivemile-calendar.html' });
+        out.push({ key: 'meeting:' + e.id + ':' + keyOf(row.start), kind: 'drop-off day', text: e.title + ', ' + dayWords(row.start) + '.\n\n' + e.summary, link: SITE + 'fivemile-calendar.html',
+          picture: { type: 'words', kicker: 'Dates to know', date: row.start, title: e.title, detail: String(e.windowLabel || '').split(' · ').slice(1).join(', ') + ' at ' + (/Zoo$/.test(e.ticker.short.split(' · ')[0]) ? 'the ' : '') + e.ticker.short.split(' · ')[0] + '.' } });
         continue;
       }
       if (row.standing || e.ticker === false || e.timeTBD) continue;
@@ -158,7 +173,9 @@ function meetings(now, shared) {
       } else {
         text = e.title + ': ' + when + (e.place ? ' at ' + e.place : '') + '.' + (e.summary ? '\n\n' + e.summary : '');
       }
-      out.push({ key: 'meeting:' + e.id + ':' + keyOf(row.start), kind: 'meeting', text, link: SITE + 'fivemile-calendar.html' });
+      out.push({ key: 'meeting:' + e.id + ':' + keyOf(row.start), kind: 'meeting', text, link: SITE + 'fivemile-calendar.html',
+        picture: { type: 'words', kicker: 'Dates to know', date: row.start, title: e.title,
+          detail: (timed ? hourWords(e.hour, e.minute) + (e.place ? ' at ' + e.place : '') : 'Call town hall for the time' + (e.phone ? ': ' + e.phone : '')) + '.' + (e.id === 'tornado-siren-test' ? ' It\'s only a test.' : '') } });
     }
   }
   return out;
@@ -174,7 +191,8 @@ async function notices(now) {
       return {
         key: 'notice:' + n.date + ':' + n.headline, kind: 'notice',
         text: sentence(n.headline) + '\n' + when + '.' + (more ? '\n\n' + more : ''),
-        link: SITE + 'fivemile-announce.html'
+        link: SITE + 'fivemile-announce.html',
+        picture: { type: 'words', kicker: n.tag || 'Notice', date: new Date(n.date + 'T12:00:00'), title: n.headline, detail: [n.time, n.location].filter(Boolean).join(', ') }
       };
     });
 }
@@ -200,7 +218,8 @@ async function townHall(now) {
   return (file.meetings || [])
     .filter((m) => m.post && /^\d{4}-\d{2}-\d{2}$/.test(m.added || ''))
     .filter((m) => { const age = now - new Date(m.added + 'T00:00:00'); return age >= 0 && age < TOWN_HALL_DAYS * DAY; })
-    .map((m) => ({ key: 'town hall:' + m.id, kind: 'town hall', text: m.post, link: SITE + 'fivemile-townhall.html#' + m.id }));
+    .map((m) => ({ key: 'town hall:' + m.id, kind: 'town hall', text: m.post, link: SITE + 'fivemile-townhall.html#' + m.id,
+      picture: { type: 'words', kicker: m.town + ' council, ' + monthDay(m.date), ...firstOf(m.line) } }));
 }
 
 async function edition(now) {
@@ -214,7 +233,8 @@ async function edition(now) {
     return [{
       key: 'edition:' + month, kind: 'edition',
       text: ed.title + ' is out. ' + sentence(ed.lede) + '\n\nIt has how the month went, and the dates to know for the next one.',
-      link: SITE + 'fivemile-edition-' + month + '.html'
+      link: SITE + 'fivemile-edition-' + month + '.html',
+      picture: { type: 'words', kicker: 'The monthly edition', title: ed.title, detail: ed.lede }
     }];
   }
   return [];
@@ -271,6 +291,13 @@ async function daysOf(dir, now) {
   return out.filter((d) => d.date < keyOf(now)).sort((a, b) => a.date.localeCompare(b.date));
 }
 
+/* What the creek's picture shows: each day's high, and the rain if our station
+   was up for all of them. */
+async function creekDays(days, now) {
+  const rain = new Map((await daysOf('fivemile-weather-archive', now)).map((d) => [d.date, d.rain]));
+  return days.map((d) => ({ day: new Date(d.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }), high: d.high, rain: rain.get(d.date) }));
+}
+
 /* The day after a big rise, and only then. */
 async function highWater(now, posted) {
   const days = (await daysOf('fivemile-creek-archive', now)).filter((d) => Number.isFinite(d.high));
@@ -290,7 +317,12 @@ async function highWater(now, posted) {
     text: 'Five Mile Creek rose to ' + feet(top.high) + ' on ' + dayWords(new Date(top.date + 'T12:00:00')) + '. It\'s usually around ' + usual.toFixed(1) + '.' +
       (since ? '\n\nThat\'s the highest it\'s been since ' + since + '.' : '') +
       '\n\nThe creek drops fast, so it may already be back down. Our front page has the latest reading from the gauge near Republic.',
-    link: SITE
+    link: SITE,
+    picture: {
+      type: 'bars', kicker: 'Five Mile Creek', title: 'The creek rose to ' + feet(top.high), usual,
+      detail: 'The highest it got each day, in feet. The dashed line is where it usually is.',
+      days: await creekDays(days.slice(-7), now)
+    }
   }];
 }
 
@@ -331,7 +363,12 @@ async function creekWeek(now) {
   return [{
     key: 'creek week:' + first, kind: 'the creek',
     text: 'Five Mile Creek, ' + dates + '\n\n' + told + '\n\nReadings are from the gauge near Republic.',
-    link: SITE + 'fivemile-creek-archive.html'
+    link: SITE + 'fivemile-creek-archive.html',
+    picture: {
+      type: 'bars', kicker: 'Five Mile Creek', title: dates, usual,
+      detail: 'The highest it got each day, in feet. The dashed line is what\'s usual for these dates.',
+      days: await creekDays(week, now)
+    }
   }];
 }
 
@@ -388,7 +425,8 @@ function fullMoon(now, shared) {
     key: 'full moon:' + keyOf(full), kind: 'the full moon',
     text: 'The moon is full on ' + dayWords(now) + '. Look east at about ' + hourWords(Math.floor(minutes / 60), minutes % 60) + ' to see it come up. If there\'s a hill or trees in the way, give it a little longer.\n\n' +
       'An old name for this one is the ' + name + '. ' + why + '\n\nThe name is from the Old Farmer\'s Almanac.',
-    link: SITE + 'fivemile-nightsky.html'
+    link: SITE + 'fivemile-nightsky.html',
+    picture: { type: 'moon', kicker: dayWords(now), title: name, detail: 'Look east at about ' + hourWords(Math.floor(minutes / 60), minutes % 60) + '.' }
   }];
 }
 
@@ -401,7 +439,21 @@ const ROOM_DAYS = 4;
 const inTurn = (now, day) => now.getDate() >= day && now.getDate() < day + ROOM_DAYS;
 const monthName = (now) => now.toLocaleDateString('en-US', { month: 'long' });
 
-async function nightSky(now) {
+/* The four phases that fall in the month, in order. */
+function phasesIn(now, sky) {
+  const out = [];
+  for (const name of ['New Moon', 'First Quarter', 'Full Moon', 'Last Quarter']) {
+    for (let t = new Date(now.getFullYear(), now.getMonth(), 1); ;) {
+      const date = sky.nextMoonPhase(t, name);
+      if (!date || date.getMonth() !== now.getMonth()) break;
+      out.push({ name, date });
+      t = addDays(date, 2);
+    }
+  }
+  return out.sort((a, b) => a.date - b.date);
+}
+
+async function nightSky(now, shared) {
   const m = now.getMonth();
   if (!inTurn(now, SKY_DAYS[m] || SKY_DAY)) return [];
   const month = ((await readJson('fivemile-skywatch.json')).months || {})[m];
@@ -411,20 +463,29 @@ async function nightSky(now) {
   return [{
     key: 'night sky:' + keyOf(now).slice(0, 7), kind: 'the night sky',
     text: 'The night sky in ' + monthName(now) + '\n\n' + month.opening + (more ? '\n\n' + (/^The /.test(more.title) ? more.title + ': ' : '') + more.note : ''),
-    link: SITE + 'fivemile-nightsky.html'
+    link: SITE + 'fivemile-nightsky.html',
+    picture: { type: 'moons', kicker: 'The moon in ' + monthName(now), phases: phasesIn(now, shared.sky) }
   }];
 }
 
-function garden(now, shared) {
+/* The one garden picture we have a big copy of. The rest get their words big. */
+const GARDEN_PHOTOS = { 9: 'garlic' };
+
+async function garden(now, shared) {
   const m = now.getMonth();
   if (!inTurn(now, GARDEN_DAYS[m] || GARDEN_DAY)) return [];
   const month = shared.guide[m];
   if (!month) return [];
   const items = month.items.filter((i) => i.action !== 'Watch').slice(0, 2);
+  const crop = GARDEN_PHOTOS[m];
+  const row = crop && (await readJson('fivemile-garden-photos.json')).photos[crop];
+  const photo = row ? { ...row, src: 'fivemile_photos/social/' + crop + '.jpg' } : null;
+  const kicker = 'In the garden in ' + monthName(now);
   return [{
     key: 'garden:' + keyOf(now).slice(0, 7), kind: 'the garden',
-    text: 'In the garden in ' + monthName(now) + '\n\n' + month.lead + ' ' + month.note + '\n\n' + items.map((i) => i.name + ': ' + i.note).join('\n\n'),
-    link: SITE + 'fivemile-garden.html'
+    text: 'In the garden in ' + monthName(now) + '\n\n' + month.lead + ' ' + month.note + '\n\n' + items.map((i) => i.name + ': ' + i.note).join('\n\n') + photoCredit(photo),
+    link: SITE + 'fivemile-garden.html',
+    picture: photo ? { type: 'photo', kicker, title: items[0].name, photo } : { type: 'words', kicker, title: items.map((i) => sentence(i.name)).join(' '), detail: month.lead }
   }];
 }
 
@@ -433,17 +494,39 @@ function garden(now, shared) {
 const LOOKOUT_DAY = 17;
 const LOOKOUT = [[0, 1], [0], [1, 2], [0, 1], [0, 1], [0, 1], [1], [0, 1], [0], [1, 2], [1, 2], [0, 1]];
 
-function lookout(now, shared) {
+/* A field guide photograph for the month, as [species, which one, which of
+   the month's rows it goes with], picked by eye
+   to be the thing the month's words are about. June and September are about
+   fireflies and birds passing over, and we have no picture of either. */
+const LOOKOUT_PHOTOS = [['bluejay', 0], ['frog', 0], ['mockingbird', 0], ['bluejay', 2], ['boxturt', 1, 1], null, ['heron', 0], ['ironweed', 2, 1], null, ['squirrel', 1], ['bluejay', 1], ['owls', 1]];
+/* The same for the fieldcraft tips. The rest get their words in big letters. */
+const TIP_PHOTOS = { 'owls-courting': ['owls', 1], 'first-light': ['mockingbird', 0], copperheads: ['copperhead', 0], 'fall-snakes': ['copperhead', 1], 'tick-check': ['tick', 0] };
+
+/* The words come from the field guide's own row. The picture is a bigger copy of
+   the same one, kept in fivemile_photos/social, so a new pick needs its copy too. */
+async function guidePhoto(pick) {
+  if (!pick) return null;
+  const one = (await readJson('fivemile-guide.json')).species.find((s) => s.id === pick[0]);
+  const photo = one && one.photos[pick[1]];
+  return photo ? { ...photo, src: 'fivemile_photos/social/' + pick[0] + '-' + pick[1] + '.jpg' } : null;
+}
+/* Most of these licenses ask for the name, the license, and a way back. */
+const photoCredit = (p) => p ? '\n\nPhoto by ' + p.credit + ', ' + p.license + ': ' + p.url : '';
+
+async function lookout(now, shared) {
   const m = now.getMonth();
   if (!inTurn(now, LOOKOUT_DAY)) return [];
   const month = shared.nature[m];
   const items = month ? LOOKOUT[m].map((i) => month.items[i]).filter(Boolean) : [];
   if (!items.length) return [];
+  const photo = await guidePhoto(LOOKOUT_PHOTOS[m]);
+  const kicker = 'Be on the lookout in ' + monthName(now);
   return [{
     key: 'lookout:' + keyOf(now).slice(0, 7), kind: 'the lookout',
     text: 'Be on the lookout in ' + monthName(now) + '\n\n' + month.lead + '\n\n' + items.map((i) => i.title + ': ' + i.note).join('\n\n') +
-      '\n\nIf you get a good picture, send it to photos@fivemile.now. We\'d love to see it.',
-    link: SITE + 'fivemile-nature.html'
+      '\n\nIf you get a good picture, send it to photos@fivemile.now. We\'d love to see it.' + photoCredit(photo),
+    link: SITE + 'fivemile-nature.html',
+    picture: photo ? { type: 'photo', kicker, title: items[LOOKOUT_PHOTOS[m][2] || 0].title, photo } : { type: 'words', kicker, title: items[0].title, detail: items[0].note }
   }];
 }
 
@@ -460,10 +543,12 @@ async function worthKnowing(now, posted) {
     .filter((i) => i.months.includes(now.getMonth() + 1) && i.sources.length && i.id !== 'thin-snow' && !used.has(i.id))
     .sort((a, b) => a.months.length - b.months.length)[0];
   if (!tip) return [];
+  const photo = await guidePhoto(TIP_PHOTOS[tip.id]);
   return [{
     key: 'worth knowing:' + tip.id + ':' + month, kind: 'worth knowing',
-    text: sentence(tip.title) + '\n\n' + tip.body + '\n\nFrom ' + listWords(tip.sources.map((x) => (/^(National|US|Centers|Alabama (Dep|For)|Cornell)/.test(x.name) ? 'the ' : '') + x.name)) + '.',
-    link: SITE + 'fivemile-fieldcraft.html'
+    text: sentence(tip.title) + '\n\n' + tip.body + '\n\nFrom ' + listWords(tip.sources.map((x) => (/^(National|US|Centers|Alabama (Dep|For)|Cornell)/.test(x.name) ? 'the ' : '') + x.name)) + '.' + photoCredit(photo),
+    link: SITE + 'fivemile-fieldcraft.html',
+    picture: photo ? { type: 'photo', kicker: 'Worth knowing', title: tip.title, photo } : { type: 'words', kicker: 'Worth knowing', title: tip.title, detail: firstOf(tip.body).title }
   }];
 }
 
@@ -490,7 +575,8 @@ async function holiday(now) {
   const file = await readJson('fivemile-holidays.json', { holidays: [] });
   return (file.holidays || [])
     .filter((h) => !/ Eve$/.test(h.name) && holidayOn(h.day, now))
-    .map((h) => ({ key: 'holiday:' + keyOf(now), kind: 'holiday', text: h.message, link: SITE }));
+    .map((h) => ({ key: 'holiday:' + keyOf(now), kind: 'holiday', text: h.message, link: SITE,
+      picture: { type: 'wish', kicker: dayWords(now), title: h.message.replace(/,? from FIVEMILE/, '') } }));
 }
 
 const SEASONS = [
@@ -508,7 +594,8 @@ function newSeason(now, shared) {
     return [{
       key: 'season:' + id + ':' + now.getFullYear(), kind: 'a new season',
       text: dayWords(now) + ' is the first day of ' + name + '. ' + line + '\n\nSunrise is at ' + clock(sun.rise) + ' and sunset is at ' + clock(sun.set) + '.',
-      link: SITE + 'fivemile-almanac.html'
+      link: SITE + 'fivemile-almanac.html',
+      picture: { type: 'pairs', kicker: dayWords(now), title: 'The first day of ' + name, pairs: [['Sunrise', clock(sun.rise)], ['Sunset', clock(sun.set)]] }
     }];
   }
   return [];
@@ -517,8 +604,8 @@ function newSeason(now, shared) {
 /* A first is only a first if the station saw every day before it, so one
    missing day since the season's start and nothing is said. */
 const FIRSTS = [
-  { id: 'freeze', from: [9, 1], to: [11, 31], hit: (d) => d.low <= 32, say: (d) => 'got down to ' + Math.round(d.low), tail: 'That\'s our first freeze of the fall.' },
-  { id: 'ninety', from: [3, 1], to: [8, 30], hit: (d) => d.high >= 90, say: (d) => 'got up to ' + Math.round(d.high), tail: 'That\'s our first 90 degree day of the year.' }
+  { id: 'freeze', from: [9, 1], to: [11, 31], hit: (d) => d.low <= 32, short: 'First freeze of the fall', say: (d) => 'got down to ' + Math.round(d.low), tail: 'That\'s our first freeze of the fall.' },
+  { id: 'ninety', from: [3, 1], to: [8, 30], hit: (d) => d.high >= 90, short: 'First 90 degree day of the year', say: (d) => 'got up to ' + Math.round(d.high), tail: 'That\'s our first 90 degree day of the year.' }
 ];
 async function stationFirst(now) {
   const out = [];
@@ -533,7 +620,8 @@ async function stationFirst(now) {
     out.push({
       key: 'first ' + f.id + ':' + now.getFullYear(), kind: 'our station',
       text: 'It ' + f.say(days[i]) + ' at our weather station on ' + dayWords(day) + '. ' + f.tail,
-      link: SITE + 'fivemile-weather-archive.html'
+      link: SITE + 'fivemile-weather-archive.html',
+      picture: { type: 'pairs', kicker: 'Our weather station', title: f.short, pairs: [['High', Math.round(days[i].high) + '°'], ['Low', Math.round(days[i].low) + '°']] }
     });
   }
   return out;
@@ -555,7 +643,8 @@ async function onThisDay(now) {
   return [{
     key: 'day:' + d.md + ':' + d.year + ':' + now.getFullYear(), kind: 'on this day',
     text: (ranToday ? 'In the paper on this day in ' : 'On this day in ') + d.year + place + ': ' + d.line + '\n\n' + cite,
-    link: SITE + 'fivemile-heritage.html'
+    link: SITE + 'fivemile-heritage.html',
+    picture: { type: 'words', kicker: (ranToday ? 'In the paper on this day in ' : 'On this day in ') + d.year, title: d.line, detail: cite }
   }];
 }
 
@@ -579,7 +668,7 @@ async function postsFor(now, shared, posted) {
   ];
   /* On a holiday the monthly ones wait. Nobody wants a poison ivy tip on Christmas. */
   const monthly = (await holiday(now)).length ? [] : [
-    () => nightSky(now), () => garden(now, shared), () => lookout(now, shared), () => worthKnowing(now, posted)
+    () => nightSky(now, shared), () => garden(now, shared), () => lookout(now, shared), () => worthKnowing(now, posted)
   ];
   const all = [];
   /* One bad file costs its own post and no other. */
@@ -626,24 +715,57 @@ async function sendToFacebook(page, post) {
 }
 
 /* A hidden picture is one nobody can see, for trying the whole path out. */
-async function sendPicture(page, card, text, hidden) {
+async function sendPicture(page, png, text, alt, hidden) {
   const form = new FormData();
-  form.set('source', new Blob([await drawCard(card)], { type: 'image/png' }), 'fivemile.png');
+  form.set('source', new Blob([png], { type: 'image/png' }), 'fivemile.png');
   form.set('caption', text);
-  form.set('alt_text_custom', card.title + '. ' + cardWords(card).join(' '));
+  form.set('alt_text_custom', alt);
   if (hidden) form.set('published', 'false');
   const res = await graph(page.id + '/photos', { method: 'POST', headers: { Authorization: 'Bearer ' + page.token }, body: form });
   return hidden ? res.id : res.post_id || res.id || null;
 }
 
+const wordsOf = (post) => post.picture ? post.text + '\n\n' + post.link : post.text;
+const monthAlt = (card) => card.title + '. ' + cardWords(card).join(' ');
+
+/* The drawing is tried before anything is sent, so a post that falls back to a
+   link can't also have gone up as a picture. */
+async function send(page, post) {
+  if (post.card) return sendPicture(page, await drawCard(post.card), post.text, monthAlt(post.card));
+  if (!post.picture) return sendToFacebook(page, post);
+  let png;
+  try {
+    png = await drawPicture(post.picture);
+  } catch (error) {
+    console.error('No picture for ' + post.key + ', so it goes up as a link. ' + error.message);
+    process.exitCode = 1;
+    return sendToFacebook(page, post);
+  }
+  return sendPicture(page, png, wordsOf(post), pictureWords(post.picture));
+}
+
 async function tryPicture(shared) {
   const next = new Date(); next.setDate(1); next.setMonth(next.getMonth() + 1);
   const card = cardFor(shared.season, await readJson('fivemile-monthly-card.json', { months: {} }), next.getFullYear(), next.getMonth() + 1);
+  /* One of each kind of drawing out of the next two months. */
+  const kinds = new Map();
+  for (let i = 0; i < 60; i += 1) {
+    for (const post of await postsFor(addDays(next, i), shared, [])) {
+      if (post.picture && !kinds.has(post.picture.type)) kinds.set(post.picture.type, post);
+    }
+  }
+  const drawn = [];
+  for (const [type, post] of kinds) {
+    drawn.push({ name: type, png: await drawPicture(post.picture), alt: pictureWords(post.picture) });
+    console.log('Drew ' + type + ', for ' + post.key + '.');
+  }
   const page = await pageKey();
-  const id = await sendPicture(page, card, 'A test nobody should see.', true);
-  console.log('Facebook took the picture for ' + card.title + ', hidden.');
-  await graph(id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + page.token } });
-  console.log('It was deleted. Nothing was posted.');
+  for (const p of [{ name: card.title, png: await drawCard(card), alt: monthAlt(card) }, ...drawn.slice(0, 1)]) {
+    const id = await sendPicture(page, p.png, 'A test nobody should see.', p.alt, true);
+    console.log('Facebook took the picture for ' + p.name + ', hidden.');
+    await graph(id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + page.token } });
+    console.log('It was deleted. Nothing was posted.');
+  }
 }
 
 /* Facebook keeps its own copy of a page's title and picture. After either one
@@ -707,7 +829,7 @@ async function preview(shared, posted) {
     for (const post of await postsFor(now, shared, memory)) {
       memory.push(record(post, now, null));
       count += 1;
-      console.log('--- ' + dayWords(now) + ' (' + post.kind + ')\n' + post.text + '\n' + (post.link || 'with a picture') + '\n');
+      console.log('--- ' + dayWords(now) + ' (' + post.kind + ')\n' + wordsOf(post) + '\n' + (post.picture ? '[picture: ' + pictureWords(post.picture) + ']' : post.link || 'with a picture') + '\n');
     }
   }
   console.log(count + ' posts over ' + days + (days === 1 ? ' day.' : ' days.'));
@@ -736,6 +858,18 @@ async function main() {
     await fs.writeFile(out, await drawCard(cardFor(shared.season, await readJson('fivemile-monthly-card.json', { months: {} }), ...month.split('-').map(Number))));
     return;
   }
+  if (has('--draw-day')) {
+    const [day, out] = process.argv.slice(process.argv.indexOf('--draw-day') + 1);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day || '') || !out) throw new Error('--draw-day wants a date and a folder, like 2027-01-05 pictures.');
+    await fs.mkdir(out, { recursive: true });
+    for (const post of await postsFor(new Date(day + 'T07:00:00'), shared, [])) {
+      if (!post.picture) continue;
+      const file = path.join(out, day + '-' + post.kind.replace(/ /g, '-') + '.png');
+      await fs.writeFile(file, await drawPicture(post.picture));
+      console.log(file);
+    }
+    return;
+  }
   if (!state.autoPost && !has('--post') && !has('--say')) {
     console.log('autoPost is off in ' + STATE_FILE + '. Nothing was posted.');
     return;
@@ -754,7 +888,7 @@ async function main() {
   for (const post of posts) {
     let id;
     try {
-      id = post.card ? await sendPicture(page, post.card, post.text, false) : await sendToFacebook(page, post);
+      id = await send(page, post);
     } catch (error) {
       /* A picture that won't draw costs itself and not the post after it. The
          run still ends red, so somebody hears about it. */
