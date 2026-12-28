@@ -72,7 +72,7 @@ const DRAW = {
 
   photo: async (c) => {
     const data = (await fs.readFile(path.join(ROOT, c.photo.src))).toString('base64');
-    return '<div class="photo" style="background-image:url(data:image/webp;base64,' + data + ');background-position:' + (c.photo.at || 'center') + '"><span>Photo: ' + esc(c.photo.credit) + '</span></div>' +
+    return '<div class="photo" style="background-image:url(data:image/jpeg;base64,' + data + ');background-position:' + (c.photo.at || 'center') + '"><span>Photo: ' + esc(c.photo.credit) + '</span></div>' +
       '<div class="under"><h1 style="font-size:' + fit(c.title, [[24, 72], [40, 58], [999, 48]]) + 'px">' + plain(c.title) + '</h1></div>';
   }
 };

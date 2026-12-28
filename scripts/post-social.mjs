@@ -468,17 +468,24 @@ async function nightSky(now, shared) {
   }];
 }
 
-function garden(now, shared) {
+/* The one garden picture we have a big copy of. The rest get their words big. */
+const GARDEN_PHOTOS = { 9: 'garlic' };
+
+async function garden(now, shared) {
   const m = now.getMonth();
   if (!inTurn(now, GARDEN_DAYS[m] || GARDEN_DAY)) return [];
   const month = shared.guide[m];
   if (!month) return [];
   const items = month.items.filter((i) => i.action !== 'Watch').slice(0, 2);
+  const crop = GARDEN_PHOTOS[m];
+  const row = crop && (await readJson('fivemile-garden-photos.json')).photos[crop];
+  const photo = row ? { ...row, src: 'fivemile_photos/social/' + crop + '.jpg' } : null;
+  const kicker = 'In the garden in ' + monthName(now);
   return [{
     key: 'garden:' + keyOf(now).slice(0, 7), kind: 'the garden',
-    text: 'In the garden in ' + monthName(now) + '\n\n' + month.lead + ' ' + month.note + '\n\n' + items.map((i) => i.name + ': ' + i.note).join('\n\n'),
+    text: 'In the garden in ' + monthName(now) + '\n\n' + month.lead + ' ' + month.note + '\n\n' + items.map((i) => i.name + ': ' + i.note).join('\n\n') + photoCredit(photo),
     link: SITE + 'fivemile-garden.html',
-    picture: { type: 'words', kicker: 'In the garden in ' + monthName(now), title: items.map((i) => sentence(i.name)).join(' '), detail: month.lead }
+    picture: photo ? { type: 'photo', kicker, title: items[0].name, photo } : { type: 'words', kicker, title: items.map((i) => sentence(i.name)).join(' '), detail: month.lead }
   }];
 }
 
@@ -491,14 +498,17 @@ const LOOKOUT = [[0, 1], [0], [1, 2], [0, 1], [0, 1], [0, 1], [1], [0, 1], [0], 
    the month's rows it goes with], picked by eye
    to be the thing the month's words are about. June and September are about
    fireflies and birds passing over, and we have no picture of either. */
-const LOOKOUT_PHOTOS = [['bluejay', 0], ['frog', 0], ['mockingbird', 0], ['bluejay', 2], ['boxturt', 1, 1], null, ['heron', 0], ['ironweed', 1, 1], null, ['squirrel', 1], ['bluejay', 1], ['owls', 1]];
+const LOOKOUT_PHOTOS = [['bluejay', 0], ['frog', 0], ['mockingbird', 0], ['bluejay', 2], ['boxturt', 1, 1], null, ['heron', 0], ['ironweed', 2, 1], null, ['squirrel', 1], ['bluejay', 1], ['owls', 1]];
 /* The same for the fieldcraft tips. The rest get their words in big letters. */
-const TIP_PHOTOS = { 'owls-courting': ['owls', 1], 'first-light': ['mockingbird', 0], copperheads: ['copperhead', 0], 'fall-snakes': ['copperhead', 1], 'tick-check': ['tick', 1], 'deer-roads': ['deer', 2] };
+const TIP_PHOTOS = { 'owls-courting': ['owls', 1], 'first-light': ['mockingbird', 0], copperheads: ['copperhead', 0], 'fall-snakes': ['copperhead', 1], 'tick-check': ['tick', 0] };
 
+/* The words come from the field guide's own row. The picture is a bigger copy of
+   the same one, kept in fivemile_photos/social, so a new pick needs its copy too. */
 async function guidePhoto(pick) {
   if (!pick) return null;
   const one = (await readJson('fivemile-guide.json')).species.find((s) => s.id === pick[0]);
-  return (one && one.photos[pick[1]]) || null;
+  const photo = one && one.photos[pick[1]];
+  return photo ? { ...photo, src: 'fivemile_photos/social/' + pick[0] + '-' + pick[1] + '.jpg' } : null;
 }
 /* Most of these licenses ask for the name, the license, and a way back. */
 const photoCredit = (p) => p ? '\n\nPhoto by ' + p.credit + ', ' + p.license + ': ' + p.url : '';

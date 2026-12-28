@@ -7470,8 +7470,12 @@ post goes up as a link, the way it used to, and the run ends red.
 
 Photographs are picked by hand and looked at first, because a cicada from the wrong
 month is worse than no cicada. A month or a tip with no picture that fits gets its
-words in big letters. The garden posts do too, because our garden photographs are only
-480 pixels wide and would come out soft.
+words in big letters. So does every garden post but October's, because our garden
+photographs are only 480 pixels wide and would come out soft.
+
+The big copies are in `fivemile_photos/social`, each checked against its page on
+iNaturalist on the day it was fetched. Three we first picked, of ironweed, a tick, and
+deer, are marked there now as not for commercial use, so the Page doesn't use them.
 
 **Revisit if:** fewer people come to the site from Facebook, since a picture is harder
 to follow back than a link.
