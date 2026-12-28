@@ -472,8 +472,18 @@ function decodeHtml(text = '') {
     .replace(/&mdash;/g, ', ').replace(/&ndash;/g, '-')
     .replace(/&[a-z]+;/gi, ' ');
 }
+/* Twice, because decoding can turn &lt;img&gt; back into a tag. The second pass
+   wants a letter after the bracket, so "lows < 30" stays as it was written. */
 function stripTags(text = '') {
-  return decodeHtml(String(text).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return decodeHtml(String(text).replace(/<[^>]*>/g, ' ')).replace(/<[/!]?[a-z][^>]*>?/gi, ' ').replace(/\s+/g, ' ').trim();
+}
+/* An address from a feed goes into our pages, so it has to be a web address.
+   URL also writes a quote or a bracket as its code. Anything else is dropped. */
+function webUrl(value) {
+  try {
+    const u = new URL(String(value || '').trim(), 'https://invalid.invalid/');
+    return /^https?:$/.test(u.protocol) && u.hostname !== 'invalid.invalid' ? u.href : '';
+  } catch { return ''; }
 }
 function tagText(xml, tag) {
   const m = xml.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'i'));
@@ -618,7 +628,8 @@ function imageFromEntry(entryXml) {
     .filter((c) => !/(spacer|pixel|1x1|blank|avatar|logo|icon)\./i.test(c.url))
     .sort((a, b) => b.width - a.width)[0];
 
-  return best ? { url: best.url, from: 'feed', width: best.width || null } : null;
+  const url = best ? webUrl(best.url) : '';
+  return url ? { url, from: 'feed', width: best.width || null } : null;
 }
 
 /* The other place an outlet offers a picture: the og:image tag in the head,
@@ -638,8 +649,9 @@ async function imageFromPage(url) {
       const m = head.match(re) || head.match(alt);
       return m ? decodeHtml(m[1]) : '';
     };
-    const found = pick('og:image') || pick('og:image:url') || pick('twitter:image');
-    if (!found || !/^https?:\/\//i.test(found)) return null;
+    const named = pick('og:image') || pick('og:image:url') || pick('twitter:image');
+    const found = /^https?:\/\//i.test(named) ? webUrl(named) : '';
+    if (!found) return null;
     if (/(spacer|pixel|1x1|blank|default|placeholder)\./i.test(found)) return null;
     return { url: found, from: 'page', width: Number(pick('og:image:width') || 0) || null };
   } catch {
@@ -895,7 +907,7 @@ function titleFromSummary(title, summary) {
       outlet: source.viaGoogle
         ? houseName(tagText(entryXml, 'source') || suffix)
         : source.outlet,
-      url: linkFrom(entryXml, kind),
+      url: webUrl(linkFrom(entryXml, kind)),
       summary: isEchoOfTitle(summary, title) ? '' : summary,
       date: parseDate(tagText(entryXml, 'pubDate') || tagText(entryXml, 'published') || tagText(entryXml, 'updated') || tagText(entryXml, 'dc:date')),
       image: (!NO_IMAGES && source.images) ? imageFromEntry(entryXml) : null,

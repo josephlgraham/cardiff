@@ -99,8 +99,10 @@ function hoursMinutesWords(minutes) {
   if (!h) return unit(m, 'minute', 'minutes');
   return unit(h, 'hour', 'hours') + (m ? ' and ' + unit(m, 'minute', 'minutes') : '');
 }
+/* Buttondown fills in {{ }} and {% %} before it mails, so a brace in a headline
+   goes in as its code and reads the same. */
 function esc(v) {
-  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/\{/g, '&#123;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /* ---------- the email's HTML ----------

@@ -3376,18 +3376,16 @@ months in front of them.
 **Decided:** August 2026. Extends decision 42.
 
 The almanac opened by explaining that the creek reading comes off the USGS gauge
-at Republic and the weather off a station in Cardiff rather than an airport
+at Republic and the weather off a station in a named town rather than an airport
 thirty miles away. Joe asked for the station talk to come out, and then for the
 principle behind it: "there does need to be a sort of veil between me and what I
 do and the website and what it does."
 
 **A station's town is an address with extra steps.** CLAUDE.md has always said
-his personal address never appears here. A weather station sits at a house, so
-naming the town it is in narrows a private address to a few hundred people in a
-place where a good many of them would know exactly which house. The rule had
-even blessed it: decision 42's list of correct uses of the word Cardiff named
-"the weather station that sits there and is cited as the source of a reading."
-That line was wrong and is gone.
+his personal address never appears here, and naming a station's town narrows a
+private address. The rule had even blessed it, in decision 42. That line was
+wrong and is gone. This file is served with the site, so it doesn't name the
+town either.
 
 **Sixteen places, and three of them were search results.** The station's town
 was in prose on five pages, on six labels, in three sentences built by script,
@@ -7412,3 +7410,21 @@ only means writing a new one there.
 Pages that the scheduled data jobs rewrite do not trigger it, because GitHub
 does not start one workflow from another's push. The sitemap in Bing Webmaster
 Tools covers those.
+
+## 137. Words from outside never run as code
+**Decided:** 28 December 2026, after a safety check Joe asked for.
+
+Headlines, summaries, and addresses come from other people's feeds and go into
+our pages. A tag hidden in a summary, or a quote in a picture's address, could
+have run as code on the front page, News, and the story index. Nothing on file
+had one in it.
+
+It is stopped twice. `fetch-news.mjs` takes out tags again after decoding, and
+keeps an address only when it is a web address. The pages write every quote as
+its code and read a summary inside a `template`, which never runs what is in it.
+A new page that prints anything from a feed needs an `esc` that covers quotes.
+
+The letter writes a brace as its code, because Buttondown reads `{{ }}` as an
+instruction. The station's keys are cut from an address before an error is
+logged, because the logs are public. `sharp` moved to 0.35.6, since it opens
+photographs strangers put on iNaturalist, in a job that can change this site.
