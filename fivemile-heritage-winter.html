@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRM4E0C4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WVRM4E0C4X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter days from the old country · FIVEMILE</title>
+<meta name="description" content="How St. Nicholas Day, Santa Lucia, La Befana, Twelfth Night, St. Dwynwen's Day and Candlemas were kept in the places Cardiff and Brookside's mining families came from.">
+<link rel="canonical" href="https://fivemile.now/fivemile-heritage-winter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIVEMILE">
+<meta property="og:title" content="Winter days from the old country · FIVEMILE">
+<meta property="og:description" content="How St. Nicholas Day, Santa Lucia, La Befana, Twelfth Night, St. Dwynwen's Day and Candlemas were kept in the places Cardiff and Brookside's mining families came from.">
+<meta property="og:url" content="https://fivemile.now/fivemile-heritage-winter.html">
+<meta property="og:image" content="https://fivemile.now/fivemile-card-bold.png">
+<meta name="theme-color" content="#3d2810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair is the wordmark face and nothing else. Every page loads it,
+     because without it the nameplate falls back to Georgia and the arc in
+     fivemile-common.css is measured against cap heights Georgia does not have.
+     See DECISIONS.md 14. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="fivemile-brand.js"></script>
+<!-- Masthead intro gate. Runs before the first paint. Same as every page.
+     The stored value is a date, so the intro plays once a day. See index.html
+     for the full note and DECISIONS.md 16 for why. -->
+<script>(function(){var d=document.documentElement;try{var t=new Date();var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();var seen=localStorage.getItem('fivemile-intro-seen')===k;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'pending');}catch(e){d.setAttribute('data-intro','done');}setTimeout(function(){if(d.getAttribute('data-intro')==='pending'){d.setAttribute('data-intro','done');}},2600);})();</script>
+<!-- No inline style block on this page any more. The shell, the cards, and the
+     page's own furniture are four stylesheets in the load order every rebuilt
+     page uses: common, cards, shell, then the page. See DECISIONS.md 40 and 41. -->
+<link rel="stylesheet" href="fivemile-common.css">
+<link rel="stylesheet" href="fivemile-cards.css">
+<link rel="stylesheet" href="fivemile-shell.css">
+<link rel="stylesheet" href="fivemile-heritage.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="topo-canvas"></canvas>
+<div class="page">
+<header class="cardiff-masthead">
+  <div class="mh-identity">
+    <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
+    <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
+    <div class="mh-mobile-pills">
+      <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
+    </div>
+  </div>
+  <nav class="mh-tabs">
+    <a href="index.html" id="tab-home">Home</a>
+    <a href="fivemile-news.html" id="tab-news">News</a>
+    <a href="fivemile-calendar.html" id="tab-calendar">Calendar</a>
+    <a href="fivemile-almanac.html" id="tab-almanac">Almanac</a>
+    <a href="fivemile-guide.html" id="tab-guide">Field Guide</a>
+    <a href="fivemile-heritage.html" id="tab-heritage" class="active">Heritage</a>
+    <a href="fivemile-onefivemile.html" id="tab-onefivemile">One Five Mile</a>
+    <a href="fivemile-archive.html" id="tab-archive">Archive</a>
+  </nav>
+  <div class="announce-strip">
+    <div class="announce-strip-scroll"><span class="announce-strip-text"></span></div>
+  </div>
+</header>
+<!-- Loaded here, synchronously, so the wordmark is split before the first
+     paint. Do not move this to the end of the body and do not add defer. -->
+<script src="fivemile-intro.js"></script>
+
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <!-- The first of the seasonal Heritage pieces. Reached from Heritage, not
+       the top menu. See DECISIONS.md 138. -->
+  <section class="top">
+    <div class="hd"><h1>Winter days from the old country</h1></div>
+    <div class="panel" data-share-in>
+      <p>The coal brought people here from a long way off. <a href="fivemile-heritage-charters.html">A letter from Cardiff</a> in 1897 said the town was Irish, Scotch, Italian, German, English and American. The <a href="https://www.hmdb.org/m.asp?m=153234" target="_blank" rel="noopener">marker in town</a> names a family from Wales and one from Sicily. Over in Brookside, <a href="https://encyclopediaofalabama.org/article/brookside/" target="_blank" rel="noopener">Slovak and Carpatho-Rusyn families</a> came from Austria-Hungary to work for Sloss.</p>
+      <p>Each of those places had its own winter days. We haven't found a paper that says which ones were kept in the camps, so what follows is how they were kept back home. If your family still does any of this, we'd love to hear about it at <a href="mailto:history@fivemile.now">history@fivemile.now</a>.</p>
+      <div class="hz-src"><span>Birmingham Post-Herald, 15 May 1897, p. 7</span>,
+        <a href="https://www.hmdb.org/m.asp?m=153234" target="_blank" rel="noopener">Historical Marker Database &#8599;</a>,
+        <a href="https://encyclopediaofalabama.org/article/brookside/" target="_blank" rel="noopener">Encyclopedia of Alabama &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="st-nicholas">
+    <div class="hd"><h2>St. Nicholas Day</h2><span class="hd-note">December 6 or 19</span></div>
+    <div class="panel">
+      <p>In Slovakia, children <a href="https://www.stnicholascenter.org/around-the-world/customs/slovakia" target="_blank" rel="noopener">polish their boots</a> the night before and leave them on the windowsill. If they've been good, they wake up to apples, nuts or an orange. If they haven't, it's coal, which wouldn't have been hard to find around here.</p>
+      <p>Brookside's Orthodox church is named for St. Nicholas, and it goes by an older church calendar that runs 13 days behind ours. That's why the church has his day <a href="https://www.stnicholasbrookside.org/calendar/2026/12/" target="_blank" rel="noopener">on December 19</a>. It's also why its <a href="https://www.stnicholasbrookside.org/" target="_blank" rel="noopener">list of services</a> puts Christmas on January 7.</p>
+      <div class="hz-src"><a href="https://www.stnicholascenter.org/around-the-world/customs/slovakia" target="_blank" rel="noopener">St. Nicholas Center &#8599;</a>,
+        <a href="https://www.stnicholasbrookside.org/" target="_blank" rel="noopener">St. Nicholas Orthodox Church, Brookside &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="santa-lucia">
+    <div class="hd"><h2>Santa Lucia</h2><span class="hd-note">December 13</span></div>
+    <div class="panel">
+      <p>Sicilians tell of a famine that ended on St. Lucy's day, when ships full of grain came into the harbor. To remember it, they <a href="https://www.smithsonianmag.com/arts-culture/lussekatter-and-cuccia-for-st-lucys-day-26001669/" target="_blank" rel="noopener">eat whole grains that day instead of bread</a>. The dish is called cuccìa. It's boiled wheat, often stirred up with ricotta cheese and honey.</p>
+      <div class="hz-src"><a href="https://www.smithsonianmag.com/arts-culture/lussekatter-and-cuccia-for-st-lucys-day-26001669/" target="_blank" rel="noopener">Smithsonian Magazine &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="la-befana">
+    <div class="hd"><h2>La Befana</h2><span class="hd-note">January 6</span></div>
+    <div class="panel">
+      <p>Italian children had somebody else to wait for after Christmas. La Befana is an old woman who <a href="https://religionunplugged.com/news/2024/1/2/la-befana-inside-italys-epiphany-tradition" target="_blank" rel="noopener">rides a broom</a> from house to house on the night of January 5. She fills the stockings of good children with sweets and leaves coal or garlic for the rest. In <a href="https://daily.jstor.org/a-visit-from-la-befana" target="_blank" rel="noopener">one old story</a>, the three wise men stopped at her door and she sent them away. She was sorry afterward, and she's been out looking for the baby Jesus ever since.</p>
+      <div class="hz-src"><a href="https://religionunplugged.com/news/2024/1/2/la-befana-inside-italys-epiphany-tradition" target="_blank" rel="noopener">Religion Unplugged &#8599;</a>,
+        <a href="https://daily.jstor.org/a-visit-from-la-befana" target="_blank" rel="noopener">JSTOR Daily &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="twelfth-night">
+    <div class="hd"><h2>Twelfth Night</h2><span class="hd-note">January 6</span></div>
+    <div class="panel">
+      <p>This is the end of the twelve days of Christmas. You may have heard it's bad luck to leave your decorations up any later. The people who look after England's old castles say <a href="https://www.english-heritage.org.uk/about-us/search-news/pr-christmas-decs/" target="_blank" rel="noopener">that's a newer idea</a>. In the Middle Ages, folks left the greenery up until the night before Candlemas, which isn't until February. So if your tree is still up, you have some history on your side.</p>
+      <div class="hz-src"><a href="https://www.english-heritage.org.uk/about-us/search-news/pr-christmas-decs/" target="_blank" rel="noopener">English Heritage &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="st-dwynwen">
+    <div class="hd"><h2>St. Dwynwen's Day</h2><span class="hd-note">January 25</span></div>
+    <div class="panel">
+      <p>This is the Welsh day for people in love, and it comes three weeks before Valentine's Day. In <a href="https://museum.wales/articles/1180/St-Dwynwens-Day/" target="_blank" rel="noopener">the story</a>, Dwynwen loved a man she couldn't marry, and it ended badly. She asked God to look after true lovers, and she never married. The day has gotten a lot more popular in Wales lately, so the miners who came here may not have made much of it.</p>
+      <div class="hz-src"><a href="https://museum.wales/articles/1180/St-Dwynwens-Day/" target="_blank" rel="noopener">Museum Wales &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk" id="candlemas">
+    <div class="hd"><h2>St. Brigid's Day and Candlemas</h2><span class="hd-note">February 1 and 2</span></div>
+    <div class="panel">
+      <p>In Ireland, February 1 is St. Brigid's Day, and it was <a href="https://blogs.loc.gov/folklife/2022/02/groundhog-day-ancient-origins-of-a-modern-celebration/" target="_blank" rel="noopener">counted as the start of spring</a>. Farmers got ready to plant, and people looked for signs of the weather to come.</p>
+      <p>Candlemas is the day after. People took their candles to church to be blessed, and they watched the sky. An English rhyme from 1678 says, &ldquo;If Candlemas day be fair and bright, winter will have another flight.&rdquo; The Germans watched for a badger. If it saw its shadow, there were four more weeks of winter. When Germans settled in Pennsylvania they used a groundhog, and that's how we got Groundhog Day.</p>
+      <div class="hz-src"><a href="https://blogs.loc.gov/folklife/2022/02/groundhog-day-ancient-origins-of-a-modern-celebration/" target="_blank" rel="noopener">Library of Congress &#8599;</a></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <p><a class="btn" href="fivemile-heritage.html">&larr; Back to Heritage</a></p>
+  </section>
+
+</main>
+</div>
+
+<script defer src="fivemile-common.js"></script>
+<script defer src="/fivemile-pwa.js"></script>
+</body>
+</html>

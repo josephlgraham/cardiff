@@ -329,7 +329,8 @@
 // v166 adds the 1983 Graysville post office to Heritage.
 // v167 adds county school and commission dates to the calendar.
 // v168 takes the old-country days off the calendar. See DECISIONS.md 138.
-const CACHE_NAME = 'fivemile-v168';
+// v169 adds the winter piece to Heritage. See DECISIONS.md 138.
+const CACHE_NAME = 'fivemile-v169';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -349,6 +350,7 @@ const PRECACHE_URLS = [
   // The seven heritage chapters. Same footing as the almanac desks and the
   // archive rooms: a reader who opened one and lost signal should get the
   // chapter rather than the offline card.
+  '/fivemile-heritage-winter.html',
   '/fivemile-heritage-before.html',
   '/fivemile-heritage-camps.html',
   '/fivemile-heritage-charters.html',

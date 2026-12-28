@@ -7443,4 +7443,10 @@ skips a marked entry. Take the mark off and the day comes back. The holidays mos
 people keep stayed, and so did the garden, sky, and nature dates. The edition, the
 letter, and the Facebook Page never printed these.
 
-**Revisit when:** Heritage gets its piece on them.
+**Winter went up the same day** as `fivemile-heritage-winter.html`, with a door on
+the Heritage hub between the chapters and the creek. No source says any family here
+kept these days, so the page says that and tells how they were kept back home. Don't
+write that they were kept here without a source. Spring starts with St. David's Day,
+March 1, and gets its own page. Joe reads each one before it goes up.
+
+**Revisit when:** the season changes and the door on the hub needs the next piece.
