@@ -469,3 +469,18 @@ p.arc-count{margin:0 0 16px;white-space:normal!important}
 .run-back a:hover{text-decoration:underline}
 .run-name{margin:0 0 6px;font-size:24px;line-height:1.25}
 .story-also a.sa-run{color:var(--masthead)}
+
+/* THE YEAR IN CHARTS ---------------------------------------------------------
+   fivemile-year-2026.html. The chart takes a finger without stopping the page
+   from scrolling. See DECISIONS.md 137. */
+.d-bar h2{margin:0;font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.year-svg{touch-action:pan-y;cursor:crosshair}
+.year-svg:focus-visible{outline:2px solid var(--masthead);outline-offset:2px;border-radius:4px}
+.year-hair{pointer-events:none;stroke-opacity:0}
+.is-read .year-hair{stroke-opacity:.55}
+.year-note{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:#FAF6EE;stroke-width:3px;stroke-linejoin:round}
+.d-body p.year-read{margin:6px 0 0;font-family:var(--mono);font-size:14px;color:var(--ink);min-height:1.5em}
+.arc-legend .sw-bar{width:12px;height:12px;background:var(--hold-weather)}
+.arc-legend .sw-part{width:12px;height:12px;background:var(--hold-weather);opacity:.45}
+.arc-legend .sw-norm{height:2px;border-radius:0;background:var(--ink)}
+.arc-legend .sw-down{width:12px;height:14px;background:#E3D5BB}

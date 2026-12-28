@@ -7412,3 +7412,24 @@ only means writing a new one there.
 Pages that the scheduled data jobs rewrite do not trigger it, because GitHub
 does not start one workflow from another's push. The sitemap in Bing Webmaster
 Tools covers those.
+
+## 137. The year gets a page of charts
+**Decided:** December 2026, at Joe's word. Builds on 45, 71, 72 and 113.
+
+`fivemile-year-2026.html` shows the creek, the rain and the temperatures for one
+year. `fivemile-year.js` works every number out from the files the weather log
+and the creek log read, so a corrected reading corrects the page. The doors to
+it are on the weather log, the creek log and the editions room.
+
+- **Days our station was down are marked and not counted.** The temperature
+  chart shades them, a month with days missing is drawn lighter, and the airport's
+  rain for those days is given in a sentence and never added to ours.
+- **Normal rain is the airport's**, and the page says so. There is no normal
+  behind our temperatures, for the reason in 72.
+- **Wind is left out.** Gusts from August 18 to September 4 look stuck. See 113.
+- **High water is 3.5 feet**, the line the editions use, and the page says it is
+  not a flood level.
+
+For 2027, copy the page, have the script read the year from the page, and write
+the opening again. The opening and the June and September sentences are about
+2026 and nothing else.
