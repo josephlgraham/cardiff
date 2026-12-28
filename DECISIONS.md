@@ -7501,3 +7501,27 @@ quotes, and the build script leaves that photograph alone.
 
 **Revisit if:** the photographs are fetched again. A photographer can change a license
 any time, so check the page before using one somewhere new.
+
+---
+
+## 141. A page shows how to put Fivemile on a phone
+**Decided:** 28 December 2026, Joe's ask. He wanted an app, and this is the part of one
+the site already had.
+
+`fivemile-phone.html` has the steps for an iPhone and for an Android phone, with a
+drawing of each tap. It opens on the phone the reader is holding. When Chrome is ready
+to add the site by itself, one button does it.
+
+This page spells out buttons, which the site otherwise never does. They're Apple's and
+Google's buttons and not ours. Apple moved the Share button in iOS 26 and again in iOS
+27, so the first drawing shows all three places it can be. The pictures are drawn flat,
+because there were no real screenshots to use and they should never be taken for one.
+
+The strip at the bottom of an iPhone used to name two taps, which are wrong on a new
+phone. It now links here. The other links are one line at the bottom of the front page
+and On your phone in the footer.
+
+The page says nothing about alerts, because there aren't any.
+
+**Revisit when:** a new iOS or Android comes out, usually in September, or alerts get
+built.

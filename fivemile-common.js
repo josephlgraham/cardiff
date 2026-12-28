@@ -105,6 +105,7 @@ window.FivemileCreekLines = Object.freeze({
       { href: 'fivemile-about.html',    label: 'About' },
       // The sign up form's one home. See DECISIONS.md 124.
       { href: 'fivemile-signup.html',   label: 'Monthly letter' },
+      { href: 'fivemile-phone.html',    label: 'On your phone' },
       { href: 'fivemile-privacy.html',  label: 'Privacy' }
     ] }
   ];

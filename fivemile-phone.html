@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVRM4E0C4X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WVRM4E0C4X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Put Fivemile on your phone · FIVEMILE</title>
+<meta name="description" content="How to put Fivemile on your iPhone or Android phone, with a picture for each step. It's free, and it opens like any other app.">
+<link rel="canonical" href="https://fivemile.now/fivemile-phone.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIVEMILE">
+<meta property="og:title" content="Put Fivemile on your phone · FIVEMILE">
+<meta property="og:description" content="How to put Fivemile on your iPhone or Android phone, with a picture for each step. It's free, and it opens like any other app.">
+<meta property="og:url" content="https://fivemile.now/fivemile-phone.html">
+<meta property="og:image" content="https://fivemile.now/fivemile-card-bold.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#3d2810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair is the wordmark face and nothing else. Every page loads it,
+     because without it the nameplate falls back to Georgia and the arc in
+     fivemile-common.css is measured against cap heights Georgia does not have.
+     See DECISIONS.md 14. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="fivemile-brand.js"></script>
+<!-- Masthead intro gate. Runs before the first paint. Same as every page.
+     The stored value is a date, so the intro plays once a day. See index.html
+     for the full note and DECISIONS.md 16 for why. -->
+<script>(function(){var d=document.documentElement;try{var t=new Date();var k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();var seen=localStorage.getItem('fivemile-intro-seen')===k;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'pending');}catch(e){d.setAttribute('data-intro','done');}setTimeout(function(){if(d.getAttribute('data-intro')==='pending'){d.setAttribute('data-intro','done');}},2600);})();</script>
+<link rel="stylesheet" href="fivemile-common.css">
+<link rel="stylesheet" href="fivemile-cards.css">
+<link rel="stylesheet" href="fivemile-shell.css">
+<!-- The button corner fivemile-common.css reads, which each page sets. -->
+<style>
+:root{--r:10px;--red-mid:#9a0c22}
+/* The drawings are flat on purpose. They show where a button is, and nobody
+   should take one for a photograph of a phone. See DECISIONS.md 141. */
+.ph-pick{display:flex;gap:10px;margin:0 0 18px}
+.ph-pick button{flex:1;min-height:48px;padding:10px;border:1px solid #DDCFB8;border-radius:10px;
+  background:#F2E8D5;color:#1C1208;font:700 16.5px var(--sans);cursor:pointer}
+.ph-pick button[aria-pressed="true"]{background:#C8102E;border-color:#C8102E;color:#fff}
+.ph-pick button:focus-visible{outline:3px solid #1C1208;outline-offset:2px}
+.ph-set h2{font-size:20px;margin:0 0 14px}
+.ph-set + .ph-set{margin-top:34px}
+.ph-js .ph-set + .ph-set{margin-top:0}
+.ph-js .ph-set h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ph-set[hidden],.ph-fb[hidden]{display:none}
+.ph-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:28px 26px}
+.ph-steps p{font-size:16.5px;line-height:1.55;color:#4a3418;margin:0 0 12px}
+.ph-steps b{color:#1C1208}
+.ph-n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 0 8px;
+  border-radius:50%;background:#3D2810;color:#F2E8D5;font:700 16px var(--sans)}
+.ph-steps svg{display:block;width:100%;max-width:340px;height:auto;border:1px solid #DDCFB8;border-radius:14px;background:#E6D9C0}
+.ph-steps svg text{font-family:var(--sans);font-size:15px;font-weight:600;fill:#1C1208}
+.ph-steps svg .q{fill:#6B6156;font-weight:500}
+.ph-steps svg .w{fill:#fff}
+.ph-go{margin:0 0 22px}
+.ph-more{margin-top:22px}
+.panel a{color:#C8102E;font-weight:700}
+@media(max-width:720px){.ph-steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="topo-canvas"></canvas>
+<div class="page">
+<header class="cardiff-masthead">
+  <div class="mh-identity">
+    <div class="mh-left-info"><button type="button" class="mh-left-btn" aria-label="About the Five Mile Creek watershed" onclick="window.open('https://freshwaterlandtrust.org/what-we-do/about-red-rock-trail-system/five-mile-creek/','_blank','noopener')">Five Mile Creek Watershed<br>Jefferson County, Alabama</button></div>
+    <div class="mh-brand"><a href="index.html" class="mh-brand-link" aria-label="FIVEMILE. One creek. One community. Home."><div class="mh-brand-name" id="mhWordmark">FIVEMILE</div><span class="mh-brand-sub" id="mhTagline">One creek. One community.</span></a></div>
+    <div class="mh-right-info"><a href="fivemile-almanac.html#the-creek" class="mh-wx-link"><span class="wx-hi" id="mhCreekStage">🌊 Creek</span> &nbsp;&middot;&nbsp; <span id="mhCreekCond">&mdash;</span></a><br><span id="mhCreekSrc">Five Mile Creek</span></div>
+    <div class="mh-mobile-pills">
+      <a href="fivemile-almanac.html#the-creek" class="mh-pill" id="mhCreekPill">🌊 Creek</a>
+    </div>
+  </div>
+  <nav class="mh-tabs">
+    <a href="index.html" id="tab-home">Home</a>
+    <a href="fivemile-news.html" id="tab-news">News</a>
+    <a href="fivemile-calendar.html" id="tab-calendar">Calendar</a>
+    <a href="fivemile-almanac.html" id="tab-almanac">Almanac</a>
+    <a href="fivemile-guide.html" id="tab-guide">Field Guide</a>
+    <a href="fivemile-heritage.html" id="tab-heritage">Heritage</a>
+    <a href="fivemile-onefivemile.html" id="tab-onefivemile">One Five Mile</a>
+    <a href="fivemile-archive.html" id="tab-archive">Archive</a>
+  </nav>
+  <div class="announce-strip">
+    <div class="announce-strip-scroll"><span class="announce-strip-text"></span></div>
+  </div>
+</header>
+<!-- Loaded here, synchronously, so the wordmark is split before the first
+     paint. Do not move this to the end of the body and do not add defer. -->
+<script src="fivemile-intro.js"></script>
+
+
+<main tabindex="-1" class="wrap" id="main">
+
+  <!-- Button names checked 28 December 2026 for iOS 27, 26 and older, and for
+       Chrome and Samsung's browser. Apple and Google move these. See
+       DECISIONS.md 141. -->
+  <section class="blk">
+    <div class="hd"><h1>Put Fivemile on your phone</h1></div>
+    <div class="panel" data-share-in>
+      <p>You can keep Fivemile on your phone next to your other apps. It gets its own picture to tap, and it opens full screen. It's free, and you don't need an app store.</p>
+      <p>If you lose your signal, most pages will still open. They'll show what they had the last time you were connected.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="phSteps">
+    <div class="ph-pick" id="phPick" hidden>
+      <button type="button" data-set="iphone" aria-pressed="true">iPhone</button>
+      <button type="button" data-set="android" aria-pressed="false">Android</button>
+    </div>
+    <div class="panel ph-fb" id="phFb" style="margin-bottom:18px" hidden>
+      <p>You're looking at this inside another app, and the steps won't work from there. Open Safari or Chrome and go to <b>fivemile.now</b>. There's a link to this page at the bottom.</p>
+    </div>
+
+    <div class="panel ph-set" id="ph-iphone">
+      <h2>iPhone</h2>
+      <ol class="ph-steps">
+        <li><span class="ph-n" aria-hidden="true">1</span><p>Open this page in Safari and look beside the web address. Yours will have <b>three lines</b>, <b>three dots</b>, or a <b>square with an arrow</b>. Tap the one you have. If you don't see any of them, tap the address first.</p>
+          <svg viewBox="0 0 320 210" role="img" aria-label="Three web address bars. One has three lines on the left, one has three dots on the right, and one has a square with an arrow."><rect x="16" y="18" width="288" height="46" rx="23" fill="#FAF6EE" /><path stroke="#1C1208" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M33 35h18M33 41h18M33 47h18"/><text x="160" y="46" class="" text-anchor="middle">fivemile.now</text><rect x="20" y="22" width="44" height="38" rx="19" fill="none" stroke="#C8102E" stroke-width="3.5"/><rect x="16" y="82" width="288" height="46" rx="23" fill="#FAF6EE" /><circle cx="271" cy="105" r="2.4" fill="#1C1208"/><circle cx="278" cy="105" r="2.4" fill="#1C1208"/><circle cx="285" cy="105" r="2.4" fill="#1C1208"/><text x="160" y="110" class="" text-anchor="middle">fivemile.now</text><rect x="256" y="86" width="44" height="38" rx="19" fill="none" stroke="#C8102E" stroke-width="3.5"/><rect x="16" y="146" width="288" height="46" rx="23" fill="#FAF6EE" /><text x="160" y="174" class="" text-anchor="middle">fivemile.now</text><path stroke="#1C1208" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M274 167h-4v13h16v-13h-4M278 174v-15M273 163l5-5 5 5"/><rect x="256" y="150" width="44" height="38" rx="19" fill="none" stroke="#C8102E" stroke-width="3.5"/></svg></li>
+        <li><span class="ph-n" aria-hidden="true">2</span><p>If you had the lines or the dots, a menu opens. Tap <b>Share</b>. If you had the square with an arrow, that was Share, so go on to the next step.</p>
+          <svg viewBox="0 0 320 186" role="img" aria-label="A menu with Share at the top."><rect x="40" y="18" width="240" height="150" rx="16" fill="#FAF6EE" /><path stroke="#1C1208" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M64 47h-4v13h16v-13h-4M68 54v-15M63 43l5-5 5 5"/><text x="96" y="55" class="" text-anchor="start">Share</text><rect x="46" y="28" width="228" height="42" rx="14" fill="none" stroke="#C8102E" stroke-width="3.5"/><path d="M56 78h208M56 122h208" stroke="#DDCFB8"/><path d="M56 101h120M56 145h150" stroke="#DDCFB8" stroke-width="9" stroke-linecap="round"/></svg></li>
+        <li><span class="ph-n" aria-hidden="true">3</span><p>Tap <b>View More</b> if you see it, then <b>Add to Home Screen</b>. You may have to slide the list up to find it.</p>
+          <svg viewBox="0 0 320 210" role="img" aria-label="The Share list, with View More and then Add to Home Screen."><rect x="16" y="12" width="288" height="80" rx="16" fill="#FAF6EE" /><circle cx="52" cy="46" r="15" fill="#DDCFB8"/><circle cx="112" cy="46" r="15" fill="#DDCFB8"/><circle cx="172" cy="46" r="15" fill="#DDCFB8"/><circle cx="250" cy="42" r="15" fill="#F2E8D5" stroke="#DDCFB8"/><path stroke="#1C1208" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M244 39l6 6 6-6"/><text x="250" y="77" class="" text-anchor="middle">View More</text><rect x="200" y="17" width="98" height="70" rx="14" fill="none" stroke="#C8102E" stroke-width="3.5"/><rect x="16" y="102" width="288" height="92" rx="16" fill="#FAF6EE" /><path d="M34 125h120" stroke="#DDCFB8" stroke-width="9" stroke-linecap="round"/><path d="M30 146h260" stroke="#DDCFB8"/><rect x="35" y="161" width="18" height="18" rx="4" stroke="#1C1208" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path stroke="#1C1208" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M40 170h8M44 166v8"/><text x="68" y="175" class="" text-anchor="start">Add to Home Screen</text><rect x="22" y="150" width="276" height="40" rx="14" fill="none" stroke="#C8102E" stroke-width="3.5"/></svg></li>
+        <li><span class="ph-n" aria-hidden="true">4</span><p>Tap <b>Add</b>. If there's a switch for <b>Open as Web App</b>, leave it on. That's what makes it open full screen.</p>
+          <svg viewBox="0 0 320 194" role="img" aria-label="The last screen, with the Fivemile picture, a switch that is on, and Add at the top."><rect x="16" y="16" width="288" height="162" rx="16" fill="#FAF6EE" /><text x="36" y="47" class="" text-anchor="start">Add to Home Screen</text><rect x="236" y="26" width="56" height="32" rx="16" fill="#C8102E" /><text x="264" y="47" class="w" text-anchor="middle">Add</text><rect x="230" y="20" width="68" height="44" rx="22" fill="none" stroke="#C8102E" stroke-width="3.5"/><svg x="36" y="72" width="44" height="44" viewBox="0 0 64 64" style="border:0;background:none;border-radius:0"><rect width="64" height="64" rx="14" fill="#3D2810"/><path d="M43 15H23V28H33a10.5 10.5 0 1 1-11 11" fill="none" stroke="#F2E8D5" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 55C17 49 25 59 35 54S52 48 58 53" fill="none" stroke="#C8102E" stroke-width="7" stroke-linecap="round"/></svg><text x="94" y="99" class="" text-anchor="start">Fivemile</text><path d="M36 130h248" stroke="#DDCFB8"/><text x="36" y="160" class="" text-anchor="start">Open as Web App</text><rect x="240" y="142" width="46" height="26" rx="13" fill="#4A7C59" /><circle cx="273" cy="155" r="10.5" fill="#fff"/></svg></li>
+      </ol>
+    </div>
+
+    <div class="panel ph-set" id="ph-android">
+      <h2>Android</h2>
+      <p class="ph-go" id="phGo" hidden><button type="button" class="btn primary" id="phAdd">Add Fivemile now</button></p>
+      <ol class="ph-steps">
+        <li><span class="ph-n" aria-hidden="true">1</span><p>Open this page in Chrome and tap the <b>three dots</b> beside the web address.</p>
+          <svg viewBox="0 0 320 146" role="img" aria-label="The web address bar in Chrome, with three dots on the right."><rect x="16" y="20" width="288" height="50" rx="25" fill="#FAF6EE" /><text x="40" y="51" class="" text-anchor="start">fivemile.now</text><circle cx="278" cy="38" r="2.4" fill="#1C1208"/><circle cx="278" cy="45" r="2.4" fill="#1C1208"/><circle cx="278" cy="52" r="2.4" fill="#1C1208"/><rect x="256" y="24" width="44" height="42" rx="20" fill="none" stroke="#C8102E" stroke-width="3.5"/><path d="M24 100h190M24 124h240" stroke="#D3C2A4" stroke-width="9" stroke-linecap="round"/></svg></li>
+        <li><span class="ph-n" aria-hidden="true">2</span><p>Slide down the menu and tap <b>Install and create shortcut</b>. On some phones it says <b>Add to Home screen</b>.</p>
+          <svg viewBox="0 0 320 204" role="img" aria-label="The Chrome menu, with Install and create shortcut."><rect x="30" y="16" width="260" height="172" rx="16" fill="#FAF6EE" /><path d="M50 42h120" stroke="#DDCFB8" stroke-width="9" stroke-linecap="round"/><path d="M50 74h150" stroke="#DDCFB8" stroke-width="9" stroke-linecap="round"/><path d="M50 162h110" stroke="#DDCFB8" stroke-width="9" stroke-linecap="round"/><text x="50" y="124" class="" text-anchor="start">Install and create shortcut</text><rect x="36" y="98" width="248" height="42" rx="14" fill="none" stroke="#C8102E" stroke-width="3.5"/></svg></li>
+        <li><span class="ph-n" aria-hidden="true">3</span><p>Tap <b>Install</b>, and tap it again if your phone asks. If it offers to add the picture to your home screen, say yes.</p>
+          <svg viewBox="0 0 320 164" role="img" aria-label="Two choices, Install and Create shortcut."><rect x="16" y="16" width="288" height="132" rx="16" fill="#FAF6EE" /><svg x="34" y="32" width="40" height="40" viewBox="0 0 64 64" style="border:0;background:none;border-radius:0"><rect width="64" height="64" rx="14" fill="#3D2810"/><path d="M43 15H23V28H33a10.5 10.5 0 1 1-11 11" fill="none" stroke="#F2E8D5" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 55C17 49 25 59 35 54S52 48 58 53" fill="none" stroke="#C8102E" stroke-width="7" stroke-linecap="round"/></svg><text x="88" y="57" class="" text-anchor="start">Install</text><rect x="22" y="22" width="276" height="60" rx="14" fill="none" stroke="#C8102E" stroke-width="3.5"/><path d="M34 90h252" stroke="#DDCFB8"/><text x="88" y="124" class="q" text-anchor="start">Create shortcut</text><path stroke="#1C1208" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M46 120h16M56 113l7 7-7 7" style="stroke:#6B6156"/></svg></li>
+      </ol>
+      <p class="ph-more">If you use Samsung's own browser, tap the menu at the bottom right, then <b>Add page to</b>, then <b>Home screen</b>.</p>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="hd"><h2>If it isn't working</h2></div>
+    <div class="panel">
+      <p>If you tapped a link on Facebook, this page may have opened inside Facebook, and the steps won't work there. Open Safari on an iPhone, or Chrome on an Android phone, and go to fivemile.now. There's a link to this page at the bottom.</p>
+      <p>Phones change where they keep these buttons, so yours may not match the drawings. Write to <a href="mailto:hello@fivemile.now?subject=Fivemile%20on%20my%20phone">hello@fivemile.now</a> and tell us what kind of phone you have, and we'll help you find it.</p>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script src="fivemile-common.js"></script>
+<script src="/fivemile-pwa.js"></script>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var pick = document.getElementById('phPick');
+  var buttons = pick.querySelectorAll('button');
+  function show(which) {
+    for (var i = 0; i < buttons.length; i++) {
+      var set = buttons[i].getAttribute('data-set');
+      buttons[i].setAttribute('aria-pressed', String(set === which));
+      document.getElementById('ph-' + set).hidden = set !== which;
+    }
+  }
+  document.getElementById('phSteps').classList.add('ph-js');
+  pick.hidden = false;
+  pick.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) show(b.getAttribute('data-set'));
+  });
+  show(/android/i.test(ua) ? 'android' : 'iphone');
+
+  // Facebook and Instagram open links in a browser of their own that can't
+  // add anything to a home screen.
+  if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) document.getElementById('phFb').hidden = false;
+
+  // Chrome says when it's ready to add the site itself. One tap beats three.
+  var go = document.getElementById('phGo');
+  function ready() { go.hidden = !(window.fivemileCanInstall && window.fivemileCanInstall()); }
+  window.addEventListener('fivemile-install-change', ready);
+  document.getElementById('phAdd').addEventListener('click', function () { window.fivemileInstallPWA(); });
+  ready();
+})();
+</script>
+</body>
+</html>
