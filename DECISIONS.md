@@ -7430,3 +7430,17 @@ The letter writes a brace as its code, because Buttondown reads `{{ }}` as an
 instruction. The station's keys are cut from an address before an error is
 logged, because the logs are public. `sharp` moved to 0.35.6, since it opens
 photographs strangers put on iNaturalist, in a job that can change this site.
+
+## 138. The old-country days are off the calendar
+**Decided:** 28 December 2026, Joe's call.
+
+St. David's Day, La Befana, Lammas, and nineteen more like them came off the
+calendar, the date index, and the search. They are history, and history belongs in
+Heritage. Joe wants them back as a Heritage piece for each season.
+
+They are still in `turnings.json`, each marked `"heritage": true`, and `monthItems`
+skips a marked entry. Take the mark off and the day comes back. The holidays most
+people keep stayed, and so did the garden, sky, and nature dates. The edition, the
+letter, and the Facebook Page never printed these.
+
+**Revisit when:** Heritage gets its piece on them.
