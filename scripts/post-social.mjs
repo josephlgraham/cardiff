@@ -67,6 +67,9 @@ const TOWNS = ['Graysville', 'Cardiff', 'Brookside'];
 const DAY = 864e5;
 
 const MAX_A_DAY = 2;
+/* The hours, Central, when a run nobody started may post. */
+const POST_FROM = 6;
+const POST_UNTIL = 20;
 /* A story older than this is not news on a Page. */
 const NEWS_HOURS = 48;
 /* Brookside's police department made the news eleven days out of sixty. A
@@ -739,6 +742,11 @@ async function main() {
   }
 
   const now = new Date();
+  /* The unasked runs can come at any hour. Nobody wants a post at 3 am. */
+  if (!has('--post') && !has('--say') && (now.getHours() < POST_FROM || now.getHours() >= POST_UNTIL)) {
+    console.log('It is outside posting hours. Nothing was posted.');
+    return;
+  }
   const posts = has('--say') ? byHand() : await postsFor(now, shared, posted);
   if (has('--say') && posted.some((p) => p.key === posts[0].key)) throw new Error('Those same words already went up.');
   if (!posts.length) { console.log('Nothing to post today.'); return; }

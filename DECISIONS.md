@@ -7075,7 +7075,9 @@ that whole page over again every month.
 **Decided:** December 2026, Joe's ask. Facebook only for now. He may want
 Instagram later and isn't sure.
 
-`scripts/post-social.mjs` runs once a morning and puts up at most two posts. It
+`scripts/post-social.mjs` puts up at most two posts a day. It has its own morning
+schedule, and it also runs when one of the data jobs finishes, because GitHub can
+start a schedule many hours late. It posts between 6 am and 8 pm. It
 reads files the site already keeps: the calendar engine, `announcements.json`,
 the editions, the news archive, and `fivemile-heritage-days.json`. Every sentence
 is written in the script and filled by rule, the same as the edition and the
