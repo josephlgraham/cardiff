@@ -75,15 +75,19 @@ export function cardWords(card) {
   ];
 }
 
-async function html(card) {
+/* The three typefaces, as CSS. post-card.mjs draws with these too. */
+export async function faces() {
   const face = async (name, weight, file) => '@font-face{font-family:"' + name + '";font-weight:' + weight + ';src:url(data:font/woff2;base64,' +
     (await fs.readFile(path.join(FONTS, file))).toString('base64') + ')}';
-  const faces = (await Promise.all([
+  return (await Promise.all([
     face('Jakarta', 600, 'plus-jakarta-sans-latin-600-normal.woff2'),
     face('Jakarta', 800, 'plus-jakarta-sans-latin-800-normal.woff2'),
     face('Playfair', 800, 'playfair-display-latin-800-normal.woff2')
   ])).join('');
-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>' + faces +
+}
+
+async function html(card) {
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>' + await faces() +
     '*{box-sizing:border-box;margin:0}' +
     'body{width:' + WIDTH + 'px;height:' + HEIGHT + 'px;overflow:hidden;background:#F2E8D5;color:#1C1208;font:600 38px/1.3 Jakarta;display:flex;flex-direction:column}' +
     'header{background:#3D2810;color:#F2E8D5;border-bottom:14px solid #C8102E;padding:38px 64px 32px;display:flex;justify-content:space-between;align-items:center}' +
@@ -102,22 +106,27 @@ async function html(card) {
     '</main><footer>fivemile.now</footer></body></html>';
 }
 
-/* Returns the picture as a PNG, 2160 by 2700. */
-export async function drawCard(card) {
+/* Takes the picture of a page of HTML, as a PNG at twice the size asked for. */
+export async function shoot(markup, width, height) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fivemile-card-'));
   try {
     const page = path.join(dir, 'card.html');
     const out = path.join(dir, 'card.png');
-    await fs.writeFile(page, await html(card));
+    await fs.writeFile(page, markup);
     await promisify(execFile)(process.env.CHROME || 'google-chrome', [
       '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--user-data-dir=' + path.join(dir, 'profile'),
-      '--force-device-scale-factor=2', '--window-size=' + WIDTH + ',' + HEIGHT, '--screenshot=' + out, 'file://' + page
+      '--force-device-scale-factor=2', '--window-size=' + width + ',' + height, '--screenshot=' + out, 'file://' + page
     ], { timeout: 60000 });
     const png = await fs.readFile(out);
     const size = png.readUInt32BE(16) + 'x' + png.readUInt32BE(20);
-    if (size !== WIDTH * 2 + 'x' + HEIGHT * 2) throw new Error('The picture came out ' + size + '.');
+    if (size !== width * 2 + 'x' + height * 2) throw new Error('The picture came out ' + size + '.');
     return png;
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
+}
+
+/* Returns the picture as a PNG, 2160 by 2700. */
+export async function drawCard(card) {
+  return shoot(await html(card), WIDTH, HEIGHT);
 }
