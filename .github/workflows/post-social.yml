@@ -1,8 +1,11 @@
 name: Post to Facebook
 
-# Once a morning, at most two posts, from files the site already keeps.
-# 12:41 UTC is 6:41 am Central in winter. GitHub often starts it hours late, so
-# nothing it posts depends on the hour. See DECISIONS.md 125.
+# At most two posts a day, from files the site already keeps. 12:41 UTC is 6:41
+# am Central in winter. GitHub starts that hours late, and on December 28, 2026
+# it had not started at all by 3 pm. So it also runs when one of the data jobs
+# finishes, and whichever comes first does the posting. The record in
+# fivemile-social.json keeps the later ones from repeating it, and the script
+# posts nothing on its own before 6 am or after 8 pm. See DECISIONS.md 125.
 #
 # Scheduled runs post only when autoPost is true in fivemile-social.json, which
 # is the switch. A manual run picks its own mode.
@@ -25,6 +28,10 @@ on:
         default: ''
   schedule:
     - cron: '41 12 * * *'
+  workflow_run:
+    workflows: ['Refresh Site Data', 'Refresh Live Data', 'Refresh News']
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
