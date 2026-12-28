@@ -104,5 +104,6 @@ export function pictureWords(c) {
     : c.type === 'pairs' ? c.pairs.map((p) => p.join(' ')).join('. ')
     : c.type === 'moons' ? c.phases.map((p) => p.name + ' ' + p.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })).join('. ')
     : c.type === 'photo' ? c.photo.alt : '';
-  return [c.kicker, c.title, c.detail, more].filter(Boolean).map((s) => bare(s).replace(/[.\s]+$/, '')).join('. ') + '.';
+  const day = c.date ? c.date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+  return [c.kicker, day, c.title, c.detail, more].filter(Boolean).map((s) => bare(s).replace(/[.\s]+$/, '')).join('. ') + '.';
 }
