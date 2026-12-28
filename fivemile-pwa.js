@@ -24,13 +24,22 @@
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     _deferredInstallPrompt = e;
+    tellPage();
     maybeShowInstallBanner();
   });
 
   window.addEventListener('appinstalled', function () {
     _deferredInstallPrompt = null;
+    tellPage();
     removeInstallBanner();
   });
+
+  /* fivemile-phone.html has a button of its own that only works while Chrome is
+     holding a prompt for us, so it asks, and it hears when that changes. */
+  function tellPage() {
+    window.dispatchEvent(new Event('fivemile-install-change'));
+  }
+  window.fivemileCanInstall = function () { return !!_deferredInstallPrompt; };
 
   /** Programmatically trigger the install prompt (exposed globally). */
   window.fivemileInstallPWA = function () {
@@ -38,6 +47,7 @@
     _deferredInstallPrompt.prompt();
     _deferredInstallPrompt.userChoice.then(function () {
       _deferredInstallPrompt = null;
+      tellPage();
       removeInstallBanner();
     });
   };
@@ -143,11 +153,12 @@
 
      Chrome on Android hands us beforeinstallprompt, so a button can open the
      native dialog. Safari has no equivalent API and never will have fired that
-     event, so an iPhone gets the same sentence and the two taps that do the
-     same job. Naming Apple's menu item is the one bit of interface this site
-     spells out, and only because it is Safari's interface and not ours. */
+     event, so an iPhone gets the same sentence and a link to the page with a
+     drawing of each tap. Apple has moved the button twice, so one line here
+     could not be right for everybody. See DECISIONS.md 141. */
   function maybeShowInstallBanner() {
     if (isStandalone()) return;
+    if (/fivemile-phone(\.html)?$/.test(window.location.pathname)) return;
     if (_bannerEl) return; // already showing
 
     var canPrompt = !!_deferredInstallPrompt;
@@ -179,8 +190,7 @@
     // No app, no install, no progressive web anything. The reader is being
     // asked to put an icon on their home screen, so that is what it says.
     text.textContent = 'Add ' + ((window.BRAND && window.BRAND.name) || 'FIVEMILE') +
-      ' to your home screen.' +
-      (canPrompt ? '' : ' Tap the share button, then Add to Home Screen.');
+      ' to your home screen.';
     text.style.cssText = 'flex:1;line-height:1.4';
 
     var installBtn = null;
@@ -203,6 +213,15 @@
       installBtn.addEventListener('click', function () {
         window.fivemileInstallPWA();
       });
+    }
+
+    if (!canPrompt) {
+      installBtn = document.createElement('a');
+      installBtn.href = '/fivemile-phone.html';
+      installBtn.textContent = 'See how';
+      installBtn.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;' +
+        'padding:0 18px;border-radius:6px;background:#C8102E;color:#fff;font-weight:700;' +
+        'text-decoration:none;white-space:nowrap;flex-shrink:0';
     }
 
     var dismissBtn = document.createElement('button');

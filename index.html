@@ -160,6 +160,9 @@
 /* The letter gets one quiet line, not a card. See DECISIONS.md 124. */
 .letter-line{margin:14px 0 0;text-align:center;font-size:16.5px;color:#4a3418}
 .letter-line a{display:inline-block;padding:12px 0;color:var(--red);font-weight:700;text-decoration:none}
+.on-phone{margin-top:0}
+/* Nobody who opened it from the home screen needs telling. */
+@media(display-mode:standalone){.on-phone{display:none}}
 .letter-line a:hover,.letter-line a:focus-visible{text-decoration:underline}
 
 @media(max-width:820px){
@@ -415,6 +418,7 @@
   </div>
 
   <p class="letter-line reveal">We also write a letter once a month. <a href="fivemile-signup.html">Sign up for it here</a></p>
+  <p class="letter-line on-phone reveal"><a href="fivemile-phone.html">Put Fivemile on your phone</a></p>
 
 </main>
 </div>

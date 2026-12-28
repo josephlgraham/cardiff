@@ -331,7 +331,8 @@
 // v168 takes the old-country days off the calendar. See DECISIONS.md 138.
 // v169 adds the winter piece to Heritage. See DECISIONS.md 138.
 // v170 swaps 49 field guide photographs. See DECISIONS.md 140.
-const CACHE_NAME = 'fivemile-v170';
+// v171 adds the page on putting Fivemile on your phone. See DECISIONS.md 141.
+const CACHE_NAME = 'fivemile-v171';
 // Renamed with everything else. These are cache keys rather than files, so
 // nothing breaks either way, but leaving them would have been the one
 // cardiff- string left in the source and the next person to grep would
@@ -361,6 +362,7 @@ const PRECACHE_URLS = [
   '/fivemile-heritage-back.html',
   '/fivemile-about.html',
   '/fivemile-signup.html',
+  '/fivemile-phone.html',
   '/fivemile-privacy.html',
   '/fivemile-news.html',
   '/fivemile-announce.html',
