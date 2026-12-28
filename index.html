@@ -444,8 +444,9 @@ var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov',
 var WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var NO_READING = 'This reading is not coming through right now.';
 
-function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
-function plainText(html){var d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').replace(/\s+/g,' ').trim()}
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML.replace(/"/g,'&quot;')}
+/* A template never runs or loads what is put in it. A plain div does. */
+function plainText(html){var d=document.createElement('template');d.innerHTML=html||'';return ((d.content||d).textContent||'').replace(/\s+/g,' ').trim()}
 function num(v){return (v===null||v===undefined||v==='')?NaN:Number(v)}
 function clock(date){return date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 /* new Date(null) is the epoch rather than an invalid date, so a missing

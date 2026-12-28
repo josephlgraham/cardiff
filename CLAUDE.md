@@ -268,9 +268,9 @@ two tombstones, it is a bug from the rename pass.
 
 **Cardiff never stands in for the whole watershed in copy.** Naming Cardiff is
 right when Cardiff is what is meant: its council, its charter, its history, its
-part of the creek. It is wrong as shorthand for the area, and it is wrong as
-the location of the weather station, which is behind the veil above and used to
-be cited this way on nine pages. "Yesterday around Cardiff" and "the most
+part of the creek. It is wrong as shorthand for the area, and no town is
+ever given as the location of the weather station, which is behind the veil
+above. "Yesterday around Cardiff" and "the most
 visible large mammal in Cardiff" both tell a reader in Graysville that this site
 is about somewhere else. Write our area, the neighborhood, along the creek,
 here, or this part of Jefferson County. See DECISIONS.md 42 and 103.
