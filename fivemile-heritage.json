@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "published": "2026-08-22",
   "about": "Every fact in here names the source it came from. Nothing is written from memory and nothing is here without a place to go check it. Add a fact by adding a row to facts, and if it needs one, a row to sources. The published dates are the day each page first went up, taken from the repo history, and they are what the structured data says. Do not move one to make a page look newer.",
   "sources": {
@@ -382,6 +382,21 @@
       "name": "Birmingham News",
       "title": "Cardiff store owner, residents don't see eye-to-eye on building new bridge",
       "cite": "15 October 1979, p. 17"
+    },
+    "bn-1983-08-01": {
+      "name": "Birmingham News",
+      "title": "No consensus on route of proposed expressway",
+      "cite": "1 August 1983"
+    },
+    "aaroads-i22": {
+      "name": "AARoads",
+      "title": "I-22 East, Adamsville to Birmingham",
+      "url": "https://www.aaroads.com/guides/i-022-east-birmingham-al"
+    },
+    "bhamwiki-i22": {
+      "name": "Bhamwiki",
+      "title": "Interstate 22",
+      "url": "https://www.bhamwiki.com/w/Interstate_22"
     },
     "bn-2003-05-09": {
       "name": "Birmingham News",
@@ -1616,6 +1631,21 @@
       "source": [
         "wp-brookside",
         "ua-places"
+      ]
+    },
+    {
+      "id": "corridor-x-hearing-1983",
+      "town": "Graysville",
+      "topic": "government",
+      "year": 1983,
+      "when": "July 1983",
+      "title": "Which way should the expressway go?",
+      "note": "The state highway department came to Graysville with two routes for an expressway from Memphis, called Corridor X. About 80 people came that evening, and they didn't agree. The south route met I-65 at Sayreton, in Birmingham. The north route met it north of Fultondale, and an engineer said it might become part of a beltway around that side of Birmingham. That idea is called the Northern Beltline now. Mayor Eustus Johnson liked the north route. It would move fewer people out of their homes, he said, and \"it'll help our city grow that way.\" Two people from Adamsville wanted the south one because it was closer. Others worried about the stores on Highway 78. Corridor X is I-22 today, and it came out as some of each. It goes around the north side of Graysville, but it meets I-65 in Birmingham, south of Fultondale. It opened through Graysville in 2007 and reached I-65 in June 2016. We haven't found the record of when the state picked that route, or why.",
+      "home": true,
+      "source": [
+        "bn-1983-08-01",
+        "aaroads-i22",
+        "bhamwiki-i22"
       ]
     },
     {
