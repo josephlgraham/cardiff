@@ -7422,7 +7422,8 @@ and the creek log read, so a corrected reading corrects the page. The doors to
 it are on the weather log, the creek log and the editions room.
 
 - **Days our station was down are marked and not counted.** The temperature
-  chart shades them, a month with days missing is drawn lighter, and the airport's
+  chart shades them and draws the airport's highs and lows there in a lighter
+  brown, a month with days missing is drawn lighter, and the airport's
   rain for those days is given in a sentence and never added to ours.
 - **Normal rain is the airport's**, and the page says so. There is no normal
   behind our temperatures, for the reason in 72.

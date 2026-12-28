@@ -195,7 +195,7 @@
           var x0 = mid - wide / 2;
           var at = y(m.rain);
           var r = Math.min(4, f.bottom - at);
-          var out = text(mid, f.height - 8, 3 * CHAR + 4 <= slot(f) ? MONTHS[i] : MONTHS[i].charAt(0), 'middle');
+          var out = text(mid, f.height - 8, 3 * CHAR + 3 <= slot(f) ? MONTHS[i] : MONTHS[i].charAt(0), 'middle');
           if (m.rain > 0) {
             out += '<path d="M' + x0.toFixed(1) + ' ' + f.bottom + 'V' + (at + r).toFixed(1) + 'q0 ' + -r + ' ' + r + ' ' + -r + 'h' + (wide - 2 * r).toFixed(1) +
               'q' + r + ' 0 ' + r + ' ' + r + 'V' + f.bottom + 'Z" fill="var(--hold-weather)"' + (m.partial ? ' fill-opacity="0.45"' : '') + '/>';
@@ -214,33 +214,40 @@
     }, function (f, i) { return f.left + (i + 0.5) * slot(f); });
   }
 
-  function drawTemps(days, down) {
+  /* The airport's days are drawn lighter on the shading and never counted.
+     The hottest and coldest days come from our own station only. */
+  function drawTemps(days, down, missed) {
     var byDate = {};
+    var away = {};
+    missed.forEach(function (d) { away[d.date] = d; });
     days.forEach(function (d) { byDate[d.date] = d; });
     var hot = pick(days, 'high', 1);
     var cold = pick(days, 'low', -1);
     var count = dayIndex(days[days.length - 1].date) + 1;
-    var lo = Math.floor((cold.low - 5) / 20) * 20;
-    var hi = Math.ceil((hot.high + 4) / 20) * 20;
+    var all = days.concat(missed);
+    var lo = Math.floor((pick(all, 'low', -1).low - 5) / 20) * 20;
+    var hi = Math.ceil((pick(all, 'high', 1).high + 4) / 20) * 20;
     follow(byId('yearTemp'), function (f) {
       var y = f.scale(lo, hi);
       var ticks = [];
       for (var t = lo; t <= hi; t += 20) ticks.push(t);
-      var strokes = days.map(function (d) {
-        return num(d.high) == null || num(d.low) == null ? '' :
-          'M' + f.x(dayIndex(d.date)).toFixed(1) + ' ' + y(d.high).toFixed(1) + 'V' + y(d.low).toFixed(1);
-      }).join('');
+      function strokes(rows, ink) {
+        return '<path d="' + rows.map(function (d) {
+          return num(d.high) == null || num(d.low) == null ? '' :
+            'M' + f.x(dayIndex(d.date)).toFixed(1) + ' ' + y(d.high).toFixed(1) + 'V' + y(d.low).toFixed(1);
+        }).join('') + '" stroke="' + ink + '" stroke-width="' + Math.max(0.8, f.plot / LENGTH - 0.4).toFixed(2) + '" fill="none"/>';
+      }
       return open(f, 'The low and the high each day of ' + YEAR + ' at our station') +
         down.map(function (g) {
           var x0 = f.x(g[0] - 0.5);
           return '<rect x="' + x0.toFixed(1) + '" width="' + (f.x(g[1] + 0.5) - x0).toFixed(1) + '" y="' + f.top + '" height="' + (f.bottom - f.top) + '" fill="#E3D5BB"/>';
         }).join('') + grid(f, y, ticks, '\u00b0') + monthNames(f) +
-        '<path d="' + strokes + '" stroke="#5A3E22" stroke-width="' + Math.max(0.8, f.plot / LENGTH - 0.4).toFixed(2) + '" fill="none"/>' +
+        strokes(days, '#5A3E22') + strokes(missed, '#94714A') +
         note(f, f.x(dayIndex(hot.date)), y(hot.high) - 6, hot.high + '\u00b0') +
         note(f, f.x(dayIndex(cold.date)), y(cold.low) + 13, cold.low + '\u00b0') + '</svg>';
     }, count, dayIndex(hot.date), dayUnder, function (i) {
-      var d = byDate[dateAt(i)];
-      return shortDate(dateAt(i)) + ': ' + (d ? d.low + '\u00b0 to ' + d.high + '\u00b0' : 'station down');
+      var d = byDate[dateAt(i)] || away[dateAt(i)];
+      return shortDate(dateAt(i)) + ': ' + (d ? d.low + '\u00b0 to ' + d.high + '\u00b0' + (byDate[d.date] ? '' : ' at the airport') : 'station down');
     }, function (f, i) { return f.x(i); });
   }
 
@@ -307,20 +314,21 @@
     fill('coldDay', longDate(cold.date));
     fill('ninety', station.filter(function (d) { return d.high >= 90; }).length);
 
+    var missed = airport.filter(function (d) { return !have[d.date] && dayIndex(d.date) <= last; });
     if (down.length) {
       var when = down.map(function (g) {
         return g[0] === g[1] ? 'on ' + longDate(dateAt(g[0])) : 'from ' + longDate(dateAt(g[0])) + ' to ' + longDate(dateAt(g[1]));
       }).join(' and ');
-      var missed = airport.filter(function (d) { return !have[d.date] && dayIndex(d.date) <= last; });
+      var wettest = pick(missed, 'rain', 1);
       byId('yearDown').textContent = 'Our station was down ' + when + ', and we don\u2019t count those ' + downDays + ' days. ' +
-        (missed.length === downDays ? 'The airport had ' + sum(missed, 'rain').toFixed(2) + ' inches of rain in that time, so our total for the year is probably low.' : 'So our total for the year is probably low.');
+        (missed.length === downDays ? 'The airport had ' + sum(missed, 'rain').toFixed(2) + ' inches of rain in that time, and ' + wettest.rain.toFixed(2) + ' of it fell on ' + longDate(wettest.date) + '. So our total for the year is probably a little low.' : 'So our total for the year is probably low.');
     } else {
       byId('yearDown').remove();
     }
 
     drawCreek(creek);
     drawRain(months);
-    drawTemps(station, down);
+    drawTemps(station, down, missed);
     table(months);
 
     var wait;
