@@ -7479,3 +7479,19 @@ deer, are marked there now as not for commercial use, so the Page doesn't use th
 
 **Revisit if:** fewer people come to the site from Facebook, since a picture is harder
 to follow back than a link.
+
+---
+
+## 140. The field guide's photo credits match what the photographers say now
+**Decided:** 28 December 2026, Joe's ask.
+
+All 238 of the guide's iNaturalist photographs were checked against their pages. The
+license had changed on 50. Forty-nine are now marked CC BY-NC, which lets a site use
+them with the name on them but not to make money. Most are Kristi Zoebelein's, and we
+had them as CC0. One got looser. The credits now print what the photographer chose.
+
+They stay on the site, because it runs no ads and sells nothing. They stay off the
+Facebook Page, since Meta makes money there. **If this site ever takes ads or sponsors,
+those 49 have to come off first.** `"CC BY-NC"` in `fivemile-guide.json` finds them.
+
+**Revisit if:** the photographs are fetched again, or a photographer asks.
