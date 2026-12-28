@@ -365,6 +365,9 @@
 
     (turnings || []).forEach(function (turning) {
       turning.entries.forEach(function (entry, index) {
+        /* The old-country days stay on file for Heritage and off the calendar.
+           See DECISIONS.md 138. */
+        if (entry.heritage) return;
         var date = null;
         var word = null;
 
