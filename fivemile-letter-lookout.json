@@ -1,5 +1,5 @@
 {
-  "about": "One plant or animal from the field guide for each month, for the letter. Keyed by the month the letter looks ahead to. guide is the species id in fivemile-guide.json, photo is which of its photos, img is an email safe JPG of that photo. Every fact in text must already be in the guide entry.",
+  "about": "One plant or animal from the field guide for each month, for the letter. Keyed by the month the letter looks ahead to. guide is the species id in fivemile-guide.json, photo is which of its photos, img is an email safe JPG of that photo. Every fact in text must already be in the guide entry. A pick can carry its own credit when its photo is not in the guide.",
   "months": {
     "10": {
       "guide": "geese",
@@ -23,13 +23,20 @@
     },
     "12": {
       "guide": "cardinal",
-      "photo": 0,
-      "img": "fivemile_photos/letter/cardinal_2025_kzoebel_1.jpg",
+      "photo": null,
+      "img": "fivemile_photos/letter/cardinal_2023_john-erickson.jpg",
       "title": "Northern cardinal",
       "text": [
         "Cardinals stay here all year, but you notice the red ones most now, when the woods are gray. The females are tan with a little red.",
         "Put out sunflower seeds. They're often the first ones at the feeder in the morning and the last ones at night. Listen for the song that sounds like \"cheer, cheer, cheer.\""
-      ]
+      ],
+      "credit": {
+        "alt": "A male northern cardinal perched in the bare branches of a winter tree against a blue sky.",
+        "credit": "John Matthew Erickson",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/149067881",
+        "source": "iNaturalist"
+      }
     },
     "01": {
       "guide": "owls",
@@ -54,12 +61,19 @@
     "03": {
       "guide": "wildflowers",
       "photo": null,
-      "img": null,
+      "img": "fivemile_photos/letter/bluebells_2026_karenbball.jpg",
       "title": "Spring wildflowers",
       "text": [
         "Trillium, bloodroot and Virginia bluebells bloom in the woods before the trees leaf out. They have to hurry, while the sun can still reach the ground.",
         "From now until frost, something is blooming here. Bees and butterflies need these flowers, and so do the birds that eat the bugs."
-      ]
+      ],
+      "credit": {
+        "alt": "Virginia bluebells in flower, a cluster of pale blue trumpets with pink buds above green leaves on the forest floor.",
+        "credit": "Karen Burns Ball",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/347418305",
+        "source": "iNaturalist"
+      }
     },
     "04": {
       "guide": "mayfly",
