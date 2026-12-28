@@ -81,12 +81,21 @@ async function derive(srcFile, base) {
 // exist first and the species are not in a helpful order.
 for (const sp of guide.species) {
   const chosen = picks[sp.id];
+  const before = sp.photos || [];
   if (!chosen || chosen.borrow) { sp.photos = []; continue; }
 
   const list = cand[sp.id] || [];
   const out = [];
   let n = 0;
   for (const [pick, alt] of chosen) {
+    /* A pick in quotes is an iNaturalist photo number and not a place in the
+       list. Those were swapped in one at a time in December 2026, so the photo
+       already in the guide stands. See DECISIONS.md 140. */
+    if (typeof pick === 'string') {
+      const kept = before.find((p) => p.alt === alt);
+      if (kept) { out.push(kept); n += 1; } else console.log(`${sp.id}: photo ${pick} is not in the guide`);
+      continue;
+    }
     const c = list[pick - 1];
     if (!c) { console.log(`${sp.id}: no candidate ${pick}`); continue; }
     const srcFile = path.join(SRC, c.file);

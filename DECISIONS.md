@@ -7482,16 +7482,22 @@ to follow back than a link.
 
 ---
 
-## 140. The field guide's photo credits match what the photographers say now
-**Decided:** 28 December 2026, Joe's ask.
+## 140. The field guide only runs photographs that are free for any use
+**Decided:** 28 December 2026, Joe's call.
 
 All 238 of the guide's iNaturalist photographs were checked against their pages. The
-license had changed on 50. Forty-nine are now marked CC BY-NC, which lets a site use
-them with the name on them but not to make money. Most are Kristi Zoebelein's, and we
-had them as CC0. One got looser. The credits now print what the photographer chose.
+license had changed on 50 since we took them. One got looser. The other 49 are now
+marked not for commercial use, most of them Kristi Zoebelein's. This site makes no
+money, so they could have stayed, but Joe would rather be careful.
 
-They stay on the site, because it runs no ads and sells nothing. They stay off the
-Facebook Page, since Meta makes money there. **If this site ever takes ads or sponsors,
-those 49 have to come off first.** `"CC BY-NC"` in `fivemile-guide.json` finds them.
+They came out, and all but one were replaced with photographs marked CC0, CC BY, or
+CC BY-SA on the day they were fetched. Gar has two now, because nothing free was good
+enough. The letter's lion's mane, bat, and ironweed changed with them. Alabama
+photographs were used where a good one turned up, and 9 of the new ones are from
+somewhere else.
 
-**Revisit if:** the photographs are fetched again, or a photographer asks.
+In `scripts/guide-photo-picks.json` a new pick is the iNaturalist photo number in
+quotes, and the build script leaves that photograph alone.
+
+**Revisit if:** the photographs are fetched again. A photographer can change a license
+any time, so check the page before using one somewhere new.
