@@ -1,5 +1,5 @@
 // FIVEMILE service worker.
-// Handles caching, offline support, and pinned-message polling.
+// Handles caching, offline support, and phone alerts.
 
 // Bumped for the FIVEMILE rebrand. Anyone who installed the site to their home
 // screen has the old masthead, the old name, and the old CSS cached. Changing
@@ -332,16 +332,9 @@
 // v169 adds the winter piece to Heritage. See DECISIONS.md 138.
 // v170 swaps 49 field guide photographs. See DECISIONS.md 140.
 // v171 adds the page on putting Fivemile on your phone. See DECISIONS.md 141.
-const CACHE_NAME = 'fivemile-v171';
-// Renamed with everything else. These are cache keys rather than files, so
-// nothing breaks either way, but leaving them would have been the one
-// cardiff- string left in the source and the next person to grep would
-// reasonably read it as a bug from the rename pass. The activate handler
-// clears the old key on its own, and a reader whose stored message goes with
-// it gets a silent re-bootstrap rather than a spurious notification.
-const STATE_CACHE = 'fivemile-state';
-const TICKER_URL = '/ticker.json';
-const STATE_KEY = 'fivemile-ticker-state';
+// v172 takes in phone alerts and drops the old pinned message check.
+// See DECISIONS.md 142.
+const CACHE_NAME = 'fivemile-v172';
 
 const PRECACHE_URLS = [
   '/',
@@ -363,6 +356,7 @@ const PRECACHE_URLS = [
   '/fivemile-about.html',
   '/fivemile-signup.html',
   '/fivemile-phone.html',
+  '/fivemile-phone-alerts.js',
   '/fivemile-privacy.html',
   '/fivemile-news.html',
   '/fivemile-announce.html',
@@ -470,7 +464,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME && key !== STATE_CACHE) {
+          if (key !== CACHE_NAME) {
             return caches.delete(key);
           }
         })
@@ -575,106 +569,38 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// â”€â”€ Ticker state helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-async function getStoredMessage() {
-  try {
-    const cache = await caches.open(STATE_CACHE);
-    const response = await cache.match(STATE_KEY);
-    if (!response) return null;
-    const data = await response.json();
-    return data.pinnedMessage ?? null;
-  } catch {
-    return null;
-  }
-}
-
-async function storeMessage(message) {
-  const cache = await caches.open(STATE_CACHE);
-  const payload = JSON.stringify({ pinnedMessage: message, updatedAt: Date.now() });
-  await cache.put(
-    STATE_KEY,
-    new Response(payload, { headers: { 'Content-Type': 'application/json' } })
-  );
-}
-
-// â”€â”€ Core ticker check â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-async function checkTicker() {
-  let data;
-  try {
-    const res = await fetch(TICKER_URL, { cache: 'no-store' });
-    if (!res.ok) return;
-    data = await res.json();
-  } catch {
-    return; // Network unavailable, silently skip
-  }
-
-  const newMessage = (data.pinnedMessage || '').trim();
-  const oldMessage = await getStoredMessage();
-
-  // Always store current value so first-run bootstraps silently
-  if (oldMessage === null) {
-    await storeMessage(newMessage);
-    return;
-  }
-
-  if (newMessage && newMessage !== oldMessage) {
-    await storeMessage(newMessage);
-    await showTickerNotification(newMessage);
-  }
-}
-
-async function showTickerNotification(message) {
-  // Check permission before attempting to show
-  if (self.Notification && Notification.permission !== 'granted') return;
-
-  // The worker cannot read fivemile-brand.js, so the name is written out here.
-  // If the publication is ever renamed again, this is one of the few places a
-  // find and replace has to reach.
-  // PNG rather than SVG: Android will not render an SVG notification icon.
-  await self.registration.showNotification('FIVEMILE', {
-    body: message,
+// Phone alerts. scripts/send-alerts.mjs writes the words, and an iPhone takes
+// alerts away from a site that gets one and shows nothing, so this always shows
+// something. The tag means a second copy replaces the first. See DECISIONS.md 142.
+self.addEventListener('push', (event) => {
+  let alert = {};
+  try { alert = event.data.json(); } catch { /* shown as plain Fivemile below */ }
+  event.waitUntil(self.registration.showNotification(alert.title || 'Fivemile', {
+    body: alert.body || 'There\'s something coming up on the calendar.',
+    // PNG rather than SVG: Android will not render an SVG notification icon.
     icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
-    tag: 'fivemile-pinned',
-    renotify: true,
-    data: { url: '/' },
-    vibrate: [200, 100, 200],
-  });
-}
-
-// â”€â”€ Periodic Sync â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-self.addEventListener('periodicsync', (event) => {
-  if (event.tag === 'check-ticker') {
-    event.waitUntil(checkTicker());
-  }
-});
-
-// â”€â”€ Message from page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'CHECK_TICKER') {
-    event.waitUntil
-      ? event.waitUntil(checkTicker())
-      : checkTicker();
-  }
+    tag: alert.tag || 'fivemile',
+    data: { url: alert.url || '/fivemile-calendar.html' },
+  }));
 });
 
 // â”€â”€ Notification click â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/';
+  const data = event.notification.data || {};
+  // Our own pages only.
+  const to = new URL(data.url || '/', self.location.origin);
+  const url = to.origin === self.location.origin ? to.href : self.location.origin + '/';
 
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-      // Focus an existing Cardiff tab if possible
-      for (const client of clientList) {
-        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
-          return client.focus();
-        }
-      }
-      // Otherwise open a new tab
-      if (self.clients.openWindow) {
-        return self.clients.openWindow(targetUrl);
-      }
-    })
-  );
+  event.waitUntil((async () => {
+    const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of open) {
+      try {
+        await client.focus();
+        await client.navigate(url);
+        return;
+      } catch { /* a page this worker doesn't run can't be moved, so try the next */ }
+    }
+    await self.clients.openWindow(url);
+  })());
 });

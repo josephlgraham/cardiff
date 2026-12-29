@@ -1,7 +1,7 @@
 /**
  * Cardiff, Alabama — PWA bootstrap
- * Registers the service worker, wires up notification polling,
- * and shows a subtle install banner when appropriate.
+ * Registers the service worker and shows a subtle install banner when
+ * appropriate. Phone alerts live in fivemile-phone-alerts.js.
  * No external dependencies.
  */
 (function () {
@@ -10,15 +10,10 @@
   // ── Constants ────────────────────────────────────────────────────────────
   var SW_URL = '/fivemile-sw.js';
   var SW_SCOPE = '/';
-  var POLL_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
-  var PERIODIC_SYNC_TAG = 'check-ticker';
-  var PERIODIC_SYNC_MIN_INTERVAL = 10 * 60 * 1000; // 10 minutes in ms
 
   // ── State ────────────────────────────────────────────────────────────────
-  var _swRegistration = null;
   var _deferredInstallPrompt = null;
   var _bannerEl = null;
-  var _pollTimer = null;
 
   // ── PWA install prompt ───────────────────────────────────────────────────
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -52,83 +47,15 @@
     });
   };
 
-  // ── Notification permission ───────────────────────────────────────────────
-  /**
-   * Call this from a user-gesture handler (button click, etc.).
-   * Returns a Promise<NotificationPermission>.
-   */
-  window.fivemileRequestNotifications = function () {
-    if (!('Notification' in window)) {
-      return Promise.resolve('denied');
-    }
-    if (Notification.permission === 'granted') {
-      return Promise.resolve('granted');
-    }
-    return Notification.requestPermission().then(function (perm) {
-      if (perm === 'granted') {
-        // Trigger an immediate check so the SW bootstraps the stored value
-        sendCheckMessage();
-      }
-      return perm;
-    });
-  };
-
   // ── Service worker registration ──────────────────────────────────────────
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
 
     navigator.serviceWorker
       .register(SW_URL, { scope: SW_SCOPE })
-      .then(function (reg) {
-        _swRegistration = reg;
-
-        // Register Periodic Sync if supported
-        if ('periodicSync' in reg) {
-          navigator.permissions
-            .query({ name: 'periodic-background-sync' })
-            .then(function (status) {
-              if (status.state === 'granted') {
-                return reg.periodicSync.register(PERIODIC_SYNC_TAG, {
-                  minInterval: PERIODIC_SYNC_MIN_INTERVAL,
-                });
-              }
-            })
-            .catch(function () { /* API not available */ });
-        }
-
-        // Wait until the SW is active, then do an immediate check
-        var sw = reg.active || reg.waiting || reg.installing;
-        if (sw && sw.state === 'activated') {
-          sendCheckMessage();
-        } else {
-          navigator.serviceWorker.addEventListener('controllerchange', function () {
-            sendCheckMessage();
-          });
-        }
-
-        // Set up periodic polling via setInterval as a reliable fallback
-        startPolling();
-      })
       .catch(function (err) {
         console.warn('[Cardiff PWA] SW registration failed:', err);
       });
-  }
-
-  // ── Messaging ────────────────────────────────────────────────────────────
-  function sendCheckMessage() {
-    if (!navigator.serviceWorker.controller) return;
-    navigator.serviceWorker.controller.postMessage({ type: 'CHECK_TICKER' });
-  }
-
-  /* The worker only raises a notification when permission is already granted,
-     and nothing on the site asks for it now that the alert desk is gone. So
-     polling would fetch ticker.json every ten minutes forever and could never
-     produce anything. Left wired for whenever alerts get thought through
-     properly, but idle until something grants permission. */
-  function startPolling() {
-    if (_pollTimer) return;
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    _pollTimer = setInterval(sendCheckMessage, POLL_INTERVAL_MS);
   }
 
   // ── Install banner ───────────────────────────────────────────────────────

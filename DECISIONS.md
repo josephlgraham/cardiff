@@ -7521,7 +7521,50 @@ The strip at the bottom of an iPhone used to name two taps, which are wrong on a
 phone. It now links here. The other links are one line at the bottom of the front page
 and On your phone in the footer.
 
-The page says nothing about alerts, because there aren't any.
+The page says nothing about alerts yet. See 142.
 
 **Revisit when:** a new iOS or Android comes out, usually in September, or alerts get
 built.
+
+---
+
+## 142. Phone alerts for council meetings and drop-off days
+**Decided:** 28 December 2026, Joe's ask. Alerts were why he wanted an app.
+
+**What goes out.** Graysville's council, Brookside's council, and the county's
+drop-off days, one alert each, and a reader picks which. It goes the day before,
+between 8 am and 8 pm, or that morning if GitHub ran too late. The words come from the
+calendar engine and are filled by rule. An alert gives the date and never says
+tomorrow, because a phone that was off can show it late.
+
+**What doesn't.** Cardiff's council, which only meets as needed. No obituary, ever: see
+22. No high water or weather warnings. The live job is meant to run every ten minutes
+and really ran 3 to 9 hours apart from December 19 to 28, 2026. Somebody could trust a
+flood alert and get it too late. Those need a steadier clock first, and even then they
+can't stand in for the official ones.
+
+**How it works.** The form on `fivemile-phone.html` posts the phone's alert address to
+an Apps Script in the publication's Google account, `scripts/apps-script/phone-alerts.gs`,
+which keeps it in a private sheet. `scripts/send-alerts.mjs` reads that list and sends
+through Apple, Google, or Mozilla, whichever the phone uses. It's free, and there's no
+new company in it. This is the second thing a page sends anywhere, after the letter, and
+it only happens when a reader presses the button. An iPhone gives out an address only
+when the site was opened from the home screen.
+
+The secret `ALERTS_LIST_URL` is the script's address with its key on the end. The key
+also makes the signature on every alert, so changing it drops everybody who signed up.
+
+The old code that checked `ticker.json` every ten minutes and could raise an alert from
+the red strip is gone. It would have woken up the moment somebody allowed alerts.
+
+**To open it to everybody,** once it has worked on Joe's phone:
+
+1. Add phone alerts to `fivemile-privacy.html`, first.
+2. Set `OPEN` to true in `fivemile-phone-alerts.js` and `on` to true in
+   `fivemile-phone-alerts.json`.
+3. Say on `fivemile-phone.html` that it can send alerts, and bump the cache.
+
+Until then the form only shows after five taps on that page's title, and only the
+workflow's test mode sends.
+
+**Revisit if:** Joe wants another kind of alert, or people turn them off.

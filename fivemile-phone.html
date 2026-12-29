@@ -65,6 +65,13 @@
 .ph-go{margin:0 0 22px}
 .ph-more{margin-top:22px}
 .panel a{color:#C8102E;font-weight:700}
+.al-set{margin:0 0 18px}
+.al-row{display:flex;align-items:center;gap:12px;min-height:48px;font-size:16.5px;color:#1C1208;cursor:pointer}
+.al-row input{width:24px;height:24px;flex:none;accent-color:#C8102E}
+.al-go{display:flex;flex-wrap:wrap;gap:10px}
+.al-said:empty{display:none}
+#alertsBox .al-said{margin:14px 0 0}
+#alertsBox p{font-size:16.5px;color:#4a3418}
 @media(max-width:720px){.ph-steps{grid-template-columns:1fr}}
 </style>
 </head>
@@ -151,6 +158,12 @@
     </div>
   </section>
 
+  <!-- Filled by fivemile-phone-alerts.js. See DECISIONS.md 142. -->
+  <section class="blk" id="alerts" hidden>
+    <div class="hd"><h2>Alerts</h2></div>
+    <div class="panel" id="alertsBox"></div>
+  </section>
+
   <section class="blk">
     <div class="hd"><h2>If it isn't working</h2></div>
     <div class="panel">
@@ -164,6 +177,7 @@
 
 <script src="fivemile-common.js"></script>
 <script src="/fivemile-pwa.js"></script>
+<script src="fivemile-phone-alerts.js"></script>
 <script>
 (function () {
   var ua = navigator.userAgent || '';
