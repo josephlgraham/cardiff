@@ -1,117 +1,74 @@
 {
-  "updatedAt": "2026-12-29T18:46:29.886Z",
+  "updatedAt": "2026-12-30T03:29:05.321Z",
   "counts": {
-    "nearby": 1,
     "county": 4,
-    "obituaries": 5
+    "obituaries": 3
   },
   "sections": {
     "towns": [],
-    "nearby": [
-      "news-1-wbrc-collins-brothers-return-home-with-south-carolina-for-birming"
-    ],
+    "nearby": [],
     "creek": [],
     "county": [
-      "news-2-wbrc-west-alabama-highway-renamed-in-honor-of-gov-kay-ivey",
-      "news-3-abc-33-40-birmingham-woman-killed-in-saturday-morning-crash",
-      "news-4-cbs-42-33-year-old-woman-killed-in-birmingham-crash",
-      "news-5-cbs-42-morris-man-killed-in-jefferson-county-crash"
+      "news-1-al-com-alabama-county-commission-pauses-data-center-tax-breaks-vote",
+      "news-2-abc-33-40-birmingham-woman-killed-in-saturday-morning-crash",
+      "news-3-cbs-42-33-year-old-woman-killed-in-birmingham-crash",
+      "news-4-cbs-42-morris-man-killed-in-jefferson-county-crash"
     ],
     "obituaries": [
-      "news-6-trussville-tribune-terry-ann-wolford-october-28-1955-december-18-2026",
-      "news-7-trussville-tribune-hugh-robert-lefty-garrison-january-2-1939-december-19-2026",
-      "news-8-trussville-tribune-oliver-john-shinn-february-8-1931-december-20-2026",
-      "news-9-trussville-tribune-jimmy-wayne-stone-november-16-1937-december-8-2026",
-      "news-10-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi"
+      "news-5-trussville-tribune-john-michael-wallace-december-16-1966-december-25-2026",
+      "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
+      "news-7-altogether-funeral-eula-faye-garrison-obituary-dec-26-2026-altogether"
     ]
   },
   "stories": [
     {
-      "id": "news-1-wbrc-collins-brothers-return-home-with-south-carolina-for-birming",
-      "section": "nearby",
-      "why": "names gardendale",
-      "town": "Gardendale",
-      "tags": [],
-      "outlet": "WBRC",
-      "feed": "wbrc",
-      "paywall": false,
+      "id": "news-1-al-com-alabama-county-commission-pauses-data-center-tax-breaks-vote",
+      "section": "county",
+      "why": "county commission, government",
+      "town": "Regional",
+      "tags": [
+        "Government",
+        "Business"
+      ],
+      "outlet": "AL.com",
+      "feed": "alcom",
+      "paywall": true,
       "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//LSR2KVUYGRHHNPGNTEACPT2GDA.png?auth=f813793d295ccee5aae8e8bb807ff6b2978f0cab61d5e251558d9ca5e9fa1747&smart=false",
+        "url": "https://www.al.com/resizer/v2/ERPDSZRPKVGU3PGYI6L5EE3EZM.png?auth=d8196dd7ba78cb4acfa479971380b7c993e3613f6efb483cb03b95f316ddf1d4&smart=true&height=1200",
         "from": "feed",
-        "width": null,
-        "credit": "WBRC"
+        "width": 1138,
+        "credit": "AL.com"
       },
       "obit": null,
-      "score": 33,
+      "score": 31,
       "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "Collins brothers return home with South Carolina for Birmingham Bowl",
-      "summary": "Kelby, a Gardendale High School grad, and Drew, a Minor High School grad, are wrapping up their first season as college teammates.",
-      "description": "Kelby, a Gardendale High School grad, and Drew, a Minor High School grad, are wrapping up their first season as college teammates.",
-      "url": "https://www.wbrc.com/2026/12/29/collins-brothers-return-home-with-south-carolina-birmingham-bowl/",
-      "link": "https://www.wbrc.com/2026/12/29/collins-brothers-return-home-with-south-carolina-birmingham-bowl/",
-      "published_at": "2026-12-29T01:36:02.000Z",
-      "date": "2026-12-29T01:36:02.000Z",
+      "source_name": "AL.com",
+      "source": "AL.com",
+      "title": "Alabama county commission pauses data center tax breaks vote after developer no-show",
+      "summary": "It's unclear what the plans are for the proposed data center moving forward.",
+      "description": "It's unclear what the plans are for the proposed data center moving forward.",
+      "url": "https://www.al.com/business/2026/12/no-tax-break-vote-for-alabama-data-center-after-developer-no-show-we-aint-gotta-give-them-nothing.html",
+      "link": "https://www.al.com/business/2026/12/no-tax-break-vote-for-alabama-data-center-after-developer-no-show-we-aint-gotta-give-them-nothing.html",
+      "published_at": "2026-12-29T21:08:49.000Z",
+      "date": "2026-12-29T21:08:49.000Z",
       "location_tags": [
-        "gardendale"
+        "regional"
       ],
-      "topic_tags": [],
+      "topic_tags": [
+        "government",
+        "business"
+      ],
       "priority_level": 4,
       "priority": 4,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//LSR2KVUYGRHHNPGNTEACPT2GDA.png?auth=f813793d295ccee5aae8e8bb807ff6b2978f0cab61d5e251558d9ca5e9fa1747&smart=false",
+      "image_url": "https://www.al.com/resizer/v2/ERPDSZRPKVGU3PGYI6L5EE3EZM.png?auth=d8196dd7ba78cb4acfa479971380b7c993e3613f6efb483cb03b95f316ddf1d4&smart=true&height=1200",
       "also": []
     },
     {
-      "id": "news-2-wbrc-west-alabama-highway-renamed-in-honor-of-gov-kay-ivey",
-      "section": "county",
-      "why": "alabama department, roads",
-      "town": "Regional",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "WBRC",
-      "feed": "wbrc",
-      "paywall": false,
-      "image": {
-        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//GANTL3M56JFWHFDPQRYF7QP3J4.png?auth=a7cbbc547a968c7ae601cdd49bd0729fa8e2a81ced697f77453dafe6bcad7e29&smart=false",
-        "from": "feed",
-        "width": null,
-        "credit": "WBRC"
-      },
-      "obit": null,
-      "score": 26,
-      "source_type": "media_feed",
-      "source_name": "WBRC",
-      "source": "WBRC",
-      "title": "West Alabama Highway renamed in honor of Gov. Kay Ivey",
-      "summary": "The Alabama Department of Transportation has named an Alabama highway after Governor Kay Ivey.",
-      "description": "The Alabama Department of Transportation has named an Alabama highway after Governor Kay Ivey.",
-      "url": "https://www.wbrc.com/2026/12/28/west-alabama-highway-renamed-honor-gov-kay-ivey/",
-      "link": "https://www.wbrc.com/2026/12/28/west-alabama-highway-renamed-honor-gov-kay-ivey/",
-      "published_at": "2026-12-28T21:49:43.000Z",
-      "date": "2026-12-28T21:49:43.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//GANTL3M56JFWHFDPQRYF7QP3J4.png?auth=a7cbbc547a968c7ae601cdd49bd0729fa8e2a81ced697f77453dafe6bcad7e29&smart=false",
-      "also": []
-    },
-    {
-      "id": "news-3-abc-33-40-birmingham-woman-killed-in-saturday-morning-crash",
+      "id": "news-2-abc-33-40-birmingham-woman-killed-in-saturday-morning-crash",
       "section": "county",
       "why": "birmingham, roads",
       "town": "Birmingham",
@@ -155,7 +112,7 @@
       "also": []
     },
     {
-      "id": "news-4-cbs-42-33-year-old-woman-killed-in-birmingham-crash",
+      "id": "news-3-cbs-42-33-year-old-woman-killed-in-birmingham-crash",
       "section": "county",
       "why": "jefferson county, roads",
       "town": "Jefferson County",
@@ -199,7 +156,7 @@
       "also": []
     },
     {
-      "id": "news-5-cbs-42-morris-man-killed-in-jefferson-county-crash",
+      "id": "news-4-cbs-42-morris-man-killed-in-jefferson-county-crash",
       "section": "county",
       "why": "jefferson county, roads",
       "town": "Jefferson County",
@@ -216,7 +173,7 @@
         "credit": "CBS 42"
       },
       "obit": null,
-      "score": 24,
+      "score": 23,
       "source_type": "media_feed",
       "source_name": "CBS 42",
       "source": "CBS 42",
@@ -243,7 +200,7 @@
       "also": []
     },
     {
-      "id": "news-6-trussville-tribune-terry-ann-wolford-october-28-1955-december-18-2026",
+      "id": "news-5-trussville-tribune-john-michael-wallace-december-16-1966-december-25-2026",
       "section": "obituaries",
       "why": "a death notice",
       "town": "Regional",
@@ -255,7 +212,7 @@
       "paywall": false,
       "image": null,
       "obit": {
-        "name": "Terry Ann Wolford (October 28, 1955 — December 18, 2026)",
+        "name": "John Michael Wallace (December 16, 1966 — December 25, 2026)",
         "age": null,
         "town": "",
         "home": "Trussville Tribune",
@@ -266,13 +223,13 @@
       "source_type": "media_feed",
       "source_name": "Trussville Tribune",
       "source": "Trussville Tribune",
-      "title": "Terry Ann Wolford (October 28, 1955 — December 18, 2026)",
-      "summary": "Terry Ann Wolford, of Leeds, Alabama, passed away on December 18, 2026, at the age of 71. She was born on October 28th, 1955 to the late Mary… The post Terry Ann Wolford (October 28, 1955 — December 18, 2026) appeared first on The Trussville Tribune .",
-      "description": "Terry Ann Wolford, of Leeds, Alabama, passed away on December 18, 2026, at the age of 71. She was born on October 28th, 1955 to the late Mary… The post Terry Ann Wolford (October 28, 1955 — December 18, 2026) appeared first on The Trussville Tribune .",
-      "url": "https://www.trussvilletribune.com/2026/12/29/terry-ann-wolford-october-28-1955-december-18-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/29/terry-ann-wolford-october-28-1955-december-18-2026/",
-      "published_at": "2026-12-29T15:34:23.000Z",
-      "date": "2026-12-29T15:34:23.000Z",
+      "title": "John Michael Wallace (December 16, 1966 — December 25, 2026)",
+      "summary": "John Michael Wallace December 16, 1966 – December 25, 2026 John Michael Wallace was a beloved husband, father, son, brother, grandfather and uncle. He was also a cherished… The post John Michael Wallace (December 16, 1966 — December 25, 2026) appeared first on The Trussville Tribune .",
+      "description": "John Michael Wallace December 16, 1966 – December 25, 2026 John Michael Wallace was a beloved husband, father, son, brother, grandfather and uncle. He was also a cherished… The post John Michael Wallace (December 16, 1966 — December 25, 2026) appeared first on The Trussville Tribune .",
+      "url": "https://www.trussvilletribune.com/2026/12/29/john-michael-wallace-december-16-1966-december-25-2026/",
+      "link": "https://www.trussvilletribune.com/2026/12/29/john-michael-wallace-december-16-1966-december-25-2026/",
+      "published_at": "2026-12-29T22:08:28.000Z",
+      "date": "2026-12-29T22:08:28.000Z",
       "location_tags": [
         "regional"
       ],
@@ -289,145 +246,7 @@
       "also": []
     },
     {
-      "id": "news-7-trussville-tribune-hugh-robert-lefty-garrison-january-2-1939-december-19-2026",
-      "section": "obituaries",
-      "why": "a death notice",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "feed": "trussville",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Hugh Robert “Lefty” Garrison (January 2, 1939 — December 19, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 14,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Hugh Robert “Lefty” Garrison (January 2, 1939 — December 19, 2026)",
-      "summary": "Hugh Robert “Lefty” Garrison, 87, went home to be with his Heavenly Father on December 19, 2026, leaving behind a legacy of faith, loyalty, and deep love for… The post Hugh Robert “Lefty” Garrison (January 2, 1939 — December 19, 2026) appeared first on The Trussville Tribune .",
-      "description": "Hugh Robert “Lefty” Garrison, 87, went home to be with his Heavenly Father on December 19, 2026, leaving behind a legacy of faith, loyalty, and deep love for… The post Hugh Robert “Lefty” Garrison (January 2, 1939 — December 19, 2026) appeared first on The Trussville Tribune .",
-      "url": "https://www.trussvilletribune.com/2026/12/29/hugh-robert-lefty-garrison-january-2-1939-december-19-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/29/hugh-robert-lefty-garrison-january-2-1939-december-19-2026/",
-      "published_at": "2026-12-29T15:28:31.000Z",
-      "date": "2026-12-29T15:28:31.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "",
-      "also": []
-    },
-    {
-      "id": "news-8-trussville-tribune-oliver-john-shinn-february-8-1931-december-20-2026",
-      "section": "obituaries",
-      "why": "a death notice",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "feed": "trussville",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Oliver John Shinn (February 8, 1931 — December 20, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 14,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Oliver John Shinn (February 8, 1931 — December 20, 2026)",
-      "summary": "OLIVER JOHN (DUSTY) SHINN Born: 02/08/31 Gained his heavenly wings 12/20/26 at the age of 95 Dusty was born in Cottageville, West Virginia where he worked the family… The post Oliver John Shinn (February 8, 1931 — December 20, 2026) appeared first on The Trussville Tribune .",
-      "description": "OLIVER JOHN (DUSTY) SHINN Born: 02/08/31 Gained his heavenly wings 12/20/26 at the age of 95 Dusty was born in Cottageville, West Virginia where he worked the family… The post Oliver John Shinn (February 8, 1931 — December 20, 2026) appeared first on The Trussville Tribune .",
-      "url": "https://www.trussvilletribune.com/2026/12/29/oliver-john-shinn-february-8-1931-december-20-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/29/oliver-john-shinn-february-8-1931-december-20-2026/",
-      "published_at": "2026-12-29T15:17:34.000Z",
-      "date": "2026-12-29T15:17:34.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "",
-      "also": []
-    },
-    {
-      "id": "news-9-trussville-tribune-jimmy-wayne-stone-november-16-1937-december-8-2026",
-      "section": "obituaries",
-      "why": "a death notice",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "feed": "trussville",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Jimmy Wayne Stone (November 16, 1937 — December 8, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 14,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "Jimmy Wayne Stone (November 16, 1937 — December 8, 2026)",
-      "summary": "Jimmy is an Army Veteran who served and specialized as a sharpshooter and radio operator. After his service, he attended and graduated from Auburn University with a Chemical… The post Jimmy Wayne Stone (November 16, 1937 — December 8, 2026) appeared first on The Trussville Tribune .",
-      "description": "Jimmy is an Army Veteran who served and specialized as a sharpshooter and radio operator. After his service, he attended and graduated from Auburn University with a Chemical… The post Jimmy Wayne Stone (November 16, 1937 — December 8, 2026) appeared first on The Trussville Tribune .",
-      "url": "https://www.trussvilletribune.com/2026/12/29/jimmy-wayne-stone-november-16-1937-december-8-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/29/jimmy-wayne-stone-november-16-1937-december-8-2026/",
-      "published_at": "2026-12-29T15:12:12.000Z",
-      "date": "2026-12-29T15:12:12.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "",
-      "also": []
-    },
-    {
-      "id": "news-10-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
+      "id": "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
       "section": "obituaries",
       "why": "a death notice",
       "town": "Adamsville",
@@ -465,6 +284,52 @@
       ],
       "priority_level": 2,
       "priority": 2,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "",
+      "also": []
+    },
+    {
+      "id": "news-7-altogether-funeral-eula-faye-garrison-obituary-dec-26-2026-altogether",
+      "section": "obituaries",
+      "why": "a death notice",
+      "town": "Regional",
+      "tags": [
+        "Obituary"
+      ],
+      "outlet": "Altogether Funeral",
+      "feed": "gn-nearby",
+      "paywall": false,
+      "image": null,
+      "obit": {
+        "name": "Eula Faye Garrison Obituary Dec 26, 2026 - Altogether",
+        "age": null,
+        "town": "",
+        "home": "Altogether Funeral",
+        "service": "",
+        "serviceLabel": ""
+      },
+      "score": 4,
+      "source_type": "media_feed",
+      "source_name": "Altogether Funeral",
+      "source": "Altogether Funeral",
+      "title": "Eula Faye Garrison Obituary Dec 26, 2026 - Altogether",
+      "summary": "",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxOa0NJX3dJNFIybGdzdlRzb0JJRkxVcV9obl9pT3MzdExqNFM4ZWNnV2VYV3B1dEhQTlRickp1RDI2UEk5VmI0SW96dlV4dnZmU2Etd21SS0dxUk8xWlktZXM0dTNrbk5uWmxjLVZkeER2Y1JHR0N4RUdPT3hnWjRlRDZBWGtXb3dGRG4xRWlRcEFzY21uMVdxbUVDS240RGdFcDVkQ3N4dTZSYS1jdjNOcmdHTXVfVDAwR0M3THpxR3Q3Z2FBWV84Qk9xd3ZYZTZPUTl6ZDhDNXl4WUlPdmlRZ0x6Z1FKQ3dvWEU3WGhzakQ2M2JLd2oxRVZtQ1VLd1F0c2QxYjNUamdXM0hBUkszWlB5RWI5TWd2dVU5SDB5VXJuZFBjNTgwWllNV1hSaEhseF9RN2FSeEd3OWZEdHZtMTg5MmRQdE5UVkRWR2ZhZ1U3bzZjWkE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxOa0NJX3dJNFIybGdzdlRzb0JJRkxVcV9obl9pT3MzdExqNFM4ZWNnV2VYV3B1dEhQTlRickp1RDI2UEk5VmI0SW96dlV4dnZmU2Etd21SS0dxUk8xWlktZXM0dTNrbk5uWmxjLVZkeER2Y1JHR0N4RUdPT3hnWjRlRDZBWGtXb3dGRG4xRWlRcEFzY21uMVdxbUVDS240RGdFcDVkQ3N4dTZSYS1jdjNOcmdHTXVfVDAwR0M3THpxR3Q3Z2FBWV84Qk9xd3ZYZTZPUTl6ZDhDNXl4WUlPdmlRZ0x6Z1FKQ3dvWEU3WGhzakQ2M2JLd2oxRVZtQ1VLd1F0c2QxYjNUamdXM0hBUkszWlB5RWI5TWd2dVU5SDB5VXJuZFBjNTgwWllNV1hSaEhseF9RN2FSeEd3OWZEdHZtMTg5MmRQdE5UVkRWR2ZhZ1U3bzZjWkE?oc=5",
+      "published_at": "2026-12-26T08:00:00.000Z",
+      "date": "2026-12-26T08:00:00.000Z",
+      "location_tags": [
+        "regional"
+      ],
+      "topic_tags": [
+        "obituary"
+      ],
+      "priority_level": 1,
+      "priority": 1,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
