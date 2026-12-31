@@ -1,70 +1,61 @@
 {
-  "updatedAt": "2026-12-30T03:29:05.321Z",
+  "updatedAt": "2026-12-31T03:40:28.119Z",
   "counts": {
-    "county": 4,
-    "obituaries": 3
+    "towns": 1,
+    "county": 1,
+    "obituaries": 1
   },
   "sections": {
-    "towns": [],
+    "towns": [
+      "news-1-fivemile-december-2026-finished-with-2-23-inches-of-rain"
+    ],
     "nearby": [],
     "creek": [],
     "county": [
-      "news-1-al-com-alabama-county-commission-pauses-data-center-tax-breaks-vote",
-      "news-2-abc-33-40-birmingham-woman-killed-in-saturday-morning-crash",
-      "news-3-cbs-42-33-year-old-woman-killed-in-birmingham-crash",
-      "news-4-cbs-42-morris-man-killed-in-jefferson-county-crash"
+      "news-2-abc-33-40-birmingham-woman-killed-in-saturday-morning-crash"
     ],
     "obituaries": [
-      "news-5-trussville-tribune-john-michael-wallace-december-16-1966-december-25-2026",
-      "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
-      "news-7-altogether-funeral-eula-faye-garrison-obituary-dec-26-2026-altogether"
+      "news-3-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi"
     ]
   },
   "stories": [
     {
-      "id": "news-1-al-com-alabama-county-commission-pauses-data-center-tax-breaks-vote",
-      "section": "county",
-      "why": "county commission, government",
-      "town": "Regional",
+      "id": "news-1-fivemile-december-2026-finished-with-2-23-inches-of-rain",
+      "section": "towns",
+      "why": "filed by the desk",
+      "town": "Our area",
       "tags": [
-        "Government",
-        "Business"
+        "Weather"
       ],
-      "outlet": "AL.com",
-      "feed": "alcom",
-      "paywall": true,
-      "image": {
-        "url": "https://www.al.com/resizer/v2/ERPDSZRPKVGU3PGYI6L5EE3EZM.png?auth=d8196dd7ba78cb4acfa479971380b7c993e3613f6efb483cb03b95f316ddf1d4&smart=true&height=1200",
-        "from": "feed",
-        "width": 1138,
-        "credit": "AL.com"
-      },
+      "outlet": "FIVEMILE",
+      "feed": "desk",
+      "paywall": false,
+      "image": null,
       "obit": null,
-      "score": 31,
+      "score": 40,
       "source_type": "media_feed",
-      "source_name": "AL.com",
-      "source": "AL.com",
-      "title": "Alabama county commission pauses data center tax breaks vote after developer no-show",
-      "summary": "It's unclear what the plans are for the proposed data center moving forward.",
-      "description": "It's unclear what the plans are for the proposed data center moving forward.",
-      "url": "https://www.al.com/business/2026/12/no-tax-break-vote-for-alabama-data-center-after-developer-no-show-we-aint-gotta-give-them-nothing.html",
-      "link": "https://www.al.com/business/2026/12/no-tax-break-vote-for-alabama-data-center-after-developer-no-show-we-aint-gotta-give-them-nothing.html",
-      "published_at": "2026-12-29T21:08:49.000Z",
-      "date": "2026-12-29T21:08:49.000Z",
+      "source_name": "FIVEMILE",
+      "source": "FIVEMILE",
+      "title": "December 2026 finished with 2.23 inches of rain",
+      "summary": "That is the total the local station measured across December 2026.",
+      "description": "That is the total the local station measured across December 2026.",
+      "url": "fivemile-almanac.html",
+      "link": "fivemile-almanac.html",
+      "published_at": "2026-12-31T03:40:28.116Z",
+      "date": "2026-12-31T03:40:28.116Z",
       "location_tags": [
-        "regional"
+        "our-area"
       ],
       "topic_tags": [
-        "government",
-        "business"
+        "weather"
       ],
-      "priority_level": 4,
-      "priority": 4,
+      "priority_level": 5,
+      "priority": 5,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
       "is_featured": false,
-      "image_url": "https://www.al.com/resizer/v2/ERPDSZRPKVGU3PGYI6L5EE3EZM.png?auth=d8196dd7ba78cb4acfa479971380b7c993e3613f6efb483cb03b95f316ddf1d4&smart=true&height=1200",
+      "image_url": "",
       "also": []
     },
     {
@@ -85,7 +76,7 @@
         "credit": "ABC 33/40"
       },
       "obit": null,
-      "score": 24,
+      "score": 22,
       "source_type": "media_feed",
       "source_name": "ABC 33/40",
       "source": "ABC 33/40",
@@ -112,141 +103,7 @@
       "also": []
     },
     {
-      "id": "news-3-cbs-42-33-year-old-woman-killed-in-birmingham-crash",
-      "section": "county",
-      "why": "jefferson county, roads",
-      "town": "Jefferson County",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "CBS 42",
-      "feed": "cbs42",
-      "paywall": false,
-      "image": {
-        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/GettyImages-943697000-1-1-3-2-2-e1697928619486-1-e1698682964713-1_92da3b-e1743430271414_864bd0_a6fc01.jpg?w=800",
-        "from": "feed",
-        "width": null,
-        "credit": "CBS 42"
-      },
-      "obit": null,
-      "score": 24,
-      "source_type": "media_feed",
-      "source_name": "CBS 42",
-      "source": "CBS 42",
-      "title": "33-year-old woman killed in Birmingham crash",
-      "summary": "The Jefferson County Coroner's Office identified a woman who was killed in a crash over the weekend.",
-      "description": "The Jefferson County Coroner's Office identified a woman who was killed in a crash over the weekend.",
-      "url": "https://www.alabamas42.com/news/traffic-news/33-year-old-woman-killed-in-birmingham-crash/",
-      "link": "https://www.alabamas42.com/news/traffic-news/33-year-old-woman-killed-in-birmingham-crash/",
-      "published_at": "2026-12-28T14:15:17.000Z",
-      "date": "2026-12-28T14:15:17.000Z",
-      "location_tags": [
-        "jefferson-county"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/12/GettyImages-943697000-1-1-3-2-2-e1697928619486-1-e1698682964713-1_92da3b-e1743430271414_864bd0_a6fc01.jpg?w=800",
-      "also": []
-    },
-    {
-      "id": "news-4-cbs-42-morris-man-killed-in-jefferson-county-crash",
-      "section": "county",
-      "why": "jefferson county, roads",
-      "town": "Jefferson County",
-      "tags": [
-        "Roads"
-      ],
-      "outlet": "CBS 42",
-      "feed": "cbs42",
-      "paywall": false,
-      "image": {
-        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/10/gettyimages-482691137-e1729617334160_8daf51.jpg?w=800",
-        "from": "feed",
-        "width": null,
-        "credit": "CBS 42"
-      },
-      "obit": null,
-      "score": 23,
-      "source_type": "media_feed",
-      "source_name": "CBS 42",
-      "source": "CBS 42",
-      "title": "Morris man killed in Jefferson County crash",
-      "summary": "A Morris man was killed in a Jefferson County crash Wednesday morning.",
-      "description": "A Morris man was killed in a Jefferson County crash Wednesday morning.",
-      "url": "https://www.alabamas42.com/news/traffic-news/morris-man-killed-in-jefferson-county-crash/",
-      "link": "https://www.alabamas42.com/news/traffic-news/morris-man-killed-in-jefferson-county-crash/",
-      "published_at": "2026-12-28T13:59:05.000Z",
-      "date": "2026-12-28T13:59:05.000Z",
-      "location_tags": [
-        "jefferson-county"
-      ],
-      "topic_tags": [
-        "roads"
-      ],
-      "priority_level": 3,
-      "priority": 3,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/10/gettyimages-482691137-e1729617334160_8daf51.jpg?w=800",
-      "also": []
-    },
-    {
-      "id": "news-5-trussville-tribune-john-michael-wallace-december-16-1966-december-25-2026",
-      "section": "obituaries",
-      "why": "a death notice",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Trussville Tribune",
-      "feed": "trussville",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "John Michael Wallace (December 16, 1966 — December 25, 2026)",
-        "age": null,
-        "town": "",
-        "home": "Trussville Tribune",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 14,
-      "source_type": "media_feed",
-      "source_name": "Trussville Tribune",
-      "source": "Trussville Tribune",
-      "title": "John Michael Wallace (December 16, 1966 — December 25, 2026)",
-      "summary": "John Michael Wallace December 16, 1966 – December 25, 2026 John Michael Wallace was a beloved husband, father, son, brother, grandfather and uncle. He was also a cherished… The post John Michael Wallace (December 16, 1966 — December 25, 2026) appeared first on The Trussville Tribune .",
-      "description": "John Michael Wallace December 16, 1966 – December 25, 2026 John Michael Wallace was a beloved husband, father, son, brother, grandfather and uncle. He was also a cherished… The post John Michael Wallace (December 16, 1966 — December 25, 2026) appeared first on The Trussville Tribune .",
-      "url": "https://www.trussvilletribune.com/2026/12/29/john-michael-wallace-december-16-1966-december-25-2026/",
-      "link": "https://www.trussvilletribune.com/2026/12/29/john-michael-wallace-december-16-1966-december-25-2026/",
-      "published_at": "2026-12-29T22:08:28.000Z",
-      "date": "2026-12-29T22:08:28.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 2,
-      "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "",
-      "also": []
-    },
-    {
-      "id": "news-6-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
+      "id": "news-3-tribute-archive-clay-long-obituary-crestview-memorial-gardens-and-fh-adamsvi",
       "section": "obituaries",
       "why": "a death notice",
       "town": "Adamsville",
@@ -284,52 +141,6 @@
       ],
       "priority_level": 2,
       "priority": 2,
-      "section_target": "news",
-      "module_target": "regional_news_tracker",
-      "is_alert": false,
-      "is_featured": false,
-      "image_url": "",
-      "also": []
-    },
-    {
-      "id": "news-7-altogether-funeral-eula-faye-garrison-obituary-dec-26-2026-altogether",
-      "section": "obituaries",
-      "why": "a death notice",
-      "town": "Regional",
-      "tags": [
-        "Obituary"
-      ],
-      "outlet": "Altogether Funeral",
-      "feed": "gn-nearby",
-      "paywall": false,
-      "image": null,
-      "obit": {
-        "name": "Eula Faye Garrison Obituary Dec 26, 2026 - Altogether",
-        "age": null,
-        "town": "",
-        "home": "Altogether Funeral",
-        "service": "",
-        "serviceLabel": ""
-      },
-      "score": 4,
-      "source_type": "media_feed",
-      "source_name": "Altogether Funeral",
-      "source": "Altogether Funeral",
-      "title": "Eula Faye Garrison Obituary Dec 26, 2026 - Altogether",
-      "summary": "",
-      "description": "",
-      "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxOa0NJX3dJNFIybGdzdlRzb0JJRkxVcV9obl9pT3MzdExqNFM4ZWNnV2VYV3B1dEhQTlRickp1RDI2UEk5VmI0SW96dlV4dnZmU2Etd21SS0dxUk8xWlktZXM0dTNrbk5uWmxjLVZkeER2Y1JHR0N4RUdPT3hnWjRlRDZBWGtXb3dGRG4xRWlRcEFzY21uMVdxbUVDS240RGdFcDVkQ3N4dTZSYS1jdjNOcmdHTXVfVDAwR0M3THpxR3Q3Z2FBWV84Qk9xd3ZYZTZPUTl6ZDhDNXl4WUlPdmlRZ0x6Z1FKQ3dvWEU3WGhzakQ2M2JLd2oxRVZtQ1VLd1F0c2QxYjNUamdXM0hBUkszWlB5RWI5TWd2dVU5SDB5VXJuZFBjNTgwWllNV1hSaEhseF9RN2FSeEd3OWZEdHZtMTg5MmRQdE5UVkRWR2ZhZ1U3bzZjWkE?oc=5",
-      "link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxOa0NJX3dJNFIybGdzdlRzb0JJRkxVcV9obl9pT3MzdExqNFM4ZWNnV2VYV3B1dEhQTlRickp1RDI2UEk5VmI0SW96dlV4dnZmU2Etd21SS0dxUk8xWlktZXM0dTNrbk5uWmxjLVZkeER2Y1JHR0N4RUdPT3hnWjRlRDZBWGtXb3dGRG4xRWlRcEFzY21uMVdxbUVDS240RGdFcDVkQ3N4dTZSYS1jdjNOcmdHTXVfVDAwR0M3THpxR3Q3Z2FBWV84Qk9xd3ZYZTZPUTl6ZDhDNXl4WUlPdmlRZ0x6Z1FKQ3dvWEU3WGhzakQ2M2JLd2oxRVZtQ1VLd1F0c2QxYjNUamdXM0hBUkszWlB5RWI5TWd2dVU5SDB5VXJuZFBjNTgwWllNV1hSaEhseF9RN2FSeEd3OWZEdHZtMTg5MmRQdE5UVkRWR2ZhZ1U3bzZjWkE?oc=5",
-      "published_at": "2026-12-26T08:00:00.000Z",
-      "date": "2026-12-26T08:00:00.000Z",
-      "location_tags": [
-        "regional"
-      ],
-      "topic_tags": [
-        "obituary"
-      ],
-      "priority_level": 1,
-      "priority": 1,
       "section_target": "news",
       "module_target": "regional_news_tracker",
       "is_alert": false,
