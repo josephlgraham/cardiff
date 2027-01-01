@@ -1,12 +1,262 @@
 {
-  "updatedAt": "2027-01-01T03:45:24.082Z",
-  "counts": {},
+  "updatedAt": "2027-01-01T18:50:21.506Z",
+  "counts": {
+    "nearby": 2,
+    "county": 3
+  },
   "sections": {
     "towns": [],
-    "nearby": [],
+    "nearby": [
+      "news-1-wbrc-man-killed-during-reported-home-invasion-in-forestdale",
+      "news-2-abc-33-40-fire-reported-at-building-in-mulga-possible-entrapment"
+    ],
     "creek": [],
-    "county": [],
+    "county": [
+      "news-3-wbrc-all-lanes-reopen-after-multi-vehicle-crash-on-i-20-59-wb-at-",
+      "news-4-cbs-42-jefferson-county-deputies-investigate-fatal-new-year-s-day-s",
+      "news-5-al-com-homeowner-shoots-kills-suspected-intruder-in-jefferson-count"
+    ],
     "obituaries": []
   },
-  "stories": []
+  "stories": [
+    {
+      "id": "news-1-wbrc-man-killed-during-reported-home-invasion-in-forestdale",
+      "section": "nearby",
+      "why": "names forestdale",
+      "town": "Forestdale",
+      "tags": [
+        "Roads",
+        "Public safety"
+      ],
+      "outlet": "WBRC",
+      "feed": "wbrc",
+      "paywall": false,
+      "image": {
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//NGU7HLBA7NCKNPZAL7O5J6OFDE.jpg?auth=05194cf331c8834a17340a8eb5fccc41f3b8816a3af48e4cadaee97aff777626&smart=false",
+        "from": "feed",
+        "width": null,
+        "credit": "WBRC"
+      },
+      "obit": null,
+      "score": 42,
+      "source_type": "media_feed",
+      "source_name": "WBRC",
+      "source": "WBRC",
+      "title": "Man killed during reported home invasion in Forestdale",
+      "summary": "Jefferson County sheriff’s deputies went to Pratt Highway around 4:59 a.m. for a report of a possible burglary or home invasion.",
+      "description": "Jefferson County sheriff’s deputies went to Pratt Highway around 4:59 a.m. for a report of a possible burglary or home invasion.",
+      "url": "https://www.wbrc.com/2027/01/01/man-killed-during-reported-home-invasion-forestdale/",
+      "link": "https://www.wbrc.com/2027/01/01/man-killed-during-reported-home-invasion-forestdale/",
+      "published_at": "2027-01-01T15:38:24.000Z",
+      "date": "2027-01-01T15:38:24.000Z",
+      "location_tags": [
+        "forestdale"
+      ],
+      "topic_tags": [
+        "roads",
+        "public-safety"
+      ],
+      "priority_level": 5,
+      "priority": 5,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//NGU7HLBA7NCKNPZAL7O5J6OFDE.jpg?auth=05194cf331c8834a17340a8eb5fccc41f3b8816a3af48e4cadaee97aff777626&smart=false",
+      "also": [
+        {
+          "outlet": "Trussville Tribune",
+          "url": "https://www.trussvilletribune.com/2027/01/01/jefferson-county-homeowner-shoots-kills-suspect-during-apparent-home-invasion/",
+          "title": "Jefferson County homeowner shoots, kills suspect during apparent home invasion",
+          "published_at": "2027-01-01T14:57:40.000Z"
+        },
+        {
+          "outlet": "ABC 33/40",
+          "url": "https://abc3340.com/news/local/man-killed-during-attempted-home-invasion-in-forestdale",
+          "title": "Man killed during attempted home invasion in Forestdale",
+          "published_at": "2027-01-01T15:27:17.000Z"
+        }
+      ]
+    },
+    {
+      "id": "news-2-abc-33-40-fire-reported-at-building-in-mulga-possible-entrapment",
+      "section": "nearby",
+      "why": "names mulga",
+      "town": "Mulga",
+      "tags": [
+        "Public safety"
+      ],
+      "outlet": "ABC 33/40",
+      "feed": "abc3340",
+      "paywall": false,
+      "image": {
+        "url": "https://abc3340.com/resources/media2/16x9/4032/986/0x378/90/f49e3cb0-6dfc-4930-9ac1-e293d9af16ce-IMG_6941.jpeg",
+        "from": "feed",
+        "width": null,
+        "credit": "ABC 33/40"
+      },
+      "obit": null,
+      "score": 37,
+      "source_type": "media_feed",
+      "source_name": "ABC 33/40",
+      "source": "ABC 33/40",
+      "title": "Fire reported at building in Mulga, possible entrapment",
+      "summary": "Fire crews are responding to a building fire on Middle Street in Mulga. One person may be trapped inside, according to the Jefferson County Sheriff’s Office.",
+      "description": "Fire crews are responding to a building fire on Middle Street in Mulga. One person may be trapped inside, according to the Jefferson County Sheriff’s Office.",
+      "url": "https://abc3340.com/news/local/fire-reported-at-building-in-mulga-possible-entrapment",
+      "link": "https://abc3340.com/news/local/fire-reported-at-building-in-mulga-possible-entrapment",
+      "published_at": "2027-01-01T17:42:51.000Z",
+      "date": "2027-01-01T17:42:51.000Z",
+      "location_tags": [
+        "mulga"
+      ],
+      "topic_tags": [
+        "public-safety"
+      ],
+      "priority_level": 5,
+      "priority": 5,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://abc3340.com/resources/media2/16x9/4032/986/0x378/90/f49e3cb0-6dfc-4930-9ac1-e293d9af16ce-IMG_6941.jpeg",
+      "also": []
+    },
+    {
+      "id": "news-3-wbrc-all-lanes-reopen-after-multi-vehicle-crash-on-i-20-59-wb-at-",
+      "section": "county",
+      "why": "birmingham, roads",
+      "town": "Birmingham",
+      "tags": [
+        "Roads",
+        "Public safety"
+      ],
+      "outlet": "WBRC",
+      "feed": "wbrc",
+      "paywall": false,
+      "image": {
+        "url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//WSUGSPIAE5H3JMCWWXJCURWVVQ.jpg?auth=379feeebbbb909db2bb1fd7684e0ef5455610cc71dea83fcd89728fa4df5d3d8&smart=false",
+        "from": "feed",
+        "width": null,
+        "credit": "WBRC"
+      },
+      "obit": null,
+      "score": 30,
+      "source_type": "media_feed",
+      "source_name": "WBRC",
+      "source": "WBRC",
+      "title": "All lanes reopen after multi-vehicle crash on I-20/59 WB at Bush Boulevard",
+      "summary": "Birmingham Police are investigating a cause of the crash.",
+      "description": "Birmingham Police are investigating a cause of the crash.",
+      "url": "https://www.wbrc.com/2027/01/01/all-lanes-reopen-after-multi-vehicle-crash-i-2059-wb-bush-boulevard/",
+      "link": "https://www.wbrc.com/2027/01/01/all-lanes-reopen-after-multi-vehicle-crash-i-2059-wb-bush-boulevard/",
+      "published_at": "2027-01-01T11:15:11.000Z",
+      "date": "2027-01-01T11:15:11.000Z",
+      "location_tags": [
+        "birmingham"
+      ],
+      "topic_tags": [
+        "roads",
+        "public-safety"
+      ],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://gray-wbrc-prod.gtv-cdn.com/resizer/v2//WSUGSPIAE5H3JMCWWXJCURWVVQ.jpg?auth=379feeebbbb909db2bb1fd7684e0ef5455610cc71dea83fcd89728fa4df5d3d8&smart=false",
+      "also": []
+    },
+    {
+      "id": "news-4-cbs-42-jefferson-county-deputies-investigate-fatal-new-year-s-day-s",
+      "section": "county",
+      "why": "jefferson county, roads",
+      "town": "Jefferson County",
+      "tags": [
+        "Roads",
+        "Public safety"
+      ],
+      "outlet": "CBS 42",
+      "feed": "cbs42",
+      "paywall": false,
+      "image": {
+        "url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/04/police-lights-e1775469919711_dd418a.jpg?w=900",
+        "from": "feed",
+        "width": null,
+        "credit": "CBS 42"
+      },
+      "obit": null,
+      "score": 30,
+      "source_type": "media_feed",
+      "source_name": "CBS 42",
+      "source": "CBS 42",
+      "title": "Jefferson County deputies investigate fatal New Year's Day shooting",
+      "summary": "JEFFERSON COUNTY, Ala. (WIAT) -- The Jefferson County Sheriff's Office is investigating a homicide that occurred on New Year's Day. Authorities responded to the 1800 block of Pratt Highway around 4:59 a.m. after receiving reports of a possible burglary or home invasion in progress. While en route, deputies were advised",
+      "description": "JEFFERSON COUNTY, Ala. (WIAT) -- The Jefferson County Sheriff's Office is investigating a homicide that occurred on New Year's Day. Authorities responded to the 1800 block of Pratt Highway around 4:59 a.m. after receiving reports of a possible burglary or home invasion in progress. While en route, deputies were advised",
+      "url": "https://www.alabamas42.com/news/crime/jefferson-county-deputies-investigate-fatal-new-years-day-shooting/",
+      "link": "https://www.alabamas42.com/news/crime/jefferson-county-deputies-investigate-fatal-new-years-day-shooting/",
+      "published_at": "2027-01-01T14:57:10.000Z",
+      "date": "2027-01-01T14:57:10.000Z",
+      "location_tags": [
+        "jefferson-county"
+      ],
+      "topic_tags": [
+        "roads",
+        "public-safety"
+      ],
+      "priority_level": 4,
+      "priority": 4,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://www.alabamas42.com/wp-content/uploads/sites/81/2026/04/police-lights-e1775469919711_dd418a.jpg?w=900",
+      "also": []
+    },
+    {
+      "id": "news-5-al-com-homeowner-shoots-kills-suspected-intruder-in-jefferson-count",
+      "section": "county",
+      "why": "jefferson county, roads",
+      "town": "Jefferson County",
+      "tags": [
+        "Roads"
+      ],
+      "outlet": "AL.com",
+      "feed": "alcom",
+      "paywall": true,
+      "image": {
+        "url": "https://www.al.com/resizer/v2/XDFGDSLVC5AWPDKW4BHERMZI5Y.JPG?auth=4ed946152bc1c02144c566679a40a85c86f06a6487122f423cb3af524de90343&smart=true&height=1200",
+        "from": "feed",
+        "width": 1270,
+        "credit": "AL.com"
+      },
+      "obit": null,
+      "score": 27,
+      "source_type": "media_feed",
+      "source_name": "AL.com",
+      "source": "AL.com",
+      "title": "Homeowner shoots, kills suspected intruder in Jefferson County’s first 2027 homicide",
+      "summary": "Deputies were dispatched to a report of a possible burglary/home invasion in the 1800 block of Pratt Highway.",
+      "description": "Deputies were dispatched to a report of a possible burglary/home invasion in the 1800 block of Pratt Highway.",
+      "url": "https://www.al.com/crime/2027/01/homeowner-shoots-kills-suspected-intruder-in-jefferson-countys-first-2027-homicide.html",
+      "link": "https://www.al.com/crime/2027/01/homeowner-shoots-kills-suspected-intruder-in-jefferson-countys-first-2027-homicide.html",
+      "published_at": "2027-01-01T14:51:05.000Z",
+      "date": "2027-01-01T14:51:05.000Z",
+      "location_tags": [
+        "jefferson-county"
+      ],
+      "topic_tags": [
+        "roads"
+      ],
+      "priority_level": 3,
+      "priority": 3,
+      "section_target": "news",
+      "module_target": "regional_news_tracker",
+      "is_alert": false,
+      "is_featured": false,
+      "image_url": "https://www.al.com/resizer/v2/XDFGDSLVC5AWPDKW4BHERMZI5Y.JPG?auth=4ed946152bc1c02144c566679a40a85c86f06a6487122f423cb3af524de90343&smart=true&height=1200",
+      "also": []
+    }
+  ]
 }
