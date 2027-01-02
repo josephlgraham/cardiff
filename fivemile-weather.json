@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2027-01-01T22:49:59.271Z",
-  "temp": 53,
-  "humidity": 79,
+  "updatedAt": "2027-01-02T03:00:52.081Z",
+  "temp": 50,
+  "humidity": 88,
   "windSpeed": 0,
-  "windDir": 19,
+  "windDir": 24,
   "windGust": 0,
-  "pressure": 29.876,
+  "pressure": 29.858,
   "pressureTrend": "steady",
   "uv": 0,
-  "solarRadiation": 0.64,
+  "solarRadiation": 0,
   "dailyRain": 0,
   "hourlyRain": 0,
   "weeklyRain": 0.18,
   "monthlyRain": 0,
   "yearlyRain": 0,
-  "feelsLike": 53,
+  "feelsLike": 50,
   "dewPoint": 47,
-  "lastUpdated": "2027-01-01T22:49:00.000Z",
+  "lastUpdated": "2027-01-02T02:59:00.000Z",
   "source": "Ambient Weather",
   "current": {
-    "temp": 53,
-    "feelsLike": 53,
-    "feels": 53,
-    "humidity": 79,
+    "temp": 50,
+    "feelsLike": 50,
+    "feels": 50,
+    "humidity": 88,
     "windSpeed": 0,
     "windDir": "NNE",
     "windGust": 0,
@@ -30,13 +30,13 @@
     "precipRate": 0,
     "dailyRain": 0,
     "precipTotal": 0,
-    "pressure": 29.876,
-    "pressureIn": 29.876,
+    "pressure": 29.858,
+    "pressureIn": 29.858,
     "uv": 0,
-    "solarRadiation": 0.64,
+    "solarRadiation": 0,
     "dewPoint": 47,
-    "obsTime": "2027-01-01T22:49:00.000Z",
-    "lastUpdated": "2027-01-01T22:49:00.000Z",
+    "obsTime": "2027-01-02T02:59:00.000Z",
+    "lastUpdated": "2027-01-02T02:59:00.000Z",
     "condition": "Clear",
     "source": "Ambient Weather",
     "sourceNote": null
@@ -62,26 +62,8 @@
   "forecast": [
     {
       "number": 1,
-      "name": "New Year's Day",
-      "startTime": "2027-01-01T16:00:00-06:00",
-      "endTime": "2027-01-01T18:00:00-06:00",
-      "isDaytime": true,
-      "temperature": 60,
-      "temperatureUnit": "F",
-      "temperatureTrend": null,
-      "probabilityOfPrecipitation": {
-        "unitCode": "wmoUnit:percent",
-        "value": 15
-      },
-      "windSpeed": "5 mph",
-      "windDirection": "S",
-      "icon": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
-      "shortForecast": "Slight Chance Light Rain"
-    },
-    {
-      "number": 2,
       "name": "Tonight",
-      "startTime": "2027-01-01T18:00:00-06:00",
+      "startTime": "2027-01-01T21:00:00-06:00",
       "endTime": "2027-01-02T06:00:00-06:00",
       "isDaytime": false,
       "temperature": 48,
@@ -97,7 +79,7 @@
       "shortForecast": "Chance Light Rain"
     },
     {
-      "number": 3,
+      "number": 2,
       "name": "Saturday",
       "startTime": "2027-01-02T06:00:00-06:00",
       "endTime": "2027-01-02T18:00:00-06:00",
@@ -115,7 +97,7 @@
       "shortForecast": "Chance Light Rain"
     },
     {
-      "number": 4,
+      "number": 3,
       "name": "Saturday Night",
       "startTime": "2027-01-02T18:00:00-06:00",
       "endTime": "2027-01-03T06:00:00-06:00",
@@ -133,7 +115,7 @@
       "shortForecast": "Slight Chance Light Rain then Patchy Fog"
     },
     {
-      "number": 5,
+      "number": 4,
       "name": "Sunday",
       "startTime": "2027-01-03T06:00:00-06:00",
       "endTime": "2027-01-03T18:00:00-06:00",
@@ -151,7 +133,7 @@
       "shortForecast": "Chance Light Rain then Mostly Cloudy"
     },
     {
-      "number": 6,
+      "number": 5,
       "name": "Sunday Night",
       "startTime": "2027-01-03T18:00:00-06:00",
       "endTime": "2027-01-04T06:00:00-06:00",
@@ -169,7 +151,7 @@
       "shortForecast": "Mostly Cloudy"
     },
     {
-      "number": 7,
+      "number": 6,
       "name": "Monday",
       "startTime": "2027-01-04T06:00:00-06:00",
       "endTime": "2027-01-04T18:00:00-06:00",
@@ -187,7 +169,7 @@
       "shortForecast": "Light Rain Likely"
     },
     {
-      "number": 8,
+      "number": 7,
       "name": "Monday Night",
       "startTime": "2027-01-04T18:00:00-06:00",
       "endTime": "2027-01-05T06:00:00-06:00",
@@ -205,7 +187,7 @@
       "shortForecast": "Light Rain Likely"
     },
     {
-      "number": 9,
+      "number": 8,
       "name": "Tuesday",
       "startTime": "2027-01-05T06:00:00-06:00",
       "endTime": "2027-01-05T18:00:00-06:00",
@@ -223,7 +205,7 @@
       "shortForecast": "Light Rain Likely"
     },
     {
-      "number": 10,
+      "number": 9,
       "name": "Tuesday Night",
       "startTime": "2027-01-05T18:00:00-06:00",
       "endTime": "2027-01-06T06:00:00-06:00",
@@ -241,7 +223,7 @@
       "shortForecast": "Chance Light Rain"
     },
     {
-      "number": 11,
+      "number": 10,
       "name": "Wednesday",
       "startTime": "2027-01-06T06:00:00-06:00",
       "endTime": "2027-01-06T18:00:00-06:00",
@@ -259,7 +241,7 @@
       "shortForecast": "Chance Light Rain"
     },
     {
-      "number": 12,
+      "number": 11,
       "name": "Wednesday Night",
       "startTime": "2027-01-06T18:00:00-06:00",
       "endTime": "2027-01-07T06:00:00-06:00",
@@ -277,7 +259,7 @@
       "shortForecast": "Slight Chance Light Rain"
     },
     {
-      "number": 13,
+      "number": 12,
       "name": "Thursday",
       "startTime": "2027-01-07T06:00:00-06:00",
       "endTime": "2027-01-07T18:00:00-06:00",
@@ -295,7 +277,7 @@
       "shortForecast": "Partly Sunny"
     },
     {
-      "number": 14,
+      "number": 13,
       "name": "Thursday Night",
       "startTime": "2027-01-07T18:00:00-06:00",
       "endTime": "2027-01-08T06:00:00-06:00",
@@ -311,14 +293,32 @@
       "windDirection": "",
       "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
       "shortForecast": "Partly Cloudy"
+    },
+    {
+      "number": 14,
+      "name": "Friday",
+      "startTime": "2027-01-08T06:00:00-06:00",
+      "endTime": "2027-01-08T18:00:00-06:00",
+      "isDaytime": true,
+      "temperature": 65,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 17
+      },
+      "windSpeed": "0 to 5 mph",
+      "windDirection": "S",
+      "icon": "https://api.weather.gov/icons/land/day/sct/rain,20?size=medium",
+      "shortForecast": "Mostly Sunny then Slight Chance Light Rain"
     }
   ],
   "weekly": [
     {
       "date": "2027-01-01",
-      "hi": 60,
+      "hi": null,
       "lo": 48,
-      "shortForecast": "Slight Chance Light Rain"
+      "shortForecast": "Chance Light Rain"
     },
     {
       "date": "2027-01-02",
