@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:49:35.210Z",
+  "updatedAt": "2027-01-02T12:27:16.643Z",
   "source": "USGS",
   "source_url": "https://waterdata.usgs.gov/monitoring-location/02457595/",
   "gaugeId": "02457595",
@@ -9,7 +9,7 @@
   "note": "Worked out from the daily flow already in fivemile-creek-archive/, which is the Republic gauge’s own record. The index is every day’s change in flow added up across the year and divided by all the water that went past in it, so it has no units and a wet year and a dry one can be set beside each other. Only pairs of days that are actually neighbours count. A year is only comparable when all twelve months are in it, which is what whole_year says. Flashiness tracks how wet a year was, which is what wet_test counts, so each year also carries its own flow.",
   "enough_months": 12,
   "counts": {
-    "years": 39,
+    "years": 40,
     "whole_years": 38,
     "first_whole_year": 1989,
     "last_whole_year": 2026,
@@ -486,6 +486,16 @@
       "flashiness": 0.621,
       "median_flow": 31.7,
       "mean_flow": 56.4
+    },
+    {
+      "year": 2027,
+      "days": 1,
+      "months": 0,
+      "pairs": 0,
+      "whole_year": false,
+      "flashiness": 0,
+      "median_flow": 17.4,
+      "mean_flow": 17.4
     }
   ]
 }

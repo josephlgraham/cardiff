@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:49:35.176Z",
+  "updatedAt": "2027-01-02T12:27:16.602Z",
   "source": "USGS",
   "source_url": "https://waterdata.usgs.gov/monitoring-location/02457595/",
   "gaugeId": "02457595",
@@ -7,7 +7,7 @@
   "note": "Daily figures from the Republic gauge, gathered into years. Specific conductance is how well the water carries a current, which rises with dissolved mineral. Each year also carries its median on its own low flow days, the bottom quarter of that year’s flow, because conductance falls when a creek runs high and a wet year would otherwise read as a cleaner one. A year is only comparable when all twelve months are in it, which is what whole_year says.",
   "enough_months": 12,
   "counts": {
-    "years": 39,
+    "years": 40,
     "years_with_enough": 33,
     "first_full_year": 1989,
     "last_full_year": 2024
@@ -986,6 +986,31 @@
       "flow": {
         "days": 363,
         "median": 31.9
+      }
+    },
+    {
+      "year": 2027,
+      "conductance": {
+        "days": 1,
+        "months": 0,
+        "whole_year": false,
+        "median": null,
+        "low_quarter": 519,
+        "high_quarter": 519,
+        "at_low_flow": 519
+      },
+      "temperature": {
+        "days": 1,
+        "months": 0,
+        "whole_year": false,
+        "median": 32,
+        "low_quarter": 43.5,
+        "high_quarter": 43.5,
+        "at_low_flow": 43.5
+      },
+      "flow": {
+        "days": 1,
+        "median": 17.4
       }
     }
   ]
