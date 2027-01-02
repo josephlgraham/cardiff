@@ -1,0 +1,76 @@
+name: Send phone alerts
+
+# Council meetings and drop-off days, the day before. GitHub can start a
+# schedule hours late, so this also runs when a data job finishes, the same as
+# the Facebook robot. fivemile-phone-alerts.json remembers what went out, and
+# "on" in that file is the switch. See DECISIONS.md 142.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview prints them, check tests the list and prints the public key, test sends the next one now, send does the real thing'
+        required: true
+        default: preview
+        type: choice
+        options: [preview, check, test, send]
+  schedule:
+    - cron: '23 15 * * *'
+  workflow_run:
+    workflows: ['Refresh Site Data', 'Refresh Live Data', 'Refresh News']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: send-alerts
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install the sender
+        run: npm install --no-save --no-package-lock --ignore-scripts --omit=dev web-push@3.6.7
+
+      - name: Send
+        env:
+          ALERTS_LIST_URL: ${{ secrets.ALERTS_LIST_URL }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: node scripts/send-alerts.mjs ${MODE:+--$MODE}
+
+      - name: Record what went out
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
+          git add fivemile-phone-alerts.json
+          if git diff --cached --quiet; then
+            echo "Nothing to record."
+            exit 0
+          fi
+          git commit -m "alerts: record what was sent"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase -X theirs origin/main || git rebase --abort
+            sleep $((RANDOM % 4 + 2))
+          done
+          echo "Failed to push after 5 attempts." >&2
+          exit 1
